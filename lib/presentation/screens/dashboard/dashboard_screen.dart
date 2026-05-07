@@ -1,0 +1,979 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../../core/constants/app_constants.dart';
+import '../../../data/datasources/local/hive_init.dart';
+import '../../../data/models/bit_hive_model.dart';
+import '../../providers/profile_provider.dart';
+import '../../providers/bit_provider.dart';
+import '../session/session_screen.dart';
+
+class DashboardScreen extends ConsumerWidget {
+  const DashboardScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final profile = ref.watch(activeProfileProvider);
+
+    return Scaffold(
+      backgroundColor: AppTheme.backgroundWarm,
+      body: SafeArea(
+        child: Column(
+          children: [
+            _DashboardHeader(profile: profile),
+            Expanded(
+              child: profile == null
+                  ? const _NoProfileView()
+                  : _DashboardBody(profile: profile),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ─── Header ───────────────────────────────────────────────
+
+class _DashboardHeader extends ConsumerWidget {
+  final ChildProfileHive? profile;
+
+  const _DashboardHeader({required this.profile});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(24, 16, 24, 20),
+      decoration: const BoxDecoration(
+        color: AppTheme.primary,
+        borderRadius: BorderRadius.only(
+          bottomLeft: Radius.circular(28),
+          bottomRight: Radius.circular(28),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Top row: Logo + Profile switcher
+          Row(
+            children: [
+              const Text(
+                '🙏 MicroGem',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const Spacer(),
+              if (profile != null)
+                GestureDetector(
+                  onTap: () => _showProfileSwitcher(context, ref),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.2),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Row(
+                      children: [
+                        Text(
+                          profile!.avatarEmoji,
+                          style: const TextStyle(fontSize: 18),
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          profile!.name,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        const Icon(
+                          Icons.expand_more,
+                          color: Colors.white,
+                          size: 18,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ),
+
+          if (profile != null) ...[
+            const SizedBox(height: 20),
+
+            // Session progress hôm nay
+            _TodaySessionBadge(childId: profile!.id),
+
+            const SizedBox(height: 12),
+
+            // Next session time
+            _NextSessionHint(childId: profile!.id),
+          ],
+        ],
+      ),
+    );
+  }
+
+  void _showProfileSwitcher(BuildContext context, WidgetRef ref) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (_) => _ProfileSwitcherSheet(ref: ref),
+    );
+  }
+}
+
+// ─── Today Session Badge ──────────────────────────────────
+
+class _TodaySessionBadge extends ConsumerWidget {
+  final String childId;
+
+  const _TodaySessionBadge({required this.childId});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final sessionCount = ref.watch(todaySessionCountProvider(childId));
+
+    return sessionCount.when(
+      data: (count) => Row(
+        children: List.generate(
+          AppConstants.sessionsPerDay,
+          (i) => Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 14,
+                vertical: 7,
+              ),
+              decoration: BoxDecoration(
+                color:
+                    i < count ? Colors.white : Colors.white.withOpacity(0.25),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    i < count ? Icons.check_circle : Icons.circle_outlined,
+                    size: 14,
+                    color: i < count ? AppTheme.primary : Colors.white,
+                  ),
+                  const SizedBox(width: 5),
+                  Text(
+                    'Buổi ${i + 1}',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: i < count ? AppTheme.primary : Colors.white,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+      loading: () => const SizedBox.shrink(),
+      error: (_, __) => const SizedBox.shrink(),
+    );
+  }
+}
+
+// ─── Next Session Hint ────────────────────────────────────
+
+class _NextSessionHint extends ConsumerWidget {
+  final String childId;
+
+  const _NextSessionHint({required this.childId});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final count = ref.watch(todaySessionCountProvider(childId));
+
+    return count.when(
+      data: (sessionsDone) {
+        if (sessionsDone >= AppConstants.sessionsPerDay) {
+          return const Text(
+            '✅ Hoàn thành 3 buổi hôm nay! Tuyệt vời 🎉',
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 13,
+            ),
+          );
+        }
+
+        final nextTimes = ['8:00', '14:00', '19:00'];
+        final nextTime =
+            sessionsDone < nextTimes.length ? nextTimes[sessionsDone] : '—';
+
+        return Text(
+          '⏰ Buổi tiếp theo: $nextTime',
+          style: TextStyle(
+            color: Colors.white.withOpacity(0.85),
+            fontSize: 13,
+          ),
+        );
+      },
+      loading: () => const SizedBox.shrink(),
+      error: (_, __) => const SizedBox.shrink(),
+    );
+  }
+}
+
+// ─── Dashboard Body ───────────────────────────────────────
+
+class _DashboardBody extends ConsumerWidget {
+  final ChildProfileHive profile;
+
+  const _DashboardBody({required this.profile});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final categories = profile.activeCategories;
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Start button
+          _StartSessionButton(profile: profile),
+
+          const SizedBox(height: 28),
+
+          // Active categories
+          Row(
+            children: [
+              const Text(
+                '📚 Đang học',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: AppTheme.textMain,
+                ),
+              ),
+              const Spacer(),
+              Text(
+                '${categories.length}/${AppConstants.maxActiveCategories}',
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: AppTheme.textSub,
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 12),
+
+          if (categories.isEmpty)
+            _EmptyCategoryHint(profile: profile)
+          else
+            ...categories.map(
+              (catId) => _CategoryCard(
+                childId: profile.id,
+                categoryId: catId,
+                onTap: () => _startSession(context, catId, profile),
+              ),
+            ),
+
+          const SizedBox(height: 20),
+
+          // Add category button
+          if (profile.canAddCategory) _AddCategoryButton(profile: profile),
+        ],
+      ),
+    );
+  }
+
+  void _startSession(
+    BuildContext context,
+    String categoryId,
+    ChildProfileHive profile,
+  ) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => SessionScreen(
+          childId: profile.id,
+          categoryId: categoryId,
+          displaySpeedMs: profile.displaySpeedMs,
+        ),
+      ),
+    );
+  }
+}
+
+// ─── Start Session Button ─────────────────────────────────
+
+class _StartSessionButton extends ConsumerWidget {
+  final ChildProfileHive profile;
+
+  const _StartSessionButton({required this.profile});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final sessionCount = ref.watch(todaySessionCountProvider(profile.id));
+
+    return sessionCount.when(
+      data: (count) {
+        final isDone = count >= AppConstants.sessionsPerDay;
+        final firstCategory = profile.activeCategories.isNotEmpty
+            ? profile.activeCategories.first
+            : null;
+
+        return SizedBox(
+          width: double.infinity,
+          child: ElevatedButton(
+            onPressed: isDone || firstCategory == null
+                ? null
+                : () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => SessionScreen(
+                          childId: profile.id,
+                          categoryId: firstCategory,
+                          displaySpeedMs: profile.displaySpeedMs,
+                        ),
+                      ),
+                    ),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: isDone ? Colors.grey.shade300 : AppTheme.primary,
+              foregroundColor: isDone ? AppTheme.textSub : Colors.white,
+              padding: const EdgeInsets.symmetric(vertical: 20),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(18),
+              ),
+              elevation: isDone ? 0 : 4,
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  isDone
+                      ? Icons.check_circle_outline
+                      : Icons.play_arrow_rounded,
+                  size: 28,
+                ),
+                const SizedBox(width: 10),
+                Text(
+                  isDone
+                      ? 'Hoàn thành hôm nay!'
+                      : '▶ Bắt đầu buổi ${count + 1}',
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+      loading: () => const LinearProgressIndicator(),
+      error: (_, __) => const SizedBox.shrink(),
+    );
+  }
+}
+
+// ─── Category Card ────────────────────────────────────────
+
+class _CategoryCard extends ConsumerWidget {
+  final String childId;
+  final String categoryId;
+  final VoidCallback onTap;
+
+  const _CategoryCard({
+    required this.childId,
+    required this.categoryId,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final stats = ref.watch(categoryStatsProvider(
+      CategoryStatsParams(childId: childId, categoryId: categoryId),
+    ));
+
+    return stats.when(
+      data: (data) => GestureDetector(
+        onTap: onTap,
+        child: Container(
+          margin: const EdgeInsets.only(bottom: 12),
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            border: data.hasWarning
+                ? Border.all(color: Colors.orange.shade300, width: 1.5)
+                : null,
+            boxShadow: [
+              BoxShadow(
+                color: AppTheme.primary.withOpacity(0.06),
+                blurRadius: 12,
+                offset: const Offset(0, 3),
+              ),
+            ],
+          ),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  // Category icon
+                  Text(
+                    data.emoji,
+                    style: const TextStyle(fontSize: 28),
+                  ),
+                  const SizedBox(width: 14),
+
+                  // Name + stats
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                data.displayName,
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: AppTheme.textMain,
+                                ),
+                              ),
+                            ),
+                            // Warning badge — AC-21
+                            if (data.hasWarning)
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 3,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Colors.orange.shade50,
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: const Text(
+                                  '⚠️ Cần thêm thẻ',
+                                  style: TextStyle(
+                                    fontSize: 10,
+                                    color: Colors.orange,
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                        const SizedBox(height: 6),
+                        // Lifecycle badge
+                        Text(
+                          data.lifecycleSummary,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: AppTheme.textSub,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  // Arrow
+                  const Icon(
+                    Icons.chevron_right,
+                    color: AppTheme.textSub,
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 14),
+
+              // Progress bar tổng
+              ClipRRect(
+                borderRadius: BorderRadius.circular(4),
+                child: LinearProgressIndicator(
+                  value: data.overallProgress,
+                  backgroundColor: Colors.grey.shade100,
+                  valueColor: AlwaysStoppedAnimation<Color>(
+                    data.hasWarning ? Colors.orange : AppTheme.primary,
+                  ),
+                  minHeight: 6,
+                ),
+              ),
+
+              const SizedBox(height: 6),
+
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    '${data.totalBits} thẻ',
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: AppTheme.textSub,
+                    ),
+                  ),
+                  Text(
+                    '${(data.overallProgress * 100).round()}% hoàn thành',
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: AppTheme.textSub,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+      loading: () => const _CategoryCardSkeleton(),
+      error: (_, __) => const SizedBox.shrink(),
+    );
+  }
+}
+
+class _CategoryCardSkeleton extends StatelessWidget {
+  const _CategoryCardSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      height: 100,
+      decoration: BoxDecoration(
+        color: Colors.grey.shade100,
+        borderRadius: BorderRadius.circular(16),
+      ),
+    );
+  }
+}
+
+// ─── Add Category Button ──────────────────────────────────
+
+class _AddCategoryButton extends ConsumerWidget {
+  final ChildProfileHive profile;
+
+  const _AddCategoryButton({required this.profile});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return GestureDetector(
+      onTap: () => _showCategoryPicker(context, ref),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: AppTheme.primary.withOpacity(0.3),
+            style: BorderStyle.solid,
+            width: 1.5,
+          ),
+        ),
+        child: const Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.add_circle_outline, color: AppTheme.primary),
+            SizedBox(width: 10),
+            Text(
+              'Thêm mục học',
+              style: TextStyle(
+                color: AppTheme.primary,
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _showCategoryPicker(BuildContext context, WidgetRef ref) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (_) => _CategoryPickerSheet(profile: profile),
+    );
+  }
+}
+
+// ─── Empty + No Profile ───────────────────────────────────
+
+class _EmptyCategoryHint extends StatelessWidget {
+  final ChildProfileHive profile;
+
+  const _EmptyCategoryHint({required this.profile});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(32),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: const Column(
+        children: [
+          Text('📖', style: TextStyle(fontSize: 48)),
+          SizedBox(height: 16),
+          Text(
+            'Chưa có mục học nào.\nThêm mục đầu tiên để bắt đầu!',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 15,
+              color: AppTheme.textSub,
+              height: 1.5,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _NoProfileView extends ConsumerWidget {
+  const _NoProfileView();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(40),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Text('🧒', style: TextStyle(fontSize: 64)),
+            const SizedBox(height: 24),
+            const Text(
+              'Tạo hồ sơ người học\nđể bắt đầu',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: AppTheme.textMain,
+              ),
+            ),
+            const SizedBox(height: 32),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: () => _createProfile(context, ref),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppTheme.primary,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 18),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                child: const Text(
+                  'Tạo hồ sơ',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _createProfile(BuildContext context, WidgetRef ref) async {
+    final nameController = TextEditingController();
+
+    await showDialog(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: const Text('Tên người học'),
+        content: TextField(
+          controller: nameController,
+          autofocus: true,
+          decoration: const InputDecoration(
+            hintText: 'Nhập tên...',
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Huỷ'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              if (nameController.text.trim().isNotEmpty) {
+                ref.read(profileNotifierProvider.notifier).createProfile(
+                      name: nameController.text.trim(),
+                    );
+                Navigator.pop(context);
+              }
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppTheme.primary,
+            ),
+            child: const Text(
+              'Tạo',
+              style: TextStyle(color: Colors.white),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ─── Profile Switcher Sheet ───────────────────────────────
+
+class _ProfileSwitcherSheet extends ConsumerWidget {
+  final WidgetRef ref;
+
+  const _ProfileSwitcherSheet({required this.ref});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final profiles = ref.watch(allProfilesProvider);
+
+    return profiles.when(
+      data: (list) => Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Chọn người học',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 16),
+            ...list.map(
+              (p) => ListTile(
+                leading: Text(
+                  p.avatarEmoji,
+                  style: const TextStyle(fontSize: 28),
+                ),
+                title: Text(p.name),
+                subtitle: Text(p.ageDisplay ?? ''),
+                onTap: () {
+                  ref
+                      .read(profileNotifierProvider.notifier)
+                      .setActiveProfile(p.id);
+                  Navigator.pop(context);
+                },
+              ),
+            ),
+            const Divider(),
+            ListTile(
+              leading: const Icon(Icons.add, color: AppTheme.primary),
+              title: const Text(
+                'Thêm người học',
+                style: TextStyle(color: AppTheme.primary),
+              ),
+              onTap: () => Navigator.pop(context),
+            ),
+          ],
+        ),
+      ),
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (_, __) => const SizedBox.shrink(),
+    );
+  }
+}
+
+// ─── Category Picker Sheet ────────────────────────────────
+
+class _CategoryPickerSheet extends ConsumerWidget {
+  final ChildProfileHive profile;
+
+  const _CategoryPickerSheet({required this.profile});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    // Các categories có sẵn từ Spec — 5 Realms MVP
+    const availableCategories = [
+      _CategoryOption(
+        id: 'khuddaka_sutta_nipata',
+        emoji: '📜',
+        name: 'Kinh Tập (Sutta Nipāta)',
+        desc: 'Trường Bộ + Tiểu Bộ',
+        phase: 1,
+      ),
+      _CategoryOption(
+        id: 'majjhima_nikaya',
+        emoji: '📖',
+        name: 'Trung Bộ (Majjhima)',
+        desc: '15 kinh tiêu biểu',
+        phase: 1,
+      ),
+      _CategoryOption(
+        id: 'digha_nikaya',
+        emoji: '📚',
+        name: 'Trường Bộ (Dīgha)',
+        desc: '34 bài kinh',
+        phase: 1,
+      ),
+      _CategoryOption(
+        id: 'dhamma_concepts',
+        emoji: '☸️',
+        name: 'Khái niệm Pháp học',
+        desc: 'Tứ Diệu Đế, Bát Chánh Đạo...',
+        phase: 1,
+      ),
+      _CategoryOption(
+        id: 'vinaya_parajika',
+        emoji: '⚖️',
+        name: 'Luật Tạng — Pārājika',
+        desc: '4 giới nặng nhất',
+        phase: 2,
+      ),
+      _CategoryOption(
+        id: 'abhidhamma_cetasika',
+        emoji: '🧠',
+        name: 'Luận Tạng — Tâm sở',
+        desc: '52 Tâm sở (Cetasika)',
+        phase: 3,
+      ),
+    ];
+
+    return DraggableScrollableSheet(
+      initialChildSize: 0.7,
+      maxChildSize: 0.95,
+      minChildSize: 0.5,
+      expand: false,
+      builder: (_, controller) => Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Thêm mục học',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              '${profile.activeCategories.length}/${AppConstants.maxActiveCategories} mục đang học',
+              style: const TextStyle(
+                color: AppTheme.textSub,
+                fontSize: 13,
+              ),
+            ),
+            const SizedBox(height: 16),
+            Expanded(
+              child: ListView.builder(
+                controller: controller,
+                itemCount: availableCategories.length,
+                itemBuilder: (_, i) {
+                  final cat = availableCategories[i];
+                  final isActive = profile.activeCategories.contains(cat.id);
+                  final isPhase1 = cat.phase == 1;
+
+                  return Container(
+                    margin: const EdgeInsets.only(bottom: 10),
+                    decoration: BoxDecoration(
+                      color: isActive
+                          ? AppTheme.primary.withOpacity(0.05)
+                          : Colors.white,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(
+                        color: isActive
+                            ? AppTheme.primary.withOpacity(0.3)
+                            : Colors.grey.shade100,
+                      ),
+                    ),
+                    child: ListTile(
+                      leading: Text(
+                        cat.emoji,
+                        style: const TextStyle(fontSize: 24),
+                      ),
+                      title: Text(
+                        cat.name,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          color:
+                              isPhase1 ? AppTheme.textMain : AppTheme.textSub,
+                        ),
+                      ),
+                      subtitle: Text(cat.desc),
+                      trailing: isActive
+                          ? const Icon(
+                              Icons.check_circle,
+                              color: AppTheme.primary,
+                            )
+                          : isPhase1
+                              ? const Icon(
+                                  Icons.add_circle_outline,
+                                  color: AppTheme.primary,
+                                )
+                              : Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 3,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: Colors.grey.shade100,
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  child: Text(
+                                    'Phase ${cat.phase}',
+                                    style: const TextStyle(
+                                      fontSize: 10,
+                                      color: AppTheme.textSub,
+                                    ),
+                                  ),
+                                ),
+                      onTap: isActive || !isPhase1
+                          ? null
+                          : () {
+                              ref
+                                  .read(profileNotifierProvider.notifier)
+                                  .addCategory(
+                                    profileId: profile.id,
+                                    categoryId: cat.id,
+                                  );
+                              Navigator.pop(context);
+                            },
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _CategoryOption {
+  final String id;
+  final String emoji;
+  final String name;
+  final String desc;
+  final int phase;
+
+  const _CategoryOption({
+    required this.id,
+    required this.emoji,
+    required this.name,
+    required this.desc,
+    required this.phase,
+  });
+}

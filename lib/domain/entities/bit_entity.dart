@@ -1,0 +1,71 @@
+import '../../data/models/bit_hive_model.dart';
+
+class IntelligenceUnit {
+  final int level;
+  final String factVi;
+  final String? factPali;
+  final String citation;
+  final String citationFull;
+  final QAStatus qaStatus;
+  final String? disputeNote;
+
+  const IntelligenceUnit({
+    required this.level,
+    required this.factVi,
+    this.factPali,
+    required this.citation,
+    required this.citationFull,
+    this.qaStatus = QAStatus.draft,
+    this.disputeNote,
+  });
+
+  bool get isPublishable =>
+      qaStatus == QAStatus.approved || qaStatus == QAStatus.peerReviewed;
+}
+
+class BitEntity {
+  final String id;
+  final BitType bitType;
+  final Pitaka pitaka;
+  final String nikaya;
+  final String collection;
+  final String categoryId;
+  final String ref;
+  final String nameVi;
+  final String namePali;
+  final String imagePath;
+  final String audioViPath;
+  final String audioPaliPath;
+  final List<IntelligenceUnit> intelligencePrograms;
+  final QAStatus qaStatus;
+  final String source;
+
+  const BitEntity({
+    required this.id,
+    required this.bitType,
+    required this.pitaka,
+    required this.nikaya,
+    required this.collection,
+    required this.categoryId,
+    required this.ref,
+    required this.nameVi,
+    required this.namePali,
+    required this.imagePath,
+    required this.audioViPath,
+    required this.audioPaliPath,
+    required this.intelligencePrograms,
+    required this.qaStatus,
+    this.source = 'official',
+  });
+
+  bool get isProductionReady =>
+      qaStatus == QAStatus.approved || qaStatus == QAStatus.peerReviewed;
+
+  IntelligenceUnit? getLevel(int level) {
+    try {
+      return intelligencePrograms.firstWhere((u) => u.level == level);
+    } catch (_) {
+      return null;
+    }
+  }
+}

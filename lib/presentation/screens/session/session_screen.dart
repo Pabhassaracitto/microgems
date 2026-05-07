@@ -1,117 +1,136 @@
-// lib/presentation/screens/session/session_screen.dart
-
-import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../providers/session_provider.dart';
-import 'bit_card_widget.dart';
-import '../../../core/constants/app_constants.dart';
+import '../../widgets/bit_card_widget.dart';
+import '../../widgets/parent_ip_panel.dart';
+import '../../widgets/session_complete_overlay.dart';
+import '../../widgets/viewing_distance_reminder.dart';
+import '../../widgets/retirement_prompt.dart';
 
 class SessionScreen extends ConsumerStatefulWidget {
-  const SessionScreen({super.key});
+  final String childId;
+  final String categoryId;
+  final int displaySpeedMs;
+
+  const SessionScreen({
+    super.key,
+    required this.childId,
+    required this.categoryId,
+    this.displaySpeedMs = 800,
+  });
 
   @override
   ConsumerState<SessionScreen> createState() => _SessionScreenState();
 }
 
 class _SessionScreenState extends ConsumerState<SessionScreen> {
-  Timer? _timer;
-
   @override
   void initState() {
     super.initState();
-    _startTimer();
-  }
-
-  void _startTimer() {
-    _timer = Timer.periodic(
-      const Duration(milliseconds: AppConstants.defaultDisplayMs),
-      (timer) {
-        final state = ref.read(sessionProvider);
-        if (state != null && state.isPlaying && !state.isComplete) {
-          ref.read(sessionProvider.notifier).advance();
-        }
-      },
-    );
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
+    // Tự động start session khi vào màn hình
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(sessionProvider.notifier).startSession(
+            childId: widget.childId,
+            categoryId: widget.categoryId,
+          );
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final session = ref.watch(sessionProvider);
 
-    if (session == null) return const SizedBox.shrink();
-
-    if (session.isComplete) {
-      return _buildCompleteScreen();
-    }
-
-    final currentBit = session.currentBit;
-    if (currentBit == null) return const SizedBox.shrink();
-
     return Scaffold(
-      body: Stack(
-        children: [
-          BitCardWidget(
-            bit: currentBit,
-            currentIpLevel: 1,
-            showParentView: false,
-          ),
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            child: LinearProgressIndicator(
-              value: (session.currentIndex + 1) / session.queue.length,
-              backgroundColor: Colors.transparent,
-              valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF5B4A3F)),
-              minHeight: 6,
+      body: SafeArea(
+        child: Stack(
+          children: [
+            // 1. Main Display Area
+            _buildMainDisplay(session),
+
+            // 2. HUD — Hiển thị khoảng cách và tiến độ
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              child: const ViewingDistanceReminder(),
             ),
-          ),
-          Positioned(
-            bottom: 30,
-            right: 30,
-            child: IconButton(
-              icon: const Icon(Icons.home, color: Colors.grey),
-              onPressed: () => ref.read(sessionProvider.notifier).reset(),
+
+            // 3. Tiến độ buổi học
+            Positioned(
+              bottom: 120,
+              left: 40,
+              right: 40,
+              child: _buildProgressBar(session),
             ),
-          ),
-        ],
+
+            // 4. Overlays
+            if (session.status == SessionStatus.completed)
+              SessionCompleteOverlay(
+                onDismiss: () => Navigator.pop(context),
+              ),
+
+            if (session.showRetirementPromptId != null)
+              RetirementPromptOverlay(
+                childId: widget.childId,
+                bitName: session.currentBit?.nameVi ?? '',
+                onConfirm: () =>
+                    ref.read(sessionProvider.notifier).confirmRetirement(),
+                onContinue: () =>
+                    ref.read(sessionProvider.notifier).skipRetirement(),
+              ),
+
+            if (session.status == SessionStatus.loading)
+              const Center(child: CircularProgressIndicator()),
+
+            if (session.status == SessionStatus.error)
+              _buildErrorView(session.errorMessage),
+          ],
+        ),
       ),
     );
   }
 
-  Widget _buildCompleteScreen() {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Text('🙏', style: TextStyle(fontSize: 64)),
-            const SizedBox(height: 24),
-            const Text(
-              'Buổi học hoàn tất!',
-              style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 48),
-            ElevatedButton(
-              onPressed: () => ref.read(sessionProvider.notifier).reset(),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF5B4A3F),
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 16),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
-              ),
-              child: const Text('Quay lại Trang chủ', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-            ),
-          ],
+  Widget _buildMainDisplay(SessionState session) {
+    if (session.currentBit == null) return Container();
+
+    return Column(
+      children: [
+        Expanded(
+          child: BitCardWidget(
+            bit: session.currentBit!,
+            isFastMode: true, // Chế độ cho bé
+          ),
         ),
+        // Panel thông tin cho cha mẹ (vùng nhạy cảm)
+        ParentIPPanel(bit: session.currentBit!),
+      ],
+    );
+  }
+
+  Widget _buildProgressBar(SessionState session) {
+    if (session.queue.isEmpty) return const SizedBox();
+    return LinearProgressIndicator(
+      value: (session.currentIndex + 1) / session.queue.length,
+      backgroundColor: Colors.grey[200],
+      valueColor: const AlwaysStoppedAnimation<Color>(Colors.blue),
+      minHeight: 8,
+      borderRadius: BorderRadius.circular(4),
+    );
+  }
+
+  Widget _buildErrorView(String? error) {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.error_outline, size: 64, color: Colors.red),
+          const SizedBox(height: 16),
+          Text(error ?? 'Lỗi không xác định'),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('QUAY LẠI'),
+          ),
+        ],
       ),
     );
   }

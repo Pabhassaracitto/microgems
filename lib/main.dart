@@ -1,31 +1,35 @@
-// lib/main.dart
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'core/theme/app_theme.dart';
+import 'data/datasources/local/hive_init.dart';
+import 'data/datasources/asset/asset_bit_loader.dart';
+import 'presentation/screens/dashboard/dashboard_screen.dart';
 
-import 'presentation/screens/home/dashboard_screen.dart';
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
 
-void main() {
+  // 1. Khởi tạo Local DB (Hive) — AC-02
+  await HiveInit.initialize();
+
+  // 2. Seed data từ assets nếu DB trống — PRD v4.0 Section 5
+  await AssetBitLoader.seedDatabaseIfEmpty();
+
   runApp(
     const ProviderScope(
-      child: MicroGemsApp(),
+      child: MicroGemApp(),
     ),
   );
 }
 
-class MicroGemsApp extends StatelessWidget {
-  const MicroGemsApp({super.key});
+class MicroGemApp extends StatelessWidget {
+  const MicroGemApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'MicroGems',
+      title: 'MicroGem',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        fontFamily: 'NotoSans',
-        useMaterial3: true,
-        primaryColor: const Color(0xFF5B4A3F),
-      ),
+      theme: AppTheme.theme,
       home: const DashboardScreen(),
     );
   }

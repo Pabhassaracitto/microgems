@@ -1,100 +1,223 @@
-// lib/presentation/providers/session_provider.dart
-
-import 'dart:math';
+import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/models/bit_model.dart';
+import '../../domain/entities/bit_entity.dart';
+import '../../domain/entities/session_entity.dart';
+import '../../domain/usecases/start_session_usecase.dart';
+import '../../services/audio_service.dart';
 import '../../core/constants/app_constants.dart';
+import 'bit_provider.dart';
+
+enum SessionStatus { idle, loading, active, paused, completed, error }
 
 class SessionState {
-  final List<BitModel> queue;
-  final int currentIndex;
-  final bool isPlaying;
-  final bool isComplete;
   final String childId;
-  final DateTime startTime;
+  final String categoryId;
+  final SessionStatus status;
+  final List<BitEntity> queue;
+  final int currentIndex;
+  final int sessionIndex;
+  final String? errorMessage;
+  final bool isAudioPlaying;
+  final String? showRetirementPromptId; // ID của bit cần hỏi cất thẻ
 
-  const SessionState({
-    required this.queue,
+  SessionState({
+    this.childId = '',
+    this.categoryId = '',
+    this.status = SessionStatus.idle,
+    this.queue = const [],
     this.currentIndex = 0,
-    this.isPlaying = false,
-    this.isComplete = false,
-    required this.childId,
-    required this.startTime,
+    this.sessionIndex = 0,
+    this.errorMessage,
+    this.isAudioPlaying = false,
+    this.showRetirementPromptId,
   });
 
-  BitModel? get currentBit =>
+  BitEntity? get currentBit =>
       currentIndex < queue.length ? queue[currentIndex] : null;
 
   SessionState copyWith({
+    String? childId,
+    String? categoryId,
+    SessionStatus? status,
+    List<BitEntity>? queue,
     int? currentIndex,
-    bool? isPlaying,
-    bool? isComplete,
+    int? sessionIndex,
+    String? errorMessage,
+    bool? isAudioPlaying,
+    String? showRetirementPromptId,
+    bool clearRetirementPrompt = false,
   }) {
     return SessionState(
-      queue: queue,
+      childId: childId ?? this.childId,
+      categoryId: categoryId ?? this.categoryId,
+      status: status ?? this.status,
+      queue: queue ?? this.queue,
       currentIndex: currentIndex ?? this.currentIndex,
-      isPlaying: isPlaying ?? this.isPlaying,
-      isComplete: isComplete ?? this.isComplete,
-      childId: childId,
-      startTime: startTime,
+      sessionIndex: sessionIndex ?? this.sessionIndex,
+      errorMessage: errorMessage ?? this.errorMessage,
+      isAudioPlaying: isAudioPlaying ?? this.isAudioPlaying,
+      showRetirementPromptId: clearRetirementPrompt
+          ? null
+          : (showRetirementPromptId ?? this.showRetirementPromptId),
     );
   }
 }
 
-class SessionNotifier extends StateNotifier<SessionState?> {
-  SessionNotifier() : super(null);
+class SessionNotifier extends StateNotifier<SessionState> {
+  final Ref _ref;
+  final AudioService _audio = AudioService();
+  Timer? _timer;
 
-  void startSession({
-    required List<BitModel> bits,
+  SessionNotifier(this._ref) : super(SessionState());
+
+  Future<void> startSession({
     required String childId,
-  }) {
-    // 1. Filter approved bits
-    final approved = bits.where((b) => b.qaStatus == QAStatus.approved || b.qaStatus == QAStatus.peerReviewed).toList();
-    
-    // 2. Doman Shuffle
-    final shuffled = _domainShuffle(approved.isEmpty ? bits : approved, childId);
-
-    // 3. Cap at max cards
-    final capped = shuffled.take(AppConstants.maxSessionCards).toList();
-
-    state = SessionState(
-      queue: capped,
+    required String categoryId,
+  }) async {
+    state = state.copyWith(
+      status: SessionStatus.loading,
       childId: childId,
-      startTime: DateTime.now(),
-      isPlaying: true,
+      categoryId: categoryId,
+    );
+
+    final useCase = StartSessionUseCase(
+      _ref.read(bitRepositoryProvider),
+      _ref.read(sessionRepositoryProvider),
+    );
+
+    final result = await useCase.execute(
+      childId: childId,
+      categoryId: categoryId,
+    );
+
+    if (result.success) {
+      state = state.copyWith(
+        status: SessionStatus.active,
+        queue: result.queue,
+        currentIndex: 0,
+        sessionIndex: result.sessionIndex,
+      );
+      _startPlaybackLoop();
+    } else {
+      state = state.copyWith(
+        status: SessionStatus.error,
+        errorMessage: result.failureReason,
+      );
+    }
+  }
+
+  void _startPlaybackLoop() {
+    _timer?.cancel();
+    _playCurrentBit();
+
+    _timer = Timer.periodic(
+      const Duration(milliseconds: AppConstants.defaultDisplayMs),
+      (timer) {
+        if (state.status != SessionStatus.active) {
+          timer.cancel();
+          return;
+        }
+        _nextBit();
+      },
     );
   }
 
-  List<BitModel> _domainShuffle(List<BitModel> bits, String childId) {
-    final today = DateTime.now();
-    final seed = today.day * 1000 + today.month * 100 + childId.length;
-    final random = Random(seed);
-    
-    final shuffled = List<BitModel>.from(bits);
-    for (int i = shuffled.length - 1; i > 0; i--) {
-      final j = random.nextInt(i + 1);
-      final temp = shuffled[i];
-      shuffled[i] = shuffled[j];
-      shuffled[j] = temp;
+  void _nextBit() async {
+    final bit = state.currentBit!;
+    final childId = 'default_child'; // Sẽ lấy từ Profile provider sau
+
+    // Record view in DB — AC-14
+    await _ref.read(bitRepositoryProvider).recordView(
+          childId: state.childId,
+          bitId: bit.id,
+        );
+
+    // Kiểm tra xem có cần hỏi cất thẻ không (AC-14: sau 30 lần xem)
+    final progress = await _ref.read(bitRepositoryProvider).getProgress(
+          childId: state.childId,
+          bitId: bit.id,
+        );
+
+    if (progress != null && progress.needsRetirementPrompt) {
+      pause();
+      state = state.copyWith(showRetirementPromptId: bit.id);
+      return; // Dừng lại chờ phụ huynh trả lời
     }
-    return shuffled;
+
+    _proceedToNext();
   }
 
-  void advance() {
-    if (state == null || state!.isComplete) return;
-
-    if (state!.currentIndex >= state!.queue.length - 1) {
-      state = state!.copyWith(isComplete: true, isPlaying: false);
+  void _proceedToNext() {
+    if (state.currentIndex < state.queue.length - 1) {
+      state = state.copyWith(
+        currentIndex: state.currentIndex + 1,
+        clearRetirementPrompt: true,
+      );
+      _playCurrentBit();
     } else {
-      state = state!.copyWith(currentIndex: state!.currentIndex + 1);
+      _completeSession();
     }
   }
 
-  void pause() => state = state?.copyWith(isPlaying: false);
-  void resume() => state = state?.copyWith(isPlaying: true);
-  void reset() => state = null;
+  void confirmRetirement() async {
+    if (state.showRetirementPromptId == null) return;
+
+    await _ref.read(bitRepositoryProvider).retireBit(
+          childId: state.childId,
+          bitId: state.showRetirementPromptId!,
+        );
+
+    _proceedToNext();
+    resume();
+  }
+
+  void skipRetirement() {
+    _proceedToNext();
+    resume();
+  }
+
+  Future<void> _playCurrentBit() async {
+    final bit = state.currentBit;
+    if (bit == null) return;
+
+    state = state.copyWith(isAudioPlaying: true);
+    await _audio.playAsset(bit.audioViPath);
+    state = state.copyWith(isAudioPlaying: false);
+  }
+
+  void _completeSession() async {
+    _timer?.cancel();
+    state = state.copyWith(status: SessionStatus.completed);
+
+    await _ref.read(sessionRepositoryProvider).saveSession(
+          SessionEntityFactory.create(
+            childId: state.childId,
+            categoryId: state.categoryId,
+            bitsViewed: state.currentIndex + 1,
+            sessionIndex: state.sessionIndex,
+          ),
+        );
+  }
+
+  void pause() {
+    _timer?.cancel();
+    state = state.copyWith(status: SessionStatus.paused);
+  }
+
+  void resume() {
+    state = state.copyWith(status: SessionStatus.active);
+    _startPlaybackLoop();
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _audio.dispose();
+    super.dispose();
+  }
 }
 
-final sessionProvider = StateNotifierProvider<SessionNotifier, SessionState?>(
-  (ref) => SessionNotifier(),
-);
+final sessionProvider =
+    StateNotifierProvider<SessionNotifier, SessionState>((ref) {
+  return SessionNotifier(ref);
+});
