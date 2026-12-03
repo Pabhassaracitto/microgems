@@ -229,6 +229,9 @@ lib/
 | D-04 | Bỏ mock session, timer theo tốc độ bé, bỏ `default_child` | M0 | 2026-12-03 |
 | D-05 | Test thật thay test counter mặc định | M0 | 2026-12-03 |
 | D-06 | Domain + Data + Dashboard + Session core loop (commit `b5505a7`) | Trước M0 | 2026-05-08 |
+| D-07 | Sửa lỗi "tạo hồ sơ xong đứng im": Enter để tạo, Dashboard rebuild khi thêm mục học, giữ hồ sơ đang chọn, "Thêm người học" mở form, làm mới thống kê sau buổi học | M0 | 2026-12-03 |
+| D-08 | Session: reset state mỗi buổi, không resume sau khi kết thúc, audio không chặn luồng thẻ, thông báo lỗi tiếng Việt | M0 | 2026-12-03 |
+| D-09 | `flutter build web --release` thành công trên máy người dùng | M0 | 2026-12-03 |
 
 ---
 

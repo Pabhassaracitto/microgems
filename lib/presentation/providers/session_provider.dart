@@ -83,7 +83,9 @@ class SessionNotifier extends StateNotifier<SessionState> {
     required String categoryId,
     int displaySpeedMs = AppConstants.defaultDisplayMs,
   }) async {
-    state = state.copyWith(
+    // Reset hoàn toàn state của buổi trước (tránh hiện lại overlay "hoàn thành")
+    _timer?.cancel();
+    state = SessionState(
       status: SessionStatus.loading,
       childId: childId,
       categoryId: categoryId,
@@ -195,7 +197,7 @@ class SessionNotifier extends StateNotifier<SessionState> {
 
     state = state.copyWith(isAudioPlaying: true);
     await _audio.playAsset(bit.audioViPath);
-    state = state.copyWith(isAudioPlaying: false);
+    if (mounted) state = state.copyWith(isAudioPlaying: false);
   }
 
   void _completeSession() async {
@@ -220,6 +222,8 @@ class SessionNotifier extends StateNotifier<SessionState> {
   }
 
   void resume() {
+    // Không chạy lại nếu buổi học đã kết thúc (vd. cất thẻ ở thẻ cuối cùng)
+    if (state.status == SessionStatus.completed) return;
     state = state.copyWith(status: SessionStatus.active);
     _startPlaybackLoop();
   }

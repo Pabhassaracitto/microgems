@@ -11,6 +11,7 @@ import 'package:microgems/core/constants/app_constants.dart';
 import 'package:microgems/core/utils/seeded_shuffle.dart';
 import 'package:microgems/data/models/bit_hive_model.dart';
 import 'package:microgems/domain/entities/bit_entity.dart';
+import 'package:microgems/presentation/providers/profile_provider.dart';
 import 'package:microgems/presentation/widgets/bit_card_widget.dart';
 
 void main() {
@@ -78,6 +79,40 @@ void main() {
 
       expect(find.text('Kinh Rắn'), findsOneWidget);
       expect(find.text('Uraga Sutta'), findsOneWidget);
+    });
+  });
+
+  group('ProfileState (lỗi tạo hồ sơ xong đứng im)', () {
+    ChildProfileHive mk(String id, String name) => ChildProfileHive(
+          id: id,
+          name: name,
+          createdAt: DateTime(2026, 1, 1),
+        );
+
+    test('không có hồ sơ → activeProfile = null', () {
+      expect(const ProfileState().activeProfile, isNull);
+    });
+
+    test('giữ đúng hồ sơ đang chọn, không quay về hồ sơ đầu tiên', () {
+      final state = ProfileState(
+        activeProfileId: 'b',
+        allProfiles: [mk('a', 'Bé An'), mk('b', 'Bé Bình')],
+      );
+      expect(state.activeProfile!.name, 'Bé Bình');
+    });
+
+    test('id không tồn tại → rơi về hồ sơ đầu tiên', () {
+      final state = ProfileState(
+        activeProfileId: 'x',
+        allProfiles: [mk('a', 'Bé An')],
+      );
+      expect(state.activeProfile!.id, 'a');
+    });
+
+    test('activeCategories mặc định là list có thể thêm', () {
+      final p = mk('a', 'Bé An');
+      p.activeCategories = [...p.activeCategories, 'khuddaka_sutta_nipata'];
+      expect(p.activeCategories, ['khuddaka_sutta_nipata']);
     });
   });
 }

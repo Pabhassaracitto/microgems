@@ -24,11 +24,15 @@ class SessionScreen extends ConsumerStatefulWidget {
 }
 
 class _SessionScreenState extends ConsumerState<SessionScreen> {
+  // Chỉ hiển thị state sau khi buổi học này đã thực sự bắt đầu
+  bool _started = false;
+
   @override
   void initState() {
     super.initState();
     // Tự động start session khi vào màn hình
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() => _started = true);
       ref.read(sessionProvider.notifier).startSession(
             childId: widget.childId,
             categoryId: widget.categoryId,
@@ -40,6 +44,10 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
   @override
   Widget build(BuildContext context) {
     final session = ref.watch(sessionProvider);
+
+    if (!_started) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
 
     return Scaffold(
       body: SafeArea(
@@ -124,9 +132,25 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.error_outline, size: 64, color: Colors.red),
+          Icon(
+            error == 'all_sessions_complete'
+                ? Icons.check_circle_outline
+                : Icons.info_outline,
+            size: 64,
+            color: error == 'all_sessions_complete'
+                ? Colors.green
+                : Colors.orange,
+          ),
           const SizedBox(height: 16),
-          Text(error ?? 'Lỗi không xác định'),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 32),
+            child: Text(
+              _errorText(error),
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 16, height: 1.5),
+            ),
+          ),
+          const SizedBox(height: 8),
           TextButton(
             onPressed: () => Navigator.pop(context),
             child: const Text('QUAY LẠI'),
@@ -134,5 +158,17 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
         ],
       ),
     );
+  }
+
+  String _errorText(String? code) {
+    switch (code) {
+      case 'all_sessions_complete':
+        return 'Con đã học đủ 3 buổi hôm nay rồi!\nHẹn gặp lại ngày mai 🙏';
+      case 'no_bits_available':
+        return 'Mục học này chưa có thẻ nào được duyệt.\n'
+            'Hiện mới có nội dung mẫu cho "Kinh Tập" — hãy chọn mục đó.';
+      default:
+        return code ?? 'Lỗi không xác định';
+    }
   }
 }

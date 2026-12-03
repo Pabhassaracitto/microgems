@@ -11,8 +11,11 @@ class AudioService {
 
   Future<void> playAsset(String path) async {
     try {
+      if (path.isEmpty) return;
       await _player.setAsset(path);
-      await _player.play();
+      // Không await play(): Future của play() chỉ xong khi audio dừng,
+      // await sẽ làm treo luồng hiển thị thẻ.
+      _player.play();
     } catch (e) {
       // Log error but don't crash the session
       print('Audio play error: $path — $e');
