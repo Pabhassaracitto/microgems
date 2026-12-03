@@ -19,6 +19,8 @@ class SessionState {
   final String? errorMessage;
   final bool isAudioPlaying;
   final String? showRetirementPromptId; // ID của bit cần hỏi cất thẻ
+  final int displaySpeedMs; // Tốc độ hiển thị theo hồ sơ bé (500-2000ms)
+  final DateTime? sessionStartTime; // Thời điểm bắt đầu buổi học thật
 
   SessionState({
     this.childId = '',
@@ -30,6 +32,8 @@ class SessionState {
     this.errorMessage,
     this.isAudioPlaying = false,
     this.showRetirementPromptId,
+    this.displaySpeedMs = AppConstants.defaultDisplayMs,
+    this.sessionStartTime,
   });
 
   BitEntity? get currentBit =>
@@ -46,6 +50,8 @@ class SessionState {
     bool? isAudioPlaying,
     String? showRetirementPromptId,
     bool clearRetirementPrompt = false,
+    int? displaySpeedMs,
+    DateTime? sessionStartTime,
   }) {
     return SessionState(
       childId: childId ?? this.childId,
@@ -59,6 +65,8 @@ class SessionState {
       showRetirementPromptId: clearRetirementPrompt
           ? null
           : (showRetirementPromptId ?? this.showRetirementPromptId),
+      displaySpeedMs: displaySpeedMs ?? this.displaySpeedMs,
+      sessionStartTime: sessionStartTime ?? this.sessionStartTime,
     );
   }
 }
@@ -73,11 +81,17 @@ class SessionNotifier extends StateNotifier<SessionState> {
   Future<void> startSession({
     required String childId,
     required String categoryId,
+    int displaySpeedMs = AppConstants.defaultDisplayMs,
   }) async {
     state = state.copyWith(
       status: SessionStatus.loading,
       childId: childId,
       categoryId: categoryId,
+      displaySpeedMs: displaySpeedMs.clamp(
+        AppConstants.minDisplayMs,
+        AppConstants.maxDisplayMs,
+      ),
+      sessionStartTime: DateTime.now(),
     );
 
     final useCase = StartSessionUseCase(
@@ -111,7 +125,7 @@ class SessionNotifier extends StateNotifier<SessionState> {
     _playCurrentBit();
 
     _timer = Timer.periodic(
-      const Duration(milliseconds: AppConstants.defaultDisplayMs),
+      Duration(milliseconds: state.displaySpeedMs),
       (timer) {
         if (state.status != SessionStatus.active) {
           timer.cancel();
@@ -124,7 +138,6 @@ class SessionNotifier extends StateNotifier<SessionState> {
 
   void _nextBit() async {
     final bit = state.currentBit!;
-    final childId = 'default_child'; // Sẽ lấy từ Profile provider sau
 
     // Record view in DB — AC-14
     await _ref.read(bitRepositoryProvider).recordView(
@@ -195,6 +208,8 @@ class SessionNotifier extends StateNotifier<SessionState> {
             categoryId: state.categoryId,
             bitsViewed: state.currentIndex + 1,
             sessionIndex: state.sessionIndex,
+            startTime: state.sessionStartTime,
+            endTime: DateTime.now(),
           ),
         );
   }

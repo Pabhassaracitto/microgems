@@ -1,20 +1,40 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# MicroGems — Học Tam Tạng Theravāda cho bé
 
-# Run and deploy your AI Studio app
+App Flutter dạy trẻ học Tam Tạng Theravāda theo phương pháp **Glenn Doman**: thẻ học hiển thị nhanh (500–2000ms), 3 buổi/ngày, tối đa 30 thẻ/buổi, thứ tự xáo trộn mỗi buổi, cất thẻ sau 30 lần xem. Offline-first bằng Hive, state management bằng Riverpod.
 
-This contains everything you need to run your app locally.
+> 📋 **Kế hoạch dự án chính thức (milestone + kanban): xem [Plan.md](./Plan.md)**
 
-View your app in AI Studio: https://ai.studio/apps/d3408b51-975e-44ff-bf46-6ed38120badc
+## Chạy app
 
-## Run Locally
+```bash
+flutter pub get
+dart run build_runner build --delete-conflicting-outputs  # tái tạo Hive adapters (file .g.dart đã có sẵn)
+flutter run
+```
 
-**Prerequisites:**  Node.js
+## Deploy Web
 
+```bash
+flutter build web --release
+# Bản build nằm ở build/web — deploy lên GitHub Pages / Netlify / Vercel / Nginx…
+flutter run -d chrome   # chạy thử trên trình duyệt
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Xem trước giao diện ngay không cần Flutter SDK:
+
+```bash
+python3 -m http.server 8080 --directory web_preview
+# Mở http://localhost:8080
+```
+
+## Cấu trúc
+
+```
+lib/core        # constants (PRD v4.0/AC-xx), theme, utils
+lib/domain      # entities, repository interfaces, usecases
+lib/data        # Hive models, datasources, repository impls
+lib/presentation# Riverpod providers, screens, widgets
+lib/services    # audio, notification, QA gate
+assets/data     # JSON thẻ học (seed vào Hive lần đầu)
+web_preview/    # Bản preview web (HTML/CSS/JS) của Dashboard + Session
+```

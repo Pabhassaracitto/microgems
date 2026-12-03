@@ -28,13 +28,18 @@ class SessionEntityFactory {
     required String categoryId,
     required int bitsViewed,
     required int sessionIndex,
+    DateTime? startTime,
+    DateTime? endTime,
   }) {
+    final now = DateTime.now();
     return SessionEntity(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      id: now.millisecondsSinceEpoch.toString(),
       childId: childId,
       categoryId: categoryId,
-      startTime: DateTime.now().subtract(const Duration(minutes: 5)), // Mock start time for now
-      endTime: DateTime.now(),
+      // Use the real session start time captured by SessionNotifier.
+      // Fall back to now only if the caller did not provide one.
+      startTime: startTime ?? now,
+      endTime: endTime ?? now,
       bitsViewed: bitsViewed,
       sessionIndex: sessionIndex,
     );

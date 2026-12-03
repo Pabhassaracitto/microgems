@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5B4A3F">
+<title>MicroGems — Học Tam Tạng Theravāda cho bé</title>
+<style>
+  :root{
+    --primary:#5B4A3F; --bg:#FDFBF9; --text:#1F2937; --sub:#6B7280;
+    --border:#E0E0E0; --orange:#F59E0B; --green:#16A34A; --blue:#2563EB;
+  }
+  *{box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+  body{background:#EDE8E1; color:var(--text); display:flex; justify-content:center; min-height:100vh;}
+  .phone{width:100%; max-width:480px; background:var(--bg); min-height:100vh; position:relative; box-shadow:0 0 40px rgba(0,0,0,.15); display:flex; flex-direction:column;}
+  button{font-family:inherit; cursor:pointer;}
+  .hidden{display:none !important;}
+
+  /* Header */
+  .header{background:var(--primary); color:#fff; padding:16px 24px 20px; border-radius:0 0 28px 28px;}
+  .header-top{display:flex; align-items:center; justify-content:space-between;}
+  .logo{font-size:20px; font-weight:800;}
+  .profile-chip{display:flex; align-items:center; gap:6px; background:rgba(255,255,255,.2); border:none; color:#fff; padding:6px 12px; border-radius:20px; font-size:14px; font-weight:600;}
+  .badges{display:flex; gap:8px; margin-top:20px;}
+  .badge{display:flex; align-items:center; gap:5px; padding:7px 14px; border-radius:20px; font-size:12px; font-weight:600; background:rgba(255,255,255,.25); color:#fff;}
+  .badge.done{background:#fff; color:var(--primary);}
+  .next-hint{margin-top:12px; font-size:13px; color:rgba(255,255,255,.85);}
+
+  /* Body */
+  .body{padding:20px; flex:1; overflow-y:auto;}
+  .start-btn{width:100%; background:var(--primary); color:#fff; border:none; padding:20px; border-radius:18px; font-size:20px; font-weight:800; box-shadow:0 4px 14px rgba(91,74,63,.3); display:flex; align-items:center; justify-content:center; gap:10px;}
+  .start-btn:disabled{background:#D1D5DB; color:var(--sub); box-shadow:none;}
+  .section-title{display:flex; justify-content:space-between; align-items:center; margin:28px 0 12px; font-size:16px; font-weight:800;}
+  .section-title span{font-size:13px; color:var(--sub); font-weight:400;}
+  .cat-card{background:#fff; border-radius:16px; padding:18px; margin-bottom:12px; box-shadow:0 3px 12px rgba(91,74,63,.06); border:1px solid #F3F4F6; cursor:pointer; width:100%; text-align:left;}
+  .cat-card.warn{border:1.5px solid #FCD34D;}
+  .cat-row{display:flex; align-items:center; gap:14px;}
+  .cat-emoji{font-size:28px;}
+  .cat-name{font-size:16px; font-weight:800;}
+  .cat-sub{font-size:13px; color:var(--sub); margin-top:2px;}
+  .warn-badge{background:#FFFBEB; color:#B45309; font-size:11px; font-weight:700; padding:3px 8px; border-radius:10px;}
+  .progress{height:8px; background:#E5E7EB; border-radius:4px; margin-top:12px; overflow:hidden;}
+  .progress > div{height:100%; background:var(--primary); border-radius:4px; transition:width .4s;}
+  .add-btn{width:100%; background:#fff; border:1.5px dashed #D1D5DB; color:var(--primary); padding:16px; border-radius:16px; font-size:15px; font-weight:600; display:flex; align-items:center; justify-content:center; gap:10px;}
+  .empty{background:#fff; border-radius:16px; padding:24px; text-align:center; color:var(--sub); font-size:14px; line-height:1.6;}
+  .footer{padding:16px 20px 24px; text-align:center; color:var(--sub); font-size:12px; line-height:1.7;}
+  .footer a{color:var(--primary); font-weight:700;}
+  .preview-note{background:#FFFBEB; border:1px solid #FDE68A; color:#92400E; border-radius:12px; padding:10px 14px; font-size:12px; line-height:1.5; margin-bottom:16px;}
+
+  /* Session */
+  .session{position:absolute; inset:0; background:#fff; display:flex; flex-direction:column; z-index:5;}
+  .distance{background:rgba(245,158,11,.1); color:#B45309; text-align:center; padding:8px 16px; font-size:12px;}
+  .bit-area{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; text-align:center;}
+  .bit-name{font-size:72px; font-weight:800; letter-spacing:-1px; line-height:1.05; animation:pop .3s ease;}
+  .bit-pali{font-size:32px; font-weight:500; color:#4A4A4A; margin-top:20px;}
+  .bit-ref{font-size:14px; color:var(--sub); font-style:italic; margin-top:12px;}
+  @keyframes pop{from{transform:scale(.92); opacity:.4;} to{transform:scale(1); opacity:1;}}
+  .parent-panel{background:rgba(37,99,235,.05); border-top:1px solid rgba(37,99,235,.2); padding:16px;}
+  .parent-panel b{font-size:12px; letter-spacing:.5px;}
+  .parent-panel p{font-size:14px; margin-top:4px; line-height:1.5;}
+  .parent-panel small{font-size:10px; color:#9CA3AF;}
+  .session-progress{padding:0 40px 120px;}
+  .session-progress .progress{height:8px;}
+  .session-progress .progress > div{background:var(--blue);}
+  .session-actions{display:flex; gap:10px; padding:0 20px 20px;}
+  .session-actions button{flex:1; padding:14px; border-radius:14px; font-weight:700; font-size:14px; border:1px solid var(--border); background:#fff;}
+  .session-actions .stop{background:var(--primary); color:#fff; border:none;}
+
+  /* Overlays */
+  .overlay{position:absolute; inset:0; background:rgba(255,255,255,.94); display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:10; padding:32px; text-align:center;}
+  .overlay.dark{background:rgba(0,0,0,.8);}
+  .overlay .big{font-size:80px; color:var(--green);}
+  .overlay h2{font-size:32px; font-weight:800; margin:16px 0 8px;}
+  .overlay p{color:var(--sub); line-height:1.6;}
+  .overlay .btn{margin-top:32px; background:var(--primary); color:#fff; border:none; padding:16px 32px; border-radius:14px; font-size:16px; font-weight:800;}
+  .dialog{background:#fff; border-radius:24px; padding:24px; width:100%; max-width:380px; text-align:center;}
+  .dialog h3{font-size:20px; font-weight:800; color:var(--primary);}
+  .dialog p{color:var(--sub); margin:8px 0 24px; line-height:1.6; font-size:14px;}
+  .dialog .row{display:flex; gap:12px;}
+  .dialog .row button{flex:1; padding:14px; border-radius:12px; font-weight:800;}
+  .dialog .outline{background:#fff; border:1.5px solid var(--border);}
+  .dialog .solid{background:var(--primary); color:#fff; border:none;}
+
+  /* Bottom sheet */
+  .sheet-wrap{position:absolute; inset:0; background:rgba(0,0,0,.45); z-index:20; display:flex; align-items:flex-end;}
+  .sheet{background:#fff; width:100%; border-radius:24px 24px 0 0; padding:24px; max-height:88%; overflow-y:auto;}
+  .sheet h3{font-size:18px; font-weight:800;}
+  .sheet .sub{color:var(--sub); font-size:13px; margin:4px 0 16px;}
+  .sheet-item{display:flex; align-items:center; gap:12px; padding:14px; border:1px solid #F3F4F6; border-radius:14px; margin-bottom:10px; width:100%; background:#fff; text-align:left;}
+  .sheet-item .emoji{font-size:24px;}
+  .sheet-item b{font-size:15px;}
+  .sheet-item small{display:block; color:var(--sub); font-size:12px; margin-top:2px;}
+  .sheet-item .phase{margin-left:auto; background:#F3F4F6; color:var(--sub); font-size:10px; padding:3px 8px; border-radius:8px;}
+  .sheet-item .check{margin-left:auto; color:var(--primary); font-size:20px;}
+  .sheet-item:disabled{opacity:.55;}
+  .input{width:100%; padding:14px; border:1.5px solid var(--border); border-radius:12px; font-size:16px; margin-bottom:12px;}
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <!-- ===== DASHBOARD ===== -->
+  <div id="dashboard">
+    <div class="header">
+      <div class="header-top">
+        <div class="logo">🙏 MicroGem</div>
+        <button class="profile-chip" id="profileChip" onclick="openProfiles()">🧒 <span id="profileName">Bé An</span> ▾</button>
+      </div>
+      <div class="badges" id="badges"></div>
+      <div class="next-hint" id="nextHint"></div>
+    </div>
+
+    <div class="body">
+      <div class="preview-note">👀 <b>Web preview</b> — bản dựng lại bằng HTML/JS của app Flutter, dùng đúng theme &amp; dữ liệu thẻ mẫu. Bản Flutter Web thật: <code>flutter build web</code> (xem Plan.md Mục 9).</div>
+
+      <button class="start-btn" id="startBtn" onclick="startSession()">▶ Bắt đầu buổi 1</button>
+
+      <div class="section-title">📚 Đang học <span id="catCount">0/10</span></div>
+      <div id="catList"></div>
+      <button class="add-btn" id="addBtn" onclick="openAddCategory()">＋ Thêm mục học</button>
+
+      <div class="footer">
+        MicroGems · Học Tam Tạng Theravāda theo phương pháp Glenn Doman<br>
+        <a href="#" onclick="openPlan(); return false;">📋 Kế hoạch dự án (Plan.md) — milestone &amp; kanban</a><br>
+        <span id="viewInfo"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SESSION ===== -->
+  <div id="session" class="session hidden">
+    <div class="distance">👁 Khoảng cách tối ưu: 45–60cm</div>
+    <div class="bit-area">
+      <div class="bit-name" id="bitName">Kinh Rắn</div>
+      <div class="bit-pali" id="bitPali">Uraga Sutta</div>
+      <div class="bit-ref" id="bitRef">Sn 1.1 · Sutta Nipāta 1.1</div>
+    </div>
+    <div class="session-progress"><div class="progress"><div id="sessionBar" style="width:0%"></div></div></div>
+    <div class="parent-panel">
+      <b>THÔNG TIN CHO CHA MẸ</b>
+      <p id="parentFact">Tỳ-kheo nào từ bỏ sân hận, như nọc rắn độc phát tán được chế ngự bởi dược phẩm.</p>
+      <small id="parentCite">Nguồn: Sn 1.1</small>
+    </div>
+    <div class="session-actions">
+      <button onclick="demoRetirement()">🎓 Xem trước: cất thẻ</button>
+      <button class="stop" onclick="stopSession()">⏹ Dừng buổi học</button>
+    </div>
+  </div>
+
+  <!-- ===== OVERLAYS ===== -->
+  <div id="completeOverlay" class="overlay hidden">
+    <div class="big">✅</div>
+    <h2>TUYỆT VỜI!</h2>
+    <p>Buổi học đã hoàn thành</p>
+    <button class="btn" onclick="closeComplete()">QUAY LẠI</button>
+  </div>
+
+  <div id="retireOverlay" class="overlay dark hidden">
+    <div class="dialog">
+      <div style="font-size:48px">🎉</div>
+      <h3>CON ĐÃ THUỘC THẺ NÀY!</h3>
+      <p>Thẻ "<span id="retireName">Kinh Rắn</span>" đã được xem đủ 30 lần. Con có muốn cất thẻ này đi để học thẻ mới không?</p>
+      <div class="row">
+        <button class="outline" onclick="closeRetire()">HỌC TIẾP</button>
+        <button class="solid" onclick="closeRetire(true)">CẤT THẺ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="sheetWrap" class="sheet-wrap hidden" onclick="if(event.target===this)closeSheet()">
+    <div class="sheet" id="sheetContent"></div>
+  </div>
+
+</div>
+
+<script>
+// ===== Dữ liệu thẻ mẫu — đúng assets/data/sn1.1.json =====
+const BIT = {
+  id:"sn1.1", nameVi:"Kinh Rắn", namePali:"Uraga Sutta", ref:"Sn 1.1",
+  fact:"Tỳ-kheo nào từ bỏ sân hận, như nọc rắn độc phát tán được chế ngự bởi dược phẩm.",
+  citation:"Sn 1.1", citationFull:"Sutta Nipāta 1.1"
+};
+const CATEGORIES = [
+  {id:"khuddaka_sutta_nipata", emoji:"📜", name:"Kinh Tập", desc:"Sutta Nipāta — 70 bài kinh", phase:1},
+  {id:"majjhima_nikaya", emoji:"📖", name:"Trung Bộ Kinh", desc:"Majjhima Nikāya — 152 bài kinh", phase:1},
+  {id:"digha_nikaya", emoji:"📚", name:"Trường Bộ Kinh", desc:"Dīgha Nikāya — 34 bài kinh", phase:1},
+  {id:"dhamma_concepts", emoji:"☸️", name:"Khái niệm Pháp học", desc:"Tứ Diệu Đế, Bát Chánh Đạo...", phase:1},
+  {id:"vinaya_parajika", emoji:"⚖️", name:"Luật Tạng — Pārājika", desc:"4 giới nặng nhất", phase:2},
+  {id:"abhidhamma_cetasika", emoji:"🧠", name:"Luận Tạng — Tâm sở", desc:"52 Tâm sở (Cetasika)", phase:3},
+];
+const META = {"khuddaka_sutta_nipata":["Kinh Tập","📜"],"majjhima_nikaya":["Trung Bộ Kinh","📖"],"digha_nikaya":["Trường Bộ Kinh","📚"],"dhamma_concepts":["Khái niệm Pháp học","☸️"],"vinaya_parajika":["Luật Tạng","⚖️"],"abhidhamma_cetasika":["Tâm sở Luận Tạng","🧠"]};
+
+// ===== State (mô phỏng Hive bằng localStorage) =====
+let state = JSON.parse(localStorage.getItem("microgems_preview") || "null") || {
+  profiles:[{id:"p1", name:"Bé An", emoji:"🧒", categories:["khuddaka_sutta_nipata"], speed:800}],
+  activeId:"p1", sessionsToday:0, sessionsDate:new Date().toDateString(), views:0
+};
+function save(){ localStorage.setItem("microgems_preview", JSON.stringify(state)); }
+function profile(){ return state.profiles.find(p=>p.id===state.activeId) || state.profiles[0]; }
+if(state.sessionsDate !== new Date().toDateString()){ state.sessionsToday=0; state.sessionsDate=new Date().toDateString(); save(); }
+
+// ===== Dashboard =====
+function render(){
+  const p = profile();
+  document.getElementById("profileName").textContent = p.name;
+  document.getElementById("profileChip").firstChild.textContent = p.emoji + " ";
+  const done = Math.min(state.sessionsToday, 3);
+  document.getElementById("badges").innerHTML = [0,1,2].map(i =>
+    `<div class="badge ${i<done?"done":""}">${i<done?"✔":"○"} Buổi ${i+1}</div>`).join("");
+  const nextTimes = ["8:00","14:00","19:00"];
+  document.getElementById("nextHint").textContent = done>=3 ? "✅ Hoàn thành 3 buổi hôm nay! Tuyệt vời 🎉" : `⏰ Buổi tiếp theo: ${nextTimes[done]}`;
+  const btn = document.getElementById("startBtn");
+  btn.disabled = done>=3 || p.categories.length===0;
+  btn.textContent = done>=3 ? "✔ Hoàn thành hôm nay!" : `▶ Bắt đầu buổi ${done+1}`;
+  document.getElementById("catCount").textContent = `${p.categories.length}/10`;
+  document.getElementById("addBtn").style.display = p.categories.length<10 ? "flex" : "none";
+  document.getElementById("catList").innerHTML = p.categories.length===0
+    ? `<div class="empty">Chưa có mục học nào.<br>Bấm "Thêm mục học" để bắt đầu với Kinh Tập 📜</div>`
+    : p.categories.map(id=>{
+        const [name,emoji] = META[id] || [id,"📿"];
+        const total = id==="khuddaka_sutta_nipata" ? 1 : 0;
+        const archived = state.views>=30 ? 1 : 0;
+        const pct = total? Math.round(archived/total*100) : 0;
+        const warn = total && (state.views>=21 && state.views<30);
+        return `<button class="cat-card ${warn?"warn":""}" onclick="startSession('${id}')">
+          <div class="cat-row"><span class="cat-emoji">${emoji}</span>
+            <div style="flex:1"><div class="cat-name">${name} ${warn?'<span class="warn-badge">⚠ Sắp hoàn thành</span>':''}</div>
+            <div class="cat-sub">${archived} đã biết · ${total-archived} đang học · ${total} thẻ</div></div>
+            <span style="color:var(--primary);font-size:20px">›</span></div>
+          <div class="progress"><div style="width:${pct}%"></div></div></button>`;
+      }).join("");
+  document.getElementById("viewInfo").textContent = `Thẻ "Kinh Rắn" đã xem ${state.views}/30 lần · Tốc độ hiển thị ${p.speed}ms`;
+}
+
+// ===== Session (mô phỏng Doman: thẻ hiện 800ms rồi chuyển) =====
+let timer=null, shown=0;
+function startSession(catId){
+  if(state.sessionsToday>=3) return;
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("session").classList.remove("hidden");
+  shown=0; showBit();
+  clearInterval(timer);
+  timer=setInterval(()=>{ shown++; state.views++; save();
+    document.getElementById("sessionBar").style.width = Math.min(100, shown*4)+"%";
+    if(shown>=25){ clearInterval(timer); state.sessionsToday++; save(); render();
+      document.getElementById("session").classList.add("hidden");
+      document.getElementById("dashboard").classList.remove("hidden");
+      document.getElementById("completeOverlay").classList.remove("hidden"); return; }
+    showBit();
+  }, profile().speed);
+}
+function showBit(){
+  const el=document.getElementById("bitName");
+  el.textContent=BIT.nameVi; el.style.animation="none"; void el.offsetWidth; el.style.animation="";
+  document.getElementById("bitPali").textContent=BIT.namePali;
+  document.getElementById("bitRef").textContent=`${BIT.ref} · ${BIT.citationFull}`;
+  document.getElementById("parentFact").textContent=BIT.fact;
+  document.getElementById("parentCite").textContent=`Nguồn: ${BIT.citation}`;
+  // Đọc tiếng Việt bằng Web Speech API (tương đương TTS fallback của app)
+  try{ const u=new SpeechSynthesisUtterance(BIT.nameVi); u.lang="vi-VN"; u.rate=1.2; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){}
+}
+function stopSession(){ clearInterval(timer); document.getElementById("session").classList.add("hidden"); document.getElementById("dashboard").classList.remove("hidden"); render(); }
+function closeComplete(){ document.getElementById("completeOverlay").classList.add("hidden"); render(); }
+function demoRetirement(){ document.getElementById("retireName").textContent=BIT.nameVi; document.getElementById("retireOverlay").classList.remove("hidden"); }
+function closeRetire(retired){ document.getElementById("retireOverlay").classList.add("hidden"); if(retired){ state.views=30; save(); render(); } }
+
+// ===== Bottom sheets =====
+function openSheet(html){ document.getElementById("sheetContent").innerHTML=html; document.getElementById("sheetWrap").classList.remove("hidden"); }
+function closeSheet(){ document.getElementById("sheetWrap").classList.add("hidden"); }
+function openAddCategory(){
+  const p=profile();
+  openSheet(`<h3>Thêm mục học</h3><div class="sub">${p.categories.length}/10 mục đang học</div>` +
+    CATEGORIES.map(c=>{ const active=p.categories.includes(c.id); const ok=c.phase===1;
+      return `<button class="sheet-item" ${active||!ok?"disabled":""} onclick="addCategory('${c.id}')">
+        <span class="emoji">${c.emoji}</span><span><b>${c.name}</b><small>${c.desc}</small></span>
+        ${active?'<span class="check">✔</span>': ok?'<span style="margin-left:auto;color:var(--primary);font-size:20px">＋</span>':`<span class="phase">Phase ${c.phase}</span>`}</button>`;}).join(""));
+}
+function addCategory(id){ const p=profile(); if(!p.categories.includes(id)&&p.categories.length<10) p.categories.push(id); save(); closeSheet(); render(); }
+function openProfiles(){
+  openSheet(`<h3>Hồ sơ bé</h3><div class="sub">Chạm để chuyển hồ sơ đang học</div>` +
+    state.profiles.map(p=>`<button class="sheet-item" onclick="switchProfile('${p.id}')">
+      <span class="emoji">${p.emoji}</span><span><b>${p.name}</b><small>${p.categories.length} mục học · ${p.speed}ms/thẻ</small></span>
+      ${p.id===state.activeId?'<span class="check">✔</span>':''}</button>`).join("") +
+    `<input class="input" id="newName" placeholder="Tên bé mới..."><button class="start-btn" style="padding:14px;font-size:16px" onclick="createProfile()">＋ Tạo hồ sơ mới</button>`);
+}
+function switchProfile(id){ state.activeId=id; save(); closeSheet(); render(); }
+function createProfile(){ const n=document.getElementById("newName").value.trim(); if(!n) return;
+  const id="p"+Date.now(); state.profiles.push({id, name:n, emoji:"🧒", categories:[], speed:800}); state.activeId=id; save(); closeSheet(); render(); }
+function openPlan(){
+  openSheet(`<h3>📋 Kế hoạch dự án — tóm tắt</h3><div class="sub">Chi tiết đầy đủ trong Plan.md ở gốc repo</div>
+    <div style="font-size:14px;line-height:1.8">
+    <b>M0 — Nền móng</b> ✅ Done: Hive adapters, assets, test thật<br>
+    <b>M1 — Vòng lặp học</b> 🔄 Intelligence Program, Settings<br>
+    <b>M2 — Audio &amp; nhắc lịch</b> ⬜ Preload AC-37, nhắc AC-51<br>
+    <b>M3 — Nội dung Phase 1</b> ⬜ ≥100 thẻ approved<br>
+    <b>M4 — Phase 2 &amp; 3</b> ⬜ Pārājika, 52 Tâm sở<br>
+    <b>M5 — Phát hành v1.0</b> ⬜ CI, build, nộp store<br><br>
+    <b>Tiến độ hiện tại: ~40%</b> · Kanban: Backlog / To Do / In Progress / Done trong Plan.md Mục 6.</div>`);
+}
+render();
+</script>
+</body>
+</html>

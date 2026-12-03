@@ -172,6 +172,10 @@ tmp/
 
 # Generated source files
 *.g.dart
+# Exception: hand-written Hive adapters (no Dart SDK in sandbox to run
+# build_runner). Remove this exception after regenerating with
+# `dart run build_runner build --delete-conflicting-outputs`.
+!lib/data/models/bit_hive_model.g.dart
 *.freezed.dart
 *.gr.dart
 *.moor.dart

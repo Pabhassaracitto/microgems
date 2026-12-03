@@ -32,6 +32,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
       ref.read(sessionProvider.notifier).startSession(
             childId: widget.childId,
             categoryId: widget.categoryId,
+            displaySpeedMs: widget.displaySpeedMs,
           );
     });
   }

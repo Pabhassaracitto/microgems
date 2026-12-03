@@ -1,6 +1,6 @@
 import 'package:hive/hive.dart';
 
-// part 'bit_hive_model.g.dart';
+part 'bit_hive_model.g.dart';
 
 // ─── Enums ───────────────────────────────────────────────
 
