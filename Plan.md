@@ -5,7 +5,7 @@
 > **Tài liệu gốc:** PRD v4.0 (AC-xx trong code) + **[Spec v2.0 Deployment Edition](docs/SPEC_v2.0_DEPLOYMENT.md)** (bàn giao vòng 10)
 > **Audit Spec ↔ code:** [docs/AUDIT_v2.0.md](docs/AUDIT_v2.0.md) · **Quyết định G0:** [docs/DECISIONS_v2.1.md](docs/DECISIONS_v2.1.md) · **49 Bits:** [docs/CONTENT_MVP_49.md](docs/CONTENT_MVP_49.md)
 > **Cập nhật:** 2026-12-03 · Branch: `arena/fbcf9af0-microgems` · Base commit: `b5505a7`
-> **Trạng thái tổng thể:** M0 xong; **G0 đã chốt** (D22–D30); **1.6 chế độ Hành giả đã có code** (chờ chạy test trên máy có Flutter). Bit mẫu Mangala đủ 10 level ở trạng thái `self_checked` (chờ học giả duyệt). Launch Criteria v2.1: **0/9** (riêng gate kỹ thuật của tiêu chí #4 đã có).
+> **Trạng thái tổng thể:** M0 xong; **G0 đã chốt** (D22–D30); **1.6 chế độ Hành giả đã có code** (CI: 27 test pass, analyze 0 lỗi). Bit mẫu Mangala đủ 10 level ở trạng thái `self_checked` (chờ học giả duyệt). Launch Criteria v2.1: **0/9** (riêng gate kỹ thuật của tiêu chí #4 đã có).
 > **Scope Hardlock (D21):** chỉ mở lại một lần cho D22 (chế độ Hành giả); mọi đề xuất khác vẫn bị khóa tới khi launch.
 
 ---
@@ -158,7 +158,7 @@ lib/
 - [ ] 1.4b Admin/Reviewer panel đổi `qa_status` — *(đã có chế độ xem trước cho người duyệt: `--dart-define=MICROGEMS_CONTENT_PREVIEW=true`, chỉ bản debug, hiện `self_checked`/`peer_reviewed`, không bao giờ `draft`/`disputed`)*
 - [x] **1.6 Chế độ Hành giả (D22):** chọn loại hồ sơ (Cư sĩ / Người tu / Trẻ em), màn ôn chủ động (tên → nhớ → lật → Quên/Khó/Nhớ/Dễ, phím Space + 1–4), lịch SM-2 (`lib/domain/srs/srs_scheduler.dart`), mở level kế khi khoảng ôn ≥ 21 ngày, trích dẫn luôn hiển thị, tùy chọn ưu tiên Pali — ✅ code 2026-12-03 · ⏳ chờ `flutter test` + chạy thử 1 tuần
 - [ ] 1.5 Offline: cấu trúc starter pack 49 Bits; chiến lược tải dần cho Web (80–120MB)
-- [ ] Hoàn thiện kỹ thuật còn thiếu: preload audio (AC-37), nhắc lịch (AC-51), test usecase/repo/gate, CI
+- [ ] Hoàn thiện kỹ thuật còn thiếu: preload audio (AC-37), nhắc lịch (AC-51), test usecase/repo — *(CI đã có: `.github/workflows/web-preview.yml`)*
 
 **Nghiệm thu:** import Bit mẫu Mangala đủ 10 levels, render đúng ở cả 2 chế độ; thẻ/level chưa approved bị chặn 100%; người lớn ôn được 1 tuần với lịch SM-2.
 
@@ -264,6 +264,7 @@ Level 4–10 (gói nội dung), Luật Tạng (chỉ hồ sơ người tu), Lu�
 | D-13 | 1.4a QA gate chỉ `approved`, theo từng level + test | M2 | 2026-12-03 |
 | D-14 | 1.3 Gỡ trích dẫn khỏi buổi học bé; màn "Nguồn & trích dẫn" cho cha mẹ | M2 | 2026-12-03 |
 | D-15 | 1.6 Chế độ Hành giả: loại hồ sơ, màn ôn, SM-2, gói nội dung v2 (upsert), Mangala nháp 10 level | M2 | 2026-12-03 |
+| D-16 | CI GitHub Actions: analyze (0 lỗi/0 cảnh báo) + 27 test pass + build web preview (tag `web-preview`); font Noto Sans đóng gói (dấu Pali offline) | M2 | 2026-12-03 |
 
 ---
 
@@ -297,7 +298,7 @@ Level 4–10 (gói nội dung), Luật Tạng (chỉ hồ sơ người tu), Lu�
 | QA Gate (1.4) | ✅ / ⚠️ | Gate đúng Spec; còn thiếu reviewer panel |
 | Audio / Notification | ⚠️ stub | AC-37, AC-51 |
 | Nội dung | ❌ | 2 Bit nháp (Mangala 10 level `self_checked`, Kinh Rắn) |
-| Test / CI | ⚠️ | Có test cơ bản, chưa CI |
+| Test / CI | ✅ / ⚠️ | 27 test pass trên CI; còn thiếu test repo/usecase |
 
 ## 8. Kế hoạch nội dung & QA
 

@@ -20,7 +20,27 @@ flutter build web --release
 flutter run -d chrome   # chạy thử trên trình duyệt
 ```
 
-Xem trước giao diện ngay không cần Flutter SDK:
+### Bản web kiểm thử tự động (GitHub Actions)
+
+Mỗi lần push lên branch `arena/**`, workflow **Web preview build**
+(`.github/workflows/web-preview.yml`) sẽ:
+
+1. `flutter analyze` + `flutter test` (kết quả ở tab Actions → Summary/Annotations)
+2. `flutter build web --profile --dart-define=MICROGEMS_CONTENT_PREVIEW=true`
+   — hiện cả nội dung `self_checked` kèm băng cảnh báo "BẢN XEM TRƯỚC"
+3. Tải bản build lên artifact `microgems-web-preview` và tag `web-preview`
+
+Chạy bản build đó trên máy:
+
+```bash
+git clone --depth 1 --branch web-preview https://github.com/Pabhassaracitto/microgems.git mg-web
+cd mg-web && python3 -m http.server 8080   # mở http://localhost:8080
+```
+
+> Bản phát hành thật dùng `flutter build web --release` (không có dart-define)
+> → chỉ hiện nội dung `approved` (D26).
+
+Mockup tĩnh cũ (không cần Flutter SDK):
 
 ```bash
 python3 -m http.server 8080 --directory web_preview
