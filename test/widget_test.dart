@@ -12,6 +12,7 @@ import 'package:microgems/core/utils/seeded_shuffle.dart';
 import 'package:microgems/data/models/bit_hive_model.dart';
 import 'package:microgems/domain/entities/bit_entity.dart';
 import 'package:microgems/presentation/providers/profile_provider.dart';
+import 'package:microgems/services/qa_gate_service.dart';
 import 'package:microgems/presentation/widgets/bit_card_widget.dart';
 
 void main() {
@@ -113,6 +114,62 @@ void main() {
       final p = mk('a', 'Bé An');
       p.activeCategories = [...p.activeCategories, 'khuddaka_sutta_nipata'];
       expect(p.activeCategories, ['khuddaka_sutta_nipata']);
+    });
+  });
+
+  group('QA Gate — Spec v2.0 §1.4 (chỉ approved)', () {
+    BitEntity bit({
+      required QAStatus bitStatus,
+      QAStatus level1Status = QAStatus.approved,
+    }) =>
+        BitEntity(
+          id: 'sn2.4',
+          bitType: BitType.sutta,
+          pitaka: Pitaka.sutta,
+          nikaya: 'khuddaka',
+          collection: 'sutta_nipata',
+          categoryId: 'khuddaka_sutta_nipata',
+          ref: 'Sn 2.4',
+          nameVi: 'Kinh Hạnh Phúc',
+          namePali: 'Maṅgala Sutta',
+          imagePath: '',
+          audioViPath: '',
+          audioPaliPath: '',
+          intelligencePrograms: [
+            IntelligenceUnit(
+              level: 1,
+              factVi: 'Không thân cận kẻ ác, thân cận người hiền.',
+              citation: 'Sn 2.4',
+              citationFull: 'Sutta Nipāta 2.4',
+              qaStatus: level1Status,
+            ),
+          ],
+          qaStatus: bitStatus,
+        );
+
+    test('approved + level 1 approved → phát hành', () {
+      expect(QAGateService.canRelease(bit(bitStatus: QAStatus.approved)), isTrue);
+    });
+
+    test('peerReviewed → bị chặn (trước đây được cho qua)', () {
+      expect(
+        QAGateService.canRelease(bit(bitStatus: QAStatus.peerReviewed)),
+        isFalse,
+      );
+    });
+
+    test('disputed / draft → bị chặn', () {
+      expect(QAGateService.canRelease(bit(bitStatus: QAStatus.disputed)), isFalse);
+      expect(QAGateService.canRelease(bit(bitStatus: QAStatus.draft)), isFalse);
+    });
+
+    test('Bit approved nhưng level 1 chưa approved → bị chặn', () {
+      expect(
+        QAGateService.canRelease(
+          bit(bitStatus: QAStatus.approved, level1Status: QAStatus.peerReviewed),
+        ),
+        isFalse,
+      );
     });
   });
 }

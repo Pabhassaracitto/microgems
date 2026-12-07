@@ -1,12 +1,12 @@
 # MicroGems — Kế hoạch dự án chính thức (Project Plan)
 
-> **Sản phẩm:** MicroGems — Học Tam Tạng Theravāda theo phương pháp Glenn Doman cho trẻ em
+> **Sản phẩm:** MicroGems — Học Phật học Theravāda cho **cư sĩ, người tu** và **gia đình có trẻ nhỏ**
 > **Nền tảng:** Flutter (Android / iOS / Web / Desktop), offline-first
 > **Tài liệu gốc:** PRD v4.0 (AC-xx trong code) + **[Spec v2.0 Deployment Edition](docs/SPEC_v2.0_DEPLOYMENT.md)** (bàn giao vòng 10)
-> **Audit Spec ↔ code:** [docs/AUDIT_v2.0.md](docs/AUDIT_v2.0.md)
+> **Audit Spec ↔ code:** [docs/AUDIT_v2.0.md](docs/AUDIT_v2.0.md) · **Quyết định G0:** [docs/DECISIONS_v2.1.md](docs/DECISIONS_v2.1.md) · **49 Bits:** [docs/CONTENT_MVP_49.md](docs/CONTENT_MVP_49.md)
 > **Cập nhật:** 2026-12-03 · Branch: `arena/fbcf9af0-microgems` · Base commit: `b5505a7`
-> **Trạng thái tổng thể:** M0 (kỹ thuật) xong — app build & chạy web. Theo Spec v2.0: đang ở **trước Phase 0**; Launch Criteria **0/9**. Có 2 mâu thuẫn HIGH trong Spec chờ Product Owner quyết (S1, S2).
-> **Scope Hardlock (D21):** không thêm feature ngoài Spec v2.0 cho tới khi launch 49 Bits MVP.
+> **Trạng thái tổng thể:** M0 xong; **G0 đã chốt** (D22–D30). Sẵn sàng bắt đầu Phase 0 (con người) và Phase 1 (dev). Launch Criteria v2.1: **0/9** (riêng gate kỹ thuật của tiêu chí #4 đã có).
+> **Scope Hardlock (D21):** chỉ mở lại một lần cho D22 (chế độ Hành giả); mọi đề xuất khác vẫn bị khóa tới khi launch.
 
 ---
 
@@ -28,11 +28,14 @@
 
 ## 1. Tầm nhìn & phạm vi
 
+**Đối tượng (D22):** 🧘 **Hành giả** — cư sĩ và người tu học Phật học (nhớ lại chủ động + lặp lại ngắt quãng, trích dẫn luôn hiển thị) · 👶 **Gia đình** — trẻ nhỏ học theo Glenn Doman. Hai chế độ dùng **chung một kho nội dung và một quy trình QA**.
+
 MicroGems biến Tam Tạng Theravāda (Kinh — Luật — Luận) thành các **"thẻ học" (Bit)** hiển thị nhanh theo nhịp Doman: mỗi thẻ hiện 500–2000ms, lặp lại 3 buổi/ngày, mỗi buổi tối đa 30 thẻ, thứ tự xáo trộn khác nhau mỗi buổi. Bé ghi nhớ tên bài kinh, khái niệm Pháp học và các sự thật trí tuệ (Intelligence Program) kèm trích dẫn học thuật, trong khi cha mẹ theo dõi tiến độ và quyết định cất thẻ khi bé đã thuộc (sau 30 lần xem).
 
 **Trong phạm vi (MVP → v1.0):**
 
-- **MVP = 49 Bits Kinh Tạng** (34 Trường Bộ + 15 Trung Bộ), mỗi Bit 10 IP levels, audio Pali + Việt, QA approved
+- **MVP = 49 Bits Kinh Tạng theo lộ trình học** (D23: 10 kinh nền tảng + 10 Trường Bộ + 15 Trung Bộ + 14 khái niệm nền), Level 1–3 approved (D24), audio 147 clip (D25)
+- **Hai chế độ học (D22):** Hành giả (cư sĩ/người tu) và Gia đình (trẻ em)
 - Hồ sơ bé (đa hồ sơ), tối đa 10 mục học đang hoạt động
 - Buổi học Doman: 3 buổi/ngày, shuffle theo seed, cap 30 thẻ, ghi view, hỏi cất thẻ
 - Dashboard: tiến độ 3 buổi, thống kê danh mục, cảnh báo retiring >70%
@@ -125,61 +128,64 @@ lib/
 - [x] `flutter build web --release` chạy thành công trên máy người dùng
 - [x] Đưa Spec v2.0 vào repo + Audit Spec ↔ code
 
-### G0 — Cổng quyết định (trước Tuần 1) ⏳ CHỜ PRODUCT OWNER
+### G0 — Cổng quyết định ✅ ĐÃ CHỐT (2026-12-03) → [DECISIONS_v2.1](docs/DECISIONS_v2.1.md)
 
-Không phải việc code. Không qua cổng này thì backlog nội dung sai từ đầu.
-
-- [ ] **S1** — Mangala (Sn 2.4) không thuộc 49 Bits DN/MN: tính là Bit thứ 50 hay đổi Bit mẫu?
-- [ ] **S2** — Batch 1–3 chỉ có 16 Bits; 39 Bits DN/MN còn lại chưa có lịch → thêm Batch 4/5 hay chỉnh tiêu chí #1?
-- [ ] **S3** — Audio theo Bit (~98 clips) hay theo level (~980 clips)?
-- [ ] **AC-57** — QA gate chỉ `approved` (Spec v2.0) hay cả `peerReviewed` (PRD v4.0)?
-- [ ] **U1** — Định nghĩa đo "Cold start < 200ms" (time-to-first-frame / warm / cold)
-- [ ] **#9** — Quan hệ repo `microgems` ↔ `microview` (tích hợp thế nào?)
-- [ ] Điền tên Owner cho 7 vai trò (Spec Phần 3)
+- [x] **S1** → D23: Mangala nằm trong MVP, là Bit mẫu nhóm A
+- [x] **S2** → D23: 49 Bits theo lộ trình học, cả 5 batch đều có lịch ([CONTENT_MVP_49](docs/CONTENT_MVP_49.md))
+- [x] **S3** → D25: audio theo Bit + kệ Level 1 = 147 clip
+- [x] **AC-57** → D26: chỉ `approved`, kiểm theo từng level (**đã code**)
+- [x] **U1** → D27: cold start ≤ 2,0s đến khung hình đầu; warm start ≤ 500ms
+- [x] **#9** → D28: 2 app riêng, chung engine; tiêu chí #9 = tuân thủ Lifecycle + Dashboard
+- [x] **Đối tượng** → D22: thêm chế độ Hành giả cho cư sĩ/người tu
+- [ ] Điền tên Owner cho 7 vai trò (Spec Phần 3) — việc của Product Owner
 
 ### M1 — Phase 0: Trước khi code (Tuần 1–2) · Human
 
 - [ ] 0.1 Academic Verification → `Verified_Citations_v1.pdf` (Product Owner + Pali Scholar)
 - [ ] 0.2 Native Pali Audio Pilot → 5 file .mp3 approved (Content Lead)
-- [ ] 0.3 Legal & License Check — PTS + ảnh (Product Owner)
-- [ ] 0.4 Shape Code Mockup ▲ ● ■ trên 360px & 428px (UI Designer)
+- [ ] 0.3 Legal & License Check — PTS + **bản dịch Việt HT. Thích Minh Châu** (D29) + ảnh (Product Owner)
+- [ ] 0.5 Chuẩn hóa tên Việt của 49 Bits theo bản dịch HT. Thích Minh Châu (Pali Scholar)
+- ~~0.4 Shape Code Mockup~~ → sau launch (D22: là phân loại Vi Diệu Pháp, ngoài MVP)
 
-**Nghiệm thu:** 4 output trên có mặt; S1–S3 đã chốt.
+**Nghiệm thu:** `Verified_Citations_v1.pdf`, 5 clip pilot, kết luận pháp lý, danh mục 49 Bits đã chuẩn hóa tên.
 
 ### M2 — Phase 1: Foundation (Tuần 3–6) · Dev
 
-- [ ] 1.1 Schema: thêm `realm`; kiểm tra đủ 10 IP levels khi import; chốt `citations[]` (mảng) hay 1 citation/level
+- [ ] 1.1 Schema: thêm `realm`, `learnerType` cho hồ sơ; nhóm `foundation_suttas`; kiểm tra Level 1–3 khi import
 - [ ] 1.2 IP Renderer: thay placeholder `IntelligenceProgramScreen`; child-view ảnh toàn màn hình + audio; mở khóa level theo 30 views
-- [ ] 1.3 Citation Panel: **gỡ `ParentIPPanel` khỏi child session** (đang vi phạm Spec); tab riêng cho cha mẹ có `citation_full` + `reviewed_by` + `qa_status`
-- [ ] 1.4 QA Gate: siết theo quyết định AC-57; lọc theo `qa_status` từng level; admin panel đổi `qa_status`
+- [x] 1.3 Citation Panel: đã gỡ khỏi buổi học của bé; màn "Nguồn & trích dẫn" chỉ cho cha mẹ (`citation_full` + `reviewed_by` + `qa_status`) ✅ 2026-12-03
+- [x] 1.4a QA Gate chỉ `approved` + theo từng level ✅ 2026-12-03
+- [ ] 1.4b Admin/Reviewer panel đổi `qa_status` (xem trước thẻ `peerReviewed`)
+- [ ] **1.6 Chế độ Hành giả (D22):** chọn loại hồ sơ, màn ôn chủ động (tên → nhớ → lật → Quên/Khó/Nhớ/Dễ), lịch SM-2, trích dẫn mặt sau, tùy chọn ưu tiên Pali
 - [ ] 1.5 Offline: cấu trúc starter pack 49 Bits; chiến lược tải dần cho Web (80–120MB)
 - [ ] Hoàn thiện kỹ thuật còn thiếu: preload audio (AC-37), nhắc lịch (AC-51), test usecase/repo/gate, CI
 
-**Nghiệm thu:** import 1 Bit mẫu đủ 10 levels, render đúng parent-view/child-view; thẻ chưa approved bị chặn 100%.
+**Nghiệm thu:** import Bit mẫu Mangala đủ 10 levels, render đúng ở cả 2 chế độ; thẻ/level chưa approved bị chặn 100%; người lớn ôn được 1 tuần với lịch SM-2.
 
-### M3 — Phase 2: Content Production (Tuần 4–16, song song M2) · Content
+### M3 — Phase 2: Content Production (Tuần 3–16, song song M2) · Content → [CONTENT_MVP_49](docs/CONTENT_MVP_49.md)
 
 - [ ] 2.1 Content Pipeline (Google Sheets → JSON, script kiểm tra schema)
-- [ ] 2.2 Batch 1: Mangala Sutta — Bit mẫu 10 levels, QA 3 tầng (Tuần 3–4, sau 0.1)
-- [ ] 2.3 Batch 2: 10 kinh Trường Bộ tiêu biểu (Tuần 5–10)
-- [ ] 2.4 Batch 3: 5 Khái niệm nền (Tuần 8–14)
-- [ ] 2.5 Audio Production (Tuần 10–16) — 44.1kHz/128kbps/mono, `[bit_id]_L[level]_pali.mp3`
-- [ ] _(Chờ S2)_ Batch 4: 24 kinh Trường Bộ còn lại · Batch 5: 15 kinh Trung Bộ
+- [ ] Batch 1: A1 Mangala ★ đủ 10 level — Bit mẫu, QA 3 tầng (Tuần 3–4, sau 0.1)
+- [ ] Batch 2: A2–A10 Kinh nền tảng, Level 1–3 (Tuần 5–8)
+- [ ] Batch 3: B1–B10 Trường Bộ, Level 1–3 (Tuần 7–11)
+- [ ] Batch 4: C1–C15 Trung Bộ, Level 1–3 (Tuần 9–14)
+- [ ] Batch 5: D1–D14 Khái niệm nền, Level 1–3 (Tuần 8–14)
+- [ ] 2.5 Audio 147 clip (D25) — 44.1kHz/128kbps/mono (Tuần 10–16)
 
-**Nghiệm thu:** 49 Bits đủ 10 levels, có audio, `qa_status = approved`.
+**Nghiệm thu:** 154 sự thật approved; 147 clip audio approved.
 
 ### M4 — Phase 3: Integration Test (Tuần 14–18) · QA
 
-- [ ] 3.1 Doman Compliance — 5 gia đình, completion ≥80%
+- [ ] 3.1 Thử nghiệm người dùng (D30): 5 gia đình (completion ≥80%) + 5 cư sĩ + 5 người tu (nhớ đúng ≥80% sau 4 tuần)
 - [ ] 3.2 Academic Final Check → `Verified_Citations_v2.pdf` có sign-off
-- [ ] 3.3 Performance — cold start (theo định nghĩa U1), audio lag <50ms, ≥60FPS (Samsung A52, Redmi Note 10)
+- [ ] 3.3 Performance (D27) — cold start ≤2,0s, warm ≤500ms, audio lag ≤50ms, 60FPS (Samsung A52, Redmi Note 10)
 - [ ] 3.4 Offline — airplane mode 49 Bits, resume download, ≤150MB
 
 **Nghiệm thu:** đạt đủ 9/9 Launch Criteria (D19) → 🚀 LAUNCH.
 
 ### Sau launch (khóa bởi D21)
 
-Luật Tạng (Pārājika), Luận Tạng (52 Tâm sở), Problem Solving, đồng bộ đám mây, CMS web, đa ngôn ngữ.
+Level 4–10 (gói nội dung), Luật Tạng (chỉ hồ sơ người tu), Luận Tạng + Shape Code ▲●■, FSRS, engine chung với MicroView (D28), Problem Solving, đồng bộ đám mây, CMS web, đa ngôn ngữ.
 
 ---
 
@@ -198,16 +204,10 @@ Luật Tạng (Pārājika), Luận Tạng (52 Tâm sở), Problem Solving, đồ
 | B-05 | CMS nội dung trên web | Ngoài MVP |
 | B-06 | Đa ngôn ngữ (EN/TH) | Ngoài MVP |
 
-### ⛔ Blocked (chờ quyết định G0)
+### ⛔ Blocked
 
 | # | Thẻ | Chờ |
 |---|---|---|
-| G-S1 | Chốt vị trí Mangala trong MVP | Product Owner |
-| G-S2 | Lịch cho 39 Bits DN/MN chưa có batch | Product Owner |
-| G-S3 | Audio theo Bit hay theo level | Product Owner + Content Lead |
-| G-AC57 | QA gate: chỉ approved hay cả peerReviewed | Product Owner |
-| G-U1 | Định nghĩa đo cold start | Lead Dev + Product Owner |
-| G-MV | Tích hợp `microview` | Product Owner + Lead Dev |
 | G-TEAM | Điền Owner 7 vai trò | Product Owner |
 
 ### 📋 To Do
@@ -215,25 +215,23 @@ Luật Tạng (Pārājika), Luận Tạng (52 Tâm sở), Problem Solving, đồ
 | # | Thẻ | Milestone | Owner | Phụ thuộc |
 |---|---|---|---|---|
 | 0.1 | Academic Verification | M1 | PO + Pali Scholar | — |
-| 0.2 | Native Pali Audio Pilot | M1 | Content Lead | — |
-| 0.3 | Legal & License Check | M1 | PO | — |
-| 0.4 | Shape Code Mockup | M1 | UI Designer | — |
-| 1.1 | Schema: `realm`, 10 levels, citations | M2 | Flutter Dev | G-S1 |
-| 1.2 | IP Renderer (parent/child view, level unlock) | M2 | Flutter Dev | 1.1, 0.4 |
-| 1.3 | Citation Panel riêng, gỡ panel khỏi child session | M2 | Flutter Dev | — |
-| 1.4 | QA Gate siết + admin đổi qa_status | M2 | Flutter Dev | G-AC57 |
-| 1.5 | Starter pack 49 Bits + tải dần trên Web | M2 | Lead Dev | G-MV |
+| 0.2 | Native Pali Audio Pilot (5 clip) | M1 | Content Lead | — |
+| 0.3 | Bản quyền PTS + bản dịch Việt + ảnh (D29) | M1 | PO | — |
+| 0.5 | Chuẩn hóa tên Việt 49 Bits | M1 | Pali Scholar | 0.1 |
+| **1.6** | **Chế độ Hành giả: loại hồ sơ, ôn chủ động, SM-2 (D22)** | M2 | Flutter Dev | — |
+| 1.1 | Schema: `realm`, `learnerType`, `foundation_suttas`, kiểm tra L1–3 | M2 | Flutter Dev | — |
+| 1.2 | IP Renderer: ảnh toàn màn hình + audio, mở level | M2 | Flutter Dev | 1.1 |
+| 1.4b | Reviewer panel đổi `qa_status` | M2 | Flutter Dev | — |
+| 1.5 | Starter pack 49 Bits + tải dần trên Web | M2 | Lead Dev | M3 |
 | T-37 | Preload audio ≤50ms (AC-37) | M2 | Flutter Dev | — |
-| T-51 | Nhắc lịch 08:30/13:00/17:30 (AC-51) | M2 | Flutter Dev | — |
+| T-51 | Nhắc lịch: 3 buổi (Gia đình) / thẻ đến hạn ôn (Hành giả) | M2 | Flutter Dev | 1.6 |
 | T-CI | CI: analyze/test/build web | M2 | Lead Dev | — |
 | 2.1 | Content Pipeline (Sheets → JSON) | M3 | Content Lead | 1.1 |
-| 2.2 | Batch 1: Mangala 10 levels | M3 | Content Lead + Scholar | 0.1 |
-| 2.3 | Batch 2: 10 kinh Trường Bộ | M3 | Content Lead | 2.2 |
-| 2.4 | Batch 3: 5 Khái niệm nền | M3 | Content Lead | 2.2 |
-| 2.5 | Audio Production | M3 | Audio Record | 0.2, G-S3 |
-| 3.1 | Doman Compliance — 5 gia đình | M4 | PO | M2, M3 |
+| B1–B5 | Content Batch 1–5 (154 sự thật) | M3 | Content Lead + Scholar | 0.1 |
+| 2.5 | Audio 147 clip | M3 | Audio Record | 0.2 |
+| 3.1 | Thử nghiệm: 5 gia đình + 5 cư sĩ + 5 người tu | M4 | PO | M2, M3 |
 | 3.2 | Academic Final Sign-off | M4 | Pali Scholar | M3 |
-| 3.3 | Performance Test | M4 | Lead Dev | G-U1 |
+| 3.3 | Performance Test (D27) | M4 | Lead Dev | — |
 | 3.4 | Offline Test | M4 | Lead Dev | 1.5 |
 
 ### 🔄 In Progress
@@ -246,7 +244,7 @@ Luật Tạng (Pārājika), Luận Tạng (52 Tâm sở), Problem Solving, đồ
 
 | # | Thẻ | Ghi chú |
 |---|---|---|
-| A-01 | Audit Spec v2.0 ↔ code (`docs/AUDIT_v2.0.md`) | Chờ Product Owner đọc & quyết G0 |
+| A-02 | Danh mục 49 Bits (`docs/CONTENT_MVP_49.md`) | Chờ học giả Pali xác nhận (0.1) |
 
 ### ✅ Done
 
@@ -262,24 +260,28 @@ Luật Tạng (Pārājika), Luận Tạng (52 Tâm sở), Problem Solving, đồ
 | D-08 | Session: reset state, không resume sau kết thúc, audio không chặn | M0 | 2026-12-03 |
 | D-09 | `flutter build web --release` thành công | M0 | 2026-12-03 |
 | D-10 | Đưa Spec v2.0 vào `docs/SPEC_v2.0_DEPLOYMENT.md` | M0 | 2026-12-03 |
+| D-11 | Audit Spec ↔ code (`docs/AUDIT_v2.0.md`) | M0 | 2026-12-03 |
+| D-12 | Chốt G0: D22–D30 (`docs/DECISIONS_v2.1.md`) | G0 | 2026-12-03 |
+| D-13 | 1.4a QA gate chỉ `approved`, theo từng level + test | M2 | 2026-12-03 |
+| D-14 | 1.3 Gỡ trích dẫn khỏi buổi học bé; màn "Nguồn & trích dẫn" cho cha mẹ | M2 | 2026-12-03 |
 
 ---
 
 ## 7. Launch Criteria & tiến độ
 
-### 7.1. Launch Criteria (D19 — thiếu 1 = không launch)
+### 7.1. Launch Criteria v2.1 (D19 — thiếu 1 = không launch)
 
 | # | Tiêu chí | Trạng thái |
 |---|---|---|
-| 1 | 49 Bits (34 Trường Bộ + 15 Trung Bộ) | ❌ 0/49 (repo có 1 Bit mẫu Sn 1.1, ngoài DN/MN) |
-| 2 | 10 IP levels mỗi Bit | ❌ |
-| 3 | audio_pali (native) + audio_vi | ❌ |
-| 4 | qa_status = approved | ❌ (chưa có QA thật) |
+| 1 | 49 Bits theo danh mục D23 | ❌ 1/49 (Kinh Rắn — A8) |
+| 2 | Level 1–3 approved mỗi Bit; Mangala đủ 10 | ❌ |
+| 3 | Audio 147 clip (D25) | ❌ |
+| 4 | 100% nội dung hiển thị `approved` theo từng level | ⚠️ Gate kỹ thuật ✅; nội dung chưa qua QA thật |
 | 5 | `Verified_Citations_v2.pdf` sign-off | ❌ |
 | 6 | ≥60FPS offline | ⏳ chưa đo |
-| 7 | Cold start < 200ms | ⏳ chưa đo · **rủi ro**, chờ định nghĩa U1 |
-| 8 | 5 gia đình, completion ≥80% | ❌ |
-| 9 | Tích hợp MicroView PRD v4.0 | ❓ chờ G-MV |
+| 7 | Hiệu năng D27 | ⏳ chưa đo |
+| 8 | Thử nghiệm D30 (gia đình + cư sĩ + người tu) | ❌ |
+| 9 | Tuân thủ Lifecycle + Dashboard MicroView PRD v4.0 | ✅ phần lớn đã có trong code — xác nhận ở 3.1 |
 
 ### 7.2. Tiến độ module kỹ thuật
 
@@ -289,9 +291,10 @@ Luật Tạng (Pārājika), Luận Tạng (52 Tâm sở), Problem Solving, đồ
 | Data (Hive) | ⚠️ | Thiếu `realm`, chưa kiểm tra 10 levels (1.1) |
 | Dashboard + Profile | ✅ | Đã sửa lỗi tạo hồ sơ |
 | Session playback | ✅ | Timing 500–2000ms đúng Spec |
-| IP Renderer (1.2) | ❌ | Placeholder |
-| Citation Panel (1.3) | ❌ | Đang vi phạm Spec |
-| QA Gate (1.4) | ⚠️ | Lỏng hơn Spec |
+| Chế độ Hành giả (1.6) | ❌ | Việc ưu tiên số 1 (D22) |
+| IP Renderer (1.2) | ⚠️ | Màn trích dẫn cha mẹ đã có; còn thiếu ảnh/audio child-view |
+| Citation Panel (1.3) | ✅ | Đúng Spec |
+| QA Gate (1.4) | ✅ / ⚠️ | Gate đúng Spec; còn thiếu reviewer panel |
 | Audio / Notification | ⚠️ stub | AC-37, AC-51 |
 | Nội dung | ❌ | 1 Bit mẫu |
 | Test / CI | ⚠️ | Có test cơ bản, chưa CI |
@@ -300,13 +303,13 @@ Luật Tạng (Pārājika), Luận Tạng (52 Tâm sở), Problem Solving, đồ
 
 **Schema thẻ JSON** (theo `assets/data/sn1.1.json` hiện có): `id`, `bit_type`, `pitaka`, `nikaya`, `collection`, `category_id`, `ref`, `name_vi`, `name_pali`, `image`, `audio_vi`, `audio_pali`, `qa_status`, `intelligence_programs[]` (level, fact_vi, fact_pali, citation, citation_full, qa_status).
 
-**Quy trình QA:** Creator → Self-check → Peer review → Approve (Spec v2.0 §2.1). Code hiện cho qua `approved` **và** `peerReviewed`; Spec v2.0 yêu cầu chỉ `approved` → chờ quyết định G-AC57.
+**Quy trình QA:** Creator → Self-check → Peer review → Approve (Spec v2.0 §2.1). Chỉ `approved` tới người học, kiểm theo từng level (D26, đã code).
 
 **Chuẩn nguồn:** PTS + bản dịch HT. Thích Minh Châu (VTN) (D5). Citation tranh chấp: ghi dạng ngắn "Sn 2.4" + note "Multiple editions vary".
 
 **Audio:** 44.1kHz, 128kbps, mono; tên file `[bit_id]_L[level]_pali.mp3`; Pali đọc rõ âm tiết 120–140 wpm, không tụng có giai điệu.
 
-**Thứ tự nội dung (Spec v2.0):** Batch 1 Mangala (Bit mẫu) → Batch 2: 10 kinh Trường Bộ → Batch 3: 5 Khái niệm nền → _(chờ S2)_ phần còn lại của 34 DN + 15 MN. Luật/Luận Tạng sau launch.
+**Thứ tự nội dung (D23):** xem [CONTENT_MVP_49](docs/CONTENT_MVP_49.md). Thứ tự học gợi ý: Kinh nền tảng → Khái niệm nền → Trung Bộ → Trường Bộ. Luật/Luận Tạng sau launch.
 
 ---
 
@@ -347,10 +350,11 @@ Bản preview này để xem UI/luồng; bản phát hành chính thức vẫn l
 | Không tìm được Pali scholar (single point of failure) | 60% | Tìm từ Tuần 1: ĐH KHXH&NV TP.HCM, Học viện Phật giáo VN, nhóm dịch Tam Tạng online |
 | Scope creep sau khi app chạy | 80% | D21 Scope Hardlock — toàn team đồng thuận trước dòng code đầu tiên |
 | Content batch chậm | 70% | Bắt đầu content Tuần 4 song song dev (D20) |
-| Thiếu 39 Bits trong lịch (S2) | Cao | Quyết định G-S2 trước khi lập backlog |
+| Phương pháp Doman không hiệu quả với người lớn | Cao | D22: chế độ Hành giả (nhớ chủ động + lặp ngắt quãng) |
+| Bản quyền bản dịch tiếng Việt | Trung bình | D29: diễn ý + trích ngắn; xin phép ở 0.3 |
 | Abhidhamma quá sớm | 50% | MVP chỉ Kinh Tạng |
 | Audio native không đạt | 40% | Pilot 5 clips (0.2) trước khi sản xuất hàng loạt |
-| Cold start < 200ms không khả thi với Flutter | Cao | Định nghĩa lại cách đo (G-U1) trước khi khóa tiêu chí #7 |
+| Chỉ số hiệu năng không khả thi | Đã xử lý | D27 |
 | Citation tranh chấp PTS vs Myanmar | 30% | Ghi "Sn 2.4" + "Multiple editions vary" |
 | File `.g.dart` viết tay lệch generator | Thấp | Đã chạy `build_runner` thành công trên máy người dùng |
 

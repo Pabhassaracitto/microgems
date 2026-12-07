@@ -1,30 +1,146 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_theme.dart';
+import '../../data/models/bit_hive_model.dart';
 import '../../domain/entities/bit_entity.dart';
 
+/// Thẻ trích dẫn cho cha mẹ / người hướng dẫn — Spec v2.0 §1.3 (parent-only).
+///
+/// Chỉ dùng trong màn "Nguồn & trích dẫn", KHÔNG dùng trong buổi học của bé.
+/// Hiển thị: level hiện tại của bé, fact, citation_full, reviewed_by, qa_status.
 class ParentIPPanel extends StatelessWidget {
   final BitEntity bit;
 
-  const ParentIPPanel({super.key, required this.bit});
+  /// Level Intelligence Program bé đang ở (mở khóa theo lifecycle 30 views).
+  final int currentLevel;
+
+  const ParentIPPanel({
+    super.key,
+    required this.bit,
+    this.currentLevel = 1,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final ip = bit.getLevel(1); // Default level 1
+    final levels = [...bit.intelligencePrograms]
+      ..sort((a, b) => a.level.compareTo(b.level));
+
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: Colors.grey.shade200),
+      ),
+      child: ExpansionTile(
+        tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        title: Text(
+          bit.nameVi,
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+        ),
+        subtitle: Text(
+          '${bit.namePali} · ${bit.ref} · Level $currentLevel/${levels.length}',
+          style: const TextStyle(fontSize: 12, color: AppTheme.textSub),
+        ),
+        children: levels
+            .map((ip) => _LevelTile(ip: ip, isCurrent: ip.level == currentLevel,
+                isLocked: ip.level > currentLevel))
+            .toList(),
+      ),
+    );
+  }
+}
+
+class _LevelTile extends StatelessWidget {
+  final IntelligenceUnit ip;
+  final bool isCurrent;
+  final bool isLocked;
+
+  const _LevelTile({
+    required this.ip,
+    required this.isCurrent,
+    required this.isLocked,
+  });
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      width: double.infinity,
+      margin: const EdgeInsets.only(top: 8),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.blue.withOpacity(0.05),
-        border: Border(top: BorderSide(color: Colors.blue.withOpacity(0.2))),
+        color: isCurrent
+            ? AppTheme.primary.withOpacity(0.06)
+            : Colors.grey.shade50,
+        borderRadius: BorderRadius.circular(12),
+        border: isCurrent
+            ? Border.all(color: AppTheme.primary.withOpacity(0.3))
+            : null,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('THÔNG TIN CHO CHA MẸ', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
-          const SizedBox(height: 4),
-          Text(ip?.factVi ?? 'Chưa có dữ liệu', style: const TextStyle(fontSize: 14)),
-          const SizedBox(height: 2),
-          Text('Nguồn: ${ip?.citation ?? "N/A"}', style: const TextStyle(fontSize: 10, color: Colors.grey)),
+          Row(
+            children: [
+              Text(
+                'Level ${ip.level}',
+                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+              ),
+              const SizedBox(width: 8),
+              if (isCurrent) _chip('Đang học', AppTheme.primary),
+              if (isLocked) _chip('Chưa mở', Colors.grey),
+              const Spacer(),
+              _chip(_qaLabel(ip.qaStatus), _qaColor(ip.qaStatus)),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(ip.factVi, style: const TextStyle(fontSize: 14, height: 1.5)),
+          if (ip.factPali != null && ip.factPali!.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Text(
+              ip.factPali!,
+              style: const TextStyle(
+                fontSize: 13,
+                fontStyle: FontStyle.italic,
+                color: AppTheme.textSub,
+              ),
+            ),
+          ],
+          const SizedBox(height: 8),
+          Text(
+            'Nguồn: ${ip.citationFull.isNotEmpty ? ip.citationFull : ip.citation}',
+            style: const TextStyle(fontSize: 12, color: AppTheme.textSub),
+          ),
+          Text(
+            'Thẩm định: ${ip.reviewedBy ?? "chưa ghi người thẩm định"}',
+            style: const TextStyle(fontSize: 12, color: AppTheme.textSub),
+          ),
         ],
       ),
     );
   }
+
+  Widget _chip(String text, Color color) => Container(
+        margin: const EdgeInsets.only(right: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        decoration: BoxDecoration(
+          color: color.withOpacity(0.12),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Text(text, style: TextStyle(fontSize: 10, color: color)),
+      );
+
+  static String _qaLabel(QAStatus s) => switch (s) {
+        QAStatus.approved => 'Đã duyệt',
+        QAStatus.peerReviewed => 'Đã bình duyệt',
+        QAStatus.selfChecked => 'Tự kiểm',
+        QAStatus.disputed => 'Tranh chấp',
+        QAStatus.draft => 'Bản nháp',
+      };
+
+  static Color _qaColor(QAStatus s) => switch (s) {
+        QAStatus.approved => Colors.green,
+        QAStatus.disputed => Colors.red,
+        _ => Colors.orange,
+      };
 }

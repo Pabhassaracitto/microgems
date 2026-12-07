@@ -194,8 +194,8 @@ class BitHiveModel extends HiveObject {
   });
 
   // Production gate — AC-57
-  bool get isProductionReady =>
-      qaStatus == QAStatus.approved || qaStatus == QAStatus.peerReviewed;
+  // QA Gate — Spec v2.0 §1.4 / Quyết định D-AC57: chỉ "approved" mới phát hành.
+  bool get isProductionReady => qaStatus == QAStatus.approved;
 
   IntelligenceUnitHive? getLevel(int level) {
     try {

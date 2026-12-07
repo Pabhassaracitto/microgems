@@ -6,6 +6,7 @@ import '../../../data/models/bit_hive_model.dart';
 import '../../providers/profile_provider.dart';
 import '../../providers/bit_provider.dart';
 import '../session/session_screen.dart';
+import '../intelligence/intelligence_program_screen.dart';
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
@@ -498,6 +499,25 @@ class _CategoryCard extends ConsumerWidget {
                           ),
                         ),
                       ],
+                    ),
+                  ),
+
+                  // Nguồn & trích dẫn (parent-only) — Spec v2.0 §1.3
+                  IconButton(
+                    tooltip: 'Nguồn & trích dẫn (cha mẹ)',
+                    icon: const Icon(
+                      Icons.menu_book_outlined,
+                      color: AppTheme.primary,
+                    ),
+                    onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => IntelligenceProgramScreen(
+                          childId: childId,
+                          categoryId: categoryId,
+                          categoryName: data.displayName,
+                        ),
+                      ),
                     ),
                   ),
 

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../providers/session_provider.dart';
 import '../../widgets/bit_card_widget.dart';
-import '../../widgets/parent_ip_panel.dart';
 import '../../widgets/session_complete_overlay.dart';
 import '../../widgets/viewing_distance_reminder.dart';
 import '../../widgets/retirement_prompt.dart';
@@ -102,17 +101,11 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
   Widget _buildMainDisplay(SessionState session) {
     if (session.currentBit == null) return Container();
 
-    return Column(
-      children: [
-        Expanded(
-          child: BitCardWidget(
-            bit: session.currentBit!,
-            isFastMode: true, // Chế độ cho bé
-          ),
-        ),
-        // Panel thông tin cho cha mẹ (vùng nhạy cảm)
-        ParentIPPanel(bit: session.currentBit!),
-      ],
+    // Spec v2.0 §1.3: KHÔNG hiển thị trích dẫn/thông tin cha mẹ trong
+    // buổi học của bé. Xem ở màn "Nguồn & trích dẫn" (parent-only).
+    return BitCardWidget(
+      bit: session.currentBit!,
+      isFastMode: true, // Chế độ cho bé
     );
   }
 

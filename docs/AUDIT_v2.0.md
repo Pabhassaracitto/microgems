@@ -3,6 +3,8 @@
 > **Ngày:** 2026-12-03 · **Branch:** `arena/fbcf9af0-microgems` · **Commit kiểm tra:** `8834085`
 > **Phạm vi:** Đối chiếu [`SPEC_v2.0_DEPLOYMENT.md`](./SPEC_v2.0_DEPLOYMENT.md) với code trong repo `microgems`.
 > **Nguyên tắc:** Không thêm feature (D21). Không chấm điểm. Chỉ liệt kê những gì đã kiểm chứng được và những gì chưa.
+>
+> ✅ **Cập nhật 2026-12-03:** Toàn bộ điểm mở (S1–S3, AC-57, U1, #9) đã được giải trong [`DECISIONS_v2.1.md`](./DECISIONS_v2.1.md). 1.3 và 1.4a đã sửa trong code.
 
 ---
 

@@ -74,8 +74,10 @@ class CategoryStats {
 final categoryStatsProvider =
     FutureProvider.family<CategoryStats, CategoryStatsParams>(
         (ref, params) async {
-  final bits = await ref.read(bitRepositoryProvider).getAllBitsForCategory(
-        params.categoryId,
+  // Chỉ đếm thẻ đã approved — đúng những gì bé thực sự được học (Spec §1.4)
+  final bits = await ref.read(bitRepositoryProvider).getApprovedBitsForCategory(
+        childId: params.childId,
+        categoryId: params.categoryId,
       );
 
   final progressList = await Future.wait(

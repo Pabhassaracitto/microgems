@@ -3,6 +3,7 @@ import '../../domain/entities/bit_entity.dart';
 import '../../domain/entities/progress_entity.dart';
 import '../models/bit_hive_model.dart';
 import '../datasources/local/hive_init.dart';
+import '../../services/qa_gate_service.dart';
 
 class BitRepositoryImpl implements BitRepository {
   @override
@@ -13,8 +14,12 @@ class BitRepositoryImpl implements BitRepository {
     final bits = HiveInit.bits.values
         .where((b) => b.categoryId == categoryId && b.isProductionReady)
         .toList();
-    
-    return bits.map((b) => _toEntity(b)).toList();
+
+    // Gate theo từng level: level chưa approved không bao giờ tới UI
+    return bits
+        .map((b) => _toEntity(b, approvedLevelsOnly: true))
+        .where(QAGateService.canRelease)
+        .toList();
   }
 
   @override
@@ -79,7 +84,7 @@ class BitRepositoryImpl implements BitRepository {
     }
   }
 
-  BitEntity _toEntity(BitHiveModel model) {
+  BitEntity _toEntity(BitHiveModel model, {bool approvedLevelsOnly = false}) {
     return BitEntity(
       id: model.id,
       bitType: model.bitType,
@@ -94,6 +99,7 @@ class BitRepositoryImpl implements BitRepository {
       audioViPath: model.audioViPath,
       audioPaliPath: model.audioPaliPath,
       intelligencePrograms: model.intelligencePrograms
+          .where((u) => !approvedLevelsOnly || u.qaStatus == QAStatus.approved)
           .map((u) => IntelligenceUnit(
                 level: u.level,
                 factVi: u.factVi,
@@ -101,6 +107,7 @@ class BitRepositoryImpl implements BitRepository {
                 citation: u.citation,
                 citationFull: u.citationFull,
                 qaStatus: u.qaStatus,
+                reviewedBy: u.reviewedBy,
                 disputeNote: u.disputeNote,
               ))
           .toList(),

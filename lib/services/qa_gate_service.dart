@@ -4,18 +4,17 @@ import '../data/models/bit_hive_model.dart';
 class QAGateService {
   // Production Gate — PRD AC-57
   static bool canRelease(BitEntity bit) {
-    // 1. Phải là Peer Reviewed hoặc Approved
-    if (bit.qaStatus != QAStatus.peerReviewed &&
-        bit.qaStatus != QAStatus.approved) {
-      return false;
-    }
+    // 1. Chỉ "approved" — Spec v2.0 §1.4 (D-AC57, 2026-12-03)
+    if (bit.qaStatus != QAStatus.approved) return false;
 
     // 2. Tên Pali và Việt không được trống
     if (bit.nameVi.isEmpty || bit.namePali.isEmpty) return false;
 
-    // 3. Phải có ít nhất 1 IP level 1
+    // 3. Level 1 phải tồn tại và đã approved
     final level1 = bit.getLevel(1);
-    if (level1 == null || level1.factVi.isEmpty) return false;
+    if (level1 == null || level1.factVi.isEmpty || !level1.isPublishable) {
+      return false;
+    }
 
     // 4. Citation phải hợp lệ
     for (var ip in bit.intelligencePrograms) {
