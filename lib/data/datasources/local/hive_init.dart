@@ -6,6 +6,8 @@ class HiveInit {
   static const String progressBox = 'progress_box';
   static const String sessionsBox = 'sessions_box';
   static const String profilesBox = 'profiles_box';
+  static const String reviewsBox = 'reviews_box'; // D22 — chế độ Hành giả
+  static const String metaBox = 'meta_box'; // phiên bản gói nội dung đã seed
 
   static Future<void> initialize() async {
     await Hive.initFlutter();
@@ -21,12 +23,15 @@ class HiveInit {
     Hive.registerAdapter(ChildBitProgressHiveAdapter());
     Hive.registerAdapter(SessionRecordAdapter());
     Hive.registerAdapter(ChildProfileHiveAdapter());
+    Hive.registerAdapter(ReviewCardHiveAdapter());
 
     // Open boxes
     await Hive.openBox<BitHiveModel>(bitsBox);
     await Hive.openBox<ChildBitProgressHive>(progressBox);
     await Hive.openBox<SessionRecord>(sessionsBox);
     await Hive.openBox<ChildProfileHive>(profilesBox);
+    await Hive.openBox<ReviewCardHive>(reviewsBox);
+    await Hive.openBox<dynamic>(metaBox);
   }
 
   // Accessor helpers
@@ -37,4 +42,7 @@ class HiveInit {
       Hive.box<SessionRecord>(sessionsBox);
   static Box<ChildProfileHive> get profiles =>
       Hive.box<ChildProfileHive>(profilesBox);
+  static Box<ReviewCardHive> get reviews =>
+      Hive.box<ReviewCardHive>(reviewsBox);
+  static Box<dynamic> get meta => Hive.box<dynamic>(metaBox);
 }

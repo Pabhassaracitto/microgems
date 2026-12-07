@@ -79,6 +79,7 @@ Chuẩn kỹ thuật giữ nguyên Spec: 44.1kHz, 128kbps, mono, 120–140 wpm, 
 - Spec v2.0 (mới hơn) thay thế PRD v4.0 ở điểm này: **chỉ `approved` mới tới người học**.
 - Gate áp dụng **cho từng level**: Bit đã approved nhưng level chưa approved thì level đó không hiển thị.
 - Thẻ ở trạng thái `peerReviewed` chỉ xem được ở chế độ "Người thẩm định" (sau MVP).
+- **Bản tạm cho người thẩm định (2026-12-03):** chạy bản debug với `--dart-define=MICROGEMS_CONTENT_PREVIEW=true` → hiện thêm `self_checked`/`peer_reviewed` kèm băng cảnh báo "BẢN XEM TRƯỚC". `draft`/`disputed` luôn bị chặn. Bản **release luôn tắt** (`kReleaseMode`) nên không ảnh hưởng người học thật.
 
 ### D27 — Chỉ số hiệu năng khả thi (thay "Cold start < 200ms") 🧱
 

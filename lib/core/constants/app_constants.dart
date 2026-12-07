@@ -29,6 +29,12 @@ class AppConstants {
   // Warning threshold — AC-21
   static const double retirementWarningThreshold = 0.7;
 
+  // Chế độ Hành giả — D22 (nhớ lại chủ động + lặp lại ngắt quãng, SM-2)
+  static const int newCardsPerDay = 10;
+  static const int maxReviewsPerSession = 50;
+  static const int masteryIntervalDays = 21; // thuần thục → mở level kế
+  static const int maxIntervalDays = 365;
+
   // Legacy compatibility
   static const int defaultViewsToRetire = 30;
 }

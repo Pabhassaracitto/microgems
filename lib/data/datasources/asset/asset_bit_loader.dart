@@ -12,41 +12,62 @@ class AssetBitLoader {
     return BitHiveModel.fromJson(json);
   }
 
+  static const String _seedVersionKey = 'content_pack_version';
+
+  /// Đọc index.json: {"version": n, "bits": [...]}
+  static Future<(int, List<String>)> _readIndex() async {
+    final indexString = await rootBundle.loadString('assets/data/index.json');
+    final index = jsonDecode(indexString) as Map<String, dynamic>;
+    final version = (index['version'] as num?)?.toInt() ?? 1;
+    final paths = (index['bits'] as List).cast<String>();
+    return (version, paths);
+  }
+
   // Load toàn bộ starter pack từ index file
   static Future<List<BitHiveModel>> loadStarterPack() async {
     try {
-      final indexString =
-          await rootBundle.loadString('assets/data/index.json');
-      final index = jsonDecode(indexString) as Map<String, dynamic>;
-      final paths = (index['bits'] as List).cast<String>();
-
-      final bits = <BitHiveModel>[];
-      for (final path in paths) {
-        try {
-          final bit = await loadSingle(path);
-          bits.add(bit);
-        } catch (e) {
-          debugPrint('⚠️ Failed to load bit: $path — $e');
-        }
-      }
-      return bits;
+      final (_, paths) = await _readIndex();
+      return _loadAll(paths);
     } catch (e) {
       debugPrint('❌ Starter pack load failed: $e');
       return [];
     }
   }
 
-  // Seed Hive DB từ assets (chỉ chạy lần đầu)
+  static Future<List<BitHiveModel>> _loadAll(List<String> paths) async {
+    final bits = <BitHiveModel>[];
+    for (final path in paths) {
+      try {
+        bits.add(await loadSingle(path));
+      } catch (e) {
+        debugPrint('⚠️ Failed to load bit: $path — $e');
+      }
+    }
+    return bits;
+  }
+
+  /// Seed / cập nhật Hive từ assets.
+  ///
+  /// - Lần đầu chạy: nạp toàn bộ gói nội dung.
+  /// - Khi `version` trong index.json tăng: ghi đè (upsert) nội dung Bit mới.
+  ///   Tiến độ học (progress, reviews) KHÔNG bị ảnh hưởng vì lưu ở box khác.
   static Future<void> seedDatabaseIfEmpty() async {
     final box = HiveInit.bits;
-    if (box.isNotEmpty) return; // Đã có data, không seed lại
+    final meta = HiveInit.meta;
+    try {
+      final (version, paths) = await _readIndex();
+      final seeded = (meta.get(_seedVersionKey) as int?) ?? (box.isEmpty ? 0 : 1);
+      if (box.isNotEmpty && seeded >= version) return;
 
-    debugPrint('📦 Seeding database from assets...');
-    final bits = await loadStarterPack();
-
-    for (final bit in bits) {
-      await box.put(bit.id, bit);
+      debugPrint('📦 Seeding content pack v$version (was v$seeded)...');
+      final bits = await _loadAll(paths);
+      for (final bit in bits) {
+        await box.put(bit.id, bit);
+      }
+      await meta.put(_seedVersionKey, version);
+      debugPrint('✅ Seeded ${bits.length} bits into Hive');
+    } catch (e) {
+      debugPrint('❌ Seeding failed: $e');
     }
-    debugPrint('✅ Seeded ${bits.length} bits into Hive');
   }
 }

@@ -113,7 +113,8 @@ final categoryStatsProvider =
 
 (String, String) _categoryMeta(String categoryId) {
   return switch (categoryId) {
-    'khuddaka_sutta_nipata' => ('Kinh Tập', '📜'),
+    'foundation_suttas' => ('Kinh nền tảng', '🪷'),
+    'khuddaka_sutta_nipata' => ('Kinh Tập', '📜'), // id cũ (trước v2.1)
     'majjhima_nikaya' => ('Trung Bộ Kinh', '📖'),
     'digha_nikaya' => ('Trường Bộ Kinh', '📚'),
     'dhamma_concepts' => ('Khái niệm Pháp học', '☸️'),

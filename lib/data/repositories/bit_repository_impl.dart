@@ -12,7 +12,9 @@ class BitRepositoryImpl implements BitRepository {
     required String categoryId,
   }) async {
     final bits = HiveInit.bits.values
-        .where((b) => b.categoryId == categoryId && b.isProductionReady)
+        .where((b) =>
+            b.categoryId == categoryId &&
+            QAGateService.isVisibleStatus(b.qaStatus))
         .toList();
 
     // Gate theo từng level: level chưa approved không bao giờ tới UI
@@ -99,7 +101,8 @@ class BitRepositoryImpl implements BitRepository {
       audioViPath: model.audioViPath,
       audioPaliPath: model.audioPaliPath,
       intelligencePrograms: model.intelligencePrograms
-          .where((u) => !approvedLevelsOnly || u.qaStatus == QAStatus.approved)
+          .where((u) =>
+              !approvedLevelsOnly || QAGateService.isVisibleStatus(u.qaStatus))
           .map((u) => IntelligenceUnit(
                 level: u.level,
                 factVi: u.factVi,

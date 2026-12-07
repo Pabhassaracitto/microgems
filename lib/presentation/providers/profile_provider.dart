@@ -3,6 +3,24 @@ import 'package:uuid/uuid.dart';
 import '../../data/datasources/local/hive_init.dart';
 import '../../data/models/bit_hive_model.dart';
 
+/// Mục "Kinh nền tảng" (Nhóm A — D23).
+const String kFoundationCategory = 'foundation_suttas';
+
+/// Đổi id mục học cũ (trước v2.1) sang id mới. Trả về true nếu có thay đổi.
+/// 'khuddaka_sutta_nipata' → 'foundation_suttas' (Sn 1.1 đã chuyển sang Nhóm A).
+bool migrateLegacyCategories(ChildProfileHive profile) {
+  const legacy = {'khuddaka_sutta_nipata': kFoundationCategory};
+  if (!profile.activeCategories.any(legacy.containsKey)) return false;
+  final migrated = <String>[];
+  for (final c in profile.activeCategories) {
+    final id = legacy[c] ?? c;
+    if (!migrated.contains(id)) migrated.add(id);
+  }
+  profile.activeCategories = migrated;
+  if (profile.isInBox) profile.save();
+  return true;
+}
+
 // Profile state
 //
 // Lưu ý: ChildProfileHive là HiveObject được sửa tại chỗ (mutable) — cùng một
@@ -38,6 +56,9 @@ class ProfileNotifier extends StateNotifier<ProfileState> {
   void _load({String? activeId}) {
     final profiles = HiveInit.profiles.values.toList()
       ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
+    for (final p in profiles) {
+      migrateLegacyCategories(p);
+    }
     final wanted = activeId ?? state.activeProfileId;
     final resolvedId = profiles.any((p) => p.id == wanted)
         ? wanted
@@ -51,11 +72,25 @@ class ProfileNotifier extends StateNotifier<ProfileState> {
   }
 
   /// Tạo hồ sơ mới và chọn luôn hồ sơ đó làm hồ sơ đang học.
-  Future<ChildProfileHive> createProfile({required String name}) async {
+  ///
+  /// Hành giả (cư sĩ/người tu) được thêm sẵn mục "Kinh nền tảng" để có thể
+  /// ôn ngay; người tu mặc định ưu tiên Pali (D22).
+  Future<ChildProfileHive> createProfile({
+    required String name,
+    String learnerType = LearnerType.child,
+    bool? paliFirst,
+  }) async {
+    final type =
+        LearnerType.all.contains(learnerType) ? learnerType : LearnerType.child;
+    final isPractitioner = type != LearnerType.child;
     final profile = ChildProfileHive(
       id: const Uuid().v4(),
       name: name,
       createdAt: DateTime.now(),
+      learnerType: type,
+      avatarEmoji: LearnerType.emoji(type),
+      paliFirst: paliFirst ?? type == LearnerType.monastic,
+      activeCategories: isPractitioner ? [kFoundationCategory] : null,
     );
     await HiveInit.profiles.put(profile.id, profile);
     _load(activeId: profile.id);
@@ -90,6 +125,18 @@ class ProfileNotifier extends StateNotifier<ProfileState> {
 
     profile.activeCategories =
         profile.activeCategories.where((c) => c != categoryId).toList();
+    await profile.save();
+    _load();
+  }
+
+  /// Bật/tắt ưu tiên Pali trước tiếng Việt (chế độ Hành giả).
+  Future<void> setPaliFirst({
+    required String profileId,
+    required bool value,
+  }) async {
+    final profile = HiveInit.profiles.get(profileId);
+    if (profile == null || profile.paliFirst == value) return;
+    profile.paliFirst = value;
     await profile.save();
     _load();
   }

@@ -5,7 +5,7 @@
 > **Tài liệu gốc:** PRD v4.0 (AC-xx trong code) + **[Spec v2.0 Deployment Edition](docs/SPEC_v2.0_DEPLOYMENT.md)** (bàn giao vòng 10)
 > **Audit Spec ↔ code:** [docs/AUDIT_v2.0.md](docs/AUDIT_v2.0.md) · **Quyết định G0:** [docs/DECISIONS_v2.1.md](docs/DECISIONS_v2.1.md) · **49 Bits:** [docs/CONTENT_MVP_49.md](docs/CONTENT_MVP_49.md)
 > **Cập nhật:** 2026-12-03 · Branch: `arena/fbcf9af0-microgems` · Base commit: `b5505a7`
-> **Trạng thái tổng thể:** M0 xong; **G0 đã chốt** (D22–D30). Sẵn sàng bắt đầu Phase 0 (con người) và Phase 1 (dev). Launch Criteria v2.1: **0/9** (riêng gate kỹ thuật của tiêu chí #4 đã có).
+> **Trạng thái tổng thể:** M0 xong; **G0 đã chốt** (D22–D30); **1.6 chế độ Hành giả đã có code** (chờ chạy test trên máy có Flutter). Bit mẫu Mangala đủ 10 level ở trạng thái `self_checked` (chờ học giả duyệt). Launch Criteria v2.1: **0/9** (riêng gate kỹ thuật của tiêu chí #4 đã có).
 > **Scope Hardlock (D21):** chỉ mở lại một lần cho D22 (chế độ Hành giả); mọi đề xuất khác vẫn bị khóa tới khi launch.
 
 ---
@@ -151,12 +151,12 @@ lib/
 
 ### M2 — Phase 1: Foundation (Tuần 3–6) · Dev
 
-- [ ] 1.1 Schema: thêm `realm`, `learnerType` cho hồ sơ; nhóm `foundation_suttas`; kiểm tra Level 1–3 khi import
+- [ ] 1.1 Schema: thêm `realm`; kiểm tra Level 1–3 khi import — *(`learnerType`, `paliFirst`, nhóm `foundation_suttas`, seed theo phiên bản gói nội dung đã xong cùng 1.6)*
 - [ ] 1.2 IP Renderer: thay placeholder `IntelligenceProgramScreen`; child-view ảnh toàn màn hình + audio; mở khóa level theo 30 views
 - [x] 1.3 Citation Panel: đã gỡ khỏi buổi học của bé; màn "Nguồn & trích dẫn" chỉ cho cha mẹ (`citation_full` + `reviewed_by` + `qa_status`) ✅ 2026-12-03
 - [x] 1.4a QA Gate chỉ `approved` + theo từng level ✅ 2026-12-03
-- [ ] 1.4b Admin/Reviewer panel đổi `qa_status` (xem trước thẻ `peerReviewed`)
-- [ ] **1.6 Chế độ Hành giả (D22):** chọn loại hồ sơ, màn ôn chủ động (tên → nhớ → lật → Quên/Khó/Nhớ/Dễ), lịch SM-2, trích dẫn mặt sau, tùy chọn ưu tiên Pali
+- [ ] 1.4b Admin/Reviewer panel đổi `qa_status` — *(đã có chế độ xem trước cho người duyệt: `--dart-define=MICROGEMS_CONTENT_PREVIEW=true`, chỉ bản debug, hiện `self_checked`/`peer_reviewed`, không bao giờ `draft`/`disputed`)*
+- [x] **1.6 Chế độ Hành giả (D22):** chọn loại hồ sơ (Cư sĩ / Người tu / Trẻ em), màn ôn chủ động (tên → nhớ → lật → Quên/Khó/Nhớ/Dễ, phím Space + 1–4), lịch SM-2 (`lib/domain/srs/srs_scheduler.dart`), mở level kế khi khoảng ôn ≥ 21 ngày, trích dẫn luôn hiển thị, tùy chọn ưu tiên Pali — ✅ code 2026-12-03 · ⏳ chờ `flutter test` + chạy thử 1 tuần
 - [ ] 1.5 Offline: cấu trúc starter pack 49 Bits; chiến lược tải dần cho Web (80–120MB)
 - [ ] Hoàn thiện kỹ thuật còn thiếu: preload audio (AC-37), nhắc lịch (AC-51), test usecase/repo/gate, CI
 
@@ -165,7 +165,7 @@ lib/
 ### M3 — Phase 2: Content Production (Tuần 3–16, song song M2) · Content → [CONTENT_MVP_49](docs/CONTENT_MVP_49.md)
 
 - [ ] 2.1 Content Pipeline (Google Sheets → JSON, script kiểm tra schema)
-- [ ] Batch 1: A1 Mangala ★ đủ 10 level — Bit mẫu, QA 3 tầng (Tuần 3–4, sau 0.1)
+- [ ] Batch 1: A1 Mangala ★ đủ 10 level — Bit mẫu, QA 3 tầng (Tuần 3–4, sau 0.1) — *bản nháp `assets/data/sn2.4.json` đã có: Pali đối chiếu CST (VRI), tiếng Việt là diễn ý **chưa đối chiếu** bản HT. Thích Minh Châu → `self_checked`, chờ học giả*
 - [ ] Batch 2: A2–A10 Kinh nền tảng, Level 1–3 (Tuần 5–8)
 - [ ] Batch 3: B1–B10 Trường Bộ, Level 1–3 (Tuần 7–11)
 - [ ] Batch 4: C1–C15 Trung Bộ, Level 1–3 (Tuần 9–14)
@@ -218,7 +218,6 @@ Level 4–10 (gói nội dung), Luật Tạng (chỉ hồ sơ người tu), Lu�
 | 0.2 | Native Pali Audio Pilot (5 clip) | M1 | Content Lead | — |
 | 0.3 | Bản quyền PTS + bản dịch Việt + ảnh (D29) | M1 | PO | — |
 | 0.5 | Chuẩn hóa tên Việt 49 Bits | M1 | Pali Scholar | 0.1 |
-| **1.6** | **Chế độ Hành giả: loại hồ sơ, ôn chủ động, SM-2 (D22)** | M2 | Flutter Dev | — |
 | 1.1 | Schema: `realm`, `learnerType`, `foundation_suttas`, kiểm tra L1–3 | M2 | Flutter Dev | — |
 | 1.2 | IP Renderer: ảnh toàn màn hình + audio, mở level | M2 | Flutter Dev | 1.1 |
 | 1.4b | Reviewer panel đổi `qa_status` | M2 | Flutter Dev | — |
@@ -264,6 +263,7 @@ Level 4–10 (gói nội dung), Luật Tạng (chỉ hồ sơ người tu), Lu�
 | D-12 | Chốt G0: D22–D30 (`docs/DECISIONS_v2.1.md`) | G0 | 2026-12-03 |
 | D-13 | 1.4a QA gate chỉ `approved`, theo từng level + test | M2 | 2026-12-03 |
 | D-14 | 1.3 Gỡ trích dẫn khỏi buổi học bé; màn "Nguồn & trích dẫn" cho cha mẹ | M2 | 2026-12-03 |
+| D-15 | 1.6 Chế độ Hành giả: loại hồ sơ, màn ôn, SM-2, gói nội dung v2 (upsert), Mangala nháp 10 level | M2 | 2026-12-03 |
 
 ---
 
@@ -273,7 +273,7 @@ Level 4–10 (gói nội dung), Luật Tạng (chỉ hồ sơ người tu), Lu�
 
 | # | Tiêu chí | Trạng thái |
 |---|---|---|
-| 1 | 49 Bits theo danh mục D23 | ❌ 1/49 (Kinh Rắn — A8) |
+| 1 | 49 Bits theo danh mục D23 | ❌ 2/49 bản nháp (A1 Mangala `self_checked`, A8 Kinh Rắn) |
 | 2 | Level 1–3 approved mỗi Bit; Mangala đủ 10 | ❌ |
 | 3 | Audio 147 clip (D25) | ❌ |
 | 4 | 100% nội dung hiển thị `approved` theo từng level | ⚠️ Gate kỹ thuật ✅; nội dung chưa qua QA thật |
@@ -288,15 +288,15 @@ Level 4–10 (gói nội dung), Luật Tạng (chỉ hồ sơ người tu), Lu�
 | Module | Trạng thái | Ghi chú |
 |---|---|---|
 | Domain + UseCase | ✅ phần lớn | Thiếu test usecase |
-| Data (Hive) | ⚠️ | Thiếu `realm`, chưa kiểm tra 10 levels (1.1) |
+| Data (Hive) | ⚠️ | Có `ReviewCardHive` (typeId 5), seed theo phiên bản; thiếu `realm`, chưa kiểm tra 10 levels (1.1) |
 | Dashboard + Profile | ✅ | Đã sửa lỗi tạo hồ sơ |
 | Session playback | ✅ | Timing 500–2000ms đúng Spec |
-| Chế độ Hành giả (1.6) | ❌ | Việc ưu tiên số 1 (D22) |
+| Chế độ Hành giả (1.6) | ✅ code / ⏳ test | Hồ sơ + màn ôn + SM-2 + test đơn vị; chưa chạy trên SDK thật |
 | IP Renderer (1.2) | ⚠️ | Màn trích dẫn cha mẹ đã có; còn thiếu ảnh/audio child-view |
 | Citation Panel (1.3) | ✅ | Đúng Spec |
 | QA Gate (1.4) | ✅ / ⚠️ | Gate đúng Spec; còn thiếu reviewer panel |
 | Audio / Notification | ⚠️ stub | AC-37, AC-51 |
-| Nội dung | ❌ | 1 Bit mẫu |
+| Nội dung | ❌ | 2 Bit nháp (Mangala 10 level `self_checked`, Kinh Rắn) |
 | Test / CI | ⚠️ | Có test cơ bản, chưa CI |
 
 ## 8. Kế hoạch nội dung & QA

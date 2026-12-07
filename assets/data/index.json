@@ -1,3 +1,7 @@
 {
-  "bits": ["assets/data/sn1.1.json"]
+  "version": 2,
+  "bits": [
+    "assets/data/sn2.4.json",
+    "assets/data/sn1.1.json"
+  ]
 }

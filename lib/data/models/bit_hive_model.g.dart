@@ -510,12 +510,14 @@ class ChildProfileHiveAdapter extends TypeAdapter<ChildProfileHive> {
       fastLearnerMode: fields[5] == null ? false : fields[5] as bool,
       createdAt: fields[6] as DateTime,
       avatarEmoji: fields[7] == null ? '🧒' : fields[7] as String,
+      learnerType: fields[8] == null ? 'child' : fields[8] as String,
+      paliFirst: fields[9] == null ? false : fields[9] as bool,
     );
   }
 
   @override
   void write(BinaryWriter writer, ChildProfileHive obj) {
-    writer.writeByte(8);
+    writer.writeByte(10);
     writer.writeByte(0);
     writer.write(obj.id);
     writer.writeByte(1);
@@ -532,6 +534,10 @@ class ChildProfileHiveAdapter extends TypeAdapter<ChildProfileHive> {
     writer.write(obj.createdAt);
     writer.writeByte(7);
     writer.write(obj.avatarEmoji);
+    writer.writeByte(8);
+    writer.write(obj.learnerType);
+    writer.writeByte(9);
+    writer.write(obj.paliFirst);
   }
 
   @override
@@ -541,6 +547,77 @@ class ChildProfileHiveAdapter extends TypeAdapter<ChildProfileHive> {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is ChildProfileHiveAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+// **************************************************************************
+// TypeAdapter<ReviewCardHive>
+// **************************************************************************
+
+class ReviewCardHiveAdapter extends TypeAdapter<ReviewCardHive> {
+  @override
+  final int typeId = 5;
+
+  @override
+  ReviewCardHive read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return ReviewCardHive(
+      learnerId: fields[0] as String,
+      bitId: fields[1] as String,
+      currentLevel: fields[2] as int,
+      repetitions: fields[3] as int,
+      ease: fields[4] as double,
+      intervalDays: fields[5] as int,
+      dueAt: fields[6] as DateTime,
+      lastReviewedAt: fields[7] as DateTime?,
+      lapses: fields[8] as int,
+      totalReviews: fields[9] as int,
+      correctReviews: fields[10] as int,
+      createdAt: fields[11] as DateTime,
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, ReviewCardHive obj) {
+    writer
+      ..writeByte(12)
+      ..writeByte(0)
+      ..write(obj.learnerId)
+      ..writeByte(1)
+      ..write(obj.bitId)
+      ..writeByte(2)
+      ..write(obj.currentLevel)
+      ..writeByte(3)
+      ..write(obj.repetitions)
+      ..writeByte(4)
+      ..write(obj.ease)
+      ..writeByte(5)
+      ..write(obj.intervalDays)
+      ..writeByte(6)
+      ..write(obj.dueAt)
+      ..writeByte(7)
+      ..write(obj.lastReviewedAt)
+      ..writeByte(8)
+      ..write(obj.lapses)
+      ..writeByte(9)
+      ..write(obj.totalReviews)
+      ..writeByte(10)
+      ..write(obj.correctReviews)
+      ..writeByte(11)
+      ..write(obj.createdAt);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ReviewCardHiveAdapter &&
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }
