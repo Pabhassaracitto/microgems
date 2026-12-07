@@ -5,6 +5,9 @@
 #   kiểm thử thấy được nội dung `self_checked` (vd. Mangala) kèm băng cảnh báo.
 #   Bản release chính thức KHÔNG dùng workflow này và luôn chỉ hiện `approved` (D26).
 # - Artifact `microgems-web-preview` chứa thư mục web đã build (giữ 14 ngày).
+# - Bản build cũng được đẩy vào tag `web-preview` (commit mồ côi, CHỈ chứa file
+#   build — không đụng mã nguồn/branch) để môi trường kiểm thử tải về qua git.
+# - Kết quả analyze/test được ghi thành annotation (đọc được qua API).
 name: Web preview build
 
 on:
@@ -17,6 +20,9 @@ on:
 concurrency:
   group: web-preview-${{ github.ref }}
   cancel-in-progress: true
+
+permissions:
+  contents: write # để cập nhật tag `web-preview`
 
 jobs:
   build-web:
@@ -55,6 +61,25 @@ jobs:
           test -f build/web/index.html
           cp analyze.log test.log build.log build/web/ || true
           echo "${GITHUB_SHA}" > build/web/BUILD_SHA.txt
+
+      - name: Report analyze/test as annotations
+        if: always()
+        run: python3 .github/scripts/report_annotations.py
+
+      - name: Publish build to tag web-preview
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref_name, 'arena/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd build/web
+          git init -q
+          git checkout -q -b preview
+          git add -A
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898283+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Web preview build of ${GITHUB_SHA::7} (${GITHUB_REF_NAME})"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/tags/web-preview
+          echo "::notice title=web-preview::Published build of ${GITHUB_SHA::7} to tag web-preview"
 
       - uses: actions/upload-artifact@v4
         with:
