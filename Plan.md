@@ -224,7 +224,6 @@ Level 4–10 (gói nội dung), Luật Tạng (chỉ hồ sơ người tu), Lu�
 | 1.5 | Starter pack 49 Bits + tải dần trên Web | M2 | Lead Dev | M3 |
 | T-37 | Preload audio ≤50ms (AC-37) | M2 | Flutter Dev | — |
 | T-51 | Nhắc lịch: 3 buổi (Gia đình) / thẻ đến hạn ôn (Hành giả) | M2 | Flutter Dev | 1.6 |
-| T-CI | CI: analyze/test/build web | M2 | Lead Dev | — |
 | 2.1 | Content Pipeline (Sheets → JSON) | M3 | Content Lead | 1.1 |
 | B1–B5 | Content Batch 1–5 (154 sự thật) | M3 | Content Lead + Scholar | 0.1 |
 | 2.5 | Audio 147 clip | M3 | Audio Record | 0.2 |
