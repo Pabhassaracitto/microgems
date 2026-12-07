@@ -1,11 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/datasources/local/hive_init.dart';
 import '../../data/models/bit_hive_model.dart';
 import '../../domain/repositories/bit_repository.dart';
 import '../../domain/repositories/session_repository.dart';
-import '../../domain/entities/bit_entity.dart';
-import '../../domain/entities/progress_entity.dart';
-import '../../services/qa_gate_service.dart';
 import '../../core/constants/app_constants.dart';
 import '../../data/repositories/bit_repository_impl.dart';
 import '../../data/repositories/session_repository_impl.dart';

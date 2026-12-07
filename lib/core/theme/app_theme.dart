@@ -8,9 +8,14 @@ class AppTheme {
   static const Color textMain = Color(0xFF1F2937);
   static const Color textSub = Color(0xFF6B7280);
 
+  /// Noto Sans (subset) — hiển thị đúng chữ Pali có dấu, kể cả khi offline.
+  static const String fontFamily = 'NotoSans';
+
   static ThemeData get theme {
     return ThemeData(
       useMaterial3: true,
+      // Font đóng gói sẵn, đủ dấu Pali (ṅ, ṃ…) + tiếng Việt — xem pubspec.yaml
+      fontFamily: fontFamily,
       colorScheme: ColorScheme.fromSeed(
         seedColor: const Color(0xFF6750A4),
         surface: Colors.white,

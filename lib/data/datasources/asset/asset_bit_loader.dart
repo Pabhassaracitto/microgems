@@ -27,7 +27,7 @@ class AssetBitLoader {
   static Future<List<BitHiveModel>> loadStarterPack() async {
     try {
       final (_, paths) = await _readIndex();
-      return _loadAll(paths);
+      return await _loadAll(paths);
     } catch (e) {
       debugPrint('❌ Starter pack load failed: $e');
       return [];

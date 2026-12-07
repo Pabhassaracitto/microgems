@@ -8,6 +8,7 @@ import '../../providers/bit_provider.dart';
 import '../session/session_screen.dart';
 import '../intelligence/intelligence_program_screen.dart';
 import '../review/review_screen.dart';
+import '../../../services/qa_gate_service.dart';
 import '../../providers/review_provider.dart';
 
 class DashboardScreen extends ConsumerWidget {
@@ -415,7 +416,10 @@ class _PractitionerBody extends ConsumerWidget {
                 const SizedBox(width: 8),
                 _StatChip(label: 'Thuần thục', value: s.mastered),
                 const SizedBox(width: 8),
-                _StatChip(label: 'Đã duyệt', value: s.totalApproved),
+                _StatChip(
+                  label: QAGateService.contentPreview ? 'Có thể ôn' : 'Đã duyệt',
+                  value: s.totalApproved,
+                ),
               ],
             ),
             orElse: () => const SizedBox.shrink(),
@@ -594,7 +598,9 @@ class _PractitionerCategoryTile extends ConsumerWidget {
           subtitle: Text(
             data.totalBits == 0
                 ? 'Đang chờ kiểm duyệt nội dung'
-                : '${data.totalBits} bài đã kiểm duyệt',
+                : QAGateService.contentPreview
+                    ? '${data.totalBits} bài (bản xem trước)'
+                    : '${data.totalBits} bài đã kiểm duyệt',
           ),
           trailing: Row(
             mainAxisSize: MainAxisSize.min,

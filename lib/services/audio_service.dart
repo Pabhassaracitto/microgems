@@ -1,5 +1,4 @@
 import 'package:just_audio/just_audio.dart';
-import '../core/constants/app_constants.dart';
 
 class AudioService {
   final AudioPlayer _player = AudioPlayer();
