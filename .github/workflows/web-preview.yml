@@ -1,0 +1,82 @@
+# Bản web để kiểm thử (preview) — build bằng Flutter trên GitHub Actions.
+#
+# - Chạy `flutter analyze` + `flutter test` (kết quả ghi vào Summary, không chặn build)
+# - Build web ở chế độ **profile** + MICROGEMS_CONTENT_PREVIEW=true để người
+#   kiểm thử thấy được nội dung `self_checked` (vd. Mangala) kèm băng cảnh báo.
+#   Bản release chính thức KHÔNG dùng workflow này và luôn chỉ hiện `approved` (D26).
+# - Artifact `microgems-web-preview` chứa thư mục web đã build (giữ 14 ngày).
+name: Web preview build
+
+on:
+  push:
+    branches:
+      - 'arena/**'
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: web-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Flutter version
+        run: flutter --version
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze
+        id: analyze
+        continue-on-error: true
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings 2>&1 | tee analyze.log; exit ${PIPESTATUS[0]}
+
+      - name: Test
+        id: test
+        continue-on-error: true
+        run: flutter test --reporter expanded 2>&1 | tee test.log; exit ${PIPESTATUS[0]}
+
+      - name: Build web (profile + content preview)
+        run: |
+          flutter build web --profile \
+            --dart-define=MICROGEMS_CONTENT_PREVIEW=true \
+            --no-web-resources-cdn \
+            --base-href / 2>&1 | tee build.log
+          test -f build/web/index.html
+          cp analyze.log test.log build.log build/web/ || true
+          echo "${GITHUB_SHA}" > build/web/BUILD_SHA.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: microgems-web-preview
+          path: build/web
+          retention-days: 14
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## MicroGems web preview"
+            echo "- Commit: \`${GITHUB_SHA::7}\`"
+            echo "- Analyze: ${{ steps.analyze.outcome }}"
+            echo "- Test: ${{ steps.test.outcome }}"
+            echo
+            echo "### flutter test (tail)"
+            echo '```'
+            tail -n 40 test.log 2>/dev/null || echo "(no log)"
+            echo '```'
+            echo "### flutter analyze (errors)"
+            echo '```'
+            grep -E "error •" analyze.log 2>/dev/null | head -n 60 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
