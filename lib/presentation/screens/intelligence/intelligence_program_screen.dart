@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../data/repositories/review_repository.dart';
+import '../../../domain/content/intelligence_renderer.dart';
 import '../../../domain/entities/bit_entity.dart';
 import '../../providers/bit_provider.dart';
 import '../../widgets/parent_ip_panel.dart';
@@ -78,10 +80,20 @@ final _citationDataProvider = FutureProvider.autoDispose
     childId: childId,
     categoryId: categoryId,
   );
+  final reviews = ReviewRepository();
   final result = <(BitEntity, int)>[];
   for (final bit in bits) {
+    // Hành giả (D22): level theo thẻ ôn tập; trẻ em (Doman): theo số lượt xem
+    final card = reviews.get(childId, bit.id);
+    if (card != null) {
+      result.add((bit, card.currentLevel));
+      continue;
+    }
     final progress = await repo.getProgress(childId: childId, bitId: bit.id);
-    result.add((bit, progress?.currentIntelligenceLevel ?? 1));
+    result.add((
+      bit,
+      IntelligenceRenderer.unlockedLevel(bit, progress?.viewCount ?? 0),
+    ));
   }
   return result;
 });

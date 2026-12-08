@@ -16,6 +16,7 @@ class AppConstants {
   // Intelligence Program
   static const int maxIntelligenceLevel = 10;
   static const int minViewsForIPUnlock = 30;
+  static const int maxProgramCardsPerSession = 5; // giữ buổi học ≤ 5 phút
 
   // Problem Solving
   static const int minViewsForProblemSolving = 5;

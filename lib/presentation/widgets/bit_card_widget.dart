@@ -1,7 +1,9 @@
 // lib/presentation/widgets/bit_card_widget.dart
 
 import 'package:flutter/material.dart';
+import '../../domain/content/intelligence_renderer.dart';
 import '../../domain/entities/bit_entity.dart';
+import 'child_card_view.dart';
 
 class BitCardWidget extends StatelessWidget {
   final BitEntity bit;
@@ -22,27 +24,9 @@ class BitCardWidget extends StatelessWidget {
     }
   }
 
-  Widget _buildChildView(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          // High Contrast Text — PRD AC-01
-          Text(
-            bit.nameVi,
-            style: Theme.of(context).textTheme.displayLarge,
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 20),
-          // Subtitle (Optional for child)
-          Text(
-            bit.namePali,
-            style: Theme.of(context).textTheme.headlineMedium,
-          ),
-        ],
-      ),
-    );
-  }
+  // Child-view dùng chung renderer của buổi học (Spec §1.2).
+  Widget _buildChildView(BuildContext context) =>
+      ChildCardView(card: ChildCard(bit: bit, level: 0));
 
   Widget _buildParentView(BuildContext context) {
     return Card(

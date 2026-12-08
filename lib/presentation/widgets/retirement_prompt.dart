@@ -33,7 +33,7 @@ class RetirementPromptOverlay extends StatelessWidget {
               const Text('🎉', style: TextStyle(fontSize: 48)),
               const SizedBox(height: 16),
               Text(
-                'CON ĐÃ THUỘC THẺ NÀY!',
+                'CON ĐÃ HỌC XONG THẺ NÀY!',
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
@@ -43,7 +43,8 @@ class RetirementPromptOverlay extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                'Thẻ "$bitName" đã được xem đủ 30 lần. Con có muốn cất thẻ này đi để học thẻ mới không?',
+                'Thẻ "$bitName": con đã thuộc tên thẻ và nghe đủ mọi level hiện có '
+                '(mỗi giai đoạn 30 lượt). Cất thẻ này để dành chỗ cho thẻ mới?',
                 textAlign: TextAlign.center,
                 style: const TextStyle(color: AppTheme.textSub),
               ),

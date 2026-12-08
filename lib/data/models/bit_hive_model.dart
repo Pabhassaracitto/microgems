@@ -306,10 +306,8 @@ class ChildBitProgressHive extends HiveObject {
     viewCount++;
     lastViewedAt = DateTime.now();
     viewHistory.add(DateTime.now());
-    if (viewCount >= 30 && !isRetired) {
-      isRetired = true;
-      retiredAt = DateTime.now();
-    }
+    // Không tự cất thẻ ở lượt 30: sau 30 lượt thẻ chuyển sang Level 1, 2…
+    // (Spec v2.0 §1.2 — xem IntelligenceRenderer). Chỉ cất khi cha mẹ xác nhận.
   }
 
   void reintroduce() {

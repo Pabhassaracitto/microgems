@@ -39,7 +39,9 @@ class ParentIPPanel extends StatelessWidget {
           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
         ),
         subtitle: Text(
-          '${bit.namePali} · ${bit.ref} · Level $currentLevel/${levels.length}',
+          currentLevel == 0
+              ? '${bit.namePali} · ${bit.ref} · đang học tên thẻ (${levels.length} level)'
+              : '${bit.namePali} · ${bit.ref} · Level $currentLevel/${levels.length}',
           style: const TextStyle(fontSize: 12, color: AppTheme.textSub),
         ),
         children: levels

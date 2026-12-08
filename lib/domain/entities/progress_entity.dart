@@ -24,13 +24,13 @@ class ProgressEntity {
   BitLifecycle get lifecycle {
     if (isRetired) return BitLifecycle.archived;
     if (viewCount == 0) return BitLifecycle.newBit;
+    // Thẻ đã thuộc tên (≥ 30 lượt) và đang học các level → coi như "đã biết"
+    if (viewCount >= 30) return BitLifecycle.archived;
     if (viewCount <= 25) return BitLifecycle.learning;
-    if (viewCount <= 30) return BitLifecycle.retiring;
-    return BitLifecycle.archived;
+    return BitLifecycle.retiring;
   }
 
   double get progressPercent => (viewCount / 30).clamp(0.0, 1.0);
-  bool get needsRetirementPrompt => viewCount >= 30 && !isRetired;
   bool get canReintroduce {
     if (!isRetired || retiredAt == null) return false;
     return DateTime.now().difference(retiredAt!).inDays >= 30;
