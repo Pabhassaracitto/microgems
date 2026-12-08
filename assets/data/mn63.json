@@ -1,0 +1,42 @@
+{
+  "id": "mn63",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "majjhima",
+  "collection": "majjhimapannasa",
+  "category_id": "majjhima_nikaya",
+  "ref": "MN 63",
+  "name_vi": "Tiểu Kinh Mālunkyāputta",
+  "name_pali": "Cūḷamālukya Sutta",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "self_checked",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — MN 63 (CST s0202m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-08); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 4 (nhóm C) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Ví dụ mũi tên tẩm độc: người bị trúng tên, bà con mời thầy thuốc đến, nhưng người ấy nói: “Tôi chưa cho rút tên ra khi chưa biết ai bắn — giai cấp gì, tên họ gì, cao hay thấp, da màu gì, ở làng nào…” Người ấy sẽ chết trước khi biết được những điều đó.",
+      "fact_pali": "Seyyathāpi, mālukyaputta, puriso sallena viddho assa savisena gāḷhapalepanena. Tassa mittāmaccā ñātisālohitā bhisakkaṃ sallakattaṃ upaṭṭhapeyyuṃ. So evaṃ vadeyya – ‘na tāvāhaṃ imaṃ sallaṃ āharissāmi yāva na taṃ purisaṃ jānāmi yenamhi viddho, khattiyo vā brāhmaṇo vā vesso vā suddo vā’ti;",
+      "citation": "MN 63",
+      "citation_full": "Majjhima Nikāya 63 · Cūḷamālukyasutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Vì sao Ta không trả lời những câu hỏi như thế giới thường còn hay vô thường? Vì chúng không đem lại lợi ích, không phải căn bản của phạm hạnh, không đưa đến nhàm chán, ly tham, đoạn diệt, an tịnh, thắng trí, giác ngộ, Niết-bàn.",
+      "fact_pali": "Kasmā cetaṃ, mālukyaputta, mayā abyākataṃ? Na hetaṃ, mālukyaputta, atthasaṃhitaṃ na ādibrahmacariyakaṃ na nibbidāya na virāgāya na nirodhāya na upasamāya na abhiññāya na sambodhāya na nibbānāya saṃvattati. Tasmā taṃ mayā abyākataṃ.",
+      "citation": "MN 63",
+      "citation_full": "Majjhima Nikāya 63 · Cūḷamālukyasutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Vậy hãy ghi nhớ điều Ta không giải đáp là điều không giải đáp, điều Ta đã giải đáp là điều đã giải đáp. Điều Ta đã giải đáp là: đây là khổ, đây là nguyên nhân của khổ, đây là sự diệt khổ, đây là con đường đưa đến diệt khổ.",
+      "fact_pali": "Abyākatañca me abyākatato dhāretha; byākatañca me byākatato dhāretha. … Kiñca, mālukyaputta, mayā byākataṃ? ‘Idaṃ dukkha’nti, mālukyaputta, mayā byākataṃ; ‘ayaṃ dukkhasamudayo’ti – mayā byākataṃ; ‘ayaṃ dukkhanirodho’ti – mayā byākataṃ; ‘ayaṃ dukkhanirodhagāminī paṭipadā’ti – mayā byākataṃ.",
+      "citation": "MN 63",
+      "citation_full": "Majjhima Nikāya 63 · Cūḷamālukyasutta",
+      "qa_status": "self_checked"
+    }
+  ]
+}

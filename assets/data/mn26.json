@@ -1,0 +1,42 @@
+{
+  "id": "mn26",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "majjhima",
+  "collection": "mulapannasa",
+  "category_id": "majjhima_nikaya",
+  "ref": "MN 26",
+  "name_vi": "Kinh Thánh Cầu",
+  "name_pali": "Ariyapariyesanā Sutta (Pāsarāsi)",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "self_checked",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — MN 26 (CST s0201m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-08); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 4 (nhóm C) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Có hai sự tìm cầu: tìm cầu cao thượng và tìm cầu không cao thượng. Không cao thượng: tự mình bị sinh, già, bệnh, chết chi phối lại đi tìm cầu những gì cũng bị sinh, già, bệnh, chết chi phối. Cao thượng: thấy rõ nguy hiểm ấy rồi tìm cầu Niết-bàn — vô sinh, vô lão, vô bệnh, bất tử, an ổn tối thượng.",
+      "fact_pali": "Dvemā, bhikkhave, pariyesanā – ariyā ca pariyesanā, anariyā ca pariyesanā. … Katamā ca, bhikkhave, ariyā pariyesanā? Idha, bhikkhave, ekacco attanā jātidhammo samāno jātidhamme ādīnavaṃ viditvā ajātaṃ anuttaraṃ yogakkhemaṃ nibbānaṃ pariyesati, attanā jarādhammo samāno jarādhamme ādīnavaṃ viditvā ajaraṃ anuttaraṃ yogakkhemaṃ nibbānaṃ pariyesati, attanā byādhidhammo samāno byādhidhamme ādīnavaṃ viditvā abyādhiṃ anuttaraṃ yogakkhemaṃ nibbānaṃ pariyesati, attanā maraṇadhammo samāno maraṇadhamme ādīnavaṃ viditvā amataṃ anuttaraṃ yogakkhemaṃ nibbānaṃ pariyesati.",
+      "citation": "MN 26",
+      "citation_full": "Majjhima Nikāya 26 · Pāsarāsisutta (Ariyapariyesanā)",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Sau khi giác ngộ, Đức Phật suy nghĩ: Pháp Ta chứng được thật sâu xa, khó thấy, khó hiểu, tịch tịnh, cao thượng, vượt ngoài lý luận, vi diệu, chỉ người trí mới hiểu được; còn chúng sinh thì ưa thích, đắm say chấp thủ.",
+      "fact_pali": "Adhigato kho myāyaṃ dhammo gambhīro duddaso duranubodho santo paṇīto atakkāvacaro nipuṇo paṇḍitavedanīyo. Ālayarāmā kho panāyaṃ pajā ālayaratā ālayasammuditā.",
+      "citation": "MN 26",
+      "citation_full": "Majjhima Nikāya 26 · Pāsarāsisutta (Ariyapariyesanā)",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Phạm thiên Sahampati thỉnh cầu: xin Thế Tôn thuyết pháp — có những chúng sinh ít bụi trong mắt, nếu không được nghe Pháp sẽ bị thối đọa. Đức Phật nhận lời: cửa bất tử đã mở cho những ai có tai muốn nghe, hãy khởi lòng tin.",
+      "fact_pali": "Desetu, bhante, bhagavā dhammaṃ, desetu sugato dhammaṃ. Santi sattā apparajakkhajātikā, assavanatā dhammassa parihāyanti. Bhavissanti dhammassa aññātāro’ti. … Apārutā tesaṃ amatassa dvārā, Ye sotavanto pamuñcantu saddhaṃ.",
+      "citation": "MN 26",
+      "citation_full": "Majjhima Nikāya 26 · Pāsarāsisutta (Ariyapariyesanā)",
+      "qa_status": "self_checked"
+    }
+  ]
+}

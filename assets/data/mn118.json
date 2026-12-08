@@ -1,0 +1,42 @@
+{
+  "id": "mn118",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "majjhima",
+  "collection": "uparipannasa",
+  "category_id": "majjhima_nikaya",
+  "ref": "MN 118",
+  "name_vi": "Kinh Nhập Tức Xuất Tức Niệm",
+  "name_pali": "Ānāpānassati Sutta",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "self_checked",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — MN 118 (CST s0203m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-08); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 4 (nhóm C) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Vị tỳ-khưu đi vào rừng, đến gốc cây hay chỗ vắng, ngồi kiết-già, giữ thân thẳng, an trú chánh niệm trước mặt. Chánh niệm, vị ấy thở vào; chánh niệm, vị ấy thở ra.",
+      "fact_pali": "Idha, bhikkhave, bhikkhu araññagato vā rukkhamūlagato vā suññāgāragato vā nisīdati pallaṅkaṃ ābhujitvā ujuṃ kāyaṃ paṇidhāya parimukhaṃ satiṃ upaṭṭhapetvā. So satova assasati satova passasati.",
+      "citation": "MN 118",
+      "citation_full": "Majjhima Nikāya 118 · Ānāpānassatisutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Thở vào dài, biết rõ “tôi thở vào dài”; thở ra dài, biết rõ “tôi thở ra dài”; thở vào ngắn, thở ra ngắn cũng biết rõ như vậy. Vị ấy tập: “Cảm giác toàn thân, tôi thở vào, thở ra”; “An tịnh thân hành, tôi thở vào, thở ra.”",
+      "fact_pali": "Dīghaṃ vā assasanto ‘dīghaṃ assasāmī’ti pajānāti, dīghaṃ vā passasanto ‘dīghaṃ passasāmī’ti pajānāti; rassaṃ vā assasanto ‘rassaṃ assasāmī’ti pajānāti, rassaṃ vā passasanto ‘rassaṃ passasāmī’ti pajānāti; ‘sabbakāyapaṭisaṃvedī assasissāmī’ti sikkhati, ‘sabbakāyapaṭisaṃvedī passasissāmī’ti sikkhati; ‘passambhayaṃ kāyasaṅkhāraṃ assasissāmī’ti sikkhati, ‘passambhayaṃ kāyasaṅkhāraṃ passasissāmī’ti sikkhati.",
+      "citation": "MN 118",
+      "citation_full": "Majjhima Nikāya 118 · Ānāpānassatisutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Bốn bước sau cùng: vị ấy tập thở vào, thở ra quán vô thường; quán ly tham; quán đoạn diệt; quán từ bỏ. Tu tập như vậy, niệm hơi thở vào ra có quả lớn, lợi ích lớn.",
+      "fact_pali": "Aniccānupassī assasissāmī’ti sikkhati, ‘aniccānupassī passasissāmī’ti sikkhati; ‘virāgānupassī assasissāmī’ti sikkhati, ‘virāgānupassī passasissāmī’ti sikkhati; ‘nirodhānupassī assasissāmī’ti sikkhati, ‘nirodhānupassī passasissāmī’ti sikkhati; ‘paṭinissaggānupassī assasissāmī’ti sikkhati, ‘paṭinissaggānupassī passasissāmī’ti sikkhati. Evaṃ bhāvitā kho, bhikkhave, ānāpānassati evaṃ bahulīkatā mahapphalā hoti mahānisaṃsā.",
+      "citation": "MN 118",
+      "citation_full": "Majjhima Nikāya 118 · Ānāpānassatisutta",
+      "qa_status": "self_checked"
+    }
+  ]
+}
