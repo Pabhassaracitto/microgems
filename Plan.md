@@ -192,7 +192,7 @@ Level 4–10 (gói nội dung), Luật Tạng (chỉ hồ sơ người tu), Lu�
 
 ## 6. Kanban
 
-> Mỗi thẻ = 1 issue khi đồng bộ lên Linear. Mã thẻ dùng mã việc của Spec v2.0.
+> Kanban nằm ngay trong file này (không dùng Linear nữa — hết gói miễn phí, 2026-12-03). Mã thẻ dùng mã việc của Spec v2.0. Repo đã công khai: khi cần trao đổi theo từng việc có thể mở GitHub Issue, nhưng file này vẫn là nguồn chính.
 
 ### 📥 Backlog (sau launch — khóa bởi D21)
 
@@ -264,6 +264,7 @@ Level 4–10 (gói nội dung), Luật Tạng (chỉ hồ sơ người tu), Lu�
 | D-15 | 1.6 Chế độ Hành giả: loại hồ sơ, màn ôn, SM-2, gói nội dung v2 (upsert), Mangala nháp 10 level | M2 | 2026-12-03 |
 | D-17 | 1.1 ContentValidator + 2.1 bảng duyệt CSV + cổng nội dung CI; bản nháp nhóm A (A2–A10 L1–3); id SuttaCentral (D31) | M2/M3 | 2026-12-03 |
 | D-18 | 1.2 IP Renderer (vòng đời thẻ D32) · Hội đồng AI duyệt (cột `ai_*`, Google Drive) · bản nháp nhóm D (14 Bit, 42 sự thật) | M2/M3 | 2026-12-03 |
+| D-19 | Web công khai GitHub Pages (tự xuất bản từ `main`, băng cảnh báo bản thử nghiệm); bỏ Linear (D33) | M2 | 2026-12-03 |
 | D-16 | CI GitHub Actions: analyze (0 lỗi/0 cảnh báo) + 27 test pass + build web preview (tag `web-preview`); font Noto Sans đóng gói (dấu Pali offline) | M2 | 2026-12-03 |
 
 ---
@@ -315,6 +316,8 @@ Level 4–10 (gói nội dung), Luật Tạng (chỉ hồ sơ người tu), Lu�
 ---
 
 ## 9. Deploy Web
+
+> 🌐 **Web công khai:** https://pabhassaracitto.github.io/microgems/ — tự xuất bản từ nhánh `main` qua GitHub Actions khi analyze + test đạt. Bản xem trước có băng cảnh báo "chưa kiểm duyệt" (D33). Không cần Netlify/Cloudflare.
 
 ### 9.1. Bản web thật (Flutter Web) — trên máy có Flutter SDK
 
@@ -370,4 +373,4 @@ Một thẻ Kanban được coi là **Done** khi:
 
 ---
 
-*File này là nguồn kế hoạch chính thức của dự án. Spec v2.0 (`docs/SPEC_v2.0_DEPLOYMENT.md`) là nguồn yêu cầu; mọi thay đổi milestone/kanban cập nhật tại đây trước, sau đó đồng bộ lên Linear.*
+*File này là nguồn kế hoạch chính thức của dự án. Spec v2.0 (`docs/SPEC_v2.0_DEPLOYMENT.md`) là nguồn yêu cầu; mọi thay đổi milestone/kanban cập nhật tại đây (không đồng bộ Linear).*

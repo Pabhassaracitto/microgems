@@ -8,6 +8,9 @@
 # - Bản build cũng được đẩy vào tag `web-preview` (commit mồ côi, CHỈ chứa file
 #   build — không đụng mã nguồn/branch) để môi trường kiểm thử tải về qua git.
 # - Kết quả analyze/test được ghi thành annotation (đọc được qua API).
+# - Bản build được xuất bản lên GitHub Pages (repo công khai):
+#   https://pabhassaracitto.github.io/microgems/  — chỉ từ nhánh main, khi analyze +
+#   test đều đạt. Đây là bản XEM TRƯỚC (có băng cảnh báo "chưa kiểm duyệt").
 name: Web preview build
 
 on:
@@ -93,6 +96,24 @@ jobs:
           path: build/web
           retention-days: 14
 
+      # GitHub Pages phục vụ ở /microgems/ → chỉ đổi <base href> trong bản sao,
+      # bản trong tag web-preview giữ "/" cho môi trường kiểm thử nội bộ.
+      - name: Prepare GitHub Pages copy
+        if: github.ref == 'refs/heads/main' && steps.analyze.outcome == 'success' && steps.test.outcome == 'success'
+        run: |
+          rm -rf pages && cp -r build/web pages
+          sed -i 's|<base href="/">|<base href="/microgems/">|' pages/index.html
+          grep -q '<base href="/microgems/">' pages/index.html
+          rm -f pages/analyze.log pages/test.log pages/build.log
+          touch pages/.nojekyll
+
+      - name: Upload GitHub Pages artifact
+        id: pages_artifact
+        if: github.ref == 'refs/heads/main' && steps.analyze.outcome == 'success' && steps.test.outcome == 'success'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages
+
       - name: Summary
         if: always()
         run: |
@@ -120,3 +141,26 @@ jobs:
         run: |
           echo "::error::flutter analyze: ${{ steps.analyze.outcome }} · flutter test: ${{ steps.test.outcome }}"
           exit 1
+
+  # Xuất bản lên GitHub Pages — chỉ khi build đạt (analyze + test).
+  # Môi trường `github-pages` chỉ cho phép nhánh `main` → chỉ xuất bản từ main.
+  deploy-pages:
+    needs: build-web
+    if: needs.build-web.result == 'success' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Notice
+        run: echo "::notice title=github-pages::Đã xuất bản ${{ steps.deployment.outputs.page_url }}"

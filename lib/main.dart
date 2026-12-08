@@ -5,6 +5,7 @@ import 'data/datasources/local/hive_init.dart';
 import 'data/datasources/asset/asset_bit_loader.dart';
 import 'presentation/screens/dashboard/dashboard_screen.dart';
 import 'services/asset_catalog.dart';
+import 'presentation/widgets/preview_banner.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -35,6 +36,8 @@ class MicroGemApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.theme,
       home: const DashboardScreen(),
+      builder: (context, child) =>
+          PreviewBanner(child: child ?? const SizedBox.shrink()),
     );
   }
 }

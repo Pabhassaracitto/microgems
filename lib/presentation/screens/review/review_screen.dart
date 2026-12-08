@@ -5,7 +5,6 @@ import '../../../core/theme/app_theme.dart';
 import '../../../data/models/bit_hive_model.dart';
 import '../../../domain/entities/bit_entity.dart';
 import '../../../domain/srs/srs_scheduler.dart';
-import '../../../services/qa_gate_service.dart';
 import '../../providers/review_provider.dart';
 
 /// Mở phiên ôn tập (chế độ Hành giả), khi quay lại thì làm mới tóm tắt.
@@ -130,7 +129,6 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
           body: SafeArea(
             child: Column(
               children: [
-                if (QAGateService.contentPreview) const _PreviewBanner(),
                 Expanded(
                   child: Center(
                     child: ConstrainedBox(
@@ -160,24 +158,6 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
 }
 
 // ─── Preview banner ───────────────────────────────────────
-
-class _PreviewBanner extends StatelessWidget {
-  const _PreviewBanner();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      color: Colors.orange.shade100,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      child: Text(
-        'BẢN XEM TRƯỚC — hiển thị cả nội dung chưa kiểm duyệt (chỉ bản debug)',
-        textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 12, color: Colors.orange.shade900),
-      ),
-    );
-  }
-}
 
 // ─── Card view ────────────────────────────────────────────
 

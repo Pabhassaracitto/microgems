@@ -145,6 +145,12 @@ Lý do: mức 200ms cho cold start không khả thi với Flutter. Nếu giữ n
 
 **Mã Bit nhóm D (khái niệm):** dùng `dc1`–`dc14` (dhamma concept), **không** dùng mã SuttaCentral. Lý do: một khái niệm trích từ nhiều kinh, và nhiều kinh trong đó sẽ là Bit riêng ở nhóm B/C (MN 118, MN 135, DN 16…). Dùng mã kinh sẽ trùng id.
 
+### D33 — Web công khai trên GitHub Pages; bỏ Linear 🧱 (2026-12-03)
+
+- **Hosting:** repo đã chuyển sang công khai và bật GitHub Pages (Thầy). Workflow `web-preview.yml` tự xuất bản từ nhánh **`main`** (môi trường `github-pages` chỉ cho phép `main`) khi `flutter analyze` + `flutter test` đều đạt. Địa chỉ: https://pabhassaracitto.github.io/microgems/. Không dùng Netlify/Cloudflare.
+- **Nội dung trên web:** bản **xem trước** (profile + `MICROGEMS_CONTENT_PREVIEW=true`) để người thử thấy 24 Bit `self_checked`. Mọi màn hình có **băng cảnh báo cố định** "BẢN THỬ NGHIỆM — nội dung chưa được kiểm duyệt…". Đây không phải bản phát hành: bản release vẫn chỉ hiện `approved` (D26).
+- **Kanban:** bỏ Linear (hết gói miễn phí). `Plan.md` là nguồn kế hoạch duy nhất; có thể dùng GitHub Issue để trao đổi từng việc.
+
 ## 2. Launch Criteria v2.1 (thay Phần 5 của Spec v2.0 — vẫn áp dụng D19: thiếu 1 = không launch)
 
 | # | Tiêu chí | Thay đổi so với v2.0 |

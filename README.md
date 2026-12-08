@@ -3,6 +3,8 @@
 App Flutter dạy trẻ học Tam Tạng Theravāda theo phương pháp **Glenn Doman**: thẻ học hiển thị nhanh (500–2000ms), 3 buổi/ngày, tối đa 30 thẻ/buổi, thứ tự xáo trộn mỗi buổi, cất thẻ sau 30 lần xem. Offline-first bằng Hive, state management bằng Riverpod.
 
 > 📋 **Kế hoạch dự án chính thức (milestone + kanban): xem [Plan.md](./Plan.md)**
+>
+> 🌐 **Dùng thử trên web:** https://pabhassaracitto.github.io/microgems/ — bản thử nghiệm, nội dung **chưa kiểm duyệt** (có băng cảnh báo trên đầu màn hình).
 
 ## Chạy app
 
@@ -29,6 +31,7 @@ Mỗi lần push lên branch `arena/**`, workflow **Web preview build**
 2. `flutter build web --profile --dart-define=MICROGEMS_CONTENT_PREVIEW=true`
    — hiện cả nội dung `self_checked` kèm băng cảnh báo "BẢN XEM TRƯỚC"
 3. Tải bản build lên artifact `microgems-web-preview` và tag `web-preview`
+4. Push lên `main` (analyze + test đạt) → tự xuất bản lên **GitHub Pages**: https://pabhassaracitto.github.io/microgems/ (D33)
 
 Chạy bản build đó trên máy:
 
