@@ -1,0 +1,42 @@
+{
+  "id": "dn2",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "digha",
+  "collection": "silakkhandhavagga",
+  "category_id": "digha_nikaya",
+  "ref": "DN 2",
+  "name_vi": "Kinh Sa-môn Quả",
+  "name_pali": "Sāmaññaphala Sutta",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "self_checked",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — DN 2 (CST s0101m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-08); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 3 (nhóm B) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Như con chim bay đến đâu cũng chỉ mang theo đôi cánh, vị tỳ-khưu biết đủ với tấm y che thân, với đồ ăn nuôi bụng; đi đến đâu cũng mang theo đủ những thứ ấy. Như vậy là biết đủ.",
+      "fact_pali": "Seyyathāpi, mahārāja, pakkhī sakuṇo yena yeneva ḍeti, sapattabhārova ḍeti. Evameva kho, mahārāja, bhikkhu santuṭṭho hoti kāyaparihārikena cīvarena kucchiparihārikena piṇḍapātena. So yena yeneva pakkamati, samādāyeva pakkamati. Evaṃ kho, mahārāja, bhikkhu santuṭṭho hoti.",
+      "citation": "DN 2",
+      "citation_full": "Dīgha Nikāya 2 · Sāmaññaphalasutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Khi năm triền cái chưa được đoạn trừ, vị tỳ-khưu thấy chúng như món nợ, như bệnh tật, như ngục tù, như thân nô lệ, như con đường băng qua sa mạc. Khi đã đoạn trừ, vị ấy thấy như hết nợ, như khỏi bệnh, như ra khỏi ngục, như được tự do, như đến vùng đất an ổn.",
+      "fact_pali": "Evameva kho, mahārāja, bhikkhu yathā iṇaṃ yathā rogaṃ yathā bandhanāgāraṃ yathā dāsabyaṃ yathā kantāraddhānamaggaṃ, evaṃ ime pañca nīvaraṇe appahīne attani samanupassati. … Seyyathāpi, mahārāja, yathā āṇaṇyaṃ yathā ārogyaṃ yathā bandhanāmokkhaṃ yathā bhujissaṃ yathā khemantabhūmiṃ; evameva kho, mahārāja, bhikkhu ime pañca nīvaraṇe pahīne attani samanupassati.",
+      "citation": "DN 2",
+      "citation_full": "Dīgha Nikāya 2 · Sāmaññaphalasutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Vua Ajātasattu sám hối đã giết vua cha vì quyền lực. Đức Phật dạy: vì ngài thấy lỗi là lỗi và sám hối đúng pháp, chúng tôi chấp nhận. Trong giới luật của bậc Thánh, đây là sự tăng trưởng: ai thấy lỗi là lỗi, sửa chữa đúng pháp và giữ gìn về sau.",
+      "fact_pali": "Yato ca kho tvaṃ, mahārāja, accayaṃ accayato disvā yathādhammaṃ paṭikarosi, taṃ te mayaṃ paṭiggaṇhāma. … “Vuddhihesā, mahārāja, ariyassa vinaye, yo accayaṃ accayato disvā yathādhammaṃ paṭikaroti, āyatiṃ saṃvaraṃ āpajjatī”ti.",
+      "citation": "DN 2",
+      "citation_full": "Dīgha Nikāya 2 · Sāmaññaphalasutta",
+      "qa_status": "self_checked"
+    }
+  ]
+}

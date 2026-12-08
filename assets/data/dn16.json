@@ -1,0 +1,42 @@
+{
+  "id": "dn16",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "digha",
+  "collection": "mahavagga",
+  "category_id": "digha_nikaya",
+  "ref": "DN 16",
+  "name_vi": "Kinh Đại Bát-niết-bàn",
+  "name_pali": "Mahāparinibbāna Sutta",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "self_checked",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — DN 16 (CST s0102m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-08); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 3 (nhóm B) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Này Ānanda, hãy tự mình là hòn đảo, tự mình là nơi nương tựa, không nương tựa ai khác; lấy Pháp làm hòn đảo, lấy Pháp làm nơi nương tựa, không nương tựa gì khác. Thế nào? Vị tỳ-khưu sống quán thân trên thân, nhiệt tâm, tỉnh giác, chánh niệm, chế ngự tham ưu ở đời (và cũng vậy với thọ, tâm, pháp).",
+      "fact_pali": "Tasmātihānanda, attadīpā viharatha attasaraṇā anaññasaraṇā, dhammadīpā dhammasaraṇā anaññasaraṇā. … Kathañcānanda, bhikkhu attadīpo viharati attasaraṇo anaññasaraṇo, dhammadīpo dhammasaraṇo anaññasaraṇo? Idhānanda, bhikkhu kāye kāyānupassī viharati atāpī sampajāno satimā, vineyya loke abhijjhādomanassaṃ.",
+      "citation": "DN 16",
+      "citation_full": "Dīgha Nikāya 16 · Mahāparinibbānasutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Này Ānanda, Pháp và Luật mà Ta đã giảng dạy và chế định cho các thầy, sau khi Ta diệt độ, đó sẽ là Thầy của các thầy.",
+      "fact_pali": "Yo vo, ānanda, mayā dhammo ca vinayo ca desito paññatto, so vo mamaccayena satthā.",
+      "citation": "DN 16",
+      "citation_full": "Dīgha Nikāya 16 · Mahāparinibbānasutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Lời cuối cùng của Như Lai: “Này các tỳ-khưu, giờ Ta khuyên các thầy: các pháp hữu vi đều hoại diệt; hãy tinh tấn, chớ buông lung.”",
+      "fact_pali": "“Handa dāni, bhikkhave, āmantayāmi vo, vayadhammā saṅkhārā appamādena sampādethā”ti. Ayaṃ tathāgatassa pacchimā vācā.",
+      "citation": "DN 16",
+      "citation_full": "Dīgha Nikāya 16 · Mahāparinibbānasutta",
+      "qa_status": "self_checked"
+    }
+  ]
+}

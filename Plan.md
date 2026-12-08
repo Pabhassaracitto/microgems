@@ -5,7 +5,7 @@
 > **Tài liệu gốc:** PRD v4.0 (AC-xx trong code) + **[Spec v2.0 Deployment Edition](docs/SPEC_v2.0_DEPLOYMENT.md)** (bàn giao vòng 10)
 > **Audit Spec ↔ code:** [docs/AUDIT_v2.0.md](docs/AUDIT_v2.0.md) · **Quyết định G0:** [docs/DECISIONS_v2.1.md](docs/DECISIONS_v2.1.md) · **49 Bits:** [docs/CONTENT_MVP_49.md](docs/CONTENT_MVP_49.md)
 > **Cập nhật:** 2026-12-08 · Branch: `arena/fbcf9af0-microgems` · Base commit: `b5505a7`
-> **Trạng thái tổng thể:** M0 xong; **G0 đã chốt** (D22–D33); chế độ Hành giả (1.6), ContentValidator (1.1), IP Renderer (1.2), pipeline bảng duyệt (2.1) đã có code — CI xanh (analyze 0 lỗi, test pass). Web công khai: GitHub Pages (D33). Bản nháp nội dung: **39/49 Bit** (nhóm A 10 · D 14 · C 15 = 124 sự thật), tất cả `self_checked` — **0 approved**, chờ Hội đồng AI + PO duyệt (D32). Launch Criteria v2.1: **0/9** (riêng gate kỹ thuật của tiêu chí #4 đã có).
+> **Trạng thái tổng thể:** M0 xong; **G0 đã chốt** (D22–D33); chế độ Hành giả (1.6), ContentValidator (1.1), IP Renderer (1.2), pipeline bảng duyệt (2.1) đã có code — CI xanh (analyze 0 lỗi, test pass). Web công khai: GitHub Pages (D33). Bản nháp nội dung: **49/49 Bit** (nhóm A 10 · B 10 · C 15 · D 14 = 154 sự thật), tất cả `self_checked` — **0 approved**, chờ Hội đồng AI + PO duyệt (D32). Launch Criteria v2.1: **0/9** (riêng gate kỹ thuật của tiêu chí #4 đã có).
 > **Scope Hardlock (D21):** chỉ mở lại một lần cho D22 (chế độ Hành giả); mọi đề xuất khác vẫn bị khóa tới khi launch.
 
 ---
@@ -167,7 +167,7 @@ lib/
 - [x] 2.1 Content Pipeline ✅ 2026-12-08 — `tool/content_sheet.py export/import` (CSV ⇄ JSON cho Google Sheets/Excel) + `tool/validate_content.dart` chặn CI
 - [ ] Batch 1: A1 Mangala ★ đủ 10 level — Bit mẫu, QA 3 tầng (Tuần 3–4, sau 0.1) — *bản nháp `assets/data/sn2.4.json` đã có: Pali đối chiếu CST (VRI), tiếng Việt là diễn ý **chưa đối chiếu** bản HT. Thích Minh Châu → `self_checked`, chờ học giả*
 - [ ] Batch 2: A2–A10 Kinh nền tảng, Level 1–3 (Tuần 5–8) — *bản nháp 27 sự thật đã có (Pali nguyên văn CST, tiếng Việt diễn ý) → `self_checked`, chờ học giả*
-- [ ] Batch 3: B1–B10 Trường Bộ, Level 1–3 (Tuần 7–11)
+- [ ] Batch 3: B1–B10 Trường Bộ, Level 1–3 (Tuần 7–11) — *bản nháp 10 Bit / 30 sự thật đã có (`dn1`…`dn31`, Pali CST, tiếng Việt diễn ý) → `self_checked`, chờ Hội đồng AI (D32) (2026-12-08)*
 - [ ] Batch 5: D1–D14 Khái niệm Pháp học, Level 1–3 — *bản nháp 14 Bit / 42 sự thật đã có (`dc1`–`dc14`, Pali CST, tiếng Việt diễn ý) → `self_checked`, chờ Hội đồng AI (D32)*
 - [ ] Batch 4: C1–C15 Trung Bộ, Level 1–3 (Tuần 9–14) — *bản nháp 15 Bit / 45 sự thật đã có (`mn2`…`mn135`, Pali CST, tiếng Việt diễn ý) → `self_checked`, chờ Hội đồng AI (D32) (2026-12-08)*
 - [ ] 2.5 Audio 147 clip (D25) — 44.1kHz/128kbps/mono (Tuần 10–16)
@@ -264,6 +264,7 @@ Level 4–10 (gói nội dung), Luật Tạng (chỉ hồ sơ người tu), Lu�
 | D-17 | 1.1 ContentValidator + 2.1 bảng duyệt CSV + cổng nội dung CI; bản nháp nhóm A (A2–A10 L1–3); id SuttaCentral (D31) | M2/M3 | 2026-12-08 |
 | D-18 | 1.2 IP Renderer (vòng đời thẻ D32) · Hội đồng AI duyệt (cột `ai_*`, Google Drive) · bản nháp nhóm D (14 Bit, 42 sự thật) | M2/M3 | 2026-12-08 |
 | D-20 | Bản nháp nhóm C — Trung Bộ (15 Bit `mn*`, 45 sự thật), bảng duyệt `review_nhom_C.csv`, gói nội dung v6 | M3 | 2026-12-08 |
+| D-21 | Bản nháp nhóm B — Trường Bộ (10 Bit `dn*`, 30 sự thật), bảng duyệt `review_nhom_B.csv`, gói nội dung v7 → **đủ 49/49 Bit bản nháp** | M3 | 2026-12-08 |
 | D-19 | Web công khai GitHub Pages (tự xuất bản từ `main`, băng cảnh báo bản thử nghiệm); bỏ Linear (D33) | M2 | 2026-12-08 |
 | D-16 | CI GitHub Actions: analyze (0 lỗi/0 cảnh báo) + 27 test pass + build web preview (tag `web-preview`); font Noto Sans đóng gói (dấu Pali offline) | M2 | 2026-12-03 |
 
@@ -275,7 +276,7 @@ Level 4–10 (gói nội dung), Luật Tạng (chỉ hồ sơ người tu), Lu�
 
 | # | Tiêu chí | Trạng thái |
 |---|---|---|
-| 1 | 49 Bits theo danh mục D23 | ❌ 39/49 bản nháp (nhóm A + D + C), 0 approved — còn nhóm B |
+| 1 | 49 Bits theo danh mục D23 | ⚠️ 49/49 bản nháp (154 sự thật), 0 approved — chờ duyệt |
 | 2 | Level 1–3 approved mỗi Bit; Mangala đủ 10 | ❌ |
 | 3 | Audio 147 clip (D25) | ❌ |
 | 4 | 100% nội dung hiển thị `approved` theo từng level | ⚠️ Gate kỹ thuật ✅; nội dung chưa qua QA thật |
