@@ -115,7 +115,7 @@ Lý do: mức 200ms cho cold start không khả thi với Flutter. Nếu giữ n
 
 ---
 
-### D31 — Mã Bit theo SuttaCentral; quy trình duyệt nội dung bằng bảng tính 🧱 (2026-12-08)
+### D31 — Mã Bit theo SuttaCentral; quy trình duyệt nội dung bằng bảng tính 🧱 (2026-12-03)
 
 - **Mã Bit (`id`) theo chuẩn SuttaCentral:** `snp` = Sutta Nipāta, `sn` = Saṃyutta, `an` = Aṅguttara, `mn`, `dn`, `khp`. Trước đây `sn1.1`/`sn2.4` dùng cho Sutta Nipāta → trùng nghĩa với Saṃyutta (SN 1.1, SN 2.4 là kinh khác). Đã đổi thành `snp1.1`/`snp2.4`; app tự chuyển tiến độ học sang id mới.
 - **Duyệt nội dung (Spec 2.1):** `python3 tool/content_sheet.py export` → bảng CSV (Google Sheets/Excel) → học giả sửa/duyệt → `import` ghi lại JSON. `approved` bắt buộc có `reviewed_by`, `disputed` bắt buộc có `dispute_note`.

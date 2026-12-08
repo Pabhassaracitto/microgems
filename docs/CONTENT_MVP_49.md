@@ -4,7 +4,7 @@
 > **Tên tiếng Việt là tên tạm**, sẽ chuẩn hóa theo bản dịch HT. Thích Minh Châu. Mã kinh theo cách đánh số thông dụng (PTS / Bodhi).
 > **Yêu cầu launch:** mỗi Bit có Level 1–3 approved (D24); Bit mẫu ★ có đủ 10 level.
 > **Thứ tự học gợi ý:** A → D → C → B (nền tảng trước, kinh dài sau).
-> **Tiến độ bản nháp (2026-12-08):** Nhóm A **10/10 Bit có bản nháp** — A1 đủ 10 level, A2–A10 Level 1–3 (37 sự thật). Pali trích nguyên văn từ Chaṭṭha Saṅgāyana (VRI); tiếng Việt là **diễn ý chưa đối chiếu** bản HT. Thích Minh Châu → tất cả ở `self_checked`, **0 approved**. Bảng duyệt: [`docs/review/review_nhom_A.csv`](review/review_nhom_A.csv).
+> **Tiến độ bản nháp (2026-12-03):** Nhóm A **10/10 Bit có bản nháp** — A1 đủ 10 level, A2–A10 Level 1–3 (37 sự thật). Pali trích nguyên văn từ Chaṭṭha Saṅgāyana (VRI); tiếng Việt là **diễn ý chưa đối chiếu** bản HT. Thích Minh Châu → tất cả ở `self_checked`, **0 approved**. Bảng duyệt: [`docs/review/review_nhom_A.csv`](review/review_nhom_A.csv).
 
 ---
 

@@ -151,7 +151,7 @@ lib/
 
 ### M2 — Phase 1: Foundation (Tuần 3–6) · Dev
 
-- [x] 1.1 Schema + kiểm tra khi import ✅ 2026-12-08 — `ContentValidator` (level liên tục, citation, enum, NFC, `approved` phải có `reviewed_by`, cảnh báo < 3 level); app bỏ qua Bit lỗi; id chuẩn SuttaCentral (D31). *Còn `realm`: chờ định nghĩa Spec v1.7 (D31)*
+- [x] 1.1 Schema + kiểm tra khi import ✅ 2026-12-03 — `ContentValidator` (level liên tục, citation, enum, NFC, `approved` phải có `reviewed_by`, cảnh báo < 3 level); app bỏ qua Bit lỗi; id chuẩn SuttaCentral (D31). *Còn `realm`: chờ định nghĩa Spec v1.7 (D31)*
 - [ ] 1.2 IP Renderer: thay placeholder `IntelligenceProgramScreen`; child-view ảnh toàn màn hình + audio; mở khóa level theo 30 views
 - [x] 1.3 Citation Panel: đã gỡ khỏi buổi học của bé; màn "Nguồn & trích dẫn" chỉ cho cha mẹ (`citation_full` + `reviewed_by` + `qa_status`) ✅ 2026-12-03
 - [x] 1.4a QA Gate chỉ `approved` + theo từng level ✅ 2026-12-03
@@ -164,7 +164,7 @@ lib/
 
 ### M3 — Phase 2: Content Production (Tuần 3–16, song song M2) · Content → [CONTENT_MVP_49](docs/CONTENT_MVP_49.md)
 
-- [x] 2.1 Content Pipeline ✅ 2026-12-08 — `tool/content_sheet.py export/import` (CSV ⇄ JSON cho Google Sheets/Excel) + `tool/validate_content.dart` chặn CI
+- [x] 2.1 Content Pipeline ✅ 2026-12-03 — `tool/content_sheet.py export/import` (CSV ⇄ JSON cho Google Sheets/Excel) + `tool/validate_content.dart` chặn CI
 - [ ] Batch 1: A1 Mangala ★ đủ 10 level — Bit mẫu, QA 3 tầng (Tuần 3–4, sau 0.1) — *bản nháp `assets/data/sn2.4.json` đã có: Pali đối chiếu CST (VRI), tiếng Việt là diễn ý **chưa đối chiếu** bản HT. Thích Minh Châu → `self_checked`, chờ học giả*
 - [ ] Batch 2: A2–A10 Kinh nền tảng, Level 1–3 (Tuần 5–8) — *bản nháp 27 sự thật đã có (Pali nguyên văn CST, tiếng Việt diễn ý) → `self_checked`, chờ học giả*
 - [ ] Batch 3: B1–B10 Trường Bộ, Level 1–3 (Tuần 7–11)
@@ -261,7 +261,7 @@ Level 4–10 (gói nội dung), Luật Tạng (chỉ hồ sơ người tu), Lu�
 | D-13 | 1.4a QA gate chỉ `approved`, theo từng level + test | M2 | 2026-12-03 |
 | D-14 | 1.3 Gỡ trích dẫn khỏi buổi học bé; màn "Nguồn & trích dẫn" cho cha mẹ | M2 | 2026-12-03 |
 | D-15 | 1.6 Chế độ Hành giả: loại hồ sơ, màn ôn, SM-2, gói nội dung v2 (upsert), Mangala nháp 10 level | M2 | 2026-12-03 |
-| D-17 | 1.1 ContentValidator + 2.1 bảng duyệt CSV + cổng nội dung CI; bản nháp nhóm A (A2–A10 L1–3); id SuttaCentral (D31) | M2/M3 | 2026-12-08 |
+| D-17 | 1.1 ContentValidator + 2.1 bảng duyệt CSV + cổng nội dung CI; bản nháp nhóm A (A2–A10 L1–3); id SuttaCentral (D31) | M2/M3 | 2026-12-03 |
 | D-16 | CI GitHub Actions: analyze (0 lỗi/0 cảnh báo) + 27 test pass + build web preview (tag `web-preview`); font Noto Sans đóng gói (dấu Pali offline) | M2 | 2026-12-03 |
 
 ---
