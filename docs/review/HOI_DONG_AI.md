@@ -5,7 +5,7 @@
 
 ## Quy trình (mỗi đợt duyệt khoảng 15–20 phút)
 
-1. Mở Google Sheet **“MicroGems · Duyệt nội dung nhóm A”** **“… nhóm D”** hoặc **“… nhóm C”** (thư mục *MicroGems — Duyệt nội dung* trên Drive).
+1. Mở Google Sheet **“MicroGems · Duyệt nội dung nhóm A”**, **“… nhóm D”** hoặc **“… nhóm C”** (thư mục *MicroGems — Duyệt nội dung* trên Drive).
 2. Mở Arena ở chế độ **so sánh hai mô hình** (side-by-side / battle). Dán **lời nhắc** bên dưới, kèm 5–10 dòng của bảng (copy các cột `bit_id` … `ghi_chu_soan_thao`).
 3. Mỗi mô hình trả lời một dòng kết luận cho từng sự thật. Dán kết luận của mô hình thứ nhất vào cột `ai_1`, mô hình thứ hai vào cột `ai_2` (cột `ai_3` dùng khi hai mô hình bất đồng).
 4. Thầy (Product Owner) đọc các dòng có hai kết luận **ĐẠT**; nếu đồng ý thì gõ `x` vào cột `po_xac_nhan`.
