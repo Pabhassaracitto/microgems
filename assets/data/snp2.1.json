@@ -1,0 +1,42 @@
+{
+  "id": "snp2.1",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "khuddaka",
+  "collection": "sutta_nipata",
+  "category_id": "foundation_suttas",
+  "ref": "Sn 2.1",
+  "name_vi": "Kinh Châu Báu (Tam Bảo)",
+  "name_pali": "Ratana Sutta",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "self_checked",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — Khp 6 = Sn 2.1 (CST s0501m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 2 — chờ học giả Pali duyệt.",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Bất cứ tài sản nào ở đời này hay đời sau, hay châu báu quý nhất ở các cõi trời, không gì sánh bằng Như Lai. Đây là châu báu thù thắng nơi Đức Phật. Do lời chân thật này, mong được an lành.",
+      "fact_pali": "Yaṃ kiñci vittaṃ idha vā huraṃ vā, saggesu vā yaṃ ratanaṃ paṇītaṃ; Na no samaṃ atthi tathāgatena, idampi buddhe ratanaṃ paṇītaṃ; Etena saccena suvatthi hotu.",
+      "citation": "Sn 2.1",
+      "citation_full": "Sutta Nipāta 2.1, kệ 224 · Khuddakapāṭha 6",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Sự đoạn tận, ly tham, bất tử, thù thắng mà bậc Thích-ca Mâu-ni với tâm an định đã chứng đạt — không gì sánh bằng Pháp ấy. Đây là châu báu thù thắng nơi Giáo Pháp. Do lời chân thật này, mong được an lành.",
+      "fact_pali": "Khayaṃ virāgaṃ amataṃ paṇītaṃ, yadajjhagā sakyamunī samāhito; Na tena dhammena samatthi kiñci, idampi dhamme ratanaṃ paṇītaṃ; Etena saccena suvatthi hotu.",
+      "citation": "Sn 2.1",
+      "citation_full": "Sutta Nipāta 2.1, kệ 225 · Khuddakapāṭha 6",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Tám hạng người được bậc thiện nhân tán thán, hợp thành bốn đôi — đó là các đệ tử của Đức Thiện Thệ, xứng đáng được cúng dường; vật thí dâng các vị ấy đem lại quả lớn. Đây là châu báu thù thắng nơi Tăng già. Do lời chân thật này, mong được an lành.",
+      "fact_pali": "Ye puggalā aṭṭha sataṃ pasatthā, cattāri etāni yugāni honti; Te dakkhiṇeyyā sugatassa sāvakā, etesu dinnāni mahapphalāni; Idampi saṅghe ratanaṃ paṇītaṃ, etena saccena suvatthi hotu.",
+      "citation": "Sn 2.1",
+      "citation_full": "Sutta Nipāta 2.1, kệ 227 · Khuddakapāṭha 6",
+      "qa_status": "self_checked"
+    }
+  ]
+}

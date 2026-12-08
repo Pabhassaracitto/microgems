@@ -1,0 +1,42 @@
+{
+  "id": "sn35.28",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "samyutta",
+  "collection": "salayatanasamyutta",
+  "category_id": "foundation_suttas",
+  "ref": "SN 35.28",
+  "name_vi": "Kinh Lửa Cháy",
+  "name_pali": "Āditta Sutta (Ādittapariyāya)",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "self_checked",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — SN 35.28 (CST s0304m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 2 — chờ học giả Pali duyệt.",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Tại Gayāsīsa, Đức Phật dạy một ngàn vị tỳ-khưu: “Tất cả đang bốc cháy.” Mắt đang cháy, các sắc đang cháy, nhãn thức đang cháy, nhãn xúc đang cháy; mọi cảm thọ — lạc, khổ, hay không khổ không lạc — sinh do nhãn xúc cũng đang cháy.",
+      "fact_pali": "Sabbaṃ, bhikkhave, ādittaṃ. Kiñca, bhikkhave, sabbaṃ ādittaṃ? Cakkhu, bhikkhave, ādittaṃ, rūpā ādittā, cakkhuviññāṇaṃ ādittaṃ, cakkhusamphasso āditto.",
+      "citation": "SN 35.28",
+      "citation_full": "Saṃyutta Nikāya 35.28 · Saḷāyatanasaṃyutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Cháy bởi gì? Cháy bởi lửa tham, lửa sân, lửa si; cháy bởi sanh, già, chết, sầu, bi, khổ, ưu, não. Tai, mũi, lưỡi, thân, ý cùng đối tượng của chúng cũng đang cháy như vậy.",
+      "fact_pali": "Kena ādittaṃ? ‘Rāgagginā, dosagginā, mohagginā ādittaṃ, jātiyā jarāya maraṇena sokehi paridevehi dukkhehi domanassehi upāyāsehi āditta’nti vadāmi.",
+      "citation": "SN 35.28",
+      "citation_full": "Saṃyutta Nikāya 35.28 · Saḷāyatanasaṃyutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Thấy vậy, vị Thánh đệ tử nhàm chán mắt, các sắc, nhãn thức, nhãn xúc… cho đến ý; nhàm chán nên ly tham, ly tham nên giải thoát. Khi bài kinh được thuyết, tâm một ngàn vị tỳ-khưu được giải thoát khỏi các lậu hoặc, không còn chấp thủ.",
+      "fact_pali": "Evaṃ passaṃ, bhikkhave, sutavā ariyasāvako cakkhusmimpi nibbindati … Nibbindaṃ virajjati; virāgā vimuccati … tassa bhikkhusahassassa anupādāya āsavehi cittāni vimucciṃsūti.",
+      "citation": "SN 35.28",
+      "citation_full": "Saṃyutta Nikāya 35.28 · Saḷāyatanasaṃyutta",
+      "qa_status": "self_checked"
+    }
+  ]
+}

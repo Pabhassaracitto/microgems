@@ -42,6 +42,11 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Validate content pack (blocking)
+        run: |
+          dart run tool/validate_content.dart --markdown | tee content_report.md
+          exit ${PIPESTATUS[0]}
+
       - name: Analyze
         id: analyze
         continue-on-error: true
@@ -61,6 +66,7 @@ jobs:
           test -f build/web/index.html
           cp analyze.log test.log build.log build/web/ || true
           echo "${GITHUB_SHA}" > build/web/BUILD_SHA.txt
+          cp content_report.md build/web/ || true
 
       - name: Report analyze/test as annotations
         if: always()
@@ -96,6 +102,8 @@ jobs:
             echo "- Analyze: ${{ steps.analyze.outcome }}"
             echo "- Test: ${{ steps.test.outcome }}"
             echo
+            cat content_report.md 2>/dev/null || true
+            echo
             echo "### flutter test (tail)"
             echo '```'
             tail -n 40 test.log 2>/dev/null || echo "(no log)"
@@ -105,3 +113,10 @@ jobs:
             grep -E "error •" analyze.log 2>/dev/null | head -n 60 || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+      # Bản preview vẫn được build để kiểm, nhưng run báo ĐỎ nếu test/analyze lỗi
+      - name: Fail if analyze or tests failed
+        if: steps.analyze.outcome == 'failure' || steps.test.outcome == 'failure'
+        run: |
+          echo "::error::flutter analyze: ${{ steps.analyze.outcome }} · flutter test: ${{ steps.test.outcome }}"
+          exit 1

@@ -57,6 +57,18 @@ if warns:
     emit("warning", "Analyze warnings",
          "\n".join(f"{f}:{ln} {m} ({c})" for _, m, f, ln, c in warns[:60])[:3800])
 
+# ── content ──────────────────────────────────────────
+content = read("content_report.md")
+if content:
+    m = re.search(r"Lỗi: \*\*(\d+)\*\* · Cảnh báo: (\d+)", content)
+    r = re.search(r"Sẵn sàng launch[^:]*: \*\*(\d+/\d+)\*\*", content)
+    emit("notice", "content pack",
+         (f"errors={m.group(1)} warnings={m.group(2)}" if m else "?") +
+         (f" launch_ready={r.group(1)}" if r else ""))
+    details = [l for l in content.splitlines() if l.startswith("- ❌") or l.startswith("- ⚠️")]
+    if details:
+        emit("warning", "content issues", "\n".join(details)[:3800])
+
 # ── build ────────────────────────────────────────────────
 build = read("build.log")
 if build:

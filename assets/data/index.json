@@ -1,7 +1,15 @@
 {
-  "version": 2,
+  "version": 3,
   "bits": [
-    "assets/data/sn2.4.json",
-    "assets/data/sn1.1.json"
+    "assets/data/snp2.4.json",
+    "assets/data/sn56.11.json",
+    "assets/data/sn22.59.json",
+    "assets/data/sn35.28.json",
+    "assets/data/snp2.1.json",
+    "assets/data/snp1.8.json",
+    "assets/data/an3.65.json",
+    "assets/data/snp1.1.json",
+    "assets/data/snp1.6.json",
+    "assets/data/an10.60.json"
   ]
 }
