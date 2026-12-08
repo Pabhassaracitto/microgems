@@ -1,0 +1,42 @@
+{
+  "id": "dc5",
+  "bit_type": "dhamma",
+  "pitaka": "sutta",
+  "nikaya": "multi",
+  "collection": "dhamma_concepts",
+  "category_id": "dhamma_concepts",
+  "ref": "SN 45.8",
+  "name_vi": "Bát Chánh Đạo",
+  "name_pali": "Ariya aṭṭhaṅgika magga",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "self_checked",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — SN 45.8 (s0305m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 5 (nhóm D) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Nhóm tuệ. Chánh kiến là hiểu biết về khổ, về nguyên nhân của khổ, về sự diệt khổ và về con đường đưa đến diệt khổ. Chánh tư duy là suy nghĩ hướng đến xuất ly, không sân hận, không làm hại.",
+      "fact_pali": "Yaṃ kho, bhikkhave, dukkhe ñāṇaṃ, dukkhasamudaye ñāṇaṃ, dukkhanirodhe ñāṇaṃ, dukkhanirodhagāminiyā paṭipadāya ñāṇaṃ – ayaṃ vuccati, bhikkhave, sammādiṭṭhi. … Yo kho, bhikkhave, nekkhammasaṅkappo, abyāpādasaṅkappo, avihiṃsāsaṅkappo – ayaṃ vuccati, bhikkhave, sammāsaṅkappo.",
+      "citation": "SN 45.8",
+      "citation_full": "Saṃyutta Nikāya 45.8 · Vibhaṅgasutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Nhóm giới. Chánh ngữ là tránh nói dối, nói chia rẽ, nói thô ác và nói vô ích. Chánh nghiệp là tránh sát sinh, lấy của không cho và tà hạnh. Chánh mạng là bỏ cách sống sai trái, nuôi mạng bằng nghề chân chánh.",
+      "fact_pali": "Yā kho, bhikkhave, musāvādā veramaṇī, pisuṇāya vācāya veramaṇī, pharusāya vācāya veramaṇī, samphappalāpā veramaṇī – ayaṃ vuccati, bhikkhave, sammāvācā. … Yā kho, bhikkhave, pāṇātipātā veramaṇī, adinnādānā veramaṇī, abrahmacariyā veramaṇī – ayaṃ vuccati, bhikkhave, sammākammanto. … Idha, bhikkhave, ariyasāvako micchāājīvaṃ pahāya sammāājīvena jīvitaṃ kappeti – ayaṃ vuccati, bhikkhave, sammāājīvo.",
+      "citation": "SN 45.8",
+      "citation_full": "Saṃyutta Nikāya 45.8 · Vibhaṅgasutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Nhóm định. Chánh tinh tấn là nỗ lực ngăn điều ác chưa sinh, bỏ điều ác đã sinh, làm sinh điều thiện chưa có, giữ và tăng trưởng điều thiện đã có. Chánh niệm là sống quán thân, thọ, tâm, pháp với tỉnh giác. Chánh định là bốn tầng thiền.",
+      "fact_pali": "Idha, bhikkhave, bhikkhu anuppannānaṃ pāpakānaṃ akusalānaṃ dhammānaṃ anuppādāya chandaṃ janeti vāyamati vīriyaṃ ārabhati cittaṃ paggaṇhāti padahati … Idha, bhikkhave, bhikkhu kāye kāyānupassī viharati ātāpī sampajāno satimā, vineyya loke abhijjhādomanassaṃ … Idha, bhikkhave, bhikkhu vivicceva kāmehi vivicca akusalehi dhammehi savitakkaṃ savicāraṃ vivekajaṃ pītisukhaṃ paṭhamaṃ jhānaṃ upasampajja viharati … catutthaṃ jhānaṃ upasampajja viharati – ayaṃ vuccati, bhikkhave, sammāsamādhi.",
+      "citation": "SN 45.8",
+      "citation_full": "Saṃyutta Nikāya 45.8 · Vibhaṅgasutta",
+      "qa_status": "self_checked"
+    }
+  ]
+}

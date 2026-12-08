@@ -122,6 +122,29 @@ Lý do: mức 200ms cho cold start không khả thi với Flutter. Nếu giữ n
 - **Cổng nội dung trong CI:** `dart run tool/validate_content.dart` chạy mỗi lần push; nội dung sai schema **chặn build**. App cũng kiểm tra khi nạp và bỏ qua Bit lỗi.
 - **`realm` (Spec 1.1) chưa thêm:** Spec v1.7 (nơi định nghĩa giá trị `realm`) không có trong repo; hiện không có màn hình nào dùng. Sẽ thêm khi có định nghĩa, tránh tạo trường trùng nghĩa với `bit_type`/`pitaka`.
 
+### D32 — Vòng đời thẻ (1.2) và Hội đồng AI duyệt nội dung 🧱 (2026-12-03)
+
+**Vòng đời thẻ trong buổi học của bé (Spec 1.2, đã code ở `88e2bdd`):**
+- Giai đoạn của thẻ = `số lượt xem ÷ 30` (lấy phần nguyên), tối đa bằng số level **approved liên tục từ L1**. Giai đoạn 0 = thẻ tên, chạy theo tốc độ của hồ sơ (500–2000 ms).
+- Thẻ sự thật hiện trong `độ dài audio + 400 ms`. Nếu chưa có audio thì tính 75 ms/ký tự, giới hạn trong khoảng max(tốc độ hồ sơ, 3000) đến 25 000 ms. Chưa có audio thì hiện phụ đề để người lớn đọc to.
+- Nhắc "cất thẻ" khi lượt xem ≥ 30 × (số level + 1). Thẻ đã cất không xuất hiện nữa. Mỗi buổi tối đa 5 thẻ sự thật.
+
+**Hội đồng AI duyệt nội dung** (Thầy chọn: "người duyệt có thể là hội đồng AI đến từ Arena AI"):
+- Mỗi sự thật (bit_id + level) được **≥ 2 mô hình AI độc lập** trên Arena chấm theo cùng một prompt ([`docs/review/HOI_DONG_AI.md`](review/HOI_DONG_AI.md)). **Mô hình đã soạn bản nháp không được chấm.**
+- Mỗi kết luận ghi vào một cột `ai_1` / `ai_2` / `ai_3` của bảng duyệt, bắt đầu bằng **ĐẠT / SỬA / SAI**. `tool/content_sheet.py import` tự tính trạng thái:
+
+| Kết luận của hội đồng | Trạng thái |
+|---|---|
+| Có ít nhất một SAI | `disputed` (`dispute_note` = lý do) |
+| Có SỬA, hoặc chưa đủ 2 kết luận | giữ nguyên, sửa rồi chấm lại |
+| ≥ 2 ĐẠT | `peer_reviewed` |
+| ≥ 2 ĐẠT **và** PO đánh `x` ở cột `po_xac_nhan` | `approved` |
+
+- `reviewed_by` ghi minh bạch là **"Hội đồng AI Arena (n mô hình) · PO xác nhận"**. Không bao giờ ghi hay trình bày như học giả duyệt.
+- Rủi ro đã chấp nhận: AI có thể cùng sai (nhất là số kinh và cách đọc dị bản). Vì vậy tiêu chí launch #5 (`Verified_Citations_v2.pdf` có sign-off) **vẫn giữ nguyên**. Hội đồng AI giúp lọc nhanh, **không thay** người ký xác nhận.
+
+**Mã Bit nhóm D (khái niệm):** dùng `dc1`–`dc14` (dhamma concept), **không** dùng mã SuttaCentral. Lý do: một khái niệm trích từ nhiều kinh, và nhiều kinh trong đó sẽ là Bit riêng ở nhóm B/C (MN 118, MN 135, DN 16…). Dùng mã kinh sẽ trùng id.
+
 ## 2. Launch Criteria v2.1 (thay Phần 5 của Spec v2.0 — vẫn áp dụng D19: thiếu 1 = không launch)
 
 | # | Tiêu chí | Thay đổi so với v2.0 |

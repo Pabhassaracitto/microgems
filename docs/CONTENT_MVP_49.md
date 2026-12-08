@@ -5,6 +5,7 @@
 > **Yêu cầu launch:** mỗi Bit có Level 1–3 approved (D24); Bit mẫu ★ có đủ 10 level.
 > **Thứ tự học gợi ý:** A → D → C → B (nền tảng trước, kinh dài sau).
 > **Tiến độ bản nháp (2026-12-03):** Nhóm A **10/10 Bit có bản nháp** — A1 đủ 10 level, A2–A10 Level 1–3 (37 sự thật). Pali trích nguyên văn từ Chaṭṭha Saṅgāyana (VRI); tiếng Việt là **diễn ý chưa đối chiếu** bản HT. Thích Minh Châu → tất cả ở `self_checked`, **0 approved**. Bảng duyệt: [`docs/review/review_nhom_A.csv`](review/review_nhom_A.csv).
+> Nhóm D **14/14 Bit có bản nháp** (`dc1`–`dc14`, Level 1–3, 42 sự thật, `self_checked`) → [`docs/review/review_nhom_D.csv`](review/review_nhom_D.csv). Người duyệt: Hội đồng AI Arena + PO xác nhận (D32).
 
 ---
 
@@ -76,6 +77,25 @@
 | D12 | Năm Triền Cái | Pañca nīvaraṇāni | SN 46.55 | 5 |
 | D13 | Thất Giác Chi | Satta bojjhaṅgā | SN 46, MN 118 | 5 |
 | D14 | Mười Ba-la-mật | Dasa pāramī | Buddhavaṃsa | 5 |
+
+**Kinh đã dùng trong bản nháp** (đã tra CST — khác gợi ý ở một số chỗ, xem `docs/review/author_notes.json`):
+
+| # | Mã Bit | Level 1 · 2 · 3 |
+|---|---|---|
+| D1 | `dc1` | Khp 1 · SN 11.3 · SN 11.3 |
+| D2 | `dc2` | AN 8.39 ×3 |
+| D3 | `dc3` | AN 8.41 ×3 |
+| D4 | `dc4` | SN 56.21 · SN 56.11 · SN 56.31 |
+| D5 | `dc5` | SN 45.8 ×3 |
+| D6 | `dc6` | AN 3.136 ×3 |
+| D7 | `dc7` | SN 22.48 · SN 22.48 · SN 22.95 |
+| D8 | `dc8` | SN 12.21 · SN 12.1 · SN 12.1 |
+| D9 | `dc9` | AN 6.63 · AN 5.57 · MN 135 |
+| D10 | `dc10` | AN 3.89 ×2 · DN 16 (gợi ý cũ AN 3.88 → tra CST là 3.89, cần xác nhận) |
+| D11 | `dc11` | AN 3.65 · AN 11.15 · AN 3.65 |
+| D12 | `dc12` | SN 46.55 ×3 |
+| D13 | `dc13` | SN 46.5 · SN 46.14 · MN 118 |
+| D14 | `dc14` | Bv 2 ×3 (số kệ theo CST) |
 
 > Ghi chú cho học giả: mã "kinh gốc gợi ý" của nhóm D là **điểm khởi đầu để tra cứu**, cần xác minh ở task 0.1 trước khi dùng làm citation.
 

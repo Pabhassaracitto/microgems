@@ -3,7 +3,8 @@
 
 Quy trình cho học giả duyệt nội dung:
 
-  1. Xuất bảng:   python3 tool/content_sheet.py export review.csv
+  1. Xuất bảng:   python3 tool/content_sheet.py export review.csv [category_id]
+     (vd. `export review_nhom_D.csv dhamma_concepts` — chỉ xuất một nhóm)
   2. Mở review.csv bằng Google Sheets (File → Import) hoặc Excel.
      Học giả sửa các cột: fact_vi, fact_pali, citation, citation_full,
      qa_status, reviewed_by, dispute_note, reviewer_comment.
@@ -11,6 +12,16 @@ Quy trình cho học giả duyệt nội dung:
                   python3 tool/content_sheet.py import review.csv
      → cập nhật assets/data/*.json; Bit/level không đổi thì giữ nguyên.
   4. Kiểm tra:    dart run tool/validate_content.dart
+
+Hội đồng AI (D32) — cột ai_1, ai_2, ai_3, po_xac_nhan:
+  - Mỗi cột ai_* là kết luận của MỘT mô hình AI độc lập (không phải mô hình đã
+    soạn bản nháp), bắt đầu bằng ĐẠT / SỬA / SAI, sau đó là lý do.
+  - Có cột ai_* nào được điền thì trạng thái được TÍNH TỰ ĐỘNG, bỏ qua cột qa_status:
+      có SAI                         → disputed (dispute_note = lý do)
+      có SỬA                         → giữ nguyên, chờ sửa rồi duyệt lại
+      ≥ 2 ĐẠT, chưa có PO xác nhận   → peer_reviewed
+      ≥ 2 ĐẠT + po_xac_nhan = x      → approved
+        (reviewed_by = "Hội đồng AI Arena (n mô hình) · PO xác nhận")
 
 Luật (D26):
   - qa_status ∈ draft | self_checked | peer_reviewed | disputed | approved
@@ -34,7 +45,11 @@ DATA = ROOT / "assets" / "data"
 STATUSES = ["draft", "self_checked", "peer_reviewed", "disputed", "approved"]
 EDITABLE = ["fact_vi", "fact_pali", "citation", "citation_full",
             "qa_status", "reviewed_by", "dispute_note"]
-COLUMNS = ["bit_id", "ref", "name_vi", "level"] + EDITABLE + ["reviewer_comment"]
+COUNCIL = ["ai_1", "ai_2", "ai_3"]
+COUNCIL_MIN = 2
+COLUMNS = (["bit_id", "ref", "name_vi", "level"] + EDITABLE
+           + ["ghi_chu_soan_thao"] + COUNCIL + ["po_xac_nhan", "reviewer_comment"])
+NOTES = ROOT / "docs" / "review" / "author_notes.json"
 
 
 def load_pack():
@@ -50,8 +65,53 @@ def nfc(s):
     return unicodedata.normalize("NFC", s.strip()) if isinstance(s, str) else s
 
 
-def export(out):
+def load_notes():
+    if NOTES.exists():
+        return json.loads(NOTES.read_text(encoding="utf-8"))
+    return {}
+
+
+def verdict(cell):
+    """ĐẠT → 'pass', SỬA → 'fix', SAI → 'fail', trống/khác → None."""
+    if not cell:
+        return None
+    word = unicodedata.normalize("NFD", cell.strip().split()[0].upper())
+    word = "".join(c for c in word if unicodedata.category(c) != "Mn")
+    word = word.replace("Đ", "D").strip(":.,;-")
+    return {"DAT": "pass", "PASS": "pass", "SUA": "fix", "FIX": "fix",
+            "SAI": "fail", "FAIL": "fail"}.get(word)
+
+
+def council_status(row):
+    """Trạng thái tính từ hội đồng AI, hoặc None nếu hàng chưa có kết luận AI."""
+    cells = [nfc(row.get(c) or "") for c in COUNCIL]
+    cells = [c for c in cells if c]
+    if not cells:
+        return None
+    votes = [(verdict(c), c) for c in cells]
+    if any(v is None for v, _ in votes):
+        return ("invalid", None, None)
+    fails = [c for v, c in votes if v == "fail"]
+    if fails:
+        return ("disputed", None, "Hội đồng AI: " + " | ".join(fails))
+    if any(v == "fix" for v, _ in votes):
+        return ("needs_fix", None, None)
+    if len(votes) < COUNCIL_MIN:
+        return ("too_few", None, None)
+    po = (row.get("po_xac_nhan") or "").strip().lower() in ("x", "✓", "có", "co", "yes", "ok")
+    who = f"Hội đồng AI Arena ({len(votes)} mô hình)"
+    if po:
+        return ("approved", who + " · PO xác nhận", None)
+    return ("peer_reviewed", who, None)
+
+
+def export(out, category=None):
     _, pack = load_pack()
+    if category:
+        pack = [(p, b) for p, b in pack if b.get("category_id") == category]
+        if not pack:
+            sys.exit(f"Không có Bit nào thuộc category_id '{category}'")
+    notes = load_notes()
     rows = 0
     with open(out, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=COLUMNS)
@@ -64,6 +124,7 @@ def export(out):
                     "name_vi": bit.get("name_vi", ""),
                     "level": u["level"],
                     **{k: u.get(k, "") or "" for k in EDITABLE},
+                    "ghi_chu_soan_thao": notes.get(f"{bit['id']}#{u['level']}", ""),
                     "reviewer_comment": "",
                 })
                 rows += 1
@@ -99,6 +160,22 @@ def import_(src):
                 continue
 
             new = {k: nfc(row[k]) for k in EDITABLE if k in row and row[k] is not None}
+            council = council_status(row)
+            if council:
+                kind, who, note = council
+                if kind == "invalid":
+                    problems.append(f"dòng {n}: {bid} L{level} cột ai_* phải bắt đầu bằng ĐẠT / SỬA / SAI — bỏ qua")
+                    continue
+                if kind in ("needs_fix", "too_few"):
+                    msg = "hội đồng yêu cầu SỬA" if kind == "needs_fix" else f"mới có < {COUNCIL_MIN} kết luận ĐẠT"
+                    print(f"ℹ️  dòng {n}: {bid} L{level} {msg} — giữ trạng thái hiện tại")
+                    new.pop("qa_status", None)
+                else:
+                    new["qa_status"] = kind
+                    if who:
+                        new["reviewed_by"] = who
+                    if note:
+                        new["dispute_note"] = note
             status = new.get("qa_status", unit.get("qa_status"))
             if status not in STATUSES:
                 problems.append(f"dòng {n}: {bid} L{level} qa_status '{status}' không hợp lệ")
@@ -151,11 +228,12 @@ def import_(src):
 
 
 def main(argv):
-    if len(argv) != 3 or argv[1] not in ("export", "import"):
+    if len(argv) not in (3, 4) or argv[1] not in ("export", "import") \
+            or (argv[1] == "import" and len(argv) != 3):
         print(__doc__)
         return 2
     if argv[1] == "export":
-        export(argv[2])
+        export(argv[2], argv[3] if len(argv) == 4 else None)
         return 0
     return import_(argv[2])
 

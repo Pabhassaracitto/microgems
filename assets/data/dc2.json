@@ -1,0 +1,42 @@
+{
+  "id": "dc2",
+  "bit_type": "dhamma",
+  "pitaka": "sutta",
+  "nikaya": "multi",
+  "collection": "dhamma_concepts",
+  "category_id": "dhamma_concepts",
+  "ref": "AN 8.39",
+  "name_vi": "Ngũ Giới",
+  "name_pali": "Pañcasīla",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "self_checked",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — AN 8.39 (s0404m1), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 5 (nhóm D) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Năm giới của người cư sĩ: không sát sinh, không lấy của không cho, không tà dâm, không nói dối, và không dùng rượu cùng các chất say gây buông lung.",
+      "fact_pali": "Ariyasāvako pāṇātipātaṃ pahāya pāṇātipātā paṭivirato hoti. … ariyasāvako adinnādānaṃ pahāya adinnādānā paṭivirato hoti…pe… kāmesumicchācāraṃ pahāya kāmesumicchācārā paṭivirato hoti…pe… musāvādaṃ pahāya musāvādā paṭivirato hoti…pe… surāmerayamajjapamādaṭṭhānaṃ pahāya surāmerayamajjapamādaṭṭhānā paṭivirato hoti.",
+      "citation": "AN 8.39",
+      "citation_full": "Aṅguttara Nikāya 8.39 · Abhisandasutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Người giữ giới không sát sinh là đang trao cho vô lượng chúng sinh món quà không sợ hãi, không oán thù, không bị hại — và chính người ấy cũng được hưởng phần không sợ hãi, không oán thù, không bị hại vô lượng ấy.",
+      "fact_pali": "Pāṇātipātā paṭivirato, bhikkhave, ariyasāvako aparimāṇānaṃ sattānaṃ abhayaṃ deti, averaṃ deti, abyābajjhaṃ deti. Aparimāṇānaṃ sattānaṃ abhayaṃ datvā averaṃ datvā abyābajjhaṃ datvā aparimāṇassa abhayassa averassa abyābajjhassa bhāgī hoti.",
+      "citation": "AN 8.39",
+      "citation_full": "Aṅguttara Nikāya 8.39 · Abhisandasutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Đức Phật gọi năm giới là năm “đại thí” — năm món quà lớn: được biết là cao quý, có từ lâu đời, thuộc truyền thống xưa, trong sạch từ trước đến nay, không bị nghi ngờ, không bị sa-môn, bà-la-môn có trí chê trách.",
+      "fact_pali": "Pañcimāni, bhikkhave, dānāni mahādānāni aggaññāni rattaññāni vaṃsaññāni porāṇāni asaṃkiṇṇāni asaṃkiṇṇapubbāni, na saṃkiyanti na saṃkiyissanti, appaṭikuṭṭhāni samaṇehi brāhmaṇehi viññūhi.",
+      "citation": "AN 8.39",
+      "citation_full": "Aṅguttara Nikāya 8.39 · Abhisandasutta",
+      "qa_status": "self_checked"
+    }
+  ]
+}

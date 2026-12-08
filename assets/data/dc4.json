@@ -1,0 +1,42 @@
+{
+  "id": "dc4",
+  "bit_type": "dhamma",
+  "pitaka": "sutta",
+  "nikaya": "multi",
+  "collection": "dhamma_concepts",
+  "category_id": "dhamma_concepts",
+  "ref": "SN 56.21 · SN 56.11 · SN 56.31",
+  "name_vi": "Tứ Diệu Đế",
+  "name_pali": "Cattāri ariyasaccāni",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "self_checked",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — SN 56.21, 56.11, 56.31 (s0305m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 5 (nhóm D) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Đức Phật dạy: vì không giác ngộ, không thấu suốt Bốn Thánh đế mà Ta và các thầy đã phải trôi lăn, luân hồi suốt một thời gian dài. Nay Bốn Thánh đế đã được giác ngộ, thấu suốt: khát ái hướng đến hữu đã bị cắt đứt, không còn tái sinh nữa.",
+      "fact_pali": "Catunnaṃ, bhikkhave, ariyasaccānaṃ ananubodhā appaṭivedhā evamidaṃ dīghamaddhānaṃ sandhāvitaṃ saṃsaritaṃ mamañceva tumhākañca … ucchinnā bhavataṇhā, khīṇā bhavanetti; natthidāni punabbhavo.",
+      "citation": "SN 56.21",
+      "citation_full": "Saṃyutta Nikāya 56.21 · Koṭigāmasutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Mỗi Thánh đế có một việc cần làm: Khổ cần được hiểu trọn vẹn, Tập (nguyên nhân của khổ) cần được đoạn trừ, Diệt (sự chấm dứt khổ) cần được chứng ngộ, Đạo (con đường đưa đến diệt khổ) cần được tu tập. Biết rõ cả ba vòng, mười hai phương diện này, Đức Phật mới tuyên bố đã giác ngộ.",
+      "fact_pali": "Taṃ kho panidaṃ dukkhaṃ ariyasaccaṃ pariññeyya’nti … Taṃ kho panidaṃ dukkhasamudayaṃ ariyasaccaṃ pahātabba’nti … Taṃ kho panidaṃ dukkhanirodhaṃ ariyasaccaṃ sacchikātabba’nti … Taṃ kho panidaṃ dukkhanirodhagāminī paṭipadā ariyasaccaṃ bhāvetabba’nti … imesu catūsu ariyasaccesu evaṃ tiparivaṭṭaṃ dvādasākāraṃ.",
+      "citation": "SN 56.11",
+      "citation_full": "Saṃyutta Nikāya 56.11 · Dhammacakkappavattanasutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Trong rừng sīsapā, Đức Phật cầm một nắm lá và hỏi: lá trong tay hay lá trên rừng nhiều hơn? Cũng vậy, điều Ngài biết mà không dạy thì nhiều hơn, vì chúng không đưa đến giải thoát. Điều Ngài dạy là: đây là khổ, đây là nguyên nhân của khổ, đây là sự diệt khổ, đây là con đường đưa đến diệt khổ.",
+      "fact_pali": "Evameva kho, bhikkhave, etadeva bahutaraṃ yaṃ vo mayā abhiññāya anakkhātaṃ. … Kiñca, bhikkhave, mayā akkhātaṃ? ‘Idaṃ dukkha’nti, bhikkhave, mayā akkhātaṃ, ‘ayaṃ dukkhasamudayo’ti mayā akkhātaṃ, ‘ayaṃ dukkhanirodho’ti mayā akkhātaṃ, ‘ayaṃ dukkhanirodhagāminī paṭipadā’ti mayā akkhātaṃ.",
+      "citation": "SN 56.31",
+      "citation_full": "Saṃyutta Nikāya 56.31 · Sīsapāvanasutta",
+      "qa_status": "self_checked"
+    }
+  ]
+}

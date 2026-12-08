@@ -36,7 +36,7 @@
 | Task | Spec yêu cầu | Code hiện có | Trạng thái |
 |---|---|---|---|
 | **1.1 Schema** | `realm`, `citations[]` mỗi level, `qa_status` ∈ {draft, approved, disputed}, đúng **10** IP levels, audio vi + pali | Có `id`, `bit_type`, `pitaka`, `nikaya`, `collection`, `category_id`, IP list (level, fact_vi/pali, citation, citation_full, qa_status, reviewed_by, dispute_note), audio vi/pali. **Thiếu `realm`**. Mỗi level chỉ có **1** citation (không phải mảng). **Không kiểm tra đủ 10 levels**. Dữ liệu mẫu `sn1.1.json` có **1 level** | ⚠️ Một phần |
-| **1.2 IP Renderer** | Parent-view text level · Child-view ảnh toàn màn hình + audio · mở khóa level theo 30 views · 500–2000ms | Timing 500–2000ms ✅. Model có `currentIntelligenceLevel` + `reintroduce()` ✅. **`IntelligenceProgramScreen` là placeholder** ("Tính năng đang phát triển"). Child-view chỉ hiện **chữ**, không có ảnh (file ảnh không tồn tại) | ❌ Chưa làm |
+| **1.2 IP Renderer** | Parent-view text level · Child-view ảnh toàn màn hình + audio · mở khóa level theo 30 views · 500–2000ms | Timing 500–2000ms ✅. Model có `currentIntelligenceLevel` + `reintroduce()` ✅. **`IntelligenceProgramScreen` là placeholder** ("Tính năng đang phát triển"). Child-view chỉ hiện **chữ**, không có ảnh (file ảnh không tồn tại) | ❌ Chưa làm → ✅ **đã làm 2026-12-03** (`88e2bdd`, D32) |
 | **1.3 Citation Panel** | Tab riêng cho cha mẹ, **KHÔNG hiển thị trong child session** · `citation_full` + `reviewed_by` + `qa_status` | `ParentIPPanel` đang **hiển thị ngay trong `SessionScreen`** (dưới thẻ của bé). Chỉ hiện fact + citation; không có `reviewed_by`, `qa_status` | ❌ **Vi phạm Spec** |
 | **1.4 QA Gate** | Chặn nếu `qa_status != "approved"` · Admin panel đổi `qa_status` | `isProductionReady` và `QAGateService.canRelease` cho qua **cả `peerReviewed`**. Enum có 5 trạng thái (draft, selfChecked, peerReviewed, disputed, approved). **Không có admin panel**. QA gate chỉ kiểm tra ở cấp Bit; các level chưa approved vẫn có thể hiển thị | ⚠️ **Lỏng hơn Spec** |
 | **1.5 Offline** | Hive · tích hợp MicroView · starter pack 49 Bits, 80–120MB | Hive 4 box + seed từ assets ✅. Starter pack: **1 Bit**. Chưa tích hợp MicroView | ⚠️ Hạ tầng ✅, nội dung ❌ |
@@ -81,7 +81,7 @@ Các việc dưới đây **thực thi Spec đã lock**, không mở rộng ph�
 1. **1.3** — Gỡ `ParentIPPanel` khỏi child session; tạo tab Citation riêng cho cha mẹ (`citation_full` + `reviewed_by` + `qa_status`).
 2. **1.4** — Siết gate chỉ cho `approved` (sau khi chốt mâu thuẫn AC-57); lọc thêm theo `qa_status` của từng level.
 3. **1.1** — Thêm `realm` vào model/JSON (HiveField mới, tương thích ngược); bổ sung kiểm tra đủ 10 levels khi import.
-4. **1.2** — Thay placeholder `IntelligenceProgramScreen` bằng renderer thật.
+4. **1.2** — Thay placeholder `IntelligenceProgramScreen` bằng renderer thật. ✅ *(xong 2026-12-03)*
 5. **S4** — Sửa tiêu đề Spec (chỉ là tài liệu).
 
 ---

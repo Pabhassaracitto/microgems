@@ -1,0 +1,42 @@
+{
+  "id": "dc14",
+  "bit_type": "dhamma",
+  "pitaka": "sutta",
+  "nikaya": "multi",
+  "collection": "dhamma_concepts",
+  "category_id": "dhamma_concepts",
+  "ref": "Bv 2",
+  "name_vi": "Mười Ba-la-mật",
+  "name_pali": "Dasa pāramī",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "self_checked",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — Buddhavaṃsa 2 (s0511m; số kệ theo CST), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 5 (nhóm D) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Ẩn sĩ Sumedha tìm xét những pháp làm nên một vị Phật và thấy lần lượt mười pháp: bố thí, trì giới, xuất ly, trí tuệ, tinh tấn, nhẫn nại, chân thật, quyết định, tâm từ và tâm xả. Chỉ chừng ấy pháp làm chín muồi giác ngộ, ngoài ra không có pháp nào khác; hãy vững trú nơi đó.",
+      "fact_pali": "Vicinanto tadā dakkhiṃ, paṭhamaṃ dānapāramiṃ; Pubbakehi mahesīhi, anuciṇṇaṃ mahāpathaṃ. … Vicinanto tadā dakkhiṃ, dasamaṃ upekkhāpāramiṃ; Pubbakehi mahesīhi, āsevitanisevitaṃ. … Ettakāyeva te loke, ye dhammā bodhipācanā; Tatuddhaṃ natthi aññatra, daḷhaṃ tattha patiṭṭhaha.",
+      "citation": "Bv 2",
+      "citation_full": "Buddhavaṃsa 2, kệ 116, 161, 165 (CST) · Sumedhapatthanākathā",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Ba-la-mật bố thí: như chiếc bình đầy nước bị úp xuống, nước chảy ra hết không giữ lại chút nào; cũng vậy, thấy người cầu xin — dù thấp, cao hay bậc trung — hãy cho trọn vẹn như chiếc bình úp.",
+      "fact_pali": "Yathāpi kumbho sampuṇṇo, yassa kassaci adho kato; Vamate vudakaṃ nissesaṃ, na tattha parirakkhati. Tatheva yācake disvā, hīnamukkaṭṭhamajjhime; Dadāhi dānaṃ nissesaṃ, kumbho viya adho kato.",
+      "citation": "Bv 2",
+      "citation_full": "Buddhavaṃsa 2, kệ 118–119 (CST) · Sumedhapatthanākathā",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Ba-la-mật xả: như mặt đất nhận cả vật sạch lẫn vật dơ mà vẫn bình thản, không giận, không thương; cũng vậy, trước vui và khổ hãy luôn như cán cân thăng bằng — đi trọn ba-la-mật xả thì sẽ đạt giác ngộ.",
+      "fact_pali": "Yathāpi pathavī nāma, nikkhittaṃ asuciṃ suciṃ; Upekkhati ubhopete, kopānunayavajjitā. Tatheva tvaṃ sukhadukkhe, tulābhūto sadā bhava; Upekkhāpāramitaṃ gantvā, sambodhiṃ pāpuṇissasi.",
+      "citation": "Bv 2",
+      "citation_full": "Buddhavaṃsa 2, kệ 163–164 (CST) · Sumedhapatthanākathā",
+      "qa_status": "self_checked"
+    }
+  ]
+}

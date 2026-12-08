@@ -1,0 +1,42 @@
+{
+  "id": "dc6",
+  "bit_type": "dhamma",
+  "pitaka": "sutta",
+  "nikaya": "multi",
+  "collection": "dhamma_concepts",
+  "category_id": "dhamma_concepts",
+  "ref": "AN 3.136",
+  "name_vi": "Ba Đặc Tính",
+  "name_pali": "Tilakkhaṇa",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "self_checked",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — AN 3.136 (CST [137], s0402m2), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 5 (nhóm D) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Dù các Như Lai có xuất hiện hay không, quy luật ấy vẫn đứng vững: tất cả các hành là vô thường. Như Lai giác ngộ điều ấy, rồi giảng dạy, phân tích, làm cho rõ ràng.",
+      "fact_pali": "Uppādā vā, bhikkhave, tathāgatānaṃ anuppādā vā tathāgatānaṃ, ṭhitāva sā dhātu dhammaṭṭhitatā dhammaniyāmatā. Sabbe saṅkhārā aniccā. Taṃ tathāgato abhisambujjhati abhisameti. Abhisambujjhitvā abhisametvā ācikkhati deseti paññāpeti paṭṭhapeti vivarati vibhajati uttānīkaroti – ‘sabbe saṅkhārā aniccā’ti.",
+      "citation": "AN 3.136",
+      "citation_full": "Aṅguttara Nikāya 3.136 · Uppādāsutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Cũng vậy, dù Như Lai có xuất hiện hay không: tất cả các hành là khổ — vì vô thường, không có gì do duyên tạo thành mà đem lại an ổn lâu dài.",
+      "fact_pali": "Sabbe saṅkhārā dukkhā. Taṃ tathāgato abhisambujjhati abhisameti. Abhisambujjhitvā abhisametvā ācikkhati deseti paññāpeti paṭṭhapeti vivarati vibhajati uttānīkaroti – ‘sabbe saṅkhārā dukkhā’ti.",
+      "citation": "AN 3.136",
+      "citation_full": "Aṅguttara Nikāya 3.136 · Uppādāsutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Và: tất cả các pháp là vô ngã. Lưu ý: kinh nói “các hành” là vô thường và khổ, nhưng nói “các pháp” là vô ngã — vô ngã bao trùm cả những gì không do duyên tạo thành.",
+      "fact_pali": "Sabbe dhammā anattā. Taṃ tathāgato abhisambujjhati abhisameti. Abhisambujjhitvā abhisametvā ācikkhati deseti paññāpeti paṭṭhapeti vivarati vibhajati uttānīkaroti – ‘sabbe dhammā anattā’ti.",
+      "citation": "AN 3.136",
+      "citation_full": "Aṅguttara Nikāya 3.136 · Uppādāsutta",
+      "qa_status": "self_checked"
+    }
+  ]
+}

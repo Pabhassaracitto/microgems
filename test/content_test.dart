@@ -85,6 +85,18 @@ void main() {
       }
     });
 
+    test('nhóm D (Khái niệm Pháp học) có đủ 14 Bit dc1–dc14, mỗi Bit ≥ 3 level', () {
+      final groupD =
+          bits.where((b) => b['category_id'] == 'dhamma_concepts').toList();
+      expect(groupD.map((b) => b['id']).toSet(),
+          {for (var i = 1; i <= 14; i++) 'dc$i'});
+      for (final b in groupD) {
+        expect((b['intelligence_programs'] as List).length,
+            greaterThanOrEqualTo(3),
+            reason: b['id'] as String);
+      }
+    });
+
     test('id cũ được ánh xạ tới id có trong gói', () {
       final ids = bits.map((b) => b['id']).toSet();
       for (final newId in AssetBitLoader.legacyIds.values) {

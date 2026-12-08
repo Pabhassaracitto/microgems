@@ -1,0 +1,42 @@
+{
+  "id": "dc8",
+  "bit_type": "dhamma",
+  "pitaka": "sutta",
+  "nikaya": "multi",
+  "collection": "dhamma_concepts",
+  "category_id": "dhamma_concepts",
+  "ref": "SN 12.21 · SN 12.1",
+  "name_vi": "Thập Nhị Nhân Duyên",
+  "name_pali": "Paṭiccasamuppāda",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "self_checked",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — SN 12.21, SN 12.1 (s0302m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 5 (nhóm D) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Nguyên lý duyên khởi: cái này có thì cái kia có; cái này sinh thì cái kia sinh. Cái này không có thì cái kia không có; cái này diệt thì cái kia diệt.",
+      "fact_pali": "Imasmiṃ sati idaṃ hoti, imassuppādā idaṃ uppajjati. Imasmiṃ asati idaṃ na hoti, imassa nirodhā idaṃ nirujjhati.",
+      "citation": "SN 12.21",
+      "citation_full": "Saṃyutta Nikāya 12.21 · Dasabalasutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Chiều sinh khởi: vô minh duyên hành, hành duyên thức, thức duyên danh sắc, danh sắc duyên sáu xứ, sáu xứ duyên xúc, xúc duyên thọ, thọ duyên ái, ái duyên thủ, thủ duyên hữu, hữu duyên sinh, sinh duyên già chết, sầu, bi, khổ, ưu, não. Như vậy là sự tập khởi của toàn bộ khối khổ này.",
+      "fact_pali": "Avijjāpaccayā, bhikkhave, saṅkhārā; saṅkhārapaccayā viññāṇaṃ; viññāṇapaccayā nāmarūpaṃ; nāmarūpapaccayā saḷāyatanaṃ; saḷāyatanapaccayā phasso; phassapaccayā vedanā; vedanāpaccayā taṇhā; taṇhāpaccayā upādānaṃ; upādānapaccayā bhavo; bhavapaccayā jāti; jātipaccayā jarāmaraṇaṃ sokaparidevadukkhadomanassupāyāsā sambhavanti. Evametassa kevalassa dukkhakkhandhassa samudayo hoti.",
+      "citation": "SN 12.1",
+      "citation_full": "Saṃyutta Nikāya 12.1 · Paṭiccasamuppādasutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Chiều đoạn diệt: do vô minh diệt tận không còn dư sót nên hành diệt; hành diệt nên thức diệt … sinh diệt nên già chết, sầu, bi, khổ, ưu, não diệt. Như vậy là sự đoạn diệt của toàn bộ khối khổ này.",
+      "fact_pali": "Avijjāya tveva asesavirāganirodhā saṅkhāranirodho; saṅkhāranirodhā viññāṇanirodho; … jātinirodhā jarāmaraṇaṃ sokaparidevadukkhadomanassupāyāsā nirujjhanti. Evametassa kevalassa dukkhakkhandhassa nirodho hoti.",
+      "citation": "SN 12.1",
+      "citation_full": "Saṃyutta Nikāya 12.1 · Paṭiccasamuppādasutta",
+      "qa_status": "self_checked"
+    }
+  ]
+}

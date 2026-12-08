@@ -152,7 +152,7 @@ lib/
 ### M2 — Phase 1: Foundation (Tuần 3–6) · Dev
 
 - [x] 1.1 Schema + kiểm tra khi import ✅ 2026-12-03 — `ContentValidator` (level liên tục, citation, enum, NFC, `approved` phải có `reviewed_by`, cảnh báo < 3 level); app bỏ qua Bit lỗi; id chuẩn SuttaCentral (D31). *Còn `realm`: chờ định nghĩa Spec v1.7 (D31)*
-- [ ] 1.2 IP Renderer: thay placeholder `IntelligenceProgramScreen`; child-view ảnh toàn màn hình + audio; mở khóa level theo 30 views
+- [x] 1.2 IP Renderer ✅ 2026-12-03 (`88e2bdd`, CI 54 test pass): thẻ bé đi từ thẻ tên → L1 → L2… mỗi 30 lượt xem, chỉ level approved; ảnh toàn màn hình + audio theo level (`AssetCatalog`); phụ đề đọc to khi chưa có audio; nhắc cất thẻ; màn cha mẹ hiện level đang học (D32). *Ảnh/audio thật còn chờ 0.4*
 - [x] 1.3 Citation Panel: đã gỡ khỏi buổi học của bé; màn "Nguồn & trích dẫn" chỉ cho cha mẹ (`citation_full` + `reviewed_by` + `qa_status`) ✅ 2026-12-03
 - [x] 1.4a QA Gate chỉ `approved` + theo từng level ✅ 2026-12-03
 - [ ] 1.4b Admin/Reviewer panel đổi `qa_status` — *(đã có chế độ xem trước cho người duyệt: `--dart-define=MICROGEMS_CONTENT_PREVIEW=true`, chỉ bản debug, hiện `self_checked`/`peer_reviewed`, không bao giờ `draft`/`disputed`)*
@@ -168,6 +168,7 @@ lib/
 - [ ] Batch 1: A1 Mangala ★ đủ 10 level — Bit mẫu, QA 3 tầng (Tuần 3–4, sau 0.1) — *bản nháp `assets/data/sn2.4.json` đã có: Pali đối chiếu CST (VRI), tiếng Việt là diễn ý **chưa đối chiếu** bản HT. Thích Minh Châu → `self_checked`, chờ học giả*
 - [ ] Batch 2: A2–A10 Kinh nền tảng, Level 1–3 (Tuần 5–8) — *bản nháp 27 sự thật đã có (Pali nguyên văn CST, tiếng Việt diễn ý) → `self_checked`, chờ học giả*
 - [ ] Batch 3: B1–B10 Trường Bộ, Level 1–3 (Tuần 7–11)
+- [ ] Batch 5: D1–D14 Khái niệm Pháp học, Level 1–3 — *bản nháp 14 Bit / 42 sự thật đã có (`dc1`–`dc14`, Pali CST, tiếng Việt diễn ý) → `self_checked`, chờ Hội đồng AI (D32)*
 - [ ] Batch 4: C1–C15 Trung Bộ, Level 1–3 (Tuần 9–14)
 - [ ] Batch 5: D1–D14 Khái niệm nền, Level 1–3 (Tuần 8–14)
 - [ ] 2.5 Audio 147 clip (D25) — 44.1kHz/128kbps/mono (Tuần 10–16)
@@ -262,6 +263,7 @@ Level 4–10 (gói nội dung), Luật Tạng (chỉ hồ sơ người tu), Lu�
 | D-14 | 1.3 Gỡ trích dẫn khỏi buổi học bé; màn "Nguồn & trích dẫn" cho cha mẹ | M2 | 2026-12-03 |
 | D-15 | 1.6 Chế độ Hành giả: loại hồ sơ, màn ôn, SM-2, gói nội dung v2 (upsert), Mangala nháp 10 level | M2 | 2026-12-03 |
 | D-17 | 1.1 ContentValidator + 2.1 bảng duyệt CSV + cổng nội dung CI; bản nháp nhóm A (A2–A10 L1–3); id SuttaCentral (D31) | M2/M3 | 2026-12-03 |
+| D-18 | 1.2 IP Renderer (vòng đời thẻ D32) · Hội đồng AI duyệt (cột `ai_*`, Google Drive) · bản nháp nhóm D (14 Bit, 42 sự thật) | M2/M3 | 2026-12-03 |
 | D-16 | CI GitHub Actions: analyze (0 lỗi/0 cảnh báo) + 27 test pass + build web preview (tag `web-preview`); font Noto Sans đóng gói (dấu Pali offline) | M2 | 2026-12-03 |
 
 ---
@@ -272,7 +274,7 @@ Level 4–10 (gói nội dung), Luật Tạng (chỉ hồ sơ người tu), Lu�
 
 | # | Tiêu chí | Trạng thái |
 |---|---|---|
-| 1 | 49 Bits theo danh mục D23 | ❌ 10/49 bản nháp (nhóm A), 0 approved |
+| 1 | 49 Bits theo danh mục D23 | ❌ 24/49 bản nháp (nhóm A + D), 0 approved |
 | 2 | Level 1–3 approved mỗi Bit; Mangala đủ 10 | ❌ |
 | 3 | Audio 147 clip (D25) | ❌ |
 | 4 | 100% nội dung hiển thị `approved` theo từng level | ⚠️ Gate kỹ thuật ✅; nội dung chưa qua QA thật |
@@ -291,11 +293,11 @@ Level 4–10 (gói nội dung), Luật Tạng (chỉ hồ sơ người tu), Lu�
 | Dashboard + Profile | ✅ | Đã sửa lỗi tạo hồ sơ |
 | Session playback | ✅ | Timing 500–2000ms đúng Spec |
 | Chế độ Hành giả (1.6) | ✅ code / ⏳ test | Hồ sơ + màn ôn + SM-2 + test đơn vị; chưa chạy trên SDK thật |
-| IP Renderer (1.2) | ⚠️ | Màn trích dẫn cha mẹ đã có; còn thiếu ảnh/audio child-view |
+| IP Renderer (1.2) | ✅ code / ⏳ media | Vòng đời thẻ + audio/ảnh theo level; chờ file ảnh/audio thật (0.4) |
 | Citation Panel (1.3) | ✅ | Đúng Spec |
 | QA Gate (1.4) | ✅ / ⚠️ | Gate đúng Spec; còn thiếu reviewer panel |
 | Audio / Notification | ⚠️ stub | AC-37, AC-51 |
-| Nội dung | ❌ | Nhóm A: 10 Bit nháp / 37 sự thật `self_checked`; 0 approved |
+| Nội dung | ❌ | Nhóm A 10 Bit / 37 sự thật + nhóm D 14 Bit / 42 sự thật, tất cả `self_checked`; 0 approved; duyệt qua Hội đồng AI (D32) |
 | Test / CI | ✅ / ⚠️ | 27 test pass trên CI; còn thiếu test repo/usecase |
 
 ## 8. Kế hoạch nội dung & QA

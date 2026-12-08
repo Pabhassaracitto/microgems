@@ -16,7 +16,7 @@
   "intelligence_programs": [
     {
       "level": 1,
-      "fact_vi": "Kinh do Đức Phật thuyết tại Jetavana (Kỳ Viên), thành Sāvatthī, để trả lời một vị thiên: chư thiên và loài người đã suy nghĩ nhiều về điềm lành — vậy đâu là điềm lành tối thượng?",
+      "fact_vi": "Kinh do Đức Phật thuyết tại Jetavana (Kỳ Viên), thành Sāvatthī, để trả lời một vị thiên: chư thiên và loài người mong cầu sự an lành, đã suy nghĩ nhiều về điềm lành — vậy đâu là điềm lành tối thượng?",
       "fact_pali": "Bahū devā manussā ca, maṅgalāni acintayuṃ; Ākaṅkhamānā sotthānaṃ, brūhi maṅgalamuttamaṃ.",
       "citation": "Sn 2.4",
       "citation_full": "Sutta Nipāta 2.4 · Khuddakapāṭha 5",
@@ -64,7 +64,7 @@
     },
     {
       "level": 7,
-      "fact_vi": "Ghê sợ và tránh xa điều ác, chế ngự việc uống rượu, và không phóng dật trong các pháp — đó là điềm lành tối thượng.",
+      "fact_vi": "Xa lánh và từ bỏ điều ác, chế ngự việc uống rượu, và không phóng dật trong các pháp — đó là điềm lành tối thượng.",
       "fact_pali": "Āratī viratī pāpā, majjapānā ca saṃyamo; Appamādo ca dhammesu, etaṃ maṅgalamuttamaṃ.",
       "citation": "Sn 2.4",
       "citation_full": "Sutta Nipāta 2.4 · Khuddakapāṭha 5",
@@ -88,8 +88,8 @@
     },
     {
       "level": 10,
-      "fact_vi": "Nỗ lực tu tập, sống phạm hạnh, thấy các Thánh đế, chứng ngộ Niết-bàn; khi gặp các pháp thế gian mà tâm không dao động, không sầu, không nhiễm, an ổn. Ai làm được như vậy thì không bị khuất phục ở đâu, đi đến an lành khắp nơi.",
-      "fact_pali": "Tapo ca brahmacariyañca, ariyasaccāna dassanaṃ; Nibbānasacchikiriyā ca, etaṃ maṅgalamuttamaṃ. Phuṭṭhassa lokadhammehi, cittaṃ yassa na kampati; Asokaṃ virajaṃ khemaṃ, etaṃ maṅgalamuttamaṃ.",
+      "fact_vi": "Nỗ lực tu tập, sống phạm hạnh, thấy các Thánh đế, chứng ngộ Niết-bàn; khi gặp các pháp thế gian mà tâm không dao động, không sầu, không nhiễm, an ổn. Ai làm được như vậy thì ở đâu cũng không bị khuất phục, đi đến đâu cũng được an lành — đó là điềm lành tối thượng của họ.",
+      "fact_pali": "Tapo ca brahmacariyañca, ariyasaccāna dassanaṃ; Nibbānasacchikiriyā ca, etaṃ maṅgalamuttamaṃ. Phuṭṭhassa lokadhammehi, cittaṃ yassa na kampati; Asokaṃ virajaṃ khemaṃ, etaṃ maṅgalamuttamaṃ. Etādisāni katvāna, sabbatthamaparājitā; Sabbattha sotthiṃ gacchanti, taṃ tesaṃ maṅgalamuttamaṃ.",
       "citation": "Sn 2.4",
       "citation_full": "Sutta Nipāta 2.4 · Khuddakapāṭha 5",
       "qa_status": "self_checked"
