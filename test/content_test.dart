@@ -97,6 +97,21 @@ void main() {
       }
     });
 
+    test('nhóm C (Trung Bộ) có đủ 15 Bit theo mã SuttaCentral, mỗi Bit ≥ 3 level', () {
+      final groupC =
+          bits.where((b) => b['category_id'] == 'majjhima_nikaya').toList();
+      expect(groupC.map((b) => b['id']).toSet(), {
+        for (final n in [2, 7, 9, 10, 18, 21, 22, 26, 28, 61, 63, 86, 118, 131, 135])
+          'mn$n',
+      });
+      for (final b in groupC) {
+        expect((b['intelligence_programs'] as List).length,
+            greaterThanOrEqualTo(3),
+            reason: b['id'] as String);
+        expect(b['ref'], 'MN ${(b['id'] as String).substring(2)}');
+      }
+    });
+
     test('id cũ được ánh xạ tới id có trong gói', () {
       final ids = bits.map((b) => b['id']).toSet();
       for (final newId in AssetBitLoader.legacyIds.values) {

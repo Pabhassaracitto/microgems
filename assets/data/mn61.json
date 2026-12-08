@@ -1,0 +1,42 @@
+{
+  "id": "mn61",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "majjhima",
+  "collection": "majjhimapannasa",
+  "category_id": "majjhima_nikaya",
+  "ref": "MN 61",
+  "name_vi": "Kinh Giáo Giới La-hầu-la ở Rừng Am-bà-la",
+  "name_pali": "Ambalaṭṭhikarāhulovāda Sutta",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "self_checked",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — MN 61 (CST s0202m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-08); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 4 (nhóm C) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Đức Phật chỉ chút nước còn lại trong chậu và dạy La-hầu-la: đời sống sa-môn của người cố ý nói dối mà không biết hổ thẹn cũng ít ỏi như vậy. Rồi Ngài đổ nước đi: đời sa-môn của người ấy cũng bị đổ bỏ như vậy.",
+      "fact_pali": "“Passasi no tvaṃ, rāhula, imaṃ parittaṃ udakāvasesaṃ udakādhāne ṭhapita”nti? “Evaṃ, bhante”. “Evaṃ parittakaṃ kho, rāhula, tesaṃ sāmaññaṃ yesaṃ natthi sampajānamusāvāde lajjā”ti. … “Evaṃ chaḍḍitaṃ kho, rāhula, tesaṃ sāmaññaṃ yesaṃ natthi sampajānamusāvāde lajjā”ti.",
+      "citation": "MN 61",
+      "citation_full": "Majjhima Nikāya 61 · Ambalaṭṭhikarāhulovādasutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Ai cố ý nói dối mà không biết hổ thẹn, Ta nói không có việc ác nào người ấy không làm. Vì vậy, này La-hầu-la, hãy tập như sau: “Dù nói đùa, ta cũng không nói dối.”",
+      "fact_pali": "Sampajānamusāvāde natthi lajjā, nāhaṃ tassa kiñci pāpaṃ akaraṇīyanti vadāmi. Tasmātiha te, rāhula, ‘hassāpi na musā bhaṇissāmī’ti – evañhi te, rāhula, sikkhitabbaṃ.",
+      "citation": "MN 61",
+      "citation_full": "Majjhima Nikāya 61 · Ambalaṭṭhikarāhulovādasutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Gương soi dùng để làm gì? — Để soi lại. Cũng vậy, hãy soi xét đi soi xét lại rồi mới làm việc bằng thân, bằng lời, bằng ý: việc này có làm hại mình, hại người, hại cả hai không?",
+      "fact_pali": "Kimatthiyo ādāso”ti? “Paccavekkhaṇattho, bhante”ti. “Evameva kho, rāhula, paccavekkhitvā paccavekkhitvā kāyena kammaṃ kattabbaṃ, paccavekkhitvā paccavekkhitvā vācāya kammaṃ kattabbaṃ, paccavekkhitvā paccavekkhitvā manasā kammaṃ kattabbaṃ. … attabyābādhāyapi saṃvatteyya, parabyābādhāyapi saṃvatteyya, ubhayabyābādhāyapi saṃvatteyya.",
+      "citation": "MN 61",
+      "citation_full": "Majjhima Nikāya 61 · Ambalaṭṭhikarāhulovādasutta",
+      "qa_status": "self_checked"
+    }
+  ]
+}

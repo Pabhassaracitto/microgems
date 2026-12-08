@@ -4,8 +4,10 @@
 > **Tên tiếng Việt là tên tạm**, sẽ chuẩn hóa theo bản dịch HT. Thích Minh Châu. Mã kinh theo cách đánh số thông dụng (PTS / Bodhi).
 > **Yêu cầu launch:** mỗi Bit có Level 1–3 approved (D24); Bit mẫu ★ có đủ 10 level.
 > **Thứ tự học gợi ý:** A → D → C → B (nền tảng trước, kinh dài sau).
-> **Tiến độ bản nháp (2026-12-03):** Nhóm A **10/10 Bit có bản nháp** — A1 đủ 10 level, A2–A10 Level 1–3 (37 sự thật). Pali trích nguyên văn từ Chaṭṭha Saṅgāyana (VRI); tiếng Việt là **diễn ý chưa đối chiếu** bản HT. Thích Minh Châu → tất cả ở `self_checked`, **0 approved**. Bảng duyệt: [`docs/review/review_nhom_A.csv`](review/review_nhom_A.csv).
+> **Tiến độ bản nháp (2026-12-08):** Nhóm A **10/10 Bit có bản nháp** — A1 đủ 10 level, A2–A10 Level 1–3 (37 sự thật). Pali trích nguyên văn từ Chaṭṭha Saṅgāyana (VRI); tiếng Việt là **diễn ý chưa đối chiếu** bản HT. Thích Minh Châu → tất cả ở `self_checked`, **0 approved**. Bảng duyệt: [`docs/review/review_nhom_A.csv`](review/review_nhom_A.csv).
 > Nhóm D **14/14 Bit có bản nháp** (`dc1`–`dc14`, Level 1–3, 42 sự thật, `self_checked`) → [`docs/review/review_nhom_D.csv`](review/review_nhom_D.csv). Người duyệt: Hội đồng AI Arena + PO xác nhận (D32).
+> Nhóm C **15/15 Bit có bản nháp** (`mn2`…`mn135`, Level 1–3, 45 sự thật, `self_checked`) → [`docs/review/review_nhom_C.csv`](review/review_nhom_C.csv).
+> **Tổng: 39/49 Bit có bản nháp · 124 sự thật · 0 approved.** Còn lại: nhóm B (Trường Bộ, 10 Bit).
 
 ---
 
@@ -41,23 +43,23 @@
 
 ## Nhóm C — Trung Bộ tiêu biểu (15) · `majjhima_nikaya`
 
-| # | Mã | Pali | Tên Việt (tạm) | Batch |
-|---|---|---|---|---|
-| C1 | MN 2 | Sabbāsava Sutta | Kinh Tất Cả Lậu Hoặc | 4 |
-| C2 | MN 7 | Vatthūpama Sutta | Kinh Ví Dụ Tấm Vải | 4 |
-| C3 | MN 9 | Sammādiṭṭhi Sutta | Kinh Chánh Tri Kiến | 4 |
-| C4 | MN 10 | Satipaṭṭhāna Sutta | Kinh Niệm Xứ | 4 |
-| C5 | MN 18 | Madhupiṇḍika Sutta | Kinh Mật Hoàn | 4 |
-| C6 | MN 21 | Kakacūpama Sutta | Kinh Ví Dụ Cái Cưa | 4 |
-| C7 | MN 22 | Alagaddūpama Sutta | Kinh Ví Dụ Con Rắn | 4 |
-| C8 | MN 26 | Ariyapariyesanā Sutta | Kinh Thánh Cầu | 4 |
-| C9 | MN 28 | Mahāhatthipadopama Sutta | Đại Kinh Ví Dụ Dấu Chân Voi | 4 |
-| C10 | MN 61 | Ambalaṭṭhikārāhulovāda Sutta | Kinh Giáo Giới La-hầu-la ở Rừng Am-bà-la | 4 |
-| C11 | MN 63 | Cūḷamālukya Sutta | Tiểu Kinh Mālunkyāputta | 4 |
-| C12 | MN 86 | Aṅgulimāla Sutta | Kinh Aṅgulimāla | 4 |
-| C13 | MN 118 | Ānāpānasati Sutta | Kinh Nhập Tức Xuất Tức Niệm | 4 |
-| C14 | MN 131 | Bhaddekaratta Sutta | Kinh Nhất Dạ Hiền Giả | 4 |
-| C15 | MN 135 | Cūḷakammavibhaṅga Sutta | Tiểu Kinh Nghiệp Phân Biệt | 4 |
+| # | Mã | Pali | Tên Việt (tạm) | Batch | Bản nháp |
+|---|---|---|---|---|---|
+| C1 | MN 2 | Sabbāsava Sutta | Kinh Tất Cả Lậu Hoặc | 4 | `mn2` · L1–3 · self_checked |
+| C2 | MN 7 | Vatthūpama Sutta | Kinh Ví Dụ Tấm Vải | 4 | `mn7` · L1–3 · self_checked |
+| C3 | MN 9 | Sammādiṭṭhi Sutta | Kinh Chánh Tri Kiến | 4 | `mn9` · L1–3 · self_checked |
+| C4 | MN 10 | Satipaṭṭhāna Sutta | Kinh Niệm Xứ | 4 | `mn10` · L1–3 · self_checked |
+| C5 | MN 18 | Madhupiṇḍika Sutta | Kinh Mật Hoàn | 4 | `mn18` · L1–3 · self_checked |
+| C6 | MN 21 | Kakacūpama Sutta | Kinh Ví Dụ Cái Cưa | 4 | `mn21` · L1–3 · self_checked |
+| C7 | MN 22 | Alagaddūpama Sutta | Kinh Ví Dụ Con Rắn | 4 | `mn22` · L1–3 · self_checked |
+| C8 | MN 26 | Ariyapariyesanā Sutta | Kinh Thánh Cầu | 4 | `mn26` · L1–3 · self_checked |
+| C9 | MN 28 | Mahāhatthipadopama Sutta | Đại Kinh Ví Dụ Dấu Chân Voi | 4 | `mn28` · L1–3 · self_checked |
+| C10 | MN 61 | Ambalaṭṭhikārāhulovāda Sutta | Kinh Giáo Giới La-hầu-la ở Rừng Am-bà-la | 4 | `mn61` · L1–3 · self_checked |
+| C11 | MN 63 | Cūḷamālukya Sutta | Tiểu Kinh Mālunkyāputta | 4 | `mn63` · L1–3 · self_checked |
+| C12 | MN 86 | Aṅgulimāla Sutta | Kinh Aṅgulimāla | 4 | `mn86` · L1–3 · self_checked |
+| C13 | MN 118 | Ānāpānasati Sutta | Kinh Nhập Tức Xuất Tức Niệm | 4 | `mn118` · L1–3 · self_checked |
+| C14 | MN 131 | Bhaddekaratta Sutta | Kinh Nhất Dạ Hiền Giả | 4 | `mn131` · L1–3 · self_checked |
+| C15 | MN 135 | Cūḷakammavibhaṅga Sutta | Tiểu Kinh Nghiệp Phân Biệt | 4 | `mn135` · L1–3 · self_checked |
 
 ## Nhóm D — Khái niệm nền (14) · `dhamma_concepts`
 

@@ -1,0 +1,42 @@
+{
+  "id": "mn10",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "majjhima",
+  "collection": "mulapannasa",
+  "category_id": "majjhima_nikaya",
+  "ref": "MN 10",
+  "name_vi": "Kinh Niệm Xứ",
+  "name_pali": "Satipaṭṭhāna Sutta",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "self_checked",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — MN 10 (CST s0201m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-08); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 4 (nhóm C) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Này các tỳ-khưu, đây là con đường độc nhất đưa đến sự thanh tịnh cho chúng sinh, vượt qua sầu bi, diệt trừ khổ ưu, thành tựu chánh đạo, chứng ngộ Niết-bàn — đó là bốn niệm xứ.",
+      "fact_pali": "Ekāyano ayaṃ, bhikkhave, maggo sattānaṃ visuddhiyā, sokaparidevānaṃ samatikkamāya, dukkhadomanassānaṃ atthaṅgamāya, ñāyassa adhigamāya, nibbānassa sacchikiriyāya, yadidaṃ cattāro satipaṭṭhānā.",
+      "citation": "MN 10",
+      "citation_full": "Majjhima Nikāya 10 · Satipaṭṭhānasutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Bốn niệm xứ: vị tỳ-khưu sống quán thân trên thân, quán thọ trên các thọ, quán tâm trên tâm, quán pháp trên các pháp — nhiệt tâm, tỉnh giác, chánh niệm, chế ngự tham ưu ở đời.",
+      "fact_pali": "Katame cattāro? Idha, bhikkhave, bhikkhu kāye kāyānupassī viharati ātāpī sampajāno satimā, vineyya loke abhijjhādomanassaṃ; vedanāsu vedanānupassī viharati ātāpī sampajāno satimā, vineyya loke abhijjhādomanassaṃ; citte cittānupassī viharati ātāpī sampajāno satimā, vineyya loke abhijjhādomanassaṃ; dhammesu dhammānupassī viharati ātāpī sampajāno satimā, vineyya loke abhijjhādomanassaṃ.",
+      "citation": "MN 10",
+      "citation_full": "Majjhima Nikāya 10 · Satipaṭṭhānasutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Khi đi, biết rõ “tôi đang đi”; khi đứng, biết rõ “tôi đang đứng”; khi ngồi, biết rõ “tôi đang ngồi”; khi nằm, biết rõ “tôi đang nằm”. Thân ở tư thế nào thì biết rõ thân ở tư thế ấy.",
+      "fact_pali": "Gacchanto vā ‘gacchāmī’ti pajānāti, ṭhito vā ‘ṭhitomhī’ti pajānāti, nisinno vā ‘nisinnomhī’ti pajānāti, sayāno vā ‘sayānomhī’ti pajānāti. Yathā yathā vā panassa kāyo paṇihito hoti tathā tathā naṃ pajānāti.",
+      "citation": "MN 10",
+      "citation_full": "Majjhima Nikāya 10 · Satipaṭṭhānasutta",
+      "qa_status": "self_checked"
+    }
+  ]
+}

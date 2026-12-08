@@ -115,14 +115,14 @@ Lý do: mức 200ms cho cold start không khả thi với Flutter. Nếu giữ n
 
 ---
 
-### D31 — Mã Bit theo SuttaCentral; quy trình duyệt nội dung bằng bảng tính 🧱 (2026-12-03)
+### D31 — Mã Bit theo SuttaCentral; quy trình duyệt nội dung bằng bảng tính 🧱 (2026-12-08)
 
 - **Mã Bit (`id`) theo chuẩn SuttaCentral:** `snp` = Sutta Nipāta, `sn` = Saṃyutta, `an` = Aṅguttara, `mn`, `dn`, `khp`. Trước đây `sn1.1`/`sn2.4` dùng cho Sutta Nipāta → trùng nghĩa với Saṃyutta (SN 1.1, SN 2.4 là kinh khác). Đã đổi thành `snp1.1`/`snp2.4`; app tự chuyển tiến độ học sang id mới.
 - **Duyệt nội dung (Spec 2.1):** `python3 tool/content_sheet.py export` → bảng CSV (Google Sheets/Excel) → học giả sửa/duyệt → `import` ghi lại JSON. `approved` bắt buộc có `reviewed_by`, `disputed` bắt buộc có `dispute_note`.
 - **Cổng nội dung trong CI:** `dart run tool/validate_content.dart` chạy mỗi lần push; nội dung sai schema **chặn build**. App cũng kiểm tra khi nạp và bỏ qua Bit lỗi.
 - **`realm` (Spec 1.1) chưa thêm:** Spec v1.7 (nơi định nghĩa giá trị `realm`) không có trong repo; hiện không có màn hình nào dùng. Sẽ thêm khi có định nghĩa, tránh tạo trường trùng nghĩa với `bit_type`/`pitaka`.
 
-### D32 — Vòng đời thẻ (1.2) và Hội đồng AI duyệt nội dung 🧱 (2026-12-03)
+### D32 — Vòng đời thẻ (1.2) và Hội đồng AI duyệt nội dung 🧱 (2026-12-08)
 
 **Vòng đời thẻ trong buổi học của bé (Spec 1.2, đã code ở `88e2bdd`):**
 - Giai đoạn của thẻ = `số lượt xem ÷ 30` (lấy phần nguyên), tối đa bằng số level **approved liên tục từ L1**. Giai đoạn 0 = thẻ tên, chạy theo tốc độ của hồ sơ (500–2000 ms).
@@ -145,7 +145,7 @@ Lý do: mức 200ms cho cold start không khả thi với Flutter. Nếu giữ n
 
 **Mã Bit nhóm D (khái niệm):** dùng `dc1`–`dc14` (dhamma concept), **không** dùng mã SuttaCentral. Lý do: một khái niệm trích từ nhiều kinh, và nhiều kinh trong đó sẽ là Bit riêng ở nhóm B/C (MN 118, MN 135, DN 16…). Dùng mã kinh sẽ trùng id.
 
-### D33 — Web công khai trên GitHub Pages; bỏ Linear 🧱 (2026-12-03)
+### D33 — Web công khai trên GitHub Pages; bỏ Linear 🧱 (2026-12-08)
 
 - **Hosting:** repo đã chuyển sang công khai và bật GitHub Pages (Thầy). Workflow `web-preview.yml` tự xuất bản từ nhánh **`main`** (môi trường `github-pages` chỉ cho phép `main`) khi `flutter analyze` + `flutter test` đều đạt. Địa chỉ: https://pabhassaracitto.github.io/microgems/. Không dùng Netlify/Cloudflare.
 - **Nội dung trên web:** bản **xem trước** (profile + `MICROGEMS_CONTENT_PREVIEW=true`) để người thử thấy 24 Bit `self_checked`. Mọi màn hình có **băng cảnh báo cố định** "BẢN THỬ NGHIỆM — nội dung chưa được kiểm duyệt…". Đây không phải bản phát hành: bản release vẫn chỉ hiện `approved` (D26).

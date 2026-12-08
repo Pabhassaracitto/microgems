@@ -1,0 +1,42 @@
+{
+  "id": "mn28",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "majjhima",
+  "collection": "mulapannasa",
+  "category_id": "majjhima_nikaya",
+  "ref": "MN 28",
+  "name_vi": "Đại Kinh Ví Dụ Dấu Chân Voi",
+  "name_pali": "Mahāhatthipadopama Sutta",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "self_checked",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — MN 28 (CST s0201m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-08); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 4 (nhóm C) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Tôn giả Sāriputta giảng: dấu chân của mọi loài thú đi trên đất đều nằm gọn trong dấu chân voi, vì dấu chân voi lớn nhất. Cũng vậy, tất cả các thiện pháp đều được gồm trong Bốn Thánh đế.",
+      "fact_pali": "Jaṅgalānaṃ pāṇānaṃ padajātāni sabbāni tāni hatthipade samodhānaṃ gacchanti, hatthipadaṃ tesaṃ aggamakkhāyati yadidaṃ mahantattena; evameva kho, āvuso, ye keci kusalā dhammā sabbete catūsu ariyasaccesu saṅgahaṃ gacchanti.",
+      "citation": "MN 28",
+      "citation_full": "Majjhima Nikāya 28 · Mahāhatthipadopamasutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Địa đại bên trong thân (tóc, lông, móng, răng, da, thịt, xương…) và địa đại bên ngoài đều chỉ là địa đại. Cần thấy như thật bằng chánh trí: “Cái này không phải của tôi, không phải là tôi, không phải tự ngã của tôi.” Thấy vậy thì nhàm chán địa đại, tâm lìa tham đối với địa đại.",
+      "fact_pali": "Yā ceva kho pana ajjhattikā pathavīdhātu, yā ca bāhirā pathavīdhātu, pathavīdhāturevesā. ‘Taṃ netaṃ mama, nesohamasmi, na meso attā’ti – evametaṃ yathābhūtaṃ sammappaññāya daṭṭhabbaṃ. Evametaṃ yathābhūtaṃ sammappaññāya disvā pathavīdhātuyā nibbindati, pathavīdhātuyā cittaṃ virājeti.",
+      "citation": "MN 28",
+      "citation_full": "Majjhima Nikāya 28 · Mahāhatthipadopamasutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Thế Tôn đã dạy: ai thấy duyên khởi là thấy Pháp; ai thấy Pháp là thấy duyên khởi. Năm thủ uẩn này là do duyên mà sinh.",
+      "fact_pali": "Vuttaṃ kho panetaṃ bhagavatā – “yo paṭiccasamuppādaṃ passati so dhammaṃ passati; yo dhammaṃ passati so paṭiccasamuppādaṃ passatī”ti. Paṭiccasamuppannā kho panime yadidaṃ pañcupādānakkhandhā.",
+      "citation": "MN 28",
+      "citation_full": "Majjhima Nikāya 28 · Mahāhatthipadopamasutta",
+      "qa_status": "self_checked"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "mn22",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "majjhima",
+  "collection": "mulapannasa",
+  "category_id": "majjhima_nikaya",
+  "ref": "MN 22",
+  "name_vi": "Kinh Ví Dụ Con Rắn",
+  "name_pali": "Alagaddūpama Sutta",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "self_checked",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — MN 22 (CST s0201m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-08); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 4 (nhóm C) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Người đi bắt rắn nước mà nắm vào thân hay đuôi rắn, rắn quay lại cắn, có thể chết hay đau gần chết — vì nắm sai cách. Cũng vậy, có người học Pháp nhưng không dùng trí tuệ quán xét ý nghĩa, học để chỉ trích người khác, để tranh luận; Pháp nắm sai như vậy đem lại tổn hại lâu dài.",
+      "fact_pali": "Seyyathāpi, bhikkhave, puriso alagaddatthiko alagaddagavesī alagaddapariyesanaṃ caramāno. So passeyya mahantaṃ alagaddaṃ. Tamenaṃ bhoge vā naṅguṭṭhe vā gaṇheyya. Tassa so alagaddo paṭiparivattitvā hatthe vā bāhāya vā aññatarasmiṃ vā aṅgapaccaṅge ḍaṃseyya. So tatonidānaṃ maraṇaṃ vā nigaccheyya maraṇamattaṃ vā dukkhaṃ. Taṃ kissa hetu? Duggahitattā, bhikkhave, alagaddassa. … Evameva kho, bhikkhave, idhekacce moghapurisā dhammaṃ pariyāpuṇanti – suttaṃ, geyyaṃ, veyyākaraṇaṃ, gāthaṃ, udānaṃ, itivuttakaṃ, jātakaṃ, abbhutadhammaṃ, vedallaṃ. Te taṃ dhammaṃ pariyāpuṇitvā tesaṃ dhammānaṃ paññāya atthaṃ na upaparikkhanti. Tesaṃ te dhammā paññāya atthaṃ anupaparikkhataṃ na nijjhānaṃ khamanti.",
+      "citation": "MN 22",
+      "citation_full": "Majjhima Nikāya 22 · Alagaddūpamasutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Ví dụ chiếc bè: Ta dạy Pháp như chiếc bè, để vượt qua, không phải để nắm giữ. Hiểu được ví dụ chiếc bè, các thầy phải buông bỏ cả các pháp, huống nữa là phi pháp.",
+      "fact_pali": "Evameva kho, bhikkhave, kullūpamo mayā dhammo desito nittharaṇatthāya, no gahaṇatthāya. Kullūpamaṃ vo, bhikkhave, dhammaṃ desitaṃ, ājānantehi dhammāpi vo pahātabbā pageva adhammā.",
+      "citation": "MN 22",
+      "citation_full": "Majjhima Nikāya 22 · Alagaddūpamasutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Cái gì không phải của các thầy, hãy từ bỏ; từ bỏ thì được lợi ích, an lạc lâu dài. Cái gì không phải của các thầy? Sắc không phải của các thầy, hãy từ bỏ. Thọ, tưởng, hành, thức không phải của các thầy, hãy từ bỏ.",
+      "fact_pali": "Na tumhākaṃ taṃ pajahatha; taṃ vo pahīnaṃ dīgharattaṃ hitāya sukhāya bhavissati. Kiñca, bhikkhave, na tumhākaṃ? Rūpaṃ, bhikkhave, na tumhākaṃ, taṃ pajahatha; … Viññāṇaṃ, bhikkhave, na tumhākaṃ, taṃ pajahatha; taṃ vo pahīnaṃ dīgharattaṃ hitāya sukhāya bhavissati.",
+      "citation": "MN 22",
+      "citation_full": "Majjhima Nikāya 22 · Alagaddūpamasutta",
+      "qa_status": "self_checked"
+    }
+  ]
+}
