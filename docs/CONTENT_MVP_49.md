@@ -7,7 +7,8 @@
 > **Tiến độ bản nháp (2026-12-08):** Nhóm A **10/10 Bit có bản nháp** — A1 đủ 10 level, A2–A10 Level 1–3 (37 sự thật). Pali trích nguyên văn từ Chaṭṭha Saṅgāyana (VRI); tiếng Việt là **diễn ý chưa đối chiếu** bản HT. Thích Minh Châu → tất cả ở `self_checked`, **0 approved**. Bảng duyệt: [`docs/review/review_nhom_A.csv`](review/review_nhom_A.csv).
 > Nhóm D **14/14 Bit có bản nháp** (`dc1`–`dc14`, Level 1–3, 42 sự thật, `self_checked`) → [`docs/review/review_nhom_D.csv`](review/review_nhom_D.csv). Người duyệt: Hội đồng AI Arena + PO xác nhận (D32).
 > Nhóm C **15/15 Bit có bản nháp** (`mn2`…`mn135`, Level 1–3, 45 sự thật, `self_checked`) → [`docs/review/review_nhom_C.csv`](review/review_nhom_C.csv).
-> **Tổng: 39/49 Bit có bản nháp · 124 sự thật · 0 approved.** Còn lại: nhóm B (Trường Bộ, 10 Bit).
+> Nhóm B **10/10 Bit có bản nháp** (`dn1`…`dn31`, Level 1–3, 30 sự thật, `self_checked`) → [`docs/review/review_nhom_B.csv`](review/review_nhom_B.csv).
+> **Tổng: 49/49 Bit có bản nháp · 154 sự thật · 0 approved** — đủ danh mục D23; tiếp theo là duyệt (Hội đồng AI + PO) và audio.
 
 ---
 
@@ -28,18 +29,18 @@
 
 ## Nhóm B — Trường Bộ tiêu biểu (10) · `digha_nikaya`
 
-| # | Mã | Pali | Tên Việt (tạm) | Batch |
-|---|---|---|---|---|
-| B1 | DN 1 | Brahmajāla Sutta | Kinh Phạm Võng | 3 |
-| B2 | DN 2 | Sāmaññaphala Sutta | Kinh Sa-môn Quả | 3 |
-| B3 | DN 11 | Kevaddha Sutta | Kinh Kiên Cố | 3 |
-| B4 | DN 13 | Tevijja Sutta | Kinh Tam Minh | 3 |
-| B5 | DN 15 | Mahānidāna Sutta | Kinh Đại Duyên | 3 |
-| B6 | DN 16 | Mahāparinibbāna Sutta | Kinh Đại Bát-niết-bàn | 3 |
-| B7 | DN 22 | Mahāsatipaṭṭhāna Sutta | Kinh Đại Niệm Xứ | 3 |
-| B8 | DN 26 | Cakkavattisīhanāda Sutta | Kinh Chuyển Luân Thánh Vương Sư Tử Hống | 3 |
-| B9 | DN 27 | Aggañña Sutta | Kinh Khởi Thế Nhân Bổn | 3 |
-| B10 | DN 31 | Sigālovāda Sutta | Kinh Giáo Thọ Thi-ca-la-việt (đạo đức cư sĩ) | 3 |
+| # | Mã | Pali | Tên Việt (tạm) | Batch | Bản nháp |
+|---|---|---|---|---|---|
+| B1 | DN 1 | Brahmajāla Sutta | Kinh Phạm Võng | 3 | `dn1` · L1–3 · self_checked |
+| B2 | DN 2 | Sāmaññaphala Sutta | Kinh Sa-môn Quả | 3 | `dn2` · L1–3 · self_checked |
+| B3 | DN 11 | Kevaddha Sutta | Kinh Kiên Cố | 3 | `dn11` · L1–3 · self_checked |
+| B4 | DN 13 | Tevijja Sutta | Kinh Tam Minh | 3 | `dn13` · L1–3 · self_checked |
+| B5 | DN 15 | Mahānidāna Sutta | Kinh Đại Duyên | 3 | `dn15` · L1–3 · self_checked |
+| B6 | DN 16 | Mahāparinibbāna Sutta | Kinh Đại Bát-niết-bàn | 3 | `dn16` · L1–3 · self_checked |
+| B7 | DN 22 | Mahāsatipaṭṭhāna Sutta | Kinh Đại Niệm Xứ | 3 | `dn22` · L1–3 · self_checked |
+| B8 | DN 26 | Cakkavattisīhanāda Sutta | Kinh Chuyển Luân Thánh Vương Sư Tử Hống | 3 | `dn26` · L1–3 · self_checked |
+| B9 | DN 27 | Aggañña Sutta | Kinh Khởi Thế Nhân Bổn | 3 | `dn27` · L1–3 · self_checked |
+| B10 | DN 31 | Sigālovāda Sutta | Kinh Giáo Thọ Thi-ca-la-việt (đạo đức cư sĩ) | 3 | `dn31` · L1–3 · self_checked |
 
 ## Nhóm C — Trung Bộ tiêu biểu (15) · `majjhima_nikaya`
 

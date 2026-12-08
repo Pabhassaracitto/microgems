@@ -112,6 +112,25 @@ void main() {
       }
     });
 
+    test('nhóm B (Trường Bộ) có đủ 10 Bit theo mã SuttaCentral, mỗi Bit ≥ 3 level', () {
+      final groupB =
+          bits.where((b) => b['category_id'] == 'digha_nikaya').toList();
+      expect(groupB.map((b) => b['id']).toSet(), {
+        for (final n in [1, 2, 11, 13, 15, 16, 22, 26, 27, 31]) 'dn$n',
+      });
+      for (final b in groupB) {
+        expect((b['intelligence_programs'] as List).length,
+            greaterThanOrEqualTo(3),
+            reason: b['id'] as String);
+        expect(b['ref'], 'DN ${(b['id'] as String).substring(2)}');
+      }
+    });
+
+    test('đủ 49 Bit theo danh mục MVP (D23)', () {
+      expect(bits.length, 49);
+      expect(bits.map((b) => b['id']).toSet().length, 49);
+    });
+
     test('id cũ được ánh xạ tới id có trong gói', () {
       final ids = bits.map((b) => b['id']).toSet();
       for (final newId in AssetBitLoader.legacyIds.values) {

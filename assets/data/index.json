@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "bits": [
     "assets/data/snp2.4.json",
     "assets/data/sn56.11.json",
@@ -39,6 +39,16 @@
     "assets/data/mn86.json",
     "assets/data/mn118.json",
     "assets/data/mn131.json",
-    "assets/data/mn135.json"
+    "assets/data/mn135.json",
+    "assets/data/dn1.json",
+    "assets/data/dn2.json",
+    "assets/data/dn11.json",
+    "assets/data/dn13.json",
+    "assets/data/dn15.json",
+    "assets/data/dn16.json",
+    "assets/data/dn22.json",
+    "assets/data/dn26.json",
+    "assets/data/dn27.json",
+    "assets/data/dn31.json"
   ]
 }

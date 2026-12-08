@@ -5,7 +5,7 @@
 
 ## Quy trình (mỗi đợt duyệt khoảng 15–20 phút)
 
-1. Mở Google Sheet **“MicroGems · Duyệt nội dung nhóm A”**, **“… nhóm D”** hoặc **“… nhóm C”** (thư mục *MicroGems — Duyệt nội dung* trên Drive).
+1. Mở Google Sheet **“MicroGems · Duyệt nội dung nhóm A”**, **“… nhóm B”**, **“… nhóm C”** hoặc **“… nhóm D”** (thư mục *MicroGems — Duyệt nội dung* trên Drive).
 2. Mở Arena ở chế độ **so sánh hai mô hình** (side-by-side / battle). Dán **lời nhắc** bên dưới, kèm 5–10 dòng của bảng (copy các cột `bit_id` … `ghi_chu_soan_thao`).
 3. Mỗi mô hình trả lời một dòng kết luận cho từng sự thật. Dán kết luận của mô hình thứ nhất vào cột `ai_1`, mô hình thứ hai vào cột `ai_2` (cột `ai_3` dùng khi hai mô hình bất đồng).
 4. Thầy (Product Owner) đọc các dòng có hai kết luận **ĐẠT**; nếu đồng ý thì gõ `x` vào cột `po_xac_nhan`.
@@ -61,7 +61,11 @@ vậy. Cột "ghi_chu_soan_thao" là ghi chú của người soạn, hãy xem x�
 | Nhóm A — Kinh nền tảng (`review_nhom_A.csv`) | 37 | 0 | 0 |
 | Nhóm D — Khái niệm Pháp học (`review_nhom_D.csv`) | 42 | 0 | 0 |
 | Nhóm C — Trung Bộ (`review_nhom_C.csv`) | 45 | 0 | 0 |
+| Nhóm B — Trường Bộ (`review_nhom_B.csv`) | 30 | 0 | 0 |
+| **Tổng** | **154** | 0 | 0 |
 
 Nhóm D có những dòng **cần hội đồng chú ý** (xem `ghi_chu_soan_thao`): số kinh AN 3.89 (gợi ý cũ AN 3.88) và AN 11.15/11.16; số kệ Bv 2 theo CST; các câu diễn giải theo Chú giải (dc6 L3, dc13 L2).
 
 Nhóm C cần chú ý: thuật ngữ khó (*ekāyano maggo* — mn10 L1; *papañcasaññāsaṅkhā* — mn18 L2; *pamuñcantu saddhaṃ* — mn26 L3); câu “ai thấy duyên khởi là thấy Pháp” (mn28 L3) không rõ nguồn gốc trong kinh hiện còn; mn118 và mn135 trùng kinh với dc13/dc9 nhưng khác đoạn.
+
+Nhóm B cần chú ý: kệ *viññāṇaṃ anidassanaṃ* (dn11 L3) có nhiều cách hiểu; thuật ngữ *adhivacanapatha / niruttipatha / paññattipatha* (dn15 L3); dn22 chọn các đoạn không trùng với mn10; một số chi tiết ngữ cảnh trong diễn ý không nằm trong câu Pali trích (dn2 L3, dn13 L1, dn26 L1 — có ghi chú).
