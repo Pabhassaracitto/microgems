@@ -5,7 +5,7 @@
 > **Tài liệu gốc:** PRD v4.0 (AC-xx trong code) + **[Spec v2.0 Deployment Edition](docs/SPEC_v2.0_DEPLOYMENT.md)** (bàn giao vòng 10)
 > **Audit Spec ↔ code:** [docs/AUDIT_v2.0.md](docs/AUDIT_v2.0.md) · **Quyết định G0:** [docs/DECISIONS_v2.1.md](docs/DECISIONS_v2.1.md) · **49 Bits:** [docs/CONTENT_MVP_49.md](docs/CONTENT_MVP_49.md)
 > **Cập nhật:** 2026-12-03 · Branch: `arena/fbcf9af0-microgems` · Base commit: `b5505a7`
-> **Trạng thái tổng thể:** M0 xong; **G0 đã chốt** (D22–D30); **1.6 chế độ Hành giả đã có code** (CI: 27 test pass, analyze 0 lỗi). Bit mẫu Mangala đủ 10 level ở trạng thái `self_checked` (chờ học giả duyệt). Launch Criteria v2.1: **0/9** (riêng gate kỹ thuật của tiêu chí #4 đã có).
+> **Trạng thái tổng thể:** M0 xong; **G0 đã chốt** (D22–D30); **1.6 chế độ Hành giả đã có code** (CI: 27 test pass, analyze 0 lỗi). Nhóm A có bản nháp đủ 10/10 Bit (Mangala 10 level + 9 Bit × L1–3 = 37 sự thật), tất cả `self_checked` — **0 approved**, chờ học giả duyệt qua bảng [`docs/review/review_nhom_A.csv`](docs/review/review_nhom_A.csv). Launch Criteria v2.1: **0/9** (riêng gate kỹ thuật của tiêu chí #4 đã có).
 > **Scope Hardlock (D21):** chỉ mở lại một lần cho D22 (chế độ Hành giả); mọi đề xuất khác vẫn bị khóa tới khi launch.
 
 ---
@@ -151,7 +151,7 @@ lib/
 
 ### M2 — Phase 1: Foundation (Tuần 3–6) · Dev
 
-- [ ] 1.1 Schema: thêm `realm`; kiểm tra Level 1–3 khi import — *(`learnerType`, `paliFirst`, nhóm `foundation_suttas`, seed theo phiên bản gói nội dung đã xong cùng 1.6)*
+- [x] 1.1 Schema + kiểm tra khi import ✅ 2026-12-08 — `ContentValidator` (level liên tục, citation, enum, NFC, `approved` phải có `reviewed_by`, cảnh báo < 3 level); app bỏ qua Bit lỗi; id chuẩn SuttaCentral (D31). *Còn `realm`: chờ định nghĩa Spec v1.7 (D31)*
 - [ ] 1.2 IP Renderer: thay placeholder `IntelligenceProgramScreen`; child-view ảnh toàn màn hình + audio; mở khóa level theo 30 views
 - [x] 1.3 Citation Panel: đã gỡ khỏi buổi học của bé; màn "Nguồn & trích dẫn" chỉ cho cha mẹ (`citation_full` + `reviewed_by` + `qa_status`) ✅ 2026-12-03
 - [x] 1.4a QA Gate chỉ `approved` + theo từng level ✅ 2026-12-03
@@ -164,9 +164,9 @@ lib/
 
 ### M3 — Phase 2: Content Production (Tuần 3–16, song song M2) · Content → [CONTENT_MVP_49](docs/CONTENT_MVP_49.md)
 
-- [ ] 2.1 Content Pipeline (Google Sheets → JSON, script kiểm tra schema)
+- [x] 2.1 Content Pipeline ✅ 2026-12-08 — `tool/content_sheet.py export/import` (CSV ⇄ JSON cho Google Sheets/Excel) + `tool/validate_content.dart` chặn CI
 - [ ] Batch 1: A1 Mangala ★ đủ 10 level — Bit mẫu, QA 3 tầng (Tuần 3–4, sau 0.1) — *bản nháp `assets/data/sn2.4.json` đã có: Pali đối chiếu CST (VRI), tiếng Việt là diễn ý **chưa đối chiếu** bản HT. Thích Minh Châu → `self_checked`, chờ học giả*
-- [ ] Batch 2: A2–A10 Kinh nền tảng, Level 1–3 (Tuần 5–8)
+- [ ] Batch 2: A2–A10 Kinh nền tảng, Level 1–3 (Tuần 5–8) — *bản nháp 27 sự thật đã có (Pali nguyên văn CST, tiếng Việt diễn ý) → `self_checked`, chờ học giả*
 - [ ] Batch 3: B1–B10 Trường Bộ, Level 1–3 (Tuần 7–11)
 - [ ] Batch 4: C1–C15 Trung Bộ, Level 1–3 (Tuần 9–14)
 - [ ] Batch 5: D1–D14 Khái niệm nền, Level 1–3 (Tuần 8–14)
@@ -218,13 +218,11 @@ Level 4–10 (gói nội dung), Luật Tạng (chỉ hồ sơ người tu), Lu�
 | 0.2 | Native Pali Audio Pilot (5 clip) | M1 | Content Lead | — |
 | 0.3 | Bản quyền PTS + bản dịch Việt + ảnh (D29) | M1 | PO | — |
 | 0.5 | Chuẩn hóa tên Việt 49 Bits | M1 | Pali Scholar | 0.1 |
-| 1.1 | Schema: `realm`, `learnerType`, `foundation_suttas`, kiểm tra L1–3 | M2 | Flutter Dev | — |
 | 1.2 | IP Renderer: ảnh toàn màn hình + audio, mở level | M2 | Flutter Dev | 1.1 |
 | 1.4b | Reviewer panel đổi `qa_status` | M2 | Flutter Dev | — |
 | 1.5 | Starter pack 49 Bits + tải dần trên Web | M2 | Lead Dev | M3 |
 | T-37 | Preload audio ≤50ms (AC-37) | M2 | Flutter Dev | — |
 | T-51 | Nhắc lịch: 3 buổi (Gia đình) / thẻ đến hạn ôn (Hành giả) | M2 | Flutter Dev | 1.6 |
-| 2.1 | Content Pipeline (Sheets → JSON) | M3 | Content Lead | 1.1 |
 | B1–B5 | Content Batch 1–5 (154 sự thật) | M3 | Content Lead + Scholar | 0.1 |
 | 2.5 | Audio 147 clip | M3 | Audio Record | 0.2 |
 | 3.1 | Thử nghiệm: 5 gia đình + 5 cư sĩ + 5 người tu | M4 | PO | M2, M3 |
@@ -263,6 +261,7 @@ Level 4–10 (gói nội dung), Luật Tạng (chỉ hồ sơ người tu), Lu�
 | D-13 | 1.4a QA gate chỉ `approved`, theo từng level + test | M2 | 2026-12-03 |
 | D-14 | 1.3 Gỡ trích dẫn khỏi buổi học bé; màn "Nguồn & trích dẫn" cho cha mẹ | M2 | 2026-12-03 |
 | D-15 | 1.6 Chế độ Hành giả: loại hồ sơ, màn ôn, SM-2, gói nội dung v2 (upsert), Mangala nháp 10 level | M2 | 2026-12-03 |
+| D-17 | 1.1 ContentValidator + 2.1 bảng duyệt CSV + cổng nội dung CI; bản nháp nhóm A (A2–A10 L1–3); id SuttaCentral (D31) | M2/M3 | 2026-12-08 |
 | D-16 | CI GitHub Actions: analyze (0 lỗi/0 cảnh báo) + 27 test pass + build web preview (tag `web-preview`); font Noto Sans đóng gói (dấu Pali offline) | M2 | 2026-12-03 |
 
 ---
@@ -273,7 +272,7 @@ Level 4–10 (gói nội dung), Luật Tạng (chỉ hồ sơ người tu), Lu�
 
 | # | Tiêu chí | Trạng thái |
 |---|---|---|
-| 1 | 49 Bits theo danh mục D23 | ❌ 2/49 bản nháp (A1 Mangala `self_checked`, A8 Kinh Rắn) |
+| 1 | 49 Bits theo danh mục D23 | ❌ 10/49 bản nháp (nhóm A), 0 approved |
 | 2 | Level 1–3 approved mỗi Bit; Mangala đủ 10 | ❌ |
 | 3 | Audio 147 clip (D25) | ❌ |
 | 4 | 100% nội dung hiển thị `approved` theo từng level | ⚠️ Gate kỹ thuật ✅; nội dung chưa qua QA thật |
@@ -296,7 +295,7 @@ Level 4–10 (gói nội dung), Luật Tạng (chỉ hồ sơ người tu), Lu�
 | Citation Panel (1.3) | ✅ | Đúng Spec |
 | QA Gate (1.4) | ✅ / ⚠️ | Gate đúng Spec; còn thiếu reviewer panel |
 | Audio / Notification | ⚠️ stub | AC-37, AC-51 |
-| Nội dung | ❌ | 2 Bit nháp (Mangala 10 level `self_checked`, Kinh Rắn) |
+| Nội dung | ❌ | Nhóm A: 10 Bit nháp / 37 sự thật `self_checked`; 0 approved |
 | Test / CI | ✅ / ⚠️ | 27 test pass trên CI; còn thiếu test repo/usecase |
 
 ## 8. Kế hoạch nội dung & QA

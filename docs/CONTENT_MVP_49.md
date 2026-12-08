@@ -4,23 +4,24 @@
 > **Tên tiếng Việt là tên tạm**, sẽ chuẩn hóa theo bản dịch HT. Thích Minh Châu. Mã kinh theo cách đánh số thông dụng (PTS / Bodhi).
 > **Yêu cầu launch:** mỗi Bit có Level 1–3 approved (D24); Bit mẫu ★ có đủ 10 level.
 > **Thứ tự học gợi ý:** A → D → C → B (nền tảng trước, kinh dài sau).
+> **Tiến độ bản nháp (2026-12-08):** Nhóm A **10/10 Bit có bản nháp** — A1 đủ 10 level, A2–A10 Level 1–3 (37 sự thật). Pali trích nguyên văn từ Chaṭṭha Saṅgāyana (VRI); tiếng Việt là **diễn ý chưa đối chiếu** bản HT. Thích Minh Châu → tất cả ở `self_checked`, **0 approved**. Bảng duyệt: [`docs/review/review_nhom_A.csv`](review/review_nhom_A.csv).
 
 ---
 
 ## Nhóm A — Kinh nền tảng (10) · `foundation_suttas`
 
-| # | Mã | Pali | Tên Việt (tạm) | Batch |
-|---|---|---|---|---|
-| A1 ★ | Sn 2.4 | Maṅgala Sutta | Kinh Hạnh Phúc (Điềm Lành) | 1 |
-| A2 | SN 56.11 | Dhammacakkappavattana Sutta | Kinh Chuyển Pháp Luân | 2 |
-| A3 | SN 22.59 | Anattalakkhaṇa Sutta | Kinh Vô Ngã Tướng | 2 |
-| A4 | SN 35.28 | Ādittapariyāya Sutta | Kinh Lửa Cháy | 2 |
-| A5 | Sn 2.1 | Ratana Sutta | Kinh Châu Báu (Tam Bảo) | 2 |
-| A6 | Sn 1.8 | Karaṇīya Metta Sutta | Kinh Từ Bi | 2 |
-| A7 | AN 3.65 | Kālāma Sutta (Kesamutti) | Kinh Kālāma | 2 |
-| A8 | Sn 1.1 | Uraga Sutta | Kinh Rắn — *đã có mẫu trong repo* | 2 |
-| A9 | Sn 1.6 | Parābhava Sutta | Kinh Bại Vong | 2 |
-| A10 | AN 10.60 | Girimānanda Sutta | Kinh Girimānanda | 2 |
+| # | Mã | Pali | Tên Việt (tạm) | Batch | Bản nháp |
+|---|---|---|---|---|---|
+| A1 ★ | Sn 2.4 | Maṅgala Sutta | Kinh Hạnh Phúc (Điềm Lành) | 1 | `snp2.4` · 10 level · self_checked |
+| A2 | SN 56.11 | Dhammacakkappavattana Sutta | Kinh Chuyển Pháp Luân | 2 | `sn56.11` · L1–3 · self_checked |
+| A3 | SN 22.59 | Anattalakkhaṇa Sutta | Kinh Vô Ngã Tướng | 2 | `sn22.59` · L1–3 · self_checked |
+| A4 | SN 35.28 | Ādittapariyāya Sutta | Kinh Lửa Cháy | 2 | `sn35.28` · L1–3 · self_checked |
+| A5 | Sn 2.1 | Ratana Sutta | Kinh Châu Báu (Tam Bảo) | 2 | `snp2.1` · L1–3 · self_checked |
+| A6 | Sn 1.8 | Karaṇīya Metta Sutta | Kinh Từ Bi | 2 | `snp1.8` · L1–3 · self_checked |
+| A7 | AN 3.65 | Kālāma Sutta (Kesamutti) | Kinh Kālāma | 2 | `an3.65` · L1–3 · self_checked |
+| A8 | Sn 1.1 | Uraga Sutta | Kinh Rắn | 2 | `snp1.1` · L1–3 · self_checked |
+| A9 | Sn 1.6 | Parābhava Sutta | Kinh Bại Vong | 2 | `snp1.6` · L1–3 · self_checked |
+| A10 | AN 10.60 | Girimānanda Sutta | Kinh Girimānanda | 2 | `an10.60` · L1–3 · self_checked |
 
 ## Nhóm B — Trường Bộ tiêu biểu (10) · `digha_nikaya`
 

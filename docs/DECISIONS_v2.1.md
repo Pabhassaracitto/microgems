@@ -115,6 +115,13 @@ Lý do: mức 200ms cho cold start không khả thi với Flutter. Nếu giữ n
 
 ---
 
+### D31 — Mã Bit theo SuttaCentral; quy trình duyệt nội dung bằng bảng tính 🧱 (2026-12-08)
+
+- **Mã Bit (`id`) theo chuẩn SuttaCentral:** `snp` = Sutta Nipāta, `sn` = Saṃyutta, `an` = Aṅguttara, `mn`, `dn`, `khp`. Trước đây `sn1.1`/`sn2.4` dùng cho Sutta Nipāta → trùng nghĩa với Saṃyutta (SN 1.1, SN 2.4 là kinh khác). Đã đổi thành `snp1.1`/`snp2.4`; app tự chuyển tiến độ học sang id mới.
+- **Duyệt nội dung (Spec 2.1):** `python3 tool/content_sheet.py export` → bảng CSV (Google Sheets/Excel) → học giả sửa/duyệt → `import` ghi lại JSON. `approved` bắt buộc có `reviewed_by`, `disputed` bắt buộc có `dispute_note`.
+- **Cổng nội dung trong CI:** `dart run tool/validate_content.dart` chạy mỗi lần push; nội dung sai schema **chặn build**. App cũng kiểm tra khi nạp và bỏ qua Bit lỗi.
+- **`realm` (Spec 1.1) chưa thêm:** Spec v1.7 (nơi định nghĩa giá trị `realm`) không có trong repo; hiện không có màn hình nào dùng. Sẽ thêm khi có định nghĩa, tránh tạo trường trùng nghĩa với `bit_type`/`pitaka`.
+
 ## 2. Launch Criteria v2.1 (thay Phần 5 của Spec v2.0 — vẫn áp dụng D19: thiếu 1 = không launch)
 
 | # | Tiêu chí | Thay đổi so với v2.0 |

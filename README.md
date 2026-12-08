@@ -47,6 +47,17 @@ python3 -m http.server 8080 --directory web_preview
 # Mở http://localhost:8080
 ```
 
+## Nội dung & duyệt nội dung
+
+- Mỗi Bit là một file `assets/data/<id>.json` (id theo SuttaCentral: `snp2.4`, `sn56.11`, `an3.65`…), liệt kê trong `assets/data/index.json`. Tăng `version` để app cập nhật nội dung.
+- Kiểm tra schema: `dart run tool/validate_content.dart` (CI chạy tự động; lỗi sẽ chặn build).
+- Duyệt bằng bảng tính:
+  ```bash
+  python3 tool/content_sheet.py export review.csv   # mở bằng Google Sheets / Excel
+  python3 tool/content_sheet.py import review.csv   # ghi kết quả duyệt vào JSON
+  ```
+  `approved` phải có `reviewed_by`; `disputed` phải có `dispute_note`. Chỉ nội dung `approved` hiển thị trong bản phát hành (D26).
+
 ## Cấu trúc
 
 ```
