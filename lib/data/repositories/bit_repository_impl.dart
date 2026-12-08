@@ -4,6 +4,7 @@ import '../../domain/entities/progress_entity.dart';
 import '../models/bit_hive_model.dart';
 import '../datasources/local/hive_init.dart';
 import '../../services/qa_gate_service.dart';
+import '../../core/utils/natural_order.dart';
 
 class BitRepositoryImpl implements BitRepository {
   @override
@@ -21,7 +22,8 @@ class BitRepositoryImpl implements BitRepository {
     return bits
         .map((b) => _toEntity(b, approvedLevelsOnly: true))
         .where(QAGateService.canRelease)
-        .toList();
+        .toList()
+      ..sort((a, b) => naturalIdCompare(a.id, b.id));
   }
 
   @override
@@ -29,7 +31,8 @@ class BitRepositoryImpl implements BitRepository {
     final bits = HiveInit.bits.values
         .where((b) => b.categoryId == categoryId)
         .toList();
-    return bits.map((b) => _toEntity(b)).toList();
+    return bits.map((b) => _toEntity(b)).toList()
+      ..sort((a, b) => naturalIdCompare(a.id, b.id));
   }
 
   @override

@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:microgems/core/constants/app_constants.dart';
 import 'package:microgems/core/utils/seeded_shuffle.dart';
+import 'package:microgems/core/utils/natural_order.dart';
 import 'package:microgems/data/models/bit_hive_model.dart';
 import 'package:microgems/domain/entities/bit_entity.dart';
 import 'package:microgems/presentation/providers/profile_provider.dart';
@@ -17,6 +18,12 @@ import 'package:microgems/domain/srs/srs_scheduler.dart';
 import 'package:microgems/presentation/widgets/bit_card_widget.dart';
 
 void main() {
+  test('naturalIdCompare: dc2 trước dc10, an3.65 trước an10.60', () {
+    final ids = ['dc10', 'dc2', 'dc1', 'an10.60', 'an3.65', 'snp2.4', 'snp1.8'];
+    ids.sort(naturalIdCompare);
+    expect(ids, ['an3.65', 'an10.60', 'dc1', 'dc2', 'dc10', 'snp1.8', 'snp2.4']);
+  });
+
   group('SeededShuffle (AC-10)', () {
     test('cùng seed cho ra cùng thứ tự', () {
       final items = List.generate(10, (i) => i);
