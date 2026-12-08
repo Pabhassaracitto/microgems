@@ -1,0 +1,42 @@
+{
+  "id": "an10.60",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "anguttara",
+  "collection": "dasaka_nipata",
+  "category_id": "foundation_suttas",
+  "ref": "AN 10.60",
+  "name_vi": "Kinh Girimānanda",
+  "name_pali": "Girimānanda Sutta",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "self_checked",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — AN 10.60 (CST s0404m3), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 2 — chờ học giả Pali duyệt.",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Tại Jetavana, Tôn giả Girimānanda lâm bệnh nặng. Đức Phật bảo Tôn giả Ānanda: nếu đến nói cho Girimānanda nghe mười tưởng, có thể nghe xong bệnh ấy sẽ lắng dịu ngay.",
+      "fact_pali": "Sace kho tvaṃ, ānanda, girimānandassa bhikkhuno dasa saññā bhāseyyāsi, ṭhānaṃ kho panetaṃ vijjati yaṃ girimānandassa bhikkhuno dasa saññā sutvā so ābādho ṭhānaso paṭippassambheyya.",
+      "citation": "AN 10.60",
+      "citation_full": "Aṅguttara Nikāya 10.60 · Girimānandasutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Mười tưởng là: tưởng vô thường, tưởng vô ngã, tưởng bất tịnh, tưởng nguy hại, tưởng đoạn trừ, tưởng ly tham, tưởng đoạn diệt, tưởng không thích thú toàn thế gian, tưởng không mong cầu mọi hành, và niệm hơi thở vào ra.",
+      "fact_pali": "Katamā dasa? Aniccasaññā, anattasaññā, asubhasaññā, ādīnavasaññā, pahānasaññā, virāgasaññā, nirodhasaññā, sabbaloke anabhiratasaññā, sabbasaṅkhāresu anicchāsaññā, ānāpānassati.",
+      "citation": "AN 10.60",
+      "citation_full": "Aṅguttara Nikāya 10.60 · Girimānandasutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Tưởng vô thường: vị tỳ-khưu đến khu rừng, gốc cây hay nhà trống, quán xét: “Sắc vô thường, thọ vô thường, tưởng vô thường, hành vô thường, thức vô thường” — sống quán vô thường nơi năm thủ uẩn. Ānanda học mười tưởng rồi đến nói cho Girimānanda; nghe xong, bệnh của Tôn giả lắng dịu ngay và khỏi hẳn.",
+      "fact_pali": "Idhānanda, bhikkhu araññagato vā rukkhamūlagato vā suññāgāragato vā iti paṭisañcikkhati – ‘rūpaṃ aniccaṃ, vedanā aniccā, saññā aniccā, saṅkhārā aniccā, viññāṇaṃ anicca’nti. Iti imesu pañcasu upādānakkhandhesu aniccānupassī viharati. … Atha kho āyasmato girimānandassa dasa saññā sutvā so ābādho ṭhānaso paṭippassambhi. Vuṭṭhahi cāyasmā girimānando tamhā ābādhā.",
+      "citation": "AN 10.60",
+      "citation_full": "Aṅguttara Nikāya 10.60 · Girimānandasutta",
+      "qa_status": "self_checked"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "dc7",
+  "bit_type": "dhamma",
+  "pitaka": "sutta",
+  "nikaya": "multi",
+  "collection": "dhamma_concepts",
+  "category_id": "dhamma_concepts",
+  "ref": "SN 22.48 · SN 22.95",
+  "name_vi": "Ngũ Uẩn",
+  "name_pali": "Pañcakkhandhā",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "self_checked",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — SN 22.48, SN 22.95 (s0303m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 5 (nhóm D) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Năm uẩn là sắc, thọ, tưởng, hành, thức. Bất cứ sắc nào — quá khứ, vị lai hay hiện tại, trong hay ngoài, thô hay tế, thấp kém hay cao quý, xa hay gần — đều gọi là sắc uẩn. Thọ, tưởng, hành, thức cũng vậy.",
+      "fact_pali": "Katame ca, bhikkhave, pañcakkhandhā? Yaṃ kiñci, bhikkhave, rūpaṃ atītānāgatapaccuppannaṃ ajjhattaṃ vā bahiddhā vā oḷārikaṃ vā sukhumaṃ vā hīnaṃ vā paṇītaṃ vā yaṃ dūre santike vā, ayaṃ vuccati rūpakkhandho. … Ime vuccanti, bhikkhave, pañcakkhandhā.",
+      "citation": "SN 22.48",
+      "citation_full": "Saṃyutta Nikāya 22.48 · Khandhasutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Khi các uẩn ấy còn đi cùng lậu hoặc và còn là đối tượng của chấp thủ, chúng được gọi là năm thủ uẩn — chính năm thủ uẩn là khổ, như Kinh Chuyển Pháp Luân đã nói.",
+      "fact_pali": "Katame ca, bhikkhave, pañcupādānakkhandhā? Yaṃ kiñci, bhikkhave, rūpaṃ atītānāgatapaccuppannaṃ…pe… yaṃ dūre santike vā sāsavaṃ upādāniyaṃ, ayaṃ vuccati rūpupādānakkhandho. … Ime vuccanti, bhikkhave, pañcupādānakkhandhā.",
+      "citation": "SN 22.48",
+      "citation_full": "Saṃyutta Nikāya 22.48 · Khandhasutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Sắc như đống bọt, thọ như bong bóng nước, tưởng như ảo ảnh nắng, hành như thân cây chuối (bóc mãi không có lõi), thức như trò ảo thuật. Ai quán sát kỹ theo lẽ chánh thì thấy chúng trống rỗng, không có thực chất.",
+      "fact_pali": "Pheṇapiṇḍūpamaṃ rūpaṃ, vedanā bubbuḷūpamā; Marīcikūpamā saññā, saṅkhārā kadalūpamā; Māyūpamañca viññāṇaṃ, desitādiccabandhunā. … Yathā yathā nijjhāyati, yoniso upaparikkhati; Rittakaṃ tucchakaṃ hoti, yo naṃ passati yoniso.",
+      "citation": "SN 22.95",
+      "citation_full": "Saṃyutta Nikāya 22.95 · Pheṇapiṇḍūpamasutta",
+      "qa_status": "self_checked"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import 'package:hive/hive.dart';
 
-// part 'bit_hive_model.g.dart';
+part 'bit_hive_model.g.dart';
 
 // ─── Enums ───────────────────────────────────────────────
 
@@ -91,8 +91,8 @@ class IntelligenceUnitHive extends HiveObject {
     this.disputeNote,
   });
 
-  bool get isPublishable =>
-      qaStatus == QAStatus.approved || qaStatus == QAStatus.peerReviewed;
+  // Spec v2.0 §1.4 / D26: chỉ "approved" mới được hiển thị.
+  bool get isPublishable => qaStatus == QAStatus.approved;
 
   factory IntelligenceUnitHive.fromJson(Map<String, dynamic> json) {
     return IntelligenceUnitHive(
@@ -194,8 +194,8 @@ class BitHiveModel extends HiveObject {
   });
 
   // Production gate — AC-57
-  bool get isProductionReady =>
-      qaStatus == QAStatus.approved || qaStatus == QAStatus.peerReviewed;
+  // QA Gate — Spec v2.0 §1.4 / Quyết định D-AC57: chỉ "approved" mới phát hành.
+  bool get isProductionReady => qaStatus == QAStatus.approved;
 
   IntelligenceUnitHive? getLevel(int level) {
     try {
@@ -295,8 +295,6 @@ class ChildBitProgressHive extends HiveObject {
 
   double get progressPercent => (viewCount / 30).clamp(0.0, 1.0);
 
-  bool get needsRetirementPrompt => viewCount >= 30 && !isRetired;
-
   bool get canReintroduce {
     if (!isRetired || retiredAt == null) return false;
     return DateTime.now().difference(retiredAt!).inDays >= 30;
@@ -306,10 +304,8 @@ class ChildBitProgressHive extends HiveObject {
     viewCount++;
     lastViewedAt = DateTime.now();
     viewHistory.add(DateTime.now());
-    if (viewCount >= 30 && !isRetired) {
-      isRetired = true;
-      retiredAt = DateTime.now();
-    }
+    // Không tự cất thẻ ở lượt 30: sau 30 lượt thẻ chuyển sang Level 1, 2…
+    // (Spec v2.0 §1.2 — xem IntelligenceRenderer). Chỉ cất khi cha mẹ xác nhận.
   }
 
   void reintroduce() {
@@ -386,6 +382,15 @@ class ChildProfileHive extends HiveObject {
   @HiveField(7)
   String avatarEmoji;
 
+  /// Loại người học — D22: 'child' (Gia đình/Doman) · 'layperson' (cư sĩ)
+  /// · 'monastic' (người tu). Hồ sơ cũ (trước D22) mặc định là 'child'.
+  @HiveField(8, defaultValue: LearnerType.child)
+  String learnerType;
+
+  /// Ưu tiên hiển thị Pali trước tiếng Việt (chế độ Hành giả).
+  @HiveField(9, defaultValue: false)
+  bool paliFirst;
+
   ChildProfileHive({
     required this.id,
     required this.name,
@@ -395,7 +400,14 @@ class ChildProfileHive extends HiveObject {
     this.fastLearnerMode = false,
     required this.createdAt,
     this.avatarEmoji = '🧒',
+    this.learnerType = LearnerType.child,
+    this.paliFirst = false,
   }) : activeCategories = activeCategories ?? [];
+
+  /// Chế độ Hành giả (cư sĩ / người tu) — nhớ lại chủ động + lặp ngắt quãng.
+  bool get isPractitioner => learnerType != LearnerType.child;
+
+  String get learnerTypeLabel => LearnerType.label(learnerType);
 
   int get viewsToRetire => fastLearnerMode ? 15 : 30;
 
@@ -407,4 +419,100 @@ class ChildProfileHive extends HiveObject {
     if (months < 24) return '${months}th';
     return '${months ~/ 12}t ${months % 12}th';
   }
+}
+
+// ─── Learner Type (D22) ───────────────────────────────────
+
+/// Hằng số loại người học (lưu dạng String để tương thích ngược Hive).
+class LearnerType {
+  static const String child = 'child';
+  static const String layperson = 'layperson';
+  static const String monastic = 'monastic';
+
+  static const List<String> all = [layperson, monastic, child];
+
+  static String label(String type) => switch (type) {
+        layperson => 'Cư sĩ',
+        monastic => 'Người tu',
+        _ => 'Trẻ em (Gia đình)',
+      };
+
+  static String emoji(String type) => switch (type) {
+        layperson => '🧘',
+        monastic => '🙏',
+        _ => '🧒',
+      };
+
+  static String description(String type) => switch (type) {
+        layperson =>
+          'Ôn tập chủ động + lặp lại ngắt quãng. Trích dẫn kinh luôn hiển thị.',
+        monastic =>
+          'Như cư sĩ, mặc định ưu tiên Pali. Sau MVP: mở thêm Luật Tạng.',
+        _ => 'Phương pháp Glenn Doman: thẻ chớp nhanh, 3 buổi/ngày.',
+      };
+}
+
+// ─── Review Card (D22 — chế độ Hành giả) ──────────────────
+
+/// Trạng thái lặp lại ngắt quãng của một người học với một Bit.
+/// Key trong box: [ReviewCardHive.keyFor] (learnerId + bitId).
+@HiveType(typeId: 5)
+class ReviewCardHive extends HiveObject {
+  @HiveField(0)
+  final String learnerId;
+
+  @HiveField(1)
+  final String bitId;
+
+  /// Level Intelligence Program đang ôn (mở level kế khi thuần thục).
+  @HiveField(2)
+  int currentLevel;
+
+  /// Số lần nhớ đúng liên tiếp (SM-2).
+  @HiveField(3)
+  int repetitions;
+
+  /// Hệ số dễ (SM-2), tối thiểu 1.3.
+  @HiveField(4)
+  double ease;
+
+  @HiveField(5)
+  int intervalDays;
+
+  @HiveField(6)
+  DateTime dueAt;
+
+  @HiveField(7)
+  DateTime? lastReviewedAt;
+
+  @HiveField(8)
+  int lapses;
+
+  @HiveField(9)
+  int totalReviews;
+
+  @HiveField(10)
+  int correctReviews;
+
+  @HiveField(11)
+  DateTime createdAt;
+
+  ReviewCardHive({
+    required this.learnerId,
+    required this.bitId,
+    this.currentLevel = 1,
+    this.repetitions = 0,
+    this.ease = 2.5,
+    this.intervalDays = 0,
+    required this.dueAt,
+    this.lastReviewedAt,
+    this.lapses = 0,
+    this.totalReviews = 0,
+    this.correctReviews = 0,
+    required this.createdAt,
+  });
+
+  static String keyFor(String learnerId, String bitId) => '${learnerId}_$bitId';
+
+  bool isDue(DateTime now) => !dueAt.isAfter(now);
 }

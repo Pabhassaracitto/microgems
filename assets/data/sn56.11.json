@@ -1,0 +1,42 @@
+{
+  "id": "sn56.11",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "samyutta",
+  "collection": "saccasamyutta",
+  "category_id": "foundation_suttas",
+  "ref": "SN 56.11",
+  "name_vi": "Kinh Chuyển Pháp Luân",
+  "name_pali": "Dhammacakkappavattana Sutta",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "self_checked",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — SN 56.11 (CST s0305m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 2 — chờ học giả Pali duyệt.",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Tại vườn Lộc Uyển (Isipatana) gần Bārāṇasī, Đức Phật dạy năm vị tỳ-khưu: người xuất gia không nên theo hai cực đoan — đắm say dục lạc, và tự hành khổ thân. Tránh cả hai, Như Lai đã giác ngộ Trung đạo — con đường làm phát sinh mắt, phát sinh trí, đưa đến an tịnh, thắng trí, giác ngộ và Niết-bàn.",
+      "fact_pali": "Dveme, bhikkhave, antā pabbajitena na sevitabbā. … Ete kho, bhikkhave, ubho ante anupagamma majjhimā paṭipadā tathāgatena abhisambuddhā cakkhukaraṇī ñāṇakaraṇī upasamāya abhiññāya sambodhāya nibbānāya saṃvattati.",
+      "citation": "SN 56.11",
+      "citation_full": "Saṃyutta Nikāya 56.11 · Saccasaṃyutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Trung đạo ấy chính là Bát Thánh Đạo: chánh kiến, chánh tư duy, chánh ngữ, chánh nghiệp, chánh mạng, chánh tinh tấn, chánh niệm, chánh định.",
+      "fact_pali": "Ayameva ariyo aṭṭhaṅgiko maggo, seyyathidaṃ – sammādiṭṭhi sammāsaṅkappo sammāvācā sammākammanto sammāājīvo sammāvāyāmo sammāsati sammāsamādhi.",
+      "citation": "SN 56.11",
+      "citation_full": "Saṃyutta Nikāya 56.11 · Saccasaṃyutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Bốn Thánh đế. Khổ: sanh, già, bệnh, chết, gần điều không ưa, xa điều ưa, cầu không được — tóm lại, năm thủ uẩn là khổ. Tập: ái dẫn đến tái sinh — dục ái, hữu ái, phi hữu ái. Diệt: ái ấy được đoạn tận không còn dư sót. Đạo: Bát Thánh Đạo.",
+      "fact_pali": "Idaṃ kho pana, bhikkhave, dukkhaṃ ariyasaccaṃ – jātipi dukkhā, jarāpi dukkhā, byādhipi dukkho, maraṇampi dukkhaṃ, appiyehi sampayogo dukkho, piyehi vippayogo dukkho, yampicchaṃ na labhati tampi dukkhaṃ – saṃkhittena pañcupādānakkhandhā dukkhā. … yāyaṃ taṇhā ponobbhavikā nandirāgasahagatā tatratatrābhinandinī, seyyathidaṃ – kāmataṇhā, bhavataṇhā, vibhavataṇhā. … yo tassāyeva taṇhāya asesavirāganirodho cāgo paṭinissaggo mutti anālayo. … Idaṃ kho pana, bhikkhave, dukkhanirodhagāminī paṭipadā ariyasaccaṃ – ayameva ariyo aṭṭhaṅgiko maggo.",
+      "citation": "SN 56.11",
+      "citation_full": "Saṃyutta Nikāya 56.11 · Saccasaṃyutta",
+      "qa_status": "self_checked"
+    }
+  ]
+}

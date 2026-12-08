@@ -1,11 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/datasources/local/hive_init.dart';
 import '../../data/models/bit_hive_model.dart';
 import '../../domain/repositories/bit_repository.dart';
 import '../../domain/repositories/session_repository.dart';
-import '../../domain/entities/bit_entity.dart';
-import '../../domain/entities/progress_entity.dart';
-import '../../services/qa_gate_service.dart';
 import '../../core/constants/app_constants.dart';
 import '../../data/repositories/bit_repository_impl.dart';
 import '../../data/repositories/session_repository_impl.dart';
@@ -74,8 +70,10 @@ class CategoryStats {
 final categoryStatsProvider =
     FutureProvider.family<CategoryStats, CategoryStatsParams>(
         (ref, params) async {
-  final bits = await ref.read(bitRepositoryProvider).getAllBitsForCategory(
-        params.categoryId,
+  // Chỉ đếm thẻ đã approved — đúng những gì bé thực sự được học (Spec §1.4)
+  final bits = await ref.read(bitRepositoryProvider).getApprovedBitsForCategory(
+        childId: params.childId,
+        categoryId: params.categoryId,
       );
 
   final progressList = await Future.wait(
@@ -111,7 +109,8 @@ final categoryStatsProvider =
 
 (String, String) _categoryMeta(String categoryId) {
   return switch (categoryId) {
-    'khuddaka_sutta_nipata' => ('Kinh Tập', '📜'),
+    'foundation_suttas' => ('Kinh nền tảng', '🪷'),
+    'khuddaka_sutta_nipata' => ('Kinh Tập', '📜'), // id cũ (trước v2.1)
     'majjhima_nikaya' => ('Trung Bộ Kinh', '📖'),
     'digha_nikaya' => ('Trường Bộ Kinh', '📚'),
     'dhamma_concepts' => ('Khái niệm Pháp học', '☸️'),

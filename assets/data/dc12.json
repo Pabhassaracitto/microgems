@@ -1,0 +1,42 @@
+{
+  "id": "dc12",
+  "bit_type": "dhamma",
+  "pitaka": "sutta",
+  "nikaya": "multi",
+  "collection": "dhamma_concepts",
+  "category_id": "dhamma_concepts",
+  "ref": "SN 46.55",
+  "name_vi": "Năm Triền Cái",
+  "name_pali": "Pañca nīvaraṇāni",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "self_checked",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — SN 46.55 (s0305m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 5 (nhóm D) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Bà-la-môn Saṅgārava hỏi vì sao có lúc bài thuộc lâu cũng không nhớ ra. Đức Phật đáp: khi tâm bị một triền cái vây phủ — tham dục, sân hận, hôn trầm thụy miên, trạo hối hay hoài nghi — mà không biết cách thoát ra, người ta không thấy rõ điều lợi cho mình, cho người, cho cả hai.",
+      "fact_pali": "Yasmiṃ kho, brāhmaṇa, samaye kāmarāgapariyuṭṭhitena cetasā viharati kāmarāgaparetena, uppannassa ca kāmarāgassa nissaraṇaṃ yathābhūtaṃ nappajānāti, attatthampi tasmiṃ samaye yathābhūtaṃ na jānāti na passati, paratthampi tasmiṃ samaye yathābhūtaṃ na jānāti na passati, ubhayatthampi tasmiṃ samaye yathābhūtaṃ na jānāti na passati; dīgharattaṃ sajjhāyakatāpi mantā nappaṭibhanti, pageva asajjhāyakatā.",
+      "citation": "SN 46.55",
+      "citation_full": "Saṃyutta Nikāya 46.55 · Saṅgāravasutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Ví như soi mặt trong bát nước: tâm tham dục giống nước pha thuốc nhuộm đỏ, vàng, xanh; tâm sân hận giống nước bị lửa đun sôi sục. Người có mắt nhìn vào cũng không thấy đúng gương mặt mình.",
+      "fact_pali": "Seyyathāpi, brāhmaṇa, udapatto saṃsaṭṭho lākhāya vā haliddiyā vā nīliyā vā mañjiṭṭhāya vā. Tattha cakkhumā puriso sakaṃ mukhanimittaṃ paccavekkhamāno yathābhūtaṃ na jāneyya na passeyya. … Seyyathāpi, brāhmaṇa, udapatto agginā santatto pakkuthito usmudakajāto. Tattha cakkhumā puriso sakaṃ mukhanimittaṃ paccavekkhamāno yathābhūtaṃ na jāneyya na passeyya.",
+      "citation": "SN 46.55",
+      "citation_full": "Saṃyutta Nikāya 46.55 · Saṅgāravasutta",
+      "qa_status": "self_checked"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Tâm hôn trầm thụy miên giống bát nước phủ đầy rêu; tâm trạo hối giống nước bị gió khuấy động, gợn sóng; tâm hoài nghi giống nước đục ngầu, bùn lầy, đặt trong bóng tối. Trong những bát nước ấy, không ai thấy rõ gương mặt mình.",
+      "fact_pali": "Seyyathāpi, brāhmaṇa, udapatto sevālapaṇakapariyonaddho. Tattha cakkhumā puriso sakaṃ mukhanimittaṃ paccavekkhamāno yathābhūtaṃ na jāneyya na passeyya. … udapatto vāterito calito bhanto ūmijāto. … udapatto āvilo luḷito kalalībhūto andhakāre nikkhitto.",
+      "citation": "SN 46.55",
+      "citation_full": "Saṃyutta Nikāya 46.55 · Saṅgāravasutta",
+      "qa_status": "self_checked"
+    }
+  ]
+}

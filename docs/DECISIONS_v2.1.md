@@ -1,0 +1,183 @@
+# MicroGems — Sổ quyết định v2.1 (Cổng G0)
+
+> **Ngày:** 2026-12-03 · **Thẩm quyền:** Product Owner ủy quyền ra quyết định (tin nhắn ngày 2026-12-03)
+> **Kế thừa:** D1–D21 trong [Spec v2.0](./SPEC_v2.0_DEPLOYMENT.md). File này **giải quyết các điểm mở trong** [`AUDIT_v2.0.md`](./AUDIT_v2.0.md) (S1–S5, AC-57, U1, #9) và **chỉnh hướng sản phẩm theo đối tượng thật: cư sĩ và người tu**.
+> **Danh mục nội dung MVP:** [`CONTENT_MVP_49.md`](./CONTENT_MVP_49.md)
+
+---
+
+## 0. Nhận định tổng quan
+
+**Spec v2.0 được thiết kế cho trẻ em** (Glenn Doman: thẻ chớp 800ms, xem thụ động, cha mẹ đọc trích dẫn). Nhưng mục tiêu Product Owner nêu ra là **giúp người cư sĩ và người tu học Phật học hiệu quả**. Đây là khoảng cách lớn nhất của dự án, lớn hơn mọi lỗi trích dẫn.
+
+| Điểm | Nhận định |
+|---|---|
+| Phương pháp | Doman là phương pháp thiết kế cho trẻ nhỏ; bằng chứng khoa học cho hiệu quả ở người lớn rất hạn chế. Với người lớn, hai nguyên lý có bằng chứng mạnh và ổn định nhất trong khoa học nhận thức là **nhớ lại chủ động** (retrieval practice) và **lặp lại ngắt quãng** (spacing / spaced repetition). |
+| Niềm tin | Người tu và cư sĩ nghiêm túc cần thấy **nguồn kinh** ngay khi học. Trích dẫn là giá trị cốt lõi chứ không phải chi tiết phụ. |
+| Nội dung | "34 Trường Bộ + 15 Trung Bộ" là cách chia theo bộ sưu tập, hợp với thư viện học thuật nhưng **không phải lộ trình học**. Bộ này bỏ sót những bài kinh nền tảng mà người Phật tử nào cũng học đầu tiên (Chuyển Pháp Luân, Vô Ngã Tướng, Từ Bi, Kālāma, Hạnh Phúc) vì chúng nằm ở Tương Ưng, Tăng Chi, Kinh Tập. |
+| Nút cổ chai | Học giả Pali (rủi ro 60%). Đòi 49 × 10 = 490 sự thật được duyệt trước launch là điều kiện **tự chặn**: ở chế độ Doman, Level 2 chỉ mở sau 30 lượt xem + cất thẻ + 30 ngày, tức nhiều tháng sau khi bắt đầu dùng. |
+| Lợi thế đã có | Engine hiện tại (Hive offline, QA gate, lifecycle, seeded shuffle, 10 level IP) **dùng chung được** cho cả trẻ em lẫn người lớn. Chỉ cần đổi **cách ôn**, không cần đổi kho nội dung hay quy trình QA. |
+
+**Kết luận:** Giữ Spec v2.0 làm nền, điều chỉnh 4 điểm: (1) thêm chế độ học cho người lớn trên cùng kho nội dung, (2) thay danh mục 49 Bits bằng lộ trình học, (3) launch với Level 1–3 thay vì đủ 10 level, (4) đặt chỉ số hiệu năng khả thi.
+
+---
+
+## 1. Các quyết định
+
+### D22 — Một kho nội dung, hai chế độ học 🏗️ (mở lại D21 có kiểm soát)
+
+| | 👶 **Gia đình** (trẻ em) | 🧘 **Hành giả** (cư sĩ & người tu) |
+|---|---|---|
+| Phương pháp | Doman — giữ nguyên Spec v2.0 | Nhớ lại chủ động + lặp lại ngắt quãng |
+| Một lượt học | Thẻ chớp 500–2000ms, 3 buổi/ngày, tối đa 30 thẻ | Thấy tên kinh → tự nhớ ý chính → lật xem sự thật + trích dẫn → tự đánh giá **Quên / Khó / Nhớ / Dễ** |
+| Lịch ôn | 30 lượt xem → cất thẻ → mở lại sau 30 ngày | Thuật toán lặp lại ngắt quãng (SM-2 cho MVP; FSRS sau launch). Mục tiêu 10–15 phút/ngày |
+| Mở level IP | Theo lifecycle (Spec v2.0) | Khi thẻ đạt "thuần thục" (khoảng ôn ≥ 21 ngày) |
+| Trích dẫn | Chỉ ở màn "Nguồn & trích dẫn" của cha mẹ (Spec §1.3) | **Luôn hiển thị** ở mặt sau thẻ |
+| Ngôn ngữ | Việt chính, Pali phụ | Việt + Pali song song; tùy chọn **ưu tiên Pali** (cho người tu) |
+
+- **Cư sĩ và người tu dùng chung chế độ Hành giả.** Hồ sơ có trường `learnerType` ∈ {`child`, `layperson`, `monastic`}.
+- **Sau MVP:** nội dung Luật Tạng chỉ mở cho hồ sơ `monastic`. Lý do: nhiều truyền thống Theravāda hạn chế việc cư sĩ học chi tiết giới bổn Tỳ-khưu.
+- **Bù phạm vi:** bỏ **0.4 Shape Code** (▲ Akusala · ● Sobhaṇa · ■ Abyākata) khỏi MVP. Đây là phân loại của Vi Diệu Pháp, vốn đã nằm ngoài MVP theo chính Spec v2.0.
+- **Lý do mở lại D21:** đối tượng sản phẩm do Product Owner xác định khác với đối tượng Spec v2.0 giả định. Nếu giữ nguyên, app sẽ không phục vụ được đối tượng chính. Đây là **thay đổi phạm vi duy nhất**; D21 tiếp tục khóa mọi đề xuất khác.
+
+### D23 — 49 Bits MVP = lộ trình học, không phải theo bộ (giải S1, S2) 🏗️
+
+Giữ **số lượng 49** để không đổi quy mô và lịch. Thay **thành phần**:
+
+| Nhóm | Số Bit | Nội dung |
+|---|---|---|
+| A — Kinh nền tảng | 10 | Hạnh Phúc (Bit mẫu), Chuyển Pháp Luân, Vô Ngã Tướng, Lửa Cháy, Châu Báu, Từ Bi, Kālāma, Kinh Rắn, Bại Vong, Girimānanda |
+| B — Trường Bộ tiêu biểu | 10 | DN 1, 2, 11, 13, 15, 16, 22, 26, 27, 31 (gồm 4 kinh ưu tiên của Spec) |
+| C — Trung Bộ tiêu biểu | 15 | MN 2, 7, 9, 10, 18, 21, 22, 26, 28, 61, 63, 86, 118, 131, 135 |
+| D — Khái niệm nền | 14 | 5 khái niệm của Spec + Tam Bảo, Ngũ Giới, Bát Quan Trai, Nghiệp, Tam Học, Tứ Vô Lượng Tâm, Năm Triền Cái, Thất Giác Chi, Mười Ba-la-mật |
+
+- **S1 đã giải:** Mangala (Sn 2.4) **nằm trong** MVP, là Bit mẫu của nhóm A.
+- **S2 đã giải:** cả 49 Bits đều có batch và timeline (xem [`CONTENT_MVP_49.md`](./CONTENT_MVP_49.md)).
+- Bit mẫu hiện có trong repo (Kinh Rắn, Sn 1.1) được giữ lại, thuộc nhóm A.
+- 24 kinh Trường Bộ còn lại và phần Trung Bộ khác → **sau launch**, theo từng gói nội dung.
+
+### D24 — Launch với Level 1–3; Level 4–10 cập nhật dần (sửa tiêu chí #2) 🏗️
+
+- Launch: **mỗi Bit có Level 1–3 approved**. Riêng Bit mẫu Mangala có **đủ 10 level** để làm khuôn mẫu cho người viết nội dung.
+- Khối lượng duyệt trước launch: 48 × 3 + 10 = **154 sự thật** (thay vì 490), giảm khoảng 3 lần.
+- Level 4–10 phát hành qua các bản cập nhật nội dung. Mỗi gói phải ra **trước khi người học có thể chạm tới** level đó.
+
+### D25 — Audio: theo Bit + kệ Level 1 (giải S3) 🧱
+
+| Loại | Số clip | Bắt buộc launch |
+|---|---|---|
+| Tên Bit — Pali (giọng bản xứ) | 49 | ✅ |
+| Tên Bit — Việt | 49 | ✅ |
+| Kệ/câu Pali Level 1 | 49 | ✅ |
+| Sự thật Level 2–10 (Việt) | — | ❌ Cho phép TTS ở chế độ Hành giả; thu âm sau |
+| **Tổng** | **147** | Khớp với ngân sách khoảng 150 clip của Spec |
+
+Chuẩn kỹ thuật giữ nguyên Spec: 44.1kHz, 128kbps, mono, 120–140 wpm, không tụng có giai điệu.
+
+### D26 — QA Gate: chỉ `approved`, kiểm theo từng level (giải AC-57) 🏗️ ✅ **Đã thực hiện**
+
+- Spec v2.0 (mới hơn) thay thế PRD v4.0 ở điểm này: **chỉ `approved` mới tới người học**.
+- Gate áp dụng **cho từng level**: Bit đã approved nhưng level chưa approved thì level đó không hiển thị.
+- Thẻ ở trạng thái `peerReviewed` chỉ xem được ở chế độ "Người thẩm định" (sau MVP).
+- **Bản tạm cho người thẩm định (2026-12-03):** chạy bản debug với `--dart-define=MICROGEMS_CONTENT_PREVIEW=true` → hiện thêm `self_checked`/`peer_reviewed` kèm băng cảnh báo "BẢN XEM TRƯỚC". `draft`/`disputed` luôn bị chặn. Bản **release luôn tắt** (`kReleaseMode`) nên không ảnh hưởng người học thật.
+
+### D27 — Chỉ số hiệu năng khả thi (thay "Cold start < 200ms") 🧱
+
+| Chỉ số | Mục tiêu | Thiết bị |
+|---|---|---|
+| Cold start → khung hình đầu tiên | ≤ 2,0s (bản release) | Samsung A52, Redmi Note 10 |
+| Warm start | ≤ 500ms | như trên |
+| Chuyển thẻ | 60FPS, không rớt khung | như trên |
+| Độ trễ audio so với thẻ | ≤ 50ms (giữ Spec) | như trên |
+| Web — tải lần đầu (không kèm media) | ≤ 5s trên 4G; media tải dần | Chrome Android |
+
+Lý do: mức 200ms cho cold start không khả thi với Flutter. Nếu giữ nguyên, D19 sẽ chặn launch vĩnh viễn vì một chỉ số không đo được một cách có ý nghĩa.
+
+### D28 — MicroView và MicroGems: hai app riêng, chung engine (giải #9) 🏗️
+
+- **Hai app, hai thương hiệu.** MicroView dạy kiến thức đời, MicroGems dạy kiến thức đạo. Không trộn nội dung: người tu cần sự tin cậy rằng **mọi nội dung đều qua học giả duyệt**, và quy trình QA 3 tầng chỉ áp dụng cho MicroGems.
+- **Tiêu chí #9 được hiểu lại** thành: *tuân thủ hành vi Lifecycle + Dashboard của MicroView PRD v4.0*, không phải tích hợp code. Phần này đã có trong code (30 lượt xem, cất thẻ, mở lại sau 30 ngày, Dashboard 3 buổi).
+- **Sau launch:** tách engine chung (`SeededShuffle`, lifecycle, session engine, SM-2) thành package dùng chung cho cả 2 repo để không phải duy trì 2 bản.
+
+### D29 — Nguồn chuẩn và bản quyền bản dịch 🧱
+
+- Pali theo PTS. Tiếng Việt theo bản dịch HT. Thích Minh Châu (D5). **Tên kinh tiếng Việt chuẩn hóa theo bản này** ở task 0.1.
+- Trích dẫn ngắn dạng "MN 10" / "Sn 2.4", kèm ghi chú "Multiple editions vary" khi có tranh chấp (giữ Spec).
+- **Bổ sung vào 0.3:** kiểm tra quyền sử dụng **bản dịch tiếng Việt**, không chỉ văn bản PTS. Sự thật nên **diễn ý + trích ngắn**, tránh chép nguyên văn dài cho tới khi có văn bản cho phép.
+
+### D30 — Đo hiệu quả theo từng đối tượng (sửa tiêu chí #8) 🧱
+
+| Nhóm thử | Quy mô | Chỉ số đạt |
+|---|---|---|
+| Gia đình (giữ Spec) | 5 gia đình | Tỉ lệ hoàn thành buổi ≥ 80% |
+| Cư sĩ | 5 người | Sau 4 tuần: tỉ lệ nhớ đúng khi ôn ≥ 80%; ≥ 5 ngày học/tuần |
+| Người tu | 5 vị | Như trên + góp ý của vị thầy hướng dẫn về độ chính xác và cách trình bày |
+
+---
+
+### D31 — Mã Bit theo SuttaCentral; quy trình duyệt nội dung bằng bảng tính 🧱 (2026-12-03)
+
+- **Mã Bit (`id`) theo chuẩn SuttaCentral:** `snp` = Sutta Nipāta, `sn` = Saṃyutta, `an` = Aṅguttara, `mn`, `dn`, `khp`. Trước đây `sn1.1`/`sn2.4` dùng cho Sutta Nipāta → trùng nghĩa với Saṃyutta (SN 1.1, SN 2.4 là kinh khác). Đã đổi thành `snp1.1`/`snp2.4`; app tự chuyển tiến độ học sang id mới.
+- **Duyệt nội dung (Spec 2.1):** `python3 tool/content_sheet.py export` → bảng CSV (Google Sheets/Excel) → học giả sửa/duyệt → `import` ghi lại JSON. `approved` bắt buộc có `reviewed_by`, `disputed` bắt buộc có `dispute_note`.
+- **Cổng nội dung trong CI:** `dart run tool/validate_content.dart` chạy mỗi lần push; nội dung sai schema **chặn build**. App cũng kiểm tra khi nạp và bỏ qua Bit lỗi.
+- **`realm` (Spec 1.1) chưa thêm:** Spec v1.7 (nơi định nghĩa giá trị `realm`) không có trong repo; hiện không có màn hình nào dùng. Sẽ thêm khi có định nghĩa, tránh tạo trường trùng nghĩa với `bit_type`/`pitaka`.
+
+### D32 — Vòng đời thẻ (1.2) và Hội đồng AI duyệt nội dung 🧱 (2026-12-03)
+
+**Vòng đời thẻ trong buổi học của bé (Spec 1.2, đã code ở `88e2bdd`):**
+- Giai đoạn của thẻ = `số lượt xem ÷ 30` (lấy phần nguyên), tối đa bằng số level **approved liên tục từ L1**. Giai đoạn 0 = thẻ tên, chạy theo tốc độ của hồ sơ (500–2000 ms).
+- Thẻ sự thật hiện trong `độ dài audio + 400 ms`. Nếu chưa có audio thì tính 75 ms/ký tự, giới hạn trong khoảng max(tốc độ hồ sơ, 3000) đến 25 000 ms. Chưa có audio thì hiện phụ đề để người lớn đọc to.
+- Nhắc "cất thẻ" khi lượt xem ≥ 30 × (số level + 1). Thẻ đã cất không xuất hiện nữa. Mỗi buổi tối đa 5 thẻ sự thật.
+
+**Hội đồng AI duyệt nội dung** (Thầy chọn: "người duyệt có thể là hội đồng AI đến từ Arena AI"):
+- Mỗi sự thật (bit_id + level) được **≥ 2 mô hình AI độc lập** trên Arena chấm theo cùng một prompt ([`docs/review/HOI_DONG_AI.md`](review/HOI_DONG_AI.md)). **Mô hình đã soạn bản nháp không được chấm.**
+- Mỗi kết luận ghi vào một cột `ai_1` / `ai_2` / `ai_3` của bảng duyệt, bắt đầu bằng **ĐẠT / SỬA / SAI**. `tool/content_sheet.py import` tự tính trạng thái:
+
+| Kết luận của hội đồng | Trạng thái |
+|---|---|
+| Có ít nhất một SAI | `disputed` (`dispute_note` = lý do) |
+| Có SỬA, hoặc chưa đủ 2 kết luận | giữ nguyên, sửa rồi chấm lại |
+| ≥ 2 ĐẠT | `peer_reviewed` |
+| ≥ 2 ĐẠT **và** PO đánh `x` ở cột `po_xac_nhan` | `approved` |
+
+- `reviewed_by` ghi minh bạch là **"Hội đồng AI Arena (n mô hình) · PO xác nhận"**. Không bao giờ ghi hay trình bày như học giả duyệt.
+- Rủi ro đã chấp nhận: AI có thể cùng sai (nhất là số kinh và cách đọc dị bản). Vì vậy tiêu chí launch #5 (`Verified_Citations_v2.pdf` có sign-off) **vẫn giữ nguyên**. Hội đồng AI giúp lọc nhanh, **không thay** người ký xác nhận.
+
+**Mã Bit nhóm D (khái niệm):** dùng `dc1`–`dc14` (dhamma concept), **không** dùng mã SuttaCentral. Lý do: một khái niệm trích từ nhiều kinh, và nhiều kinh trong đó sẽ là Bit riêng ở nhóm B/C (MN 118, MN 135, DN 16…). Dùng mã kinh sẽ trùng id.
+
+### D33 — Web công khai trên GitHub Pages; bỏ Linear 🧱 (2026-12-03)
+
+- **Hosting:** repo đã chuyển sang công khai và bật GitHub Pages (Thầy). Workflow `web-preview.yml` tự xuất bản từ nhánh **`main`** (môi trường `github-pages` chỉ cho phép `main`) khi `flutter analyze` + `flutter test` đều đạt. Địa chỉ: https://pabhassaracitto.github.io/microgems/. Không dùng Netlify/Cloudflare.
+- **Nội dung trên web:** bản **xem trước** (profile + `MICROGEMS_CONTENT_PREVIEW=true`) để người thử thấy 24 Bit `self_checked`. Mọi màn hình có **băng cảnh báo cố định** "BẢN THỬ NGHIỆM — nội dung chưa được kiểm duyệt…". Đây không phải bản phát hành: bản release vẫn chỉ hiện `approved` (D26).
+- **Kanban:** bỏ Linear (hết gói miễn phí). `Plan.md` là nguồn kế hoạch duy nhất; có thể dùng GitHub Issue để trao đổi từng việc.
+
+## 2. Launch Criteria v2.1 (thay Phần 5 của Spec v2.0 — vẫn áp dụng D19: thiếu 1 = không launch)
+
+| # | Tiêu chí | Thay đổi so với v2.0 |
+|---|---|---|
+| 1 | 49 Bits theo danh mục D23 | Thành phần đổi, số lượng giữ |
+| 2 | Mỗi Bit có Level 1–3 approved; Mangala đủ 10 | D24 |
+| 3 | Audio native: tên Bit Pali + Việt, kệ Pali Level 1 (147 clip) | D25 |
+| 4 | 100% nội dung hiển thị có `qa_status = approved` (theo từng level) | D26 — gate kỹ thuật **đã có** |
+| 5 | `Verified_Citations_v2.pdf` có sign-off | Giữ |
+| 6 | Phiên học ≥ 60FPS khi offline | Giữ |
+| 7 | Hiệu năng theo D27 | Thay "< 200ms" |
+| 8 | Thử nghiệm người dùng theo D30 | Thêm cư sĩ và người tu |
+| 9 | Tuân thủ Lifecycle + Dashboard của MicroView PRD v4.0 | D28 — hiểu lại |
+
+---
+
+## 3. Việc đã làm ngay (trong phạm vi Spec, không thêm tính năng)
+
+| Việc | Spec | Thay đổi |
+|---|---|---|
+| QA gate chỉ `approved`, theo từng level | §1.4 / D26 | `bit_hive_model.dart`, `bit_entity.dart`, `qa_gate_service.dart`, `bit_repository_impl.dart` + 4 test |
+| Gỡ trích dẫn khỏi buổi học của bé | §1.3 | `session_screen.dart` |
+| Màn "Nguồn & trích dẫn" chỉ cho cha mẹ (thay trang tạm) | §1.3 | `intelligence_program_screen.dart`, `parent_ip_panel.dart`; nút 📖 trên thẻ mục học |
+| Thống kê Dashboard chỉ đếm thẻ approved | §1.4 | `bit_provider.dart` |
+
+## 4. Việc tiếp theo (theo thứ tự đòn bẩy)
+
+1. **D22 — Chế độ Hành giả:** trường `learnerType`, màn ôn tập chủ động, lịch SM-2. Đây là việc có tác động lớn nhất tới đối tượng chính.
+2. **1.1:** thêm `realm` và nhóm "Kinh nền tảng" (`foundation_suttas`) vào danh mục; kiểm tra Level 1–3 khi import.
+3. **Phase 0 (con người):** tìm học giả Pali, thu âm thử 5 clip, kiểm tra bản quyền **cả PTS lẫn bản dịch Việt**.

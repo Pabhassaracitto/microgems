@@ -1,20 +1,76 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# MicroGems — Học Tam Tạng Theravāda cho bé
 
-# Run and deploy your AI Studio app
+App Flutter dạy trẻ học Tam Tạng Theravāda theo phương pháp **Glenn Doman**: thẻ học hiển thị nhanh (500–2000ms), 3 buổi/ngày, tối đa 30 thẻ/buổi, thứ tự xáo trộn mỗi buổi, cất thẻ sau 30 lần xem. Offline-first bằng Hive, state management bằng Riverpod.
 
-This contains everything you need to run your app locally.
+> 📋 **Kế hoạch dự án chính thức (milestone + kanban): xem [Plan.md](./Plan.md)**
+>
+> 🌐 **Dùng thử trên web:** https://pabhassaracitto.github.io/microgems/ — bản thử nghiệm, nội dung **chưa kiểm duyệt** (có băng cảnh báo trên đầu màn hình).
 
-View your app in AI Studio: https://ai.studio/apps/d3408b51-975e-44ff-bf46-6ed38120badc
+## Chạy app
 
-## Run Locally
+```bash
+flutter pub get
+dart run build_runner build --delete-conflicting-outputs  # tái tạo Hive adapters (file .g.dart đã có sẵn)
+flutter run
+```
 
-**Prerequisites:**  Node.js
+## Deploy Web
 
+```bash
+flutter build web --release
+# Bản build nằm ở build/web — deploy lên GitHub Pages / Netlify / Vercel / Nginx…
+flutter run -d chrome   # chạy thử trên trình duyệt
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+### Bản web kiểm thử tự động (GitHub Actions)
+
+Mỗi lần push lên branch `arena/**`, workflow **Web preview build**
+(`.github/workflows/web-preview.yml`) sẽ:
+
+1. `flutter analyze` + `flutter test` (kết quả ở tab Actions → Summary/Annotations)
+2. `flutter build web --profile --dart-define=MICROGEMS_CONTENT_PREVIEW=true`
+   — hiện cả nội dung `self_checked` kèm băng cảnh báo "BẢN XEM TRƯỚC"
+3. Tải bản build lên artifact `microgems-web-preview` và tag `web-preview`
+4. Push lên `main` (analyze + test đạt) → tự xuất bản lên **GitHub Pages**: https://pabhassaracitto.github.io/microgems/ (D33)
+
+Chạy bản build đó trên máy:
+
+```bash
+git clone --depth 1 --branch web-preview https://github.com/Pabhassaracitto/microgems.git mg-web
+cd mg-web && python3 -m http.server 8080   # mở http://localhost:8080
+```
+
+> Bản phát hành thật dùng `flutter build web --release` (không có dart-define)
+> → chỉ hiện nội dung `approved` (D26).
+
+Mockup tĩnh cũ (không cần Flutter SDK):
+
+```bash
+python3 -m http.server 8080 --directory web_preview
+# Mở http://localhost:8080
+```
+
+## Nội dung & duyệt nội dung
+
+- Mỗi Bit là một file `assets/data/<id>.json` (id theo SuttaCentral: `snp2.4`, `sn56.11`, `an3.65`…), liệt kê trong `assets/data/index.json`. Tăng `version` để app cập nhật nội dung.
+- Kiểm tra schema: `dart run tool/validate_content.dart` (CI chạy tự động; lỗi sẽ chặn build).
+- Duyệt bằng bảng tính:
+  ```bash
+  python3 tool/content_sheet.py export review.csv   # mở bằng Google Sheets / Excel
+  python3 tool/content_sheet.py import review.csv   # ghi kết quả duyệt vào JSON
+  ```
+  `approved` phải có `reviewed_by`; `disputed` phải có `dispute_note`. Chỉ nội dung `approved` hiển thị trong bản phát hành (D26).
+  Xuất riêng một nhóm: `python3 tool/content_sheet.py export review_nhom_D.csv dhamma_concepts`.
+- **Hội đồng AI duyệt (D32):** ≥ 2 mô hình AI độc lập trên Arena chấm từng sự thật (cột `ai_1`–`ai_3`: ĐẠT / SỬA / SAI). PO đánh `x` ở `po_xac_nhan` thì sự thật mới thành `approved`. Hướng dẫn và prompt: [`docs/review/HOI_DONG_AI.md`](docs/review/HOI_DONG_AI.md). Bảng duyệt: [`review_nhom_A.csv`](docs/review/review_nhom_A.csv), [`review_nhom_D.csv`](docs/review/review_nhom_D.csv).
+
+## Cấu trúc
+
+```
+lib/core        # constants (PRD v4.0/AC-xx), theme, utils
+lib/domain      # entities, repository interfaces, usecases
+lib/data        # Hive models, datasources, repository impls
+lib/presentation# Riverpod providers, screens, widgets
+lib/services    # audio, notification, QA gate
+assets/data     # JSON thẻ học (seed vào Hive lần đầu)
+web_preview/    # Bản preview web (HTML/CSS/JS) của Dashboard + Session
+```

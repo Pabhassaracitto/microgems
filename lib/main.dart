@@ -4,6 +4,8 @@ import 'core/theme/app_theme.dart';
 import 'data/datasources/local/hive_init.dart';
 import 'data/datasources/asset/asset_bit_loader.dart';
 import 'presentation/screens/dashboard/dashboard_screen.dart';
+import 'services/asset_catalog.dart';
+import 'presentation/widgets/preview_banner.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -13,6 +15,9 @@ void main() async {
 
   // 2. Seed data từ assets nếu DB trống — PRD v4.0 Section 5
   await AssetBitLoader.seedDatabaseIfEmpty();
+
+  // 3. Danh mục ảnh/audio có trong gói app (Spec §1.2 — fallback khi chưa có)
+  await AssetCatalog.load();
 
   runApp(
     const ProviderScope(
@@ -31,6 +36,8 @@ class MicroGemApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.theme,
       home: const DashboardScreen(),
+      builder: (context, child) =>
+          PreviewBanner(child: child ?? const SizedBox.shrink()),
     );
   }
 }

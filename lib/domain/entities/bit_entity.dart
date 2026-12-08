@@ -7,6 +7,7 @@ class IntelligenceUnit {
   final String citation;
   final String citationFull;
   final QAStatus qaStatus;
+  final String? reviewedBy;
   final String? disputeNote;
 
   const IntelligenceUnit({
@@ -16,11 +17,12 @@ class IntelligenceUnit {
     required this.citation,
     required this.citationFull,
     this.qaStatus = QAStatus.draft,
+    this.reviewedBy,
     this.disputeNote,
   });
 
-  bool get isPublishable =>
-      qaStatus == QAStatus.approved || qaStatus == QAStatus.peerReviewed;
+  // Spec v2.0 §1.4: mỗi level phải "approved" mới được hiển thị.
+  bool get isPublishable => qaStatus == QAStatus.approved;
 }
 
 class BitEntity {
@@ -58,8 +60,7 @@ class BitEntity {
     this.source = 'official',
   });
 
-  bool get isProductionReady =>
-      qaStatus == QAStatus.approved || qaStatus == QAStatus.peerReviewed;
+  bool get isProductionReady => qaStatus == QAStatus.approved;
 
   IntelligenceUnit? getLevel(int level) {
     try {
