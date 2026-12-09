@@ -142,7 +142,7 @@ lib/
 ### M1 — Phase 0: Trước khi code (Tuần 1–2) · Human
 
 - [ ] 0.1 Academic Verification → `Verified_Citations_v1.pdf` (Product Owner + Pali Scholar)
-- [ ] 0.2 Native Pali Audio Pilot → 5 file .mp3 approved (Content Lead)
+- [ ] 0.2 Native Pali Audio Pilot → 5 file .mp3 approved (Content Lead) — *Thầy quyết để sau (D34); kịch bản sẵn ở `docs/audio/THU_AM_PALI.md`*
 - [ ] 0.3 Legal & License Check — PTS + **bản dịch Việt HT. Thích Minh Châu** (D29) + ảnh (Product Owner)
 - [ ] 0.5 Chuẩn hóa tên Việt của 49 Bits theo bản dịch HT. Thích Minh Châu (Pali Scholar)
 - ~~0.4 Shape Code Mockup~~ → sau launch (D22: là phân loại Vi Diệu Pháp, ngoài MVP)
@@ -170,7 +170,7 @@ lib/
 - [ ] Batch 3: B1–B10 Trường Bộ, Level 1–3 (Tuần 7–11) — *bản nháp 10 Bit / 30 sự thật đã có (`dn1`…`dn31`, Pali CST, tiếng Việt diễn ý) → `self_checked`, chờ Hội đồng AI (D32) (2026-12-08)*
 - [ ] Batch 5: D1–D14 Khái niệm Pháp học, Level 1–3 — *bản nháp 14 Bit / 42 sự thật đã có (`dc1`–`dc14`, Pali CST, tiếng Việt diễn ý) → `self_checked`, chờ Hội đồng AI (D32)*
 - [ ] Batch 4: C1–C15 Trung Bộ, Level 1–3 (Tuần 9–14) — *bản nháp 15 Bit / 45 sự thật đã có (`mn2`…`mn135`, Pali CST, tiếng Việt diễn ý) → `self_checked`, chờ Hội đồng AI (D32) (2026-12-08)*
-- [ ] 2.5 Audio 147 clip (D25) — 44.1kHz/128kbps/mono (Tuần 10–16)
+- [ ] 2.5 Audio 147 clip (D25) — 44.1kHz/128kbps/mono (Tuần 10–16) — *đang làm (D34): tên Bit tiếng Việt **49/49** + sự thật tiếng Việt **56/154** (giọng AI, `tool/audio_kit.py`); Pali 0/98 — để sau (2026-12-08)*
 
 **Nghiệm thu:** 154 sự thật approved; 147 clip audio approved.
 
@@ -264,6 +264,7 @@ Level 4–10 (gói nội dung), Luật Tạng (chỉ hồ sơ người tu), Lu�
 | D-17 | 1.1 ContentValidator + 2.1 bảng duyệt CSV + cổng nội dung CI; bản nháp nhóm A (A2–A10 L1–3); id SuttaCentral (D31) | M2/M3 | 2026-12-08 |
 | D-18 | 1.2 IP Renderer (vòng đời thẻ D32) · Hội đồng AI duyệt (cột `ai_*`, Google Drive) · bản nháp nhóm D (14 Bit, 42 sự thật) | M2/M3 | 2026-12-08 |
 | D-20 | Bản nháp nhóm C — Trung Bộ (15 Bit `mn*`, 45 sự thật), bảng duyệt `review_nhom_C.csv`, gói nội dung v6 | M3 | 2026-12-08 |
+| D-22 | Audio (D34): công cụ `tool/audio_kit.py` (kịch bản, cắt tự động, chuẩn hóa, theo dõi clip cũ), giọng Việt do Thầy chọn; 49 tên Bit + 56 sự thật tiếng Việt; nút nghe ở màn Hành giả | M3 | 2026-12-08 |
 | D-21 | Bản nháp nhóm B — Trường Bộ (10 Bit `dn*`, 30 sự thật), bảng duyệt `review_nhom_B.csv`, gói nội dung v7 → **đủ 49/49 Bit bản nháp** | M3 | 2026-12-08 |
 | D-19 | Web công khai GitHub Pages (tự xuất bản từ `main`, băng cảnh báo bản thử nghiệm); bỏ Linear (D33) | M2 | 2026-12-08 |
 | D-16 | CI GitHub Actions: analyze (0 lỗi/0 cảnh báo) + 27 test pass + build web preview (tag `web-preview`); font Noto Sans đóng gói (dấu Pali offline) | M2 | 2026-12-03 |
@@ -278,7 +279,7 @@ Level 4–10 (gói nội dung), Luật Tạng (chỉ hồ sơ người tu), Lu�
 |---|---|---|
 | 1 | 49 Bits theo danh mục D23 | ⚠️ 49/49 bản nháp (154 sự thật), 0 approved — chờ duyệt |
 | 2 | Level 1–3 approved mỗi Bit; Mangala đủ 10 | ❌ |
-| 3 | Audio 147 clip (D25) | ❌ |
+| 3 | Audio 147 clip (D25) | ⚠️ 49/147 — tên Bit tiếng Việt xong; Pali 98 clip chờ người đọc (D34) |
 | 4 | 100% nội dung hiển thị `approved` theo từng level | ⚠️ Gate kỹ thuật ✅; nội dung chưa qua QA thật |
 | 5 | `Verified_Citations_v2.pdf` sign-off | ❌ |
 | 6 | ≥60FPS offline | ⏳ chưa đo |
@@ -295,10 +296,10 @@ Level 4–10 (gói nội dung), Luật Tạng (chỉ hồ sơ người tu), Lu�
 | Dashboard + Profile | ✅ | Đã sửa lỗi tạo hồ sơ |
 | Session playback | ✅ | Timing 500–2000ms đúng Spec |
 | Chế độ Hành giả (1.6) | ✅ code / ⏳ test | Hồ sơ + màn ôn + SM-2 + test đơn vị; chưa chạy trên SDK thật |
-| IP Renderer (1.2) | ✅ code / ⏳ media | Vòng đời thẻ + audio/ảnh theo level; chờ file ảnh/audio thật (0.4) |
+| IP Renderer (1.2) | ✅ code / ⏳ media | Vòng đời thẻ + audio/ảnh theo level; audio tiếng Việt đang có dần (D34), ảnh chờ 0.4 |
 | Citation Panel (1.3) | ✅ | Đúng Spec |
 | QA Gate (1.4) | ✅ / ⚠️ | Gate đúng Spec; còn thiếu reviewer panel |
-| Audio / Notification | ⚠️ stub | AC-37, AC-51 |
+| Audio / Notification | ⚠️ | Audio tiếng Việt đang sản xuất (D34): thẻ tên + thẻ sự thật tự phát, màn Hành giả có nút nghe; còn preload AC-37, nhắc lịch AC-51 |
 | Nội dung | ❌ | Nhóm A 10 Bit / 37 sự thật + nhóm D 14 Bit / 42 sự thật, tất cả `self_checked`; 0 approved; duyệt qua Hội đồng AI (D32) |
 | Test / CI | ✅ / ⚠️ | 27 test pass trên CI; còn thiếu test repo/usecase |
 
@@ -310,7 +311,7 @@ Level 4–10 (gói nội dung), Luật Tạng (chỉ hồ sơ người tu), Lu�
 
 **Chuẩn nguồn:** PTS + bản dịch HT. Thích Minh Châu (VTN) (D5). Citation tranh chấp: ghi dạng ngắn "Sn 2.4" + note "Multiple editions vary".
 
-**Audio:** 44.1kHz, 128kbps, mono; tên file `[bit_id]_L[level]_pali.mp3`; Pali đọc rõ âm tiết 120–140 wpm, không tụng có giai điệu.
+**Audio:** 44.1kHz, 128kbps, mono; tên file `assets/audio/<bit>_name_vi|name_pi|l<N>_vi|l1_pi.mp3` (D34, thay `[bit_id]_L[level]_pali.mp3`); Pali đọc rõ âm tiết 120–140 wpm, không tụng có giai điệu.
 
 **Thứ tự nội dung (D23):** xem [CONTENT_MVP_49](docs/CONTENT_MVP_49.md). Thứ tự học gợi ý: Kinh nền tảng → Khái niệm nền → Trung Bộ → Trường Bộ. Luật/Luận Tạng sau launch.
 

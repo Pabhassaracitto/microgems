@@ -90,13 +90,22 @@ class IntelligenceRenderer {
     );
   }
 
-  /// Quy ước đường dẫn audio theo level (D25: 49 Bit × 3 level = 147 file):
-  /// `assets/audio/<bitId>/l<level>_vi.mp3`.
-  static String levelAudioPath(String bitId, int level) =>
-      'assets/audio/$bitId/l${level}_vi.mp3';
+  /// Quy ước đường dẫn audio (D25 · D34) — thư mục phẳng, vì Flutter không
+  /// đóng gói thư mục con của `assets/audio/`:
+  /// - tên Bit: `assets/audio/<bitId>_name_vi.mp3` (Pali: `_name_pi`);
+  /// - sự thật: `assets/audio/<bitId>_l<level>_vi.mp3` (Pali: `_l<level>_pi`).
+  /// Danh sách clip và trạng thái: `python3 tool/audio_kit.py status`.
+  static String nameAudioPath(String bitId, {bool pali = false}) =>
+      'assets/audio/${bitId}_name_${pali ? 'pi' : 'vi'}.mp3';
 
+  static String levelAudioPath(String bitId, int level, {bool pali = false}) =>
+      'assets/audio/${bitId}_l${level}_${pali ? 'pi' : 'vi'}.mp3';
+
+  /// Thẻ tên: `audio_vi` trong JSON nếu có, nếu không theo quy ước.
   static String audioPathFor(ChildCard card) => card.level == 0
-      ? card.bit.audioViPath
+      ? (card.bit.audioViPath.isNotEmpty
+          ? card.bit.audioViPath
+          : nameAudioPath(card.bit.id))
       : levelAudioPath(card.bit.id, card.level);
 
   /// Thời gian hiển thị thẻ (ms).
