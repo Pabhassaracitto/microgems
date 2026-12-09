@@ -161,6 +161,15 @@ Lý do: mức 200ms cho cold start không khả thi với Flutter. Nếu giữ n
 - **Quy trình:** đọc theo lô, mỗi lô khoảng 1.400 ký tự. Sau đó cắt tự động bằng cách căn từng dấu câu với quãng lặng (`tool/audio_kit.py split`). Câu nào có tốc độ đọc lệch bất thường thì không ghi file. Mỗi clip được chuẩn hóa về 44,1 kHz · mono · MP3 128 kbps (Spec 2.5), âm lượng -16 LUFS.
 - **Dung lượng:** đủ 203 clip tiếng Việt ước khoảng 35 MB ở 128 kbps. Con giữ đúng chuẩn Spec. Nếu đo D27 thấy app quá nặng, có thể hạ xuống 64 kbps mono (vẫn đủ cho giọng nói) mà không phải đọc lại.
 
+### D35: Nhiều agent song song; HUB điều phối; hướng mỹ thuật ảnh 🧱 (2026-12-03)
+
+- **Lý do:** Thầy thấy một agent làm một mình hơi chậm, nên mở nhiều phiên agent Arena chạy song song. Mô hình lấy theo In4Up (`AGENT-SYNC.md`, phiếu lane, mẫu PR), rút gọn cho cỡ dự án này.
+- **HUB = `arena/fbcf9af0-microgems`.** HUB là cổng thu nhận yêu cầu của Thầy, viết phiếu việc, land PR, và là nơi **duy nhất** đưa code lên `main` (D33). Agent con làm trên nhánh phiên của mình và mở PR **vào HUB**. Lịch sử giữ thẳng: chỉ rebase, không merge commit.
+- **Một nguồn sự thật:** `docs/project/AGENT-SYNC.md` (chỉ HUB sửa) là nơi Thầy đọc tiến độ. Phiếu việc nằm ở `docs/project/lanes/`, kèm câu nhắn mẫu trong `PROMPTS.md`. Danh sách file chỉ HUB được sửa nằm trong `AGENTS.md` §4.
+- **Audio tiếng Việt do HUB giữ:** giọng `voice-01` gắn với phiên HUB, agent khác không tạo lại đúng giọng được (D34).
+- **Hướng mỹ thuật ảnh Bit (lane L1):** không vẽ Đức Phật dạng người, dùng biểu tượng (lá và cây bồ-đề, bánh xe Pháp, bảo tọa trống, dấu chân, bảo tháp). Không chữ trong ảnh. Cả bộ cùng một phong cách minh họa mềm, nền sáng ấm, một chủ thể rõ, khổ vuông. Ảnh đầu tiên để Thầy chọn phong cách. Lý do: tôn trọng truyền thống, phù hợp cả cư sĩ lẫn người tu, và ảnh AI vẽ người/chữ dễ sai. Thầy có thể đổi.
+- **Lane mở đầu tiên:** L1 ảnh 49 Bit · L2 test usecase/repo + CI build Android · L3 dung lượng + offline/PWA. Tất cả đều nằm trong Spec (D21).
+
 ## 2. Launch Criteria v2.1 (thay Phần 5 của Spec v2.0 — vẫn áp dụng D19: thiếu 1 = không launch)
 
 | # | Tiêu chí | Thay đổi so với v2.0 |

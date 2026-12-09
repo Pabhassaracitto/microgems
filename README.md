@@ -4,6 +4,8 @@ App Flutter dạy trẻ học Tam Tạng Theravāda theo phương pháp **Glenn 
 
 > 📋 **Kế hoạch dự án chính thức (milestone + kanban): xem [Plan.md](./Plan.md)**
 >
+> 🤖 **Agent mới vào dự án: đọc [AGENTS.md](./AGENTS.md)** · tiến độ các agent: [docs/project/AGENT-SYNC.md](./docs/project/AGENT-SYNC.md)
+>
 > 🌐 **Dùng thử trên web:** https://pabhassaracitto.github.io/microgems/ — bản thử nghiệm, nội dung **chưa kiểm duyệt** (có băng cảnh báo trên đầu màn hình).
 
 ## Chạy app
