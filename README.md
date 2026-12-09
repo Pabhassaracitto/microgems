@@ -62,6 +62,14 @@ python3 -m http.server 8080 --directory web_preview
   `approved` phải có `reviewed_by`; `disputed` phải có `dispute_note`. Chỉ nội dung `approved` hiển thị trong bản phát hành (D26).
   Xuất riêng một nhóm: `python3 tool/content_sheet.py export review_nhom_D.csv dhamma_concepts`.
 - **Hội đồng AI duyệt (D32):** ≥ 2 mô hình AI độc lập trên Arena chấm từng sự thật (cột `ai_1`–`ai_3`: ĐẠT / SỬA / SAI). PO đánh `x` ở `po_xac_nhan` thì sự thật mới thành `approved`. Hướng dẫn và prompt: [`docs/review/HOI_DONG_AI.md`](docs/review/HOI_DONG_AI.md). Bảng duyệt: [`review_nhom_A.csv`](docs/review/review_nhom_A.csv), [`review_nhom_D.csv`](docs/review/review_nhom_D.csv).
+- **Audio (D25 · D34):** file phẳng `assets/audio/<bit>_name_vi|name_pi|l<N>_vi|l1_pi.mp3`, chuẩn 44,1 kHz · mono · MP3 128 kbps.
+  ```bash
+  python3 tool/audio_kit.py status     # đủ / cũ (câu chữ đã sửa) / thiếu theo loại
+  python3 tool/audio_kit.py script     # kịch bản docs/audio/kich_ban_audio.csv
+  python3 tool/audio_kit.py pali-kit   # kịch bản thu âm Pali cho người đọc
+  python3 tool/audio_kit.py master ban_thu.m4a dn16_name_pi   # chuẩn hóa một bản thu
+  ```
+  Cần `ffmpeg` (hoặc `pip install imageio-ffmpeg`). Cách đọc tên riêng Pali bằng giọng Việt: `docs/audio/phat_am.json`.
 
 ## Cấu trúc
 

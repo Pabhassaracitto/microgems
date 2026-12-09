@@ -6,7 +6,11 @@ import 'package:microgems/domain/content/intelligence_renderer.dart';
 import 'package:microgems/domain/entities/bit_entity.dart';
 import 'package:microgems/presentation/widgets/child_card_view.dart';
 
-BitEntity _bit({String id = 'snp1.1', List<int> levels = const [1, 2, 3]}) =>
+BitEntity _bit({
+  String id = 'snp1.1',
+  List<int> levels = const [1, 2, 3],
+  String audioVi = '',
+}) =>
     BitEntity(
       id: id,
       bitType: BitType.sutta,
@@ -18,7 +22,7 @@ BitEntity _bit({String id = 'snp1.1', List<int> levels = const [1, 2, 3]}) =>
       nameVi: 'Kinh Rắn',
       namePali: 'Uraga Sutta',
       imagePath: 'assets/bits/$id.webp',
-      audioViPath: 'assets/audio/$id/name_vi.mp3',
+      audioViPath: audioVi,
       audioPaliPath: '',
       intelligencePrograms: [
         for (final l in levels)
@@ -108,14 +112,28 @@ void main() {
       );
     });
 
-    test('đường dẫn audio: thẻ tên dùng audio_vi, level dùng quy ước D25', () {
+    test('đường dẫn audio: quy ước phẳng D34, audio_vi trong JSON được ưu tiên', () {
       expect(
         IntelligenceRenderer.audioPathFor(IntelligenceRenderer.cardFor(bit, 0)),
-        'assets/audio/snp1.1/name_vi.mp3',
+        'assets/audio/snp1.1_name_vi.mp3',
       );
       expect(
         IntelligenceRenderer.audioPathFor(IntelligenceRenderer.cardFor(bit, 61)),
-        'assets/audio/snp1.1/l2_vi.mp3',
+        'assets/audio/snp1.1_l2_vi.mp3',
+      );
+      expect(
+        IntelligenceRenderer.levelAudioPath('dn16', 1, pali: true),
+        'assets/audio/dn16_l1_pi.mp3',
+      );
+      expect(
+        IntelligenceRenderer.nameAudioPath('dn16', pali: true),
+        'assets/audio/dn16_name_pi.mp3',
+      );
+      final custom = _bit(audioVi: 'assets/audio/x.mp3');
+      expect(
+        IntelligenceRenderer.audioPathFor(
+            IntelligenceRenderer.cardFor(custom, 0)),
+        'assets/audio/x.mp3',
       );
     });
   });

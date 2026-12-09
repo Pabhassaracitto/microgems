@@ -4,7 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../data/models/bit_hive_model.dart';
 import '../../../domain/entities/bit_entity.dart';
+import '../../../domain/content/intelligence_renderer.dart';
 import '../../../domain/srs/srs_scheduler.dart';
+import '../../../services/asset_catalog.dart';
+import '../../../services/audio_service.dart';
 import '../../providers/review_provider.dart';
 
 /// Mở phiên ôn tập (chế độ Hành giả), khi quay lại thì làm mới tóm tắt.
@@ -258,7 +261,11 @@ class _CardView extends StatelessWidget {
                           ),
                         ),
                       ),
-                    _FactBlock(fact: fact, paliFirst: paliFirst),
+                    _FactBlock(
+                      fact: fact,
+                      paliFirst: paliFirst,
+                      bitId: bit.id,
+                    ),
                     const SizedBox(height: 18),
                     _CitationBox(fact: fact),
                   ],
@@ -404,11 +411,44 @@ class _RecallPrompt extends StatelessWidget {
 class _FactBlock extends StatelessWidget {
   final IntelligenceUnit fact;
   final bool paliFirst;
+  final String bitId;
 
-  const _FactBlock({required this.fact, required this.paliFirst});
+  const _FactBlock({
+    required this.fact,
+    required this.paliFirst,
+    required this.bitId,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final block = _text();
+    // Nút nghe chỉ hiện khi clip đã được đóng gói (D25 · D34).
+    final viPath = IntelligenceRenderer.levelAudioPath(bitId, fact.level);
+    final piPath =
+        IntelligenceRenderer.levelAudioPath(bitId, fact.level, pali: true);
+    final chips = [
+      if (AssetCatalog.has(piPath)) (piPath, 'Nghe Pali'),
+      if (AssetCatalog.has(viPath)) (viPath, 'Nghe tiếng Việt'),
+    ];
+    if (chips.isEmpty) return block;
+    final ordered = paliFirst ? chips : chips.reversed.toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        block,
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final (path, label) in ordered)
+              _ListenChip(key: ValueKey(path), path: path, label: label),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _text() {
     final vi = Text(
       fact.factVi,
       style: const TextStyle(
@@ -443,6 +483,36 @@ class _FactBlock extends StatelessWidget {
       children: paliFirst
           ? [paliWidget, const SizedBox(height: 14), vi]
           : [vi, const SizedBox(height: 14), paliWidget],
+    );
+  }
+}
+
+/// Nút nghe một clip audio (mỗi nút giữ trình phát riêng, dừng khi rời thẻ).
+class _ListenChip extends StatefulWidget {
+  final String path;
+  final String label;
+
+  const _ListenChip({super.key, required this.path, required this.label});
+
+  @override
+  State<_ListenChip> createState() => _ListenChipState();
+}
+
+class _ListenChipState extends State<_ListenChip> {
+  final _audio = AudioService();
+
+  @override
+  void dispose() {
+    _audio.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ActionChip(
+      avatar: const Icon(Icons.volume_up_outlined, size: 18),
+      label: Text(widget.label),
+      onPressed: () => _audio.playAsset(widget.path),
     );
   }
 }

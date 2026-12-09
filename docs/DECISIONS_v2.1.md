@@ -151,6 +151,16 @@ Lý do: mức 200ms cho cold start không khả thi với Flutter. Nếu giữ n
 - **Nội dung trên web:** bản **xem trước** (profile + `MICROGEMS_CONTENT_PREVIEW=true`) để người thử thấy 24 Bit `self_checked`. Mọi màn hình có **băng cảnh báo cố định** "BẢN THỬ NGHIỆM — nội dung chưa được kiểm duyệt…". Đây không phải bản phát hành: bản release vẫn chỉ hiện `approved` (D26).
 - **Kanban:** bỏ Linear (hết gói miễn phí). `Plan.md` là nguồn kế hoạch duy nhất; có thể dùng GitHub Issue để trao đổi từng việc.
 
+### D34 — Sản xuất audio: tiếng Việt bằng giọng AI, Pali bằng giọng người 🧱 (2026-12-08)
+
+- **Tiếng Việt** (tên Bit 49 clip + sự thật Level 1–3, 154 clip): dùng **giọng AI** của Arena. Thầy đã chọn giọng qua vòng nghe thử (`voice-00`). Tên Bit tiếng Việt vẫn tính vào 147 clip bắt buộc của D25. Sự thật tiếng Việt là phần **thêm**, không chặn launch. D25 đã cho phép đọc máy ở phần này; nhờ có nó, cha mẹ không phải đọc to và người học Hành giả có thể nghe.
+- **Tên riêng Pali trong câu tiếng Việt** được đọc theo cách Việt hóa, ghi trong [`docs/audio/phat_am.json`](audio/phat_am.json), ví dụ Ānanda → “A-nan-đa”. Chữ trên thẻ vẫn giữ nguyên Pali.
+- **Pali** (tên Bit 49 clip + câu Pali Level 1, 49 clip): giữ **giọng người** như D25, không dùng giọng máy. Thầy quyết định **để sau**. Kịch bản thu âm đã có sẵn: [`docs/audio/THU_AM_PALI.md`](audio/THU_AM_PALI.md).
+- **Tên file phẳng** theo dạng `assets/audio/<bit>_name_vi|name_pi|l<N>_vi|l1_pi.mp3`. Lý do: Flutter không đóng gói thư mục con của `assets/audio/`. Quy ước này thay cho dạng `[bit_id]_L[level]_pali.mp3` trong Spec. CI kiểm tra tên file và kiểm tra Bit/level tương ứng có tồn tại.
+- **Câu chữ thay đổi:** mỗi clip lưu mã băm của câu chữ lúc thu trong `docs/audio/audio_manifest.json`. Khi Hội đồng sửa câu, `python3 tool/audio_kit.py status` báo clip đó là “cũ”, và chỉ cần đọc lại riêng clip ấy. Audio của level chưa `approved` không tới người học bản phát hành, vì gate D26 chặn ngay ở level.
+- **Quy trình:** đọc theo lô, mỗi lô khoảng 1.400 ký tự. Sau đó cắt tự động bằng cách căn từng dấu câu với quãng lặng (`tool/audio_kit.py split`). Câu nào có tốc độ đọc lệch bất thường thì không ghi file. Mỗi clip được chuẩn hóa về 44,1 kHz · mono · MP3 128 kbps (Spec 2.5), âm lượng -16 LUFS.
+- **Dung lượng:** đủ 203 clip tiếng Việt ước khoảng 35 MB ở 128 kbps. Con giữ đúng chuẩn Spec. Nếu đo D27 thấy app quá nặng, có thể hạ xuống 64 kbps mono (vẫn đủ cho giọng nói) mà không phải đọc lại.
+
 ## 2. Launch Criteria v2.1 (thay Phần 5 của Spec v2.0 — vẫn áp dụng D19: thiếu 1 = không launch)
 
 | # | Tiêu chí | Thay đổi so với v2.0 |

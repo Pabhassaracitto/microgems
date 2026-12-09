@@ -131,6 +131,30 @@ void main() {
       expect(bits.map((b) => b['id']).toSet().length, 49);
     });
 
+    test('audio đặt tên đúng quy ước D34 và thuộc một Bit/level có thật', () {
+      final pattern = RegExp(r'^(.+)_(name|l(\d+))_(vi|pi)\.mp3$');
+      final byId = {for (final b in bits) b['id'] as String: b};
+      final files = Directory('assets/audio')
+          .listSync()
+          .whereType<File>()
+          .map((f) => f.uri.pathSegments.last)
+          .toList();
+      for (final name in files) {
+        final m = pattern.firstMatch(name);
+        expect(m, isNotNull, reason: 'tên file sai quy ước: $name');
+        final bit = byId[m!.group(1)];
+        expect(bit, isNotNull, reason: 'không có Bit cho $name');
+        expect(File('assets/audio/$name').lengthSync(), greaterThan(1000),
+            reason: '$name rỗng');
+        if (m.group(3) != null) {
+          final levels = (bit!['intelligence_programs'] as List)
+              .map((ip) => (ip as Map)['level'])
+              .toSet();
+          expect(levels, contains(int.parse(m.group(3)!)), reason: name);
+        }
+      }
+    });
+
     test('id cũ được ánh xạ tới id có trong gói', () {
       final ids = bits.map((b) => b['id']).toSet();
       for (final newId in AssetBitLoader.legacyIds.values) {
