@@ -1,0 +1,259 @@
+{
+ "lo_01": {
+  "snp2.4_name_vi": "ccadc62d5a",
+  "sn56.11_name_vi": "16b44748d5",
+  "sn22.59_name_vi": "7bc0179954",
+  "sn35.28_name_vi": "7b2c72ef36",
+  "snp2.1_name_vi": "6f218178e3",
+  "snp1.8_name_vi": "83f2a53b30",
+  "an3.65_name_vi": "2b1024fe57",
+  "snp1.1_name_vi": "30d5beede1",
+  "snp1.6_name_vi": "81a080a587",
+  "an10.60_name_vi": "7985d2f6df",
+  "dc1_name_vi": "0fe180a682",
+  "dc2_name_vi": "8cec5d2fd9",
+  "dc3_name_vi": "4cec76c1d7",
+  "dc4_name_vi": "f0ede40d03",
+  "dc5_name_vi": "b3ca3a8737",
+  "dc6_name_vi": "6098bf66a8",
+  "dc7_name_vi": "0677dd33a9",
+  "dc8_name_vi": "7128c55f1f",
+  "dc9_name_vi": "bc44635e04",
+  "dc10_name_vi": "bcc2e26d30",
+  "dc11_name_vi": "f77ac104c5",
+  "dc12_name_vi": "e4336a599e",
+  "dc13_name_vi": "813127caac",
+  "dc14_name_vi": "724e91fbdb",
+  "mn2_name_vi": "cce8626c89",
+  "mn7_name_vi": "b6a7d81d4a",
+  "mn9_name_vi": "de4d6d5bdd",
+  "mn10_name_vi": "fd31c34a21",
+  "mn18_name_vi": "c9b84e8df1",
+  "mn21_name_vi": "9b056690ae",
+  "mn22_name_vi": "ffccf6e95c",
+  "mn26_name_vi": "5250d40268",
+  "mn28_name_vi": "3532e71365",
+  "mn61_name_vi": "80b828fb21",
+  "mn63_name_vi": "4e0df4c4ad",
+  "mn86_name_vi": "b454661b21",
+  "mn118_name_vi": "ed48a59ec8",
+  "mn131_name_vi": "1cd884c7e1",
+  "mn135_name_vi": "3a8dc9e2d3",
+  "dn1_name_vi": "c44e8e69b8",
+  "dn2_name_vi": "fcc200ead4",
+  "dn11_name_vi": "82f355dbd9",
+  "dn13_name_vi": "82decf7fed",
+  "dn15_name_vi": "8b247abbad",
+  "dn16_name_vi": "333ed410cf",
+  "dn22_name_vi": "018c8c0a95",
+  "dn26_name_vi": "4202c8902c",
+  "dn27_name_vi": "95bd1dce90",
+  "dn31_name_vi": "5b00eb8aa2"
+ },
+ "lo_02": {
+  "snp2.4_l1_vi": "97eaa272d7",
+  "snp2.4_l2_vi": "8bd813a4a0",
+  "snp2.4_l3_vi": "e34b980015",
+  "snp2.4_l4_vi": "19dcec3969",
+  "snp2.4_l5_vi": "e96ed980ad",
+  "snp2.4_l6_vi": "eff1113e44",
+  "snp2.4_l7_vi": "68e920bf4e",
+  "snp2.4_l8_vi": "c3502b733c",
+  "snp2.4_l9_vi": "cdc7c878f2",
+  "snp2.4_l10_vi": "fc95fe2740"
+ },
+ "lo_03": {
+  "sn56.11_l1_vi": "836a1b38f6",
+  "sn56.11_l2_vi": "d27bf1acd6",
+  "sn56.11_l3_vi": "dee869f58f",
+  "sn22.59_l1_vi": "7d103fb068",
+  "sn22.59_l2_vi": "b076639560"
+ },
+ "lo_04": {
+  "sn22.59_l3_vi": "86486d78d7",
+  "sn35.28_l1_vi": "909229347b",
+  "sn35.28_l2_vi": "44a4876580",
+  "sn35.28_l3_vi": "9835c80876",
+  "snp2.1_l1_vi": "b5afddff7c",
+  "snp2.1_l2_vi": "cc3159650c"
+ },
+ "lo_05": {
+  "snp2.1_l3_vi": "2ab1c00f35",
+  "snp1.8_l1_vi": "78ba1f5ad7",
+  "snp1.8_l2_vi": "610f508d5a",
+  "snp1.8_l3_vi": "b6b6630594",
+  "an3.65_l1_vi": "484e0522c0"
+ },
+ "lo_06": {
+  "an3.65_l2_vi": "1410bb32e2",
+  "an3.65_l3_vi": "563d49b893",
+  "snp1.1_l1_vi": "55e4427278",
+  "snp1.1_l2_vi": "292f1fb32b",
+  "snp1.1_l3_vi": "dc518197cf",
+  "snp1.6_l1_vi": "5124b5f3c8"
+ },
+ "lo_07": {
+  "snp1.6_l2_vi": "ed4b7ecaff",
+  "snp1.6_l3_vi": "b40a1215c3",
+  "an10.60_l1_vi": "f22edeba1c",
+  "an10.60_l2_vi": "7dcd400cbc",
+  "an10.60_l3_vi": "9a54dbb9b4",
+  "dc1_l1_vi": "52ea491fdf"
+ },
+ "lo_08": {
+  "dc1_l2_vi": "49d8130b79",
+  "dc1_l3_vi": "ef6aa9c4e6",
+  "dc2_l1_vi": "91c295c87a",
+  "dc2_l2_vi": "000191f309",
+  "dc2_l3_vi": "b76eaf601a",
+  "dc3_l1_vi": "198e8c04bd"
+ },
+ "lo_09": {
+  "dc3_l2_vi": "b2a773c7b8",
+  "dc3_l3_vi": "c5be4eace5",
+  "dc4_l1_vi": "2bc10386c8",
+  "dc4_l2_vi": "0d0cf66841",
+  "dc4_l3_vi": "201790f4bb"
+ },
+ "lo_10": {
+  "dc5_l1_vi": "7221c46e6d",
+  "dc5_l2_vi": "11a9b86337",
+  "dc5_l3_vi": "9204da51aa",
+  "dc6_l1_vi": "866da8fa3c",
+  "dc6_l2_vi": "08f416b992",
+  "dc6_l3_vi": "16c1456644",
+  "dc7_l1_vi": "cd7efac349"
+ },
+ "lo_11": {
+  "dc7_l2_vi": "d10f7a06cd",
+  "dc7_l3_vi": "e4e5723499",
+  "dc8_l1_vi": "2f1bd14329",
+  "dc8_l2_vi": "b513628c61",
+  "dc8_l3_vi": "8dba286e9c",
+  "dc9_l1_vi": "d37edc22d6"
+ },
+ "lo_12": {
+  "dc9_l2_vi": "882fc12606",
+  "dc9_l3_vi": "26bbfd1263",
+  "dc10_l1_vi": "46e7844a92",
+  "dc10_l2_vi": "91eb97cf71",
+  "dc10_l3_vi": "4182cc937d",
+  "dc11_l1_vi": "7aacbfd3e5"
+ },
+ "lo_13": {
+  "dc11_l2_vi": "35be382c50",
+  "dc11_l3_vi": "95fa6be5ee",
+  "dc12_l1_vi": "60b6623ff9",
+  "dc12_l2_vi": "89f08d470d",
+  "dc12_l3_vi": "f70b464be8"
+ },
+ "lo_14": {
+  "dc13_l1_vi": "c9fcd37816",
+  "dc13_l2_vi": "ecd37edade",
+  "dc13_l3_vi": "06ea7f5fa5",
+  "dc14_l1_vi": "283d485ecc",
+  "dc14_l2_vi": "2d3a271d44",
+  "dc14_l3_vi": "ca13dcc833"
+ },
+ "lo_15": {
+  "mn2_l1_vi": "9dfd6f753c",
+  "mn2_l2_vi": "c2bc7ba997",
+  "mn2_l3_vi": "f9385a1e95",
+  "mn7_l1_vi": "fa6064f47b",
+  "mn7_l2_vi": "d79af117ba"
+ },
+ "lo_16": {
+  "mn7_l3_vi": "1183ecb00f",
+  "mn9_l1_vi": "bf0530c026",
+  "mn9_l2_vi": "f63eca1eb4",
+  "mn9_l3_vi": "0031a47bd0",
+  "mn10_l1_vi": "379c0a628c",
+  "mn10_l2_vi": "7ec9efcf93"
+ },
+ "lo_17": {
+  "mn10_l3_vi": "35827085bd",
+  "mn18_l1_vi": "e1932ba67c",
+  "mn18_l2_vi": "963a0e0043",
+  "mn18_l3_vi": "b9337305e9",
+  "mn21_l1_vi": "2711e49a9e",
+  "mn21_l2_vi": "f2c29f0061"
+ },
+ "lo_18": {
+  "mn21_l3_vi": "d91ce214a0",
+  "mn22_l1_vi": "d2434ca81d",
+  "mn22_l2_vi": "c7e4356536",
+  "mn22_l3_vi": "da9c84a918",
+  "mn26_l1_vi": "a9ef8715e9"
+ },
+ "lo_19": {
+  "mn26_l2_vi": "797e72d132",
+  "mn26_l3_vi": "48f5a45bcc",
+  "mn28_l1_vi": "862e5fb6aa",
+  "mn28_l2_vi": "5a9ed860c4",
+  "mn28_l3_vi": "493607a821",
+  "mn61_l1_vi": "fa8c98e39a"
+ },
+ "lo_20": {
+  "mn61_l2_vi": "2da7aaeb72",
+  "mn61_l3_vi": "9aaaa32b5b",
+  "mn63_l1_vi": "2729790b4c",
+  "mn63_l2_vi": "367380747f",
+  "mn63_l3_vi": "3e634cd321",
+  "mn86_l1_vi": "22ee5d3e83"
+ },
+ "lo_21": {
+  "mn86_l2_vi": "57b8d2f11c",
+  "mn86_l3_vi": "17f21b663e",
+  "mn118_l1_vi": "7d5b20de58",
+  "mn118_l2_vi": "3f002e77a2",
+  "mn118_l3_vi": "001fea7e2f",
+  "mn131_l1_vi": "02f5ce8d44",
+  "mn131_l2_vi": "6152033d32"
+ },
+ "lo_22": {
+  "mn131_l3_vi": "f223bce5fa",
+  "mn135_l1_vi": "0fca236c1a",
+  "mn135_l2_vi": "2487e3d66b",
+  "mn135_l3_vi": "331816c985",
+  "dn1_l1_vi": "a7bc3a02fd"
+ },
+ "lo_23": {
+  "dn1_l2_vi": "d7fb55d758",
+  "dn1_l3_vi": "27c8425c50",
+  "dn2_l1_vi": "653080310a",
+  "dn2_l2_vi": "e8c7532ea9",
+  "dn2_l3_vi": "2e18f9a515",
+  "dn11_l1_vi": "61b6196987"
+ },
+ "lo_24": {
+  "dn11_l2_vi": "0dfbc68a63",
+  "dn11_l3_vi": "debb36a6cf",
+  "dn13_l1_vi": "ecff197089",
+  "dn13_l2_vi": "6ee0bf635a",
+  "dn13_l3_vi": "565e562fc7"
+ },
+ "lo_25": {
+  "dn15_l1_vi": "858223356d",
+  "dn15_l2_vi": "44faeff3d2",
+  "dn15_l3_vi": "9a4dd7e94f",
+  "dn16_l1_vi": "0486f2030d",
+  "dn16_l2_vi": "39492a3c5a",
+  "dn16_l3_vi": "c6c723bcfc"
+ },
+ "lo_26": {
+  "dn22_l1_vi": "93cab263d7",
+  "dn22_l2_vi": "ef8f4dafdc",
+  "dn22_l3_vi": "617d6cf74f",
+  "dn26_l1_vi": "fc685f40f1",
+  "dn26_l2_vi": "31beaf18e5",
+  "dn26_l3_vi": "baa4ec41c1"
+ },
+ "lo_27": {
+  "dn27_l1_vi": "304d67ecf3",
+  "dn27_l2_vi": "e5c48c54b2",
+  "dn27_l3_vi": "3561bedb8c",
+  "dn31_l1_vi": "b3e6c1c712",
+  "dn31_l2_vi": "afa6d1b56e",
+  "dn31_l3_vi": "3987ba4dd3"
+ }
+}

@@ -69,6 +69,7 @@ python3 -m http.server 8080 --directory web_preview
   python3 tool/audio_kit.py pali-kit   # kịch bản thu âm Pali cho người đọc
   python3 tool/audio_kit.py master ban_thu.m4a dn16_name_pi   # chuẩn hóa một bản thu
   ```
+  Đọc bằng phần mềm/giọng khác: `xuat-lo` xuất 27 lô văn bản (`docs/audio/lo_doc/`), đọc xong lưu `lo_XX.mp3`, rồi chạy `nhap-lo <thư_mục> --voice "Tên giọng"` để tự cắt thành từng clip.
   Cần `ffmpeg` (hoặc `pip install imageio-ffmpeg`). Cách đọc tên riêng Pali bằng giọng Việt: `docs/audio/phat_am.json`.
 
 ## Cấu trúc

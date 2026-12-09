@@ -21,6 +21,8 @@ Lệnh:
   python3 tool/audio_kit.py master <in> <clip_id> [--source S] [--voice V]
   python3 tool/audio_kit.py split <in> <clip_id,...> [--source S] [--voice V]
   python3 tool/audio_kit.py pali-kit               # kịch bản thu âm Pali cho người đọc
+  python3 tool/audio_kit.py xuat-lo [kind...] [--max 1400]   # lô .txt cho phần mềm đọc khác
+  python3 tool/audio_kit.py nhap-lo [thư_mục_audio] --voice "Tên giọng"  # cắt lo_XX.* thành clip
 """
 from __future__ import annotations
 
@@ -414,6 +416,73 @@ def cmd_split(args: list[str]) -> None:
     print(f'Đã ghi {len(items)} clip.')
 
 
+def cmd_export_lots(args: list[str]) -> None:
+    """Xuất văn bản theo lô để đọc bằng phần mềm/giọng khác (ví dụ một giọng
+    sách nói Thầy đã có). Mỗi lô là một file .txt, các câu cách nhau bằng dòng
+    trống. Đọc xong, đặt file audio cùng tên (lo_01.mp3, lo_01.wav…) vào thư
+    mục rồi chạy `nhap-lo`."""
+    out = Path(opt(args, '--out', str(DOCS / 'lo_doc')))
+    max_chars = int(opt(args, '--max', '1400'))
+    kinds = args or ['name_vi', 'fact_vi']
+    out.mkdir(parents=True, exist_ok=True)
+    for old in out.glob('lo_*.txt'):
+        old.unlink()
+    table, lots, n = {}, [], 0
+    for kind in kinds:
+        cur, size = [], 0
+        todo = [c for c in clips() if c['kind'] == kind]
+        for c in todo + [None]:
+            if c is None or (cur and size + len(c['spoken']) + 2 > max_chars):
+                if cur:
+                    n += 1
+                    name = f'lo_{n:02d}'
+                    (out / f'{name}.txt').write_text(
+                        '\n\n'.join(x['spoken'] for x in cur) + '\n', 'utf-8')
+                    table[name] = {x['clip_id']: x['sha'] for x in cur}
+                    lots.append((name, kind, len(cur), size))
+                cur, size = [], 0
+            if c is not None:
+                cur.append(c)
+                size += len(c['spoken']) + 2
+    (out / 'lo_doc.json').write_text(
+        json.dumps(table, ensure_ascii=False, indent=1) + '\n', 'utf-8')
+    for name, kind, k, size in lots:
+        print(f'{name}.txt  {KIND_LABEL[kind]:<16} {k:>3} câu  {size:>5} ký tự')
+    print(f'→ {len(lots)} lô trong {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}')
+
+
+def cmd_import_lots(args: list[str]) -> None:
+    """Cắt các file audio lo_XX.* (đọc từ lô đã xuất) thành từng clip."""
+    voice = opt(args, '--voice', '')
+    source = opt(args, '--source', 'tts')
+    lots_dir = Path(opt(args, '--lots', str(DOCS / 'lo_doc')))
+    audio_dir = Path(args[0]) if args else lots_dir
+    table = json.loads((lots_dir / 'lo_doc.json').read_text('utf-8'))
+    current = by_id()
+    done, failed = 0, []
+    for name, ids in table.items():
+        found = sorted(p for p in audio_dir.glob(f'{name}.*')
+                       if p.suffix.lower() in ('.mp3', '.wav', '.m4a', '.ogg',
+                                               '.flac', '.aac', '.opus'))
+        if not found:
+            continue
+        changed = [i for i, h in ids.items() if current[i]['sha'] != h]
+        if changed:
+            print(f'{name}: câu chữ đã đổi từ lúc xuất ({", ".join(changed)}) — bỏ qua, xuất lại lô.')
+            failed.append(name)
+            continue
+        r = subprocess.run([sys.executable, __file__, 'split', str(found[0]),
+                            ','.join(ids), '--voice', voice, '--source', source],
+                           capture_output=True, text=True)
+        print(r.stdout.strip().splitlines()[0] if r.stdout.strip() else name)
+        if r.returncode:
+            print('  ' + (r.stderr.strip() or r.stdout.strip().splitlines()[-1]))
+            failed.append(name)
+        else:
+            done += 1
+    print(f'Xong {done} lô; lỗi/bỏ qua: {", ".join(failed) or "không"}')
+
+
 def cmd_pali_kit() -> None:
     man = load_manifest()
     lines = [
@@ -465,6 +534,10 @@ def main(argv: list[str]) -> None:
         cmd_master(rest)
     elif cmd == 'split':
         cmd_split(rest)
+    elif cmd == 'xuat-lo':
+        cmd_export_lots(rest)
+    elif cmd == 'nhap-lo':
+        cmd_import_lots(rest)
     elif cmd == 'pali-kit':
         cmd_pali_kit()
     else:
