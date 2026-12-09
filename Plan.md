@@ -157,9 +157,9 @@ lib/
 - [x] 1.4a QA Gate chỉ `approved` + theo từng level ✅ 2026-12-03
 - [ ] 1.4b Admin/Reviewer panel đổi `qa_status` — *(đã có chế độ xem trước cho người duyệt: `--dart-define=MICROGEMS_CONTENT_PREVIEW=true`, chỉ bản debug, hiện `self_checked`/`peer_reviewed`, không bao giờ `draft`/`disputed`)*
 - [x] **1.6 Chế độ Hành giả (D22):** chọn loại hồ sơ (Cư sĩ / Người tu / Trẻ em), màn ôn chủ động (tên → nhớ → lật → Quên/Khó/Nhớ/Dễ, phím Space + 1–4), lịch SM-2 (`lib/domain/srs/srs_scheduler.dart`), mở level kế khi khoảng ôn ≥ 21 ngày, trích dẫn luôn hiển thị, tùy chọn ưu tiên Pali — ✅ code 2026-12-03 · ⏳ chờ `flutter test` + chạy thử 1 tuần
-- [ ] 1.5 Offline: cấu trúc starter pack 49 Bits; chiến lược tải dần cho Web (80–120MB)
+- [ ] 1.5 Offline: cấu trúc starter pack 49 Bits; chiến lược tải dần cho Web (80–120MB) — *web offline (service worker) + đo dung lượng tự động đã có (`WEB-001-OFFLINE-SIZE`, [kết quả](docs/project/lanes/WEB-001-ket-qua.md)): release 58,7 MB / 120 MB; chưa kiểm trình duyệt thật*
 - [ ] **Làm song song nhiều agent (D35):** HUB `arena/fbcf9af0-microgems` điều phối. Tiến độ xem tại [`docs/project/AGENT-SYNC.md`](docs/project/AGENT-SYNC.md), phiếu việc ở [`docs/project/lanes/`](docs/project/lanes/README.md). Mã việc: `IMG-001-BIT-49` ảnh · `TEST-001-ANDROID-CI` test + Android · `WEB-001-OFFLINE-SIZE` offline/dung lượng ([giao thức khớp lệnh](docs/project/MA-VIEC-KHOP-LENH.md))
-- [ ] Hoàn thiện kỹ thuật còn thiếu: ~~preload audio (AC-37)~~ ✅ 2026-12-08, ~~nhắc lịch (AC-51)~~ ✅ 2026-12-08, test usecase/repo — *(CI đã có: `.github/workflows/web-preview.yml`)*
+- [ ] Hoàn thiện kỹ thuật còn thiếu: ~~preload audio (AC-37)~~ ✅ 2026-12-08, ~~nhắc lịch (AC-51)~~ ✅ 2026-12-08, ~~test usecase/repo~~ ✅ 2026-12-03 (`TEST-001-ANDROID-CI`: 81 test + CI build APK Android) — *(CI đã có: `.github/workflows/web-preview.yml`)*
 
 **Nghiệm thu:** import Bit mẫu Mangala đủ 10 levels, render đúng ở cả 2 chế độ; thẻ/level chưa approved bị chặn 100%; người lớn ôn được 1 tuần với lịch SM-2.
 

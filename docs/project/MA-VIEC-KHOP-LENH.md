@@ -78,8 +78,15 @@ Khi Thầy nhắn "**<MÃ> xong**":
 1. Tra cột 1 của `AGENT-SYNC.md`, hoặc `gh pr list --search "<MÃ> in:title"`,
    để ra số PR và nhánh. **Thầy không phải mở nhánh nào.**
 2. Kiểm DoD (`AGENTS.md` §5): file trong phạm vi, CI xanh, test có.
-3. Land bằng `gh pr merge <số> --rebase` (**không bao giờ** `--merge`/`--squash`),
-   rồi cập nhật dòng thành `✅` kèm SHA.
+3. Land:
+   - PR **đã gom** đúng 1–3 commit chính yếu thì dùng `gh pr merge <số> --rebase`
+     (**không bao giờ** `--merge`/`--squash`).
+   - PR **chưa gom** (còn commit đăng ký rỗng, `fix`/`ci` lẻ): HUB gom khi land.
+     Dùng `git checkout origin/<nhánh> -- <file theo nhóm>` rồi commit thành 1–3
+     commit có mã việc, `--author` giữ tác giả. Sau đó kiểm **file khớp tuyệt đối**
+     (`git diff --quiet HEAD origin/<nhánh> -- <files>`), push, và đóng PR kèm SHA.
+     Trước đó phải kiểm nhánh không đụng file HUB đã đổi kể từ merge-base của nó.
+   Rồi cập nhật dòng thành `✅` kèm SHA.
 4. PR thừa hoặc trùng thì đóng bằng `gh pr close <số>` kèm lý do.
 
 ## 6b. Phát hành HUB lên `main`: luôn tuyến tính
@@ -130,13 +137,22 @@ Nhánh chưa có file sổ hoặc prompt thì cổng **xanh** (bỏ qua phép ki
 ## 8. Dọn nhánh đã hấp thụ
 
 `python3 tool/don_nhanh.py` mặc định **chỉ liệt kê**. Nhánh được coi là đã hấp
-thụ khi thoả một trong ba tiêu chí:
+thụ khi thoả một trong hai tiêu chí:
 
 1. là tổ tiên của HUB;
-2. `git cherry` không còn commit có nội dung (land bằng rebase; commit đăng ký
-   rỗng được bỏ qua);
-3. mọi file nhánh đã đổi đều khớp tuyệt đối với bản trên HUB (land bằng squash
-   hoặc path-checkout).
+2. mọi file nhánh đã đổi đều **khớp tuyệt đối** với bản trên HUB (land bằng rebase,
+   squash, gom hoặc path-checkout).
 
-Chỉ đề xuất **XOÁ** khi đã hấp thụ, **không còn PR mở**, và im lặng ≥ 3 ngày.
-Muốn xoá thật thì chạy `--xoa`; việc này do Thầy làm sau khi xem bảng.
+`git cherry` (patch-id) chỉ là thông tin phụ, **không bao giờ đủ một mình**, vì nó
+khớp cả patch đã bị revert về sau. In4Up đo: 158 nhánh "hấp thụ" theo patch-id,
+nhưng chỉ 19 nhánh khi đòi thêm file khớp.
+
+An toàn:
+- repo **shallow** thì dừng với exit 3 (chạy `git fetch --unshallow origin` trước);
+- lệnh git lỗi thì **GIỮ**;
+- luôn dùng ref đầy đủ `refs/remotes/origin/<nhánh>`;
+- **ghi trạng thái TRƯỚC, xoá SAU**: chỉ xoá nhánh mà sổ AGENT-SYNC trên HUB đã ghi
+  ✅/🚀/😴 cho đúng nhánh đó. Nhánh chưa có trong sổ (đã push nhưng chưa khai) thì GIỮ.
+
+Chỉ đề xuất **XOÁ** khi đã hấp thụ, **không còn PR mở**, im lặng ≥ 3 ngày, và sổ
+đã ghi. Muốn xoá thật thì chạy `--xoa`; việc này do Thầy làm sau khi xem bảng.

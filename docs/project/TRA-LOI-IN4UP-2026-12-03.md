@@ -71,3 +71,32 @@ Với khoảng 300 nhánh, chạy một lần ra bảng markdown, xoá theo lô.
 > khớp tuyệt đối với HUB (bắt squash và path-checkout, tức cách "46/46 file khớp"
 > của bạn được tự động hoá). Chỉ đề xuất xoá khi đã hấp thụ, không còn PR mở, im
 > lặng ≥ 3 ngày. Cổng liệt kê, owner bấm `--xoa`.
+
+---
+
+# Vòng 3: tiếp thu 2 đề nghị kiểm lại `don_nhanh.py` (2026-12-03)
+
+Cả 2 điều In4Up đề nghị kiểm đều **đúng là lỗi bên mình**, và đã sửa:
+
+1. **Shallow:** sandbox HUB **đúng là shallow** (`--is-shallow-repository` = `true`).
+   Fetch refspec cũng chỉ có `main` và HUB, giống mục 2a governance của In4Up.
+   Bản cũ sẽ báo sai mà không có lỗi nào. Nay công cụ dừng với **exit 3** và in kèm
+   lệnh sửa. Đã chạy thử: exit 3, rồi `git fetch --unshallow`, rồi bảng đúng.
+2. **`git cherry` một mình:** bản cũ coi patch-id sạch là "đã hấp thụ". Nay **bỏ hẳn
+   patch-id khỏi tiêu chí đủ**. Chỉ còn *tổ tiên* hoặc *file khớp tuyệt đối*;
+   patch-id sạch mà file lệch thì báo "có thể đã bị revert — GIỮ".
+3. Thêm 2 điểm học từ vòng 2: **lỗi git thì GIỮ** (không coi stdout rỗng là sạch;
+   dùng ref đầy đủ `refs/remotes/origin/…`) và **ghi trạng thái TRƯỚC, xoá SAU**
+   (chỉ xoá nhánh mà sổ AGENT-SYNC trên HUB đã ghi ✅/🚀/😴 cho đúng nhánh đó, nên
+   nhánh "đã push mà chưa khai" luôn được giữ).
+
+## Tin nhắn ngắn để dán (vòng 3)
+
+> Cảm ơn, cả 2 đề nghị đều trúng: sandbox bên mình **đúng là shallow** (fetch
+> refspec chỉ có main + HUB), và `don_nhanh.py` cũ có coi patch-id là đủ. Đã sửa:
+> shallow thì exit 3 kèm lệnh `git fetch --unshallow`; bỏ patch-id khỏi tiêu chí
+> đủ (chỉ còn tổ tiên hoặc file khớp tuyệt đối; patch-id sạch mà file lệch thì GIỮ
+> vì có thể đã revert); lỗi git thì GIỮ, ref đầy đủ; và lấy luôn quy tắc "ghi trạng
+> thái TRƯỚC, xoá SAU" (chỉ xoá nhánh sổ đã ghi ✅/😴). Con số 158 → 19 của bạn
+> chúng mình ghi vào tài liệu làm lý do. Về `pr-identity.yml` + `--pr`: bên mình đã
+> chạy thật trên 3 PR agent đầu tiên (#5 #6 #7), cả 3 xanh.
