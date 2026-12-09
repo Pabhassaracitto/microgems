@@ -1,0 +1,40 @@
+# Lịch sử TUYẾN TÍNH (D35, Thầy 2026-12-03): main / HUB / nhánh agent không được
+# chứa merge commit mới. 4 merge commit cũ của main (PR #1–#4, tới 150067f) được
+# miễn — không viết lại lịch sử đã công khai.
+#
+# - push main / arena/**: đếm merge commit trong 150067f..HEAD → phải = 0.
+# - pull_request: kiểm đúng commit đầu PR (không phải ref merge tạm của GitHub).
+# Phần khoá cứng phía GitHub (ruleset "Require linear history", chỉ cho Rebase
+# merge) do owner bật trong Settings — token agent không có quyền administration.
+name: Linear history
+
+on:
+  push:
+    branches: ['arena/**', main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  linear:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      LINEAR_SINCE: 150067f9e2bc5cbaa67cfb520ddf8579c80ac02c
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Không có merge commit mới
+        run: |
+          git cat-file -e "$LINEAR_SINCE^{commit}" 2>/dev/null || git fetch -q origin main
+          merges=$(git rev-list --merges "$LINEAR_SINCE..HEAD")
+          if [ -n "$merges" ]; then
+            for m in $merges; do
+              echo "::error::Merge commit $(git log -1 --format='%h %s' $m) — lịch sử phải tuyến tính: dùng git rebase, không git merge/git pull; land bằng 'gh pr merge --rebase'"
+            done
+            exit 1
+          fi
+          echo "::notice::Tuyến tính: 0 merge commit kể từ $(git rev-parse --short $LINEAR_SINCE)"

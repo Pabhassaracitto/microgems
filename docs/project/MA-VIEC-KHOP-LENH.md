@@ -77,8 +77,32 @@ Khi Thầy nhắn "**<MÃ> xong**":
 1. Tra cột 1 của `AGENT-SYNC.md`, hoặc `gh pr list --search "<MÃ> in:title"`,
    để ra số PR và nhánh. **Thầy không phải mở nhánh nào.**
 2. Kiểm DoD (`AGENTS.md` §5): file trong phạm vi, CI xanh, test có.
-3. Land bằng `gh pr merge <số> --rebase`, rồi cập nhật dòng thành `✅` kèm SHA.
+3. Land bằng `gh pr merge <số> --rebase` (**không bao giờ** `--merge`/`--squash`),
+   rồi cập nhật dòng thành `✅` kèm SHA.
 4. PR thừa hoặc trùng thì đóng bằng `gh pr close <số>` kèm lý do.
+
+## 6b. Phát hành HUB lên `main`: luôn tuyến tính
+
+GitHub không có nút merge kiểu fast-forward. "Rebase and merge" giữ lịch sử thẳng
+nhưng **viết lại SHA**. Vì vậy mỗi lần phát hành gồm 4 bước:
+
+```bash
+# 1. PR HUB → main (đi qua cổng pr-identity như mọi PR)
+gh pr create -R Pabhassaracitto/microgems --base main --head arena/fbcf9af0-microgems \
+  --title "HUB-001-ORCHESTRATE — Phát hành <nội dung>" \
+  --body "**CON NHẬN \`HUB-001-ORCHESTRATE\` — nhánh \`arena/fbcf9af0-microgems\`** …"
+# 2. land tuyến tính
+gh pr merge <số> --rebase
+# 3. đồng bộ HUB theo main: commit trùng patch tự rơi, HUB = main (+ commit mới hơn nếu có)
+git fetch origin && git rebase origin/main
+git log --oneline origin/main..HEAD   # chỉ còn commit CHƯA phát hành (thường rỗng)
+git push --force-with-lease origin arena/fbcf9af0-microgems
+# 4. bình luận vào mọi PR agent đang mở: "HUB đã đồng bộ main — rebase lại lên HUB"
+```
+
+4 merge commit cũ trên `main` (PR #1–#4, tới `150067f`) được miễn, vì không viết
+lại lịch sử đã công khai. Từ sau mốc đó, `linear-history.yml` báo đỏ ngay khi có
+merge commit mới trên `main`, HUB, nhánh agent hoặc PR.
 
 ## 7. Cổng máy (chạy thật trong CI, không phải lệnh chép trong tài liệu)
 
@@ -86,6 +110,7 @@ Khi Thầy nhắn "**<MÃ> xong**":
 |---|---|---|
 | `tool/ma_viec_guard.py --check` | `web-preview.yml`, **mọi push** `arena/**` và `main`, không lọc path, **ngay sau checkout, trước Flutter** (đỏ sau khoảng 1 giây) | (1) mã trùng trong bảng · (2) mã sai dạng hoặc vùng lạ · (3) mã mồ côi (prompt hoặc phiếu không có dòng; prompt thiếu phiếu) · (4) prompt khai báo lệch · (5) prompt thiếu câu xưng danh |
 | `tool/ma_viec_guard.py --pr` | `pr-identity.yml`, mọi PR (mở, sửa tiêu đề/thân, push thêm) | tiêu đề PR bắt đầu bằng mã · thân PR có "CON NHẬN `<MÃ>` — nhánh `<nhánh>`" · **mã khai == mã tiêu đề · nhánh khai == nhánh thật của PR** · mã đã được HUB mở |
+| `linear-history.yml` | mọi push `main`/`arena/**` và mọi PR (kiểm đúng commit đầu PR) | 0 merge commit kể từ `150067f` |
 | `tool/test_ma_viec_guard.py` | chạy ngay trước cổng `--check` | **thử phá** 6 kiểu (nhân đôi dòng bảng, lệch 1 ký tự, xoá câu xưng danh, mã rác, vùng lạ, prompt mồ côi) đều phải ĐỎ; thiếu file thì phải XANH và không tự tạo file; 8 ca PR (lệch nhánh, lệch mã, mẫu chưa điền…) |
 
 Nhánh chưa có file sổ hoặc prompt thì cổng **xanh** (bỏ qua phép kiểm cần file

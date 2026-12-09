@@ -34,8 +34,14 @@ nhánh agent (arena/<id>-microgems) ──PR──▶ HUB arena/fbcf9af0-microge
 - Agent làm trên **nhánh phiên của mình** và mở PR **vào HUB, không bao giờ vào `main`**.
 - Trước khi làm, nhánh của agent phải chứa tip HUB. Nếu chưa có:
   `git fetch origin arena/fbcf9af0-microgems && git rebase origin/arena/fbcf9af0-microgems`.
-- Không merge commit và không `git pull` (pull tạo merge). Chỉ dùng rebase.
-  Chỉ force-push **nhánh của mình** (`--force-with-lease`).
+- **Lịch sử TUYẾN TÍNH** (Thầy chốt 2026-12-03): không merge commit, không `git pull`
+  (pull tạo merge). Chỉ dùng rebase. Chỉ force-push **nhánh của mình**
+  (`--force-with-lease`). CI `linear-history.yml` báo đỏ nếu nhánh hoặc PR có merge commit.
+- HUB land PR **chỉ bằng `gh pr merge <số> --rebase`**. Không dùng `--merge` hay `--squash`.
+- Khi HUB phát hành lên `main` (rebase-merge thì SHA đổi), HUB **đồng bộ lại HUB theo
+  `main`** rồi báo các PR đang mở. Lúc đó agent chạy lại
+  `git fetch origin arena/fbcf9af0-microgems && git rebase origin/arena/fbcf9af0-microgems`.
+  Commit đã lên `main` sẽ được git tự bỏ qua vì trùng patch.
 
 ## 3. Quy tắc vàng (vi phạm thì dừng lại, ghi vào PR, không tự quyết)
 

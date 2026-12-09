@@ -20,9 +20,9 @@ cập nhật thì HUB thu hồi, người khác nhận lại được)
 |---|---|---|---|---|---|---|---|
 | `HUB-001-ORCHESTRATE` | Điều phối: phiếu việc, land PR, đưa lên `main` | `arena/fbcf9af0-microgems` | — | ⏳ | xem `git log` | 🟢 | — |
 | `AUDIO-001-VOICE01` | Đọc lại 203 clip tiếng Việt bằng giọng `voice-01` (**HUB giữ**) | `arena/fbcf9af0-microgems` | — | ⏳ 87/203 | `7a019fb` | 🟢 | Hạn mức TTS mỗi lượt; bộ lọc chặn lô 07/09/11 |
-| `IMG-001-BIT-49` | Ảnh 49 Bit ([phiếu](lanes/IMG-001-BIT-49.md)) | — | — | ⬜ | — | — | — |
-| `TEST-001-ANDROID-CI` | Test usecase/repo + CI build Android ([phiếu](lanes/TEST-001-ANDROID-CI.md)) | — | — | ⬜ | — | — | — |
-| `WEB-001-OFFLINE-SIZE` | Dung lượng + offline/PWA ([phiếu](lanes/WEB-001-OFFLINE-SIZE.md)) | — | — | ⬜ | — | — | — |
+| `IMG-001-BIT-49` | Ảnh 49 Bit ([phiếu](lanes/IMG-001-BIT-49.md)) | `arena/adf02ffe-microgems` | [#7](https://github.com/Pabhassaracitto/microgems/pull/7) | 🟡 đã đăng ký (PR nháp) | — | 🟢 | — |
+| `TEST-001-ANDROID-CI` | Test usecase/repo + CI build Android ([phiếu](lanes/TEST-001-ANDROID-CI.md)) | `arena/edb7e51b-microgems` | [#5](https://github.com/Pabhassaracitto/microgems/pull/5) | ⏳ PR nháp, 3 commit | — | 🟢 | — |
+| `WEB-001-OFFLINE-SIZE` | Dung lượng + offline/PWA ([phiếu](lanes/WEB-001-OFFLINE-SIZE.md)) | `arena/45c71816-microgems` | [#6](https://github.com/Pabhassaracitto/microgems/pull/6) | ⏳ PR nháp, 2 commit | — | 🟢 | — |
 
 ## Thứ tự land dự kiến
 
@@ -49,3 +49,6 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
   trước Flutter. `pr-identity.yml` đối chiếu câu tự khai với nhánh thật của PR.
   `test_ma_viec_guard.py` thử phá 6 kiểu và 8 ca PR. Thêm `tool/don_nhanh.py`
   (dọn nhánh đã hấp thụ, mặc định chỉ liệt kê).
+- 2026-12-03 · HUB · Cả 3 agent đã đăng ký đúng giao thức: PR #5 TEST-001, #6
+  WEB-001, #7 IMG-001. Thầy chốt **`main` luôn tuyến tính**: thêm
+  `linear-history.yml`, land chỉ bằng `--rebase`, phát hành theo §6b của giao thức.
