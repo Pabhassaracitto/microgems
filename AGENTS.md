@@ -1,0 +1,80 @@
+# AGENTS.md: đọc file này trước khi làm việc trên MicroGems
+
+> Dành cho mọi AI agent (Arena, Claude Code, Cursor…). Đọc mất khoảng 5 phút.
+> Owner là **Thầy** (Pabhassaracitto). Agent xưng **con**, gọi owner là **Thầy**,
+> và viết báo cáo, commit, tài liệu bằng **tiếng Việt**.
+
+## 1. Dự án là gì
+
+MicroGems là app Flutter dạy Tam Tạng Theravāda theo phương pháp Glenn Doman.
+App có 2 chế độ: **Bé** (thẻ nhanh) và **Hành giả** (ôn chủ động SM-2, D22).
+Phạm vi MVP gồm 49 Bit và 154 sự thật Level 1–3 (D23/D24).
+
+- Kế hoạch và tiến độ: [`Plan.md`](Plan.md)
+- Đặc tả: [`docs/SPEC_v2.0_DEPLOYMENT.md`](docs/SPEC_v2.0_DEPLOYMENT.md)
+- Quyết định D22–D35: [`docs/DECISIONS_v2.1.md`](docs/DECISIONS_v2.1.md)
+- **Điều phối nhiều agent:** [`docs/project/AGENT-SYNC.md`](docs/project/AGENT-SYNC.md)
+  (bảng tiến độ) và [`docs/project/lanes/`](docs/project/lanes/README.md) (phiếu việc)
+
+## 2. Mô hình nhánh (D35)
+
+```
+nhánh agent (arena/<id>-microgems) ──PR──▶ HUB arena/fbcf9af0-microgems ──PR──▶ main ──▶ GitHub Pages
+```
+
+- **HUB = `arena/fbcf9af0-microgems`.** Đây là agent điều phối và là cổng duy nhất
+  đưa code vào `main`.
+- Agent làm trên **nhánh phiên của mình** và mở PR **vào HUB, không bao giờ vào `main`**.
+- Trước khi làm, nhánh của agent phải chứa tip HUB. Nếu chưa có:
+  `git fetch origin arena/fbcf9af0-microgems && git rebase origin/arena/fbcf9af0-microgems`.
+- Không merge commit và không `git pull` (pull tạo merge). Chỉ dùng rebase.
+  Chỉ force-push **nhánh của mình** (`--force-with-lease`).
+
+## 3. Quy tắc vàng (vi phạm thì dừng lại, ghi vào PR, không tự quyết)
+
+1. **D21: khoá phạm vi.** Không thêm tính năng ngoài Spec cho tới khi ra mắt MVP 49 Bit.
+   Việc nào không có trong phiếu lane thì hỏi HUB.
+2. **D26: gate `approved`.** Bản release chỉ hiện level có `qa_status = approved`.
+   Không nới gate này. Bản xem trước dùng `MICROGEMS_CONTENT_PREVIEW=true`.
+3. **D29: nội dung.** Pali trích nguyên văn CST (VRI). Tiếng Việt là **diễn ý**,
+   không chép bản dịch có bản quyền. Agent không tự sửa câu chữ Pháp trong
+   `assets/data/*.json`; muốn đề xuất thì ghi vào PR.
+4. **D18:** không thổi phồng điểm, tiến độ hay kết quả. Chưa kiểm thì ghi "chưa kiểm".
+5. **Không dùng Linear.** Bảng việc nằm trong repo.
+6. **Sandbox không có Flutter/Dart.** Muốn compile hay test thì push rồi đọc CI
+   (`.github/workflows/web-preview.yml`). Log thì đọc qua annotations:
+   `gh api repos/Pabhassaracitto/microgems/check-runs/<job_id>/annotations`.
+   Không dùng được `gh run view --log` (bị EOF).
+
+## 4. File chỉ HUB được sửa (đây là những file dễ gây xung đột)
+
+| File / thư mục | Lý do |
+|---|---|
+| `Plan.md`, `README.md`, `AGENTS.md`, `docs/DECISIONS_v2.1.md`, `docs/project/**` | Tiến độ và quyết định có một nguồn duy nhất |
+| `assets/data/**`, `docs/review/**` | Nội dung Pháp và hồ sơ Hội đồng (D29/D32) |
+| `assets/audio/**`, `docs/audio/**`, `tool/audio_kit.py` | Giọng `voice-01` chỉ có trong phiên HUB, nên agent khác không đọc cùng giọng được (D34) |
+| `pubspec.yaml`, `pubspec.lock` | Cần thêm package thì ghi vào PR, HUB thêm |
+| `.github/workflows/web-preview.yml` | CI chính |
+
+Cần đổi một file trong bảng trên thì ghi yêu cầu cụ thể vào PR, HUB sẽ làm.
+
+## 5. Định nghĩa "xong" (DoD) cho mọi PR
+
+1. Chỉ sửa file thuộc phiếu lane (`git diff --name-only origin/arena/fbcf9af0-microgems`).
+2. Có test tự động khoá hành vi mới (`test/**`). Nếu không test được thì PR phải nói rõ lý do.
+3. CI `Web preview build` trên nhánh của mình xanh: content gate, `flutter analyze`
+   0 error, test pass, build web đạt. Trong PR ghi **số run**.
+4. PR theo mẫu `.github/pull_request_template.md`: đã làm gì, chưa làm gì, rủi ro,
+   cách Thầy kiểm nhanh. Phần chưa kiểm được trên máy thật thì ghi "chưa kiểm máy thật".
+5. Commit nhỏ, tiêu đề tiếng Việt dạng `feat(L1): …` / `fix(L2): …` / `docs(L3): …`.
+   Push sau mỗi bước, vì push là bản sao lưu.
+
+## 6. Mẹo kỹ thuật đã đúc kết
+
+- Sửa Dart bằng script thì phải kiểm lại `import` và cặp ngoặc trước khi push.
+  CI analyze bắt lỗi nhưng mất khoảng 2 phút mỗi vòng.
+- Asset Flutter **không tự đóng gói thư mục con**. Vì vậy dùng tên file phẳng,
+  ví dụ `assets/audio/<bit>_l1_vi.mp3` (D34).
+- `AssetCatalog.has(path)` cho biết asset có trong gói hay không. Thiếu ảnh thì app
+  hiện chữ, thiếu audio thì app hiện chữ để cha mẹ đọc.
+- Font: Noto Sans đã đóng gói (dấu tiếng Việt và Pali). Đừng đổi.
