@@ -1,0 +1,54 @@
+name: Size report
+
+on:
+  push:
+    branches: ['arena/**', main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: size-report-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  size-report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Kiểm Python và JavaScript offline
+        run: |
+          python3 -m unittest discover -s test -p 'test_size_report.py' -v
+          python3 tool/size_report.py
+          node --check web/sw.js
+          node --test test/web_offline_test.cjs
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Phiên bản Flutter và dependencies
+        run: |
+          flutter --version
+          flutter pub get
+      - name: Build web release (không bật content preview)
+        run: flutter build web --release --no-web-resources-cdn --base-href /microgems/
+      - name: Kiểm shell sau build và template index
+        run: node --test test/web_offline_test.cjs
+        env:
+          WEB_BUILD_DIR: build/web
+      - name: Bảng dung lượng, annotation và Step Summary
+        run: python3 tool/size_report.py --github | tee size-report.md
+        shell: bash --noprofile --norc -eo pipefail {0}
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: microgems-size-report
+          path: |
+            size-report.md
+            build/web
+          retention-days: 14
