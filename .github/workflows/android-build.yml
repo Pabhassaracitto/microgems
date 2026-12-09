@@ -1,0 +1,97 @@
+name: Android debug build
+
+on:
+  push:
+    branches:
+      - 'arena/**'
+      - main
+    paths:
+      - 'lib/**'
+      - 'android/**'
+      - 'pubspec.*'
+      - '.github/workflows/android-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build debug APK
+        id: apk
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          flutter build apk --debug 2>&1 | tee android-build.log
+
+      - name: Report result as annotation
+        if: always()
+        env:
+          BUILD_OUTCOME: ${{ steps.apk.outcome }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+
+          outcome = os.environ.get('BUILD_OUTCOME', 'failure')
+          if outcome == 'success':
+              print('::notice title=Android debug APK::flutter build apk --debug succeeded')
+          else:
+              log = Path('android-build.log')
+              lines = log.read_text(errors='replace').splitlines() if log.exists() else []
+              failure_at = next(
+                  (index for index, line in enumerate(lines) if line.startswith('FAILURE:')),
+                  None,
+              )
+              if failure_at is None:
+                  excerpt = lines[-20:]
+              else:
+                  try_at = next(
+                      (index for index in range(failure_at + 1, len(lines))
+                       if lines[index].strip() == '* Try:'),
+                      min(failure_at + 20, len(lines)),
+                  )
+                  excerpt = lines[failure_at:min(try_at, failure_at + 20)]
+                  excerpt += ['--- Gradle output tail ---'] + lines[-8:]
+              details = '\n'.join(excerpt) or 'No build log was created.'
+              message = 'flutter build apk --debug failed. Gradle details: ' + details
+              escaped = (message.replace('%', '%25')
+                                .replace('\r', '%0D')
+                                .replace('\n', '%0A'))
+              print(f'::error title=Android debug APK::{escaped}')
+          PY
+
+      - name: Upload debug APK
+        if: steps.apk.outcome == 'success'
+        uses: actions/upload-artifact@v5
+        with:
+          name: microgems-android-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Fail if APK build failed
+        if: steps.apk.outcome == 'failure'
+        run: |
+          echo '::error::Android debug APK build failed.'
+          exit 1
