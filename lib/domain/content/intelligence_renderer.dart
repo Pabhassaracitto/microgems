@@ -108,6 +108,26 @@ class IntelligenceRenderer {
           : nameAudioPath(card.bit.id))
       : levelAudioPath(card.bit.id, card.level);
 
+  /// Số clip nạp sẵn (AC-37).
+  static const int prefetchWindow = 5;
+
+  /// Các clip cần nạp sẵn khi đang ở thẻ [index]: clip của thẻ hiện tại và
+  /// các thẻ kế tiếp, chỉ lấy clip có thật ([has]), không trùng, tối đa [size].
+  static List<String> prefetchPaths(
+    List<ChildCard> cards,
+    int index,
+    bool Function(String path) has, {
+    int size = prefetchWindow,
+  }) {
+    final out = <String>[];
+    for (var i = index; i < cards.length && out.length < size; i++) {
+      if (i < 0) continue;
+      final path = audioPathFor(cards[i]);
+      if (has(path) && !out.contains(path)) out.add(path);
+    }
+    return out;
+  }
+
   /// Thời gian hiển thị thẻ (ms).
   /// - Thẻ tên: đúng tốc độ hồ sơ [baseMs] (Doman, 500–2000ms).
   /// - Thẻ sự thật: theo độ dài audio nếu có, nếu không thì theo thời gian
