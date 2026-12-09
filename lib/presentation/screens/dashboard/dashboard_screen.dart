@@ -10,6 +10,8 @@ import '../intelligence/intelligence_program_screen.dart';
 import '../review/review_screen.dart';
 import '../../../services/qa_gate_service.dart';
 import '../../providers/review_provider.dart';
+import '../../../services/notification_service.dart';
+import '../../../domain/schedule/reminder_schedule.dart';
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
@@ -343,6 +345,12 @@ class _DashboardBody extends ConsumerWidget {
 
           // Add category button
           if (profile.canAddCategory) _AddCategoryButton(profile: profile),
+
+          // Nhắc giờ học (AC-51) — chỉ hiện trên nền tảng hỗ trợ
+          if (NotificationService.isSupported) ...[
+            const SizedBox(height: 12),
+            const _ReminderSwitch(),
+          ],
         ],
       ),
     );
@@ -380,6 +388,47 @@ Future<void> openSessionAndRefresh(
   );
   container.invalidate(todaySessionCountProvider);
   container.invalidate(categoryStatsProvider);
+}
+
+/// Công tắc nhắc giờ học 08:30 · 13:00 · 17:30 (AC-51).
+class _ReminderSwitch extends StatefulWidget {
+  const _ReminderSwitch();
+
+  @override
+  State<_ReminderSwitch> createState() => _ReminderSwitchState();
+}
+
+class _ReminderSwitchState extends State<_ReminderSwitch> {
+  late bool _on = NotificationService.isEnabled;
+  bool _busy = false;
+
+  Future<void> _toggle(bool value) async {
+    setState(() => _busy = true);
+    final result = await NotificationService.setEnabled(value);
+    if (!mounted) return;
+    setState(() {
+      _on = result;
+      _busy = false;
+    });
+    if (value && !result) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        content: Text('Chưa được cấp quyền thông báo — có thể bật lại trong '
+            'cài đặt của máy.'),
+      ));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SwitchListTile(
+      contentPadding: EdgeInsets.zero,
+      value: _on,
+      activeColor: AppTheme.primary,
+      title: const Text('Nhắc giờ học'),
+      subtitle: Text(ReminderSchedule.label),
+      onChanged: _busy ? null : _toggle,
+    );
+  }
 }
 
 // ─── Hành giả: Dashboard body (D22) ───────────────────────
