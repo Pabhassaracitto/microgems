@@ -47,6 +47,62 @@ cần kiểm lại điều gì. Đừng đoán; nếu không nhớ chắc một 
 vậy. Cột "ghi_chu_soan_thao" là ghi chú của người soạn, hãy xem xét nó.
 ```
 
+## Thành viên hội đồng là agent Arena (song song, từ 2026-12-09)
+
+Để đi nhanh, mỗi phiên agent Arena mới làm **một cột** cho **hai nhóm**. Bốn phiên chạy
+song song là đủ 2 kết luận độc lập cho cả 154 sự thật:
+
+| Lane | Cột | Nhóm | Số dòng |
+|---|---|---|---|
+| `CONTENT-001-HOIDONG-AD1` | `ai_1` | A + D | 79 |
+| `CONTENT-002-HOIDONG-BC1` | `ai_1` | B + C | 75 |
+| `CONTENT-003-HOIDONG-AD2` | `ai_2` | A + D | 79 |
+| `CONTENT-004-HOIDONG-BC2` | `ai_2` | B + C | 75 |
+
+**Agent làm gì:**
+
+1. Đọc các cột `bit_id` … `ghi_chu_soan_thao` của `docs/review/review_nhom_<X>.csv`.
+   **Không đọc** cột `ai_*`, `po_xac_nhan`, và **không mở** file của thành viên khác trong
+   `docs/review/hoi_dong/`. Hai cột phải là hai kết luận độc lập.
+2. Chấm từng dòng theo **5 tiêu chí** của lời nhắc ở trên.
+3. Đối chiếu bản Pali khi có thể: repo công khai
+   `https://github.com/VipassanaTech/tipitaka-xml` (thư mục `romn/`, bản CST/VRI; file
+   UTF-16, nếu lỗi thì đọc UTF-8). Đoạn nào không đối chiếu được thì **không đoán**:
+   chọn SỬA và ghi "cần kiểm lại …".
+4. Nộp **đúng một file** `docs/review/hoi_dong/<MÃ>.md` (đây là ngoại lệ duy nhất của
+   luật `docs/review/**` chỉ HUB sửa). Mẫu:
+
+```
+# Kết luận Hội đồng AI — <MÃ>
+
+Cột: ai_1
+Nhóm: A, D
+Mô hình: <tên mô hình nếu Arena hiển thị; nếu không: không hiển thị>
+Nguồn đối chiếu Pali: <file romn đã mở, hoặc "không mở được">
+
+snp2.4#1: ĐẠT
+snp2.4#2: SỬA: <đề xuất cụ thể, câu thay thế nếu có>
+dc6#3: SAI: <lỗi và dẫn chứng>
+```
+
+Mỗi sự thật đúng **một dòng** `<bit_id>#<level>: ĐẠT | SỬA: … | SAI: …`. Ngoài các dòng
+đó có thể thêm phần "Ghi chú chung" ở cuối, ví dụ dị bản cần PO chọn.
+
+**HUB làm gì:** `python3 tool/hoi_dong.py gop docs/review/hoi_dong/<MÃ>.md` điền cột,
+rồi `python3 tool/content_sheet.py import docs/review/review_nhom_<X>.csv` để tính trạng
+thái. `python3 tool/hoi_dong.py tinh-trang` cho số đếm. Dòng SỬA thì HUB sửa câu (nội
+dung Pháp vẫn chỉ HUB sửa), rồi mời chấm lại. Dòng có 2 ĐẠT thành `peer_reviewed`.
+
+**PO xác nhận:** Thầy đọc các dòng `peer_reviewed` (trên Google Sheet, hoặc trên
+"Bảng duyệt" trong app bản xem trước khi `APP-001-REVIEW-PANEL` xong), rồi gửi HUB danh
+sách `<bit_id>#<level>`. HUB chạy `python3 tool/hoi_dong.py po <danh-sách>`, và chỉ dòng
+có ≥ 2 ĐẠT sạch mới được đánh `x` → `approved`.
+
+**Rủi ro đã biết:** sandbox Agent Mode có thể không cho biết tên mô hình. Nếu Thầy thấy
+tên mô hình trên Arena thì nên chọn **hai mô hình khác nhau** cho hai cột của cùng một
+nhóm, và mô hình của phiên HUB (người soạn) không làm thành viên. Vì AI có thể cùng sai,
+tiêu chí launch #5 (sign-off người) vẫn giữ nguyên (D32).
+
 ## Nguyên tắc
 
 - Mô hình đã soạn bản nháp (tác tử phát triển) **không** được điền cột `ai_*`.
