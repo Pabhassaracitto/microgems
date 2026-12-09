@@ -249,6 +249,11 @@ def cmd_status() -> None:
         print(f"{KIND_LABEL[k]:<20}{r['ok']:>5}{r['stale']:>5}{r['missing']:>7}  "
               f"{'bắt buộc' if k in REQUIRED else 'thêm'}")
     print(f"{'Tổng':<20}{total['ok']:>5}{total['stale']:>5}{total['missing']:>7}")
+    voices: dict[str, int] = {}
+    for v in man.values():
+        voices[v.get('voice') or '(không ghi)'] = voices.get(v.get('voice') or '(không ghi)', 0) + 1
+    if voices:
+        print('Giọng: ' + ' · '.join(f'{k}: {n}' for k, n in sorted(voices.items())))
     known = {c['clip_id'] for c in clips()}
     orphans = sorted(p.name for p in AUDIO.glob('*.mp3')
                      if p.stem not in known)
