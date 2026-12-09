@@ -24,71 +24,71 @@
   "sha": "7985d2f6df",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1400
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1640
  },
  "an3.65_l1_vi": {
   "sha": "484e0522c0",
   "kind": "fact_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 14790
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 19030
  },
  "an3.65_l2_vi": {
   "sha": "1410bb32e2",
   "kind": "fact_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 23280
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 27110
  },
  "an3.65_l3_vi": {
   "sha": "563d49b893",
   "kind": "fact_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 17390
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 20020
  },
  "an3.65_name_vi": {
   "sha": "2b1024fe57",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1140
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1290
  },
  "dc10_name_vi": {
   "sha": "bcc2e26d30",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 2480
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 2900
  },
  "dc11_name_vi": {
   "sha": "f77ac104c5",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1150
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1250
  },
  "dc12_name_vi": {
   "sha": "e4336a599e",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1100
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1220
  },
  "dc13_name_vi": {
   "sha": "813127caac",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1040
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1060
  },
  "dc14_name_vi": {
   "sha": "724e91fbdb",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 940
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1120
  },
  "dc1_l1_vi": {
   "sha": "52ea491fdf",
@@ -101,57 +101,57 @@
   "sha": "49d8130b79",
   "kind": "fact_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 17450
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 21690
  },
  "dc1_l3_vi": {
   "sha": "ef6aa9c4e6",
   "kind": "fact_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 17660
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 21090
  },
  "dc1_name_vi": {
   "sha": "0fe180a682",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1360
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1570
  },
  "dc2_l1_vi": {
   "sha": "91c295c87a",
   "kind": "fact_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 8890
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 10260
  },
  "dc2_l2_vi": {
   "sha": "000191f309",
   "kind": "fact_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 11790
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 13300
  },
  "dc2_l3_vi": {
   "sha": "b76eaf601a",
   "kind": "fact_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 13040
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 14420
  },
  "dc2_name_vi": {
   "sha": "8cec5d2fd9",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 920
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1010
  },
  "dc3_l1_vi": {
   "sha": "198e8c04bd",
   "kind": "fact_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 18650
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 22140
  },
  "dc3_l2_vi": {
   "sha": "b2a773c7b8",
@@ -171,8 +171,8 @@
   "sha": "4cec76c1d7",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1240
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1390
  },
  "dc4_l1_vi": {
   "sha": "2bc10386c8",
@@ -199,8 +199,8 @@
   "sha": "f0ede40d03",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1000
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1150
  },
  "dc5_l1_vi": {
   "sha": "7221c46e6d",
@@ -227,8 +227,8 @@
   "sha": "b3ca3a8737",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 950
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1130
  },
  "dc6_l1_vi": {
   "sha": "866da8fa3c",
@@ -255,8 +255,8 @@
   "sha": "6098bf66a8",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 980
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1060
  },
  "dc7_l1_vi": {
   "sha": "cd7efac349",
@@ -269,197 +269,197 @@
   "sha": "0677dd33a9",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 810
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1010
  },
  "dc8_name_vi": {
   "sha": "7128c55f1f",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1190
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1330
  },
  "dc9_name_vi": {
   "sha": "bc44635e04",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 570
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 590
  },
  "dn11_name_vi": {
   "sha": "82f355dbd9",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1060
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1240
  },
  "dn13_name_vi": {
   "sha": "82decf7fed",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 990
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1090
  },
  "dn15_name_vi": {
   "sha": "8b247abbad",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1040
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1120
  },
  "dn16_name_vi": {
   "sha": "333ed410cf",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1320
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1510
  },
  "dn1_name_vi": {
   "sha": "c44e8e69b8",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1010
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1230
  },
  "dn22_name_vi": {
   "sha": "018c8c0a95",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1170
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1370
  },
  "dn26_name_vi": {
   "sha": "4202c8902c",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1920
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 2330
  },
  "dn27_name_vi": {
   "sha": "95bd1dce90",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1360
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1680
  },
  "dn2_name_vi": {
   "sha": "fcc200ead4",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1200
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1440
  },
  "dn31_name_vi": {
   "sha": "5b00eb8aa2",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1540
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1880
  },
  "mn10_name_vi": {
   "sha": "fd31c34a21",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1030
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1230
  },
  "mn118_name_vi": {
   "sha": "ed48a59ec8",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1450
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1830
  },
  "mn131_name_vi": {
   "sha": "1cd884c7e1",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1370
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1720
  },
  "mn135_name_vi": {
   "sha": "3a8dc9e2d3",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1230
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1510
  },
  "mn18_name_vi": {
   "sha": "c9b84e8df1",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 990
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1200
  },
  "mn21_name_vi": {
   "sha": "9b056690ae",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1350
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1630
  },
  "mn22_name_vi": {
   "sha": "ffccf6e95c",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1300
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1670
  },
  "mn26_name_vi": {
   "sha": "5250d40268",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1050
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1190
  },
  "mn28_name_vi": {
   "sha": "3532e71365",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1750
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 2270
  },
  "mn2_name_vi": {
   "sha": "cce8626c89",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1190
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1500
  },
  "mn61_name_vi": {
   "sha": "80b828fb21",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 2410
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 3080
  },
  "mn63_name_vi": {
   "sha": "4e0df4c4ad",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1870
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 2210
  },
  "mn7_name_vi": {
   "sha": "b6a7d81d4a",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1340
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1950
  },
  "mn86_name_vi": {
   "sha": "b454661b21",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1400
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1610
  },
  "mn9_name_vi": {
   "sha": "de4d6d5bdd",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1220
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1590
  },
  "sn22.59_l1_vi": {
   "sha": "7d103fb068",
@@ -479,43 +479,43 @@
   "sha": "86486d78d7",
   "kind": "fact_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 21510
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 25160
  },
  "sn22.59_name_vi": {
   "sha": "7bc0179954",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1240
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1460
  },
  "sn35.28_l1_vi": {
   "sha": "909229347b",
   "kind": "fact_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 15190
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 16720
  },
  "sn35.28_l2_vi": {
   "sha": "44a4876580",
   "kind": "fact_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 12370
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 15100
  },
  "sn35.28_l3_vi": {
   "sha": "9835c80876",
   "kind": "fact_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 13670
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 15010
  },
  "sn35.28_name_vi": {
   "sha": "7b2c72ef36",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1100
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1250
  },
  "sn56.11_l1_vi": {
   "sha": "836a1b38f6",
@@ -542,43 +542,43 @@
   "sha": "16b44748d5",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1190
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1580
  },
  "snp1.1_l1_vi": {
   "sha": "55e4427278",
   "kind": "fact_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 10190
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 10990
  },
  "snp1.1_l2_vi": {
   "sha": "292f1fb32b",
   "kind": "fact_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 12500
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 14130
  },
  "snp1.1_l3_vi": {
   "sha": "dc518197cf",
   "kind": "fact_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 9250
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 10680
  },
  "snp1.1_name_vi": {
   "sha": "30d5beede1",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 840
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 900
  },
  "snp1.6_l1_vi": {
   "sha": "5124b5f3c8",
   "kind": "fact_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 12540
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 14810
  },
  "snp1.6_l2_vi": {
   "sha": "ed4b7ecaff",
@@ -598,64 +598,64 @@
   "sha": "81a080a587",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1010
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1140
  },
  "snp1.8_l1_vi": {
   "sha": "78ba1f5ad7",
   "kind": "fact_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 18210
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 21830
  },
  "snp1.8_l2_vi": {
   "sha": "610f508d5a",
   "kind": "fact_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 16550
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 20400
  },
  "snp1.8_l3_vi": {
   "sha": "b6b6630594",
   "kind": "fact_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 14270
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 17220
  },
  "snp1.8_name_vi": {
   "sha": "83f2a53b30",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 990
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1150
  },
  "snp2.1_l1_vi": {
   "sha": "b5afddff7c",
   "kind": "fact_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 10840
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 12000
  },
  "snp2.1_l2_vi": {
   "sha": "cc3159650c",
   "kind": "fact_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 11400
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 13490
  },
  "snp2.1_l3_vi": {
   "sha": "2ab1c00f35",
   "kind": "fact_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 14880
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 18220
  },
  "snp2.1_name_vi": {
   "sha": "6f218178e3",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 1800
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 2130
  },
  "snp2.4_l10_vi": {
   "sha": "fc95fe2740",
@@ -731,7 +731,7 @@
   "sha": "ccadc62d5a",
   "kind": "name_vi",
   "source": "tts",
-  "voice": "voice-00 (Arena TTS, vi)",
-  "duration_ms": 840
+  "voice": "voice-01 (Arena TTS, vi, nam)",
+  "duration_ms": 1190
  }
 }
