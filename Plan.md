@@ -170,7 +170,7 @@ lib/
 - [ ] Batch 3: B1–B10 Trường Bộ, Level 1–3 (Tuần 7–11) — *bản nháp 10 Bit / 30 sự thật đã có (`dn1`…`dn31`, Pali CST, tiếng Việt diễn ý) → `self_checked`, chờ Hội đồng AI (D32) (2026-12-08)*
 - [ ] Batch 5: D1–D14 Khái niệm Pháp học, Level 1–3 — *bản nháp 14 Bit / 42 sự thật đã có (`dc1`–`dc14`, Pali CST, tiếng Việt diễn ý) → `self_checked`, chờ Hội đồng AI (D32)*
 - [ ] Batch 4: C1–C15 Trung Bộ, Level 1–3 (Tuần 9–14) — *bản nháp 15 Bit / 45 sự thật đã có (`mn2`…`mn135`, Pali CST, tiếng Việt diễn ý) → `self_checked`, chờ Hội đồng AI (D32) (2026-12-08)*
-- [ ] 2.5 Audio 147 clip (D25) — 44.1kHz/128kbps/mono (Tuần 10–16) — *đang làm (D34): tên Bit tiếng Việt **49/49** + sự thật tiếng Việt **56/154** (giọng AI, `tool/audio_kit.py`); Pali 0/98 — để sau. Thầy đổi sang giọng nam `voice-01` → đang đọc lại cả bộ (15/203 xong) (2026-12-08)*
+- [ ] 2.5 Audio 147 clip (D25) — 44.1kHz/128kbps/mono (Tuần 10–16) — *đang làm (D34): tên Bit tiếng Việt **49/49** + sự thật tiếng Việt **56/154** (giọng AI, `tool/audio_kit.py`); Pali 0/98 — để sau. Thầy đổi sang giọng nam `voice-01` → đang đọc lại cả bộ (87/203 xong (49 tên + lô 02–06, 08); còn lô 07, 09–27 — lô 07/09/11 bị bộ lọc chặn, sẽ chia đôi) (2026-12-08)*
 
 **Nghiệm thu:** 154 sự thật approved; 147 clip audio approved.
 
