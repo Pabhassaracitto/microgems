@@ -1,3 +1,6 @@
+import com.android.build.api.dsl.ApplicationExtension
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     id("com.android.application")
     id("kotlin-android")
@@ -6,7 +9,7 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-android {
+extensions.configure<ApplicationExtension> {
     namespace = "com.example.microgems"
     // Sử dụng thuộc tính từ extension flutter
     compileSdk = flutter.compileSdkVersion
@@ -18,10 +21,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_1_8
     }
 
-   kotlinOptions {
-        jvmTarget = "1.8"
-    }
-    
     defaultConfig {
         applicationId = "com.example.microgems"
         minSdk = flutter.minSdkVersion
@@ -35,6 +34,12 @@ android {
         release {
             signingConfig = signingConfigs.getByName("debug")
         }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_1_8)
     }
 }
 
