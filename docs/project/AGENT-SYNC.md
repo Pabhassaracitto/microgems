@@ -19,10 +19,10 @@ cập nhật thì HUB thu hồi, người khác nhận lại được)
 | Mã việc | Việc (1 mục tiêu) | Nhánh agent | PR | Trạng thái | Commit | CI | Chặn bởi |
 |---|---|---|---|---|---|---|---|
 | `HUB-001-ORCHESTRATE` | Điều phối: phiếu việc, land PR, đưa lên `main` | `arena/fbcf9af0-microgems` | — | ⏳ | xem `git log` | 🟢 | — |
-| `AUDIO-001-VOICE01` | Đọc lại 203 clip tiếng Việt bằng giọng `voice-01` (**HUB giữ**) | `arena/fbcf9af0-microgems` | — | ✅ 203/203 | xem log | 🟢 | Hạn mức TTS mỗi lượt; bộ lọc chặn lô 07/09/11 |
+| `AUDIO-001-VOICE01` | Đọc lại 203 clip tiếng Việt bằng giọng `voice-01` (**HUB giữ**) | `arena/fbcf9af0-microgems` | [#8](https://github.com/Pabhassaracitto/microgems/pull/8) | 🚀 203/203, đã lên `main` | xem log | 🟢 | Hạn mức TTS mỗi lượt; bộ lọc chặn lô 07/09/11 |
 | `IMG-001-BIT-49` | Ảnh 49 Bit ([phiếu](lanes/IMG-001-BIT-49.md)) | `arena/adf02ffe-microgems` | [#7](https://github.com/Pabhassaracitto/microgems/pull/7) | 🟡 đã đăng ký (PR nháp) | — | 🟢 | — |
-| `TEST-001-ANDROID-CI` | Test usecase/repo + CI build Android ([phiếu](lanes/TEST-001-ANDROID-CI.md)) | `arena/edb7e51b-microgems` | [#5](https://github.com/Pabhassaracitto/microgems/pull/5) (đóng sau khi gom) | ✅ đã land vào HUB, gom thành 2 commit | `72fbeca` `0000edd` | 🟢 81 test · APK debug | Chưa kiểm máy thật: thông báo AC-51, quyền Android 13+ |
-| `WEB-001-OFFLINE-SIZE` | Dung lượng + offline/PWA ([phiếu](lanes/WEB-001-OFFLINE-SIZE.md)) | `arena/45c71816-microgems` | [#6](https://github.com/Pabhassaracitto/microgems/pull/6) (đóng sau khi gom) | ✅ đã land vào HUB, gom thành 2 commit · [kết quả](lanes/WEB-001-ket-qua.md) | `d9259ef` `7e67b36` | 🟢 Size report | Chưa kiểm trên trình duyệt thật |
+| `TEST-001-ANDROID-CI` | Test usecase/repo + CI build Android ([phiếu](lanes/TEST-001-ANDROID-CI.md)) | `arena/edb7e51b-microgems` | [#5](https://github.com/Pabhassaracitto/microgems/pull/5) (đóng sau khi gom) | 🚀 đã lên `main` (PR #8), gom thành 2 commit | `72fbeca` `0000edd` | 🟢 81 test · APK debug | Chưa kiểm máy thật: thông báo AC-51, quyền Android 13+ |
+| `WEB-001-OFFLINE-SIZE` | Dung lượng + offline/PWA ([phiếu](lanes/WEB-001-OFFLINE-SIZE.md)) | `arena/45c71816-microgems` | [#6](https://github.com/Pabhassaracitto/microgems/pull/6) (đóng sau khi gom) | 🚀 đã lên `main` (PR #8), gom thành 2 commit · [kết quả](lanes/WEB-001-ket-qua.md) | `d9259ef` `7e67b36` | 🟢 Size report | Chưa kiểm trên trình duyệt thật |
 | `CONTENT-001-HOIDONG-AD1` | Hội đồng AI cột `ai_1`, nhóm A + D (79 sự thật) ([phiếu](lanes/CONTENT-001-HOIDONG-AD1.md)) | — | — | ⬜ chưa giao | — | — | — |
 | `CONTENT-002-HOIDONG-BC1` | Hội đồng AI cột `ai_1`, nhóm B + C (75 sự thật) ([phiếu](lanes/CONTENT-002-HOIDONG-BC1.md)) | — | — | ⬜ chưa giao | — | — | — |
 | `CONTENT-003-HOIDONG-AD2` | Hội đồng AI cột `ai_2`, nhóm A + D (79 sự thật) ([phiếu](lanes/CONTENT-003-HOIDONG-AD2.md)) | — | — | ⬜ chưa giao | — | — | — |
@@ -86,3 +86,7 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
   2 cột × 2 cặp nhóm, mỗi phiên nộp một file `docs/review/hoi_dong/<MÃ>.md`), cộng
   `APP-001-REVIEW-PANEL` (1.4b) và `WEB-002-STARTER-PACK` (1.5 + 3.4). Thêm
   `tool/hoi_dong.py` (gộp kết luận vào cột `ai_N`, PO xác nhận, đếm) và 9 test chạy trong CI.
+- 2026-12-09 · HUB · **Phát hành lần đầu theo §6b:** PR #8 HUB → `main` bằng rebase
+  (`main` = `ad64255`, tuyến tính từ `150067f`). HUB đồng bộ lại: `git log origin/main..HEAD`
+  và `git diff origin/main HEAD` đều rỗng, force-with-lease. Đã nhắc PR #7 rebase.
+  Size report: build/web 86,13/120 MB (còn 33,87 MB; ảnh ≤ 10 MB).
