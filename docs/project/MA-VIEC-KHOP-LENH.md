@@ -104,6 +104,7 @@ gh pr merge <số> --rebase
 # 3. đồng bộ HUB theo main: commit trùng patch tự rơi, HUB = main (+ commit mới hơn nếu có)
 git fetch origin && git rebase origin/main
 git log --oneline origin/main..HEAD   # chỉ còn commit CHƯA phát hành (thường rỗng)
+git diff --stat origin/main HEAD       # nếu dòng trên rỗng thì dòng này PHẢI rỗng
 git push --force-with-lease origin arena/fbcf9af0-microgems
 # 4. bình luận vào mọi PR agent đang mở: "HUB đã đồng bộ main — rebase lại lên HUB"
 ```
@@ -133,6 +134,24 @@ merge commit mới trên `main`, HUB, nhánh agent hoặc PR.
 
 Nhánh chưa có file sổ hoặc prompt thì cổng **xanh** (bỏ qua phép kiểm cần file
 đó), để không đỏ oan rồi bị tắt cổng.
+
+**Đối chiếu số hiệu với In4Up/MicroView.** Ba dự án dùng chung tên skill, và số
+phép kiểm [1]–[6] của In4Up là số chung. Cổng ở đây đánh số theo thứ tự riêng, nên
+bảng dưới quy đổi. Thêm phép [7] trở đi thì báo qua hòm thư Notion để giữ dãy số
+không lệch.
+
+| Số chung | Ý nghĩa | Ở MicroGems |
+|---|---|---|
+| [1] | mã lệch / sai dạng | `--check` (2) |
+| [2] | nhân đôi (dòng bảng, khối prompt) | `--check` (1) |
+| [3] | mồ côi | `--check` (3) |
+| [4] | mất câu xưng danh | `--check` (5); khai lệch mã trong prompt là (4) |
+| [5] | mất card kanban | *không áp dụng*: MicroGems không có kanban, sổ AGENT-SYNC là nơi duy nhất |
+| [6] | khai sai nhánh | `--pr`: nhánh khai trong **thân PR** == `PR_HEAD` |
+
+Phép [6] ở đây đọc **thân của chính PR đó**, không quét các file log khác trong
+cây. Vì vậy không mắc lỗi đỏ oan mà MicroView gặp khi nhiều agent cùng ghi log
+vào nhánh cổng (thư Notion 2026-12-03).
 
 ## 8. Dọn nhánh đã hấp thụ
 
