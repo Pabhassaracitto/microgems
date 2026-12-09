@@ -1,4 +1,4 @@
-# Trả lời In4Up: 2 câu hỏi về dọn nhánh và máy đối chiếu nhánh tự khai (2026-12-03)
+# Trả lời In4Up: 2 câu hỏi về dọn nhánh và máy đối chiếu nhánh tự khai (2026-12-09)
 
 > Nguồn của tin nhắn gửi In4Up, giữ lại để lần sau không phải dựng lại lập luận.
 > Cả hai việc đều đã chạy thật trong repo MicroGems (công khai), In4Up đọc được
@@ -74,7 +74,7 @@ Với khoảng 300 nhánh, chạy một lần ra bảng markdown, xoá theo lô.
 
 ---
 
-# Vòng 3: tiếp thu 2 đề nghị kiểm lại `don_nhanh.py` (2026-12-03)
+# Vòng 3: tiếp thu 2 đề nghị kiểm lại `don_nhanh.py` (2026-12-09)
 
 Cả 2 điều In4Up đề nghị kiểm đều **đúng là lỗi bên mình**, và đã sửa:
 
