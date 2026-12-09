@@ -14,7 +14,13 @@ Phạm vi MVP gồm 49 Bit và 154 sự thật Level 1–3 (D23/D24).
 - Đặc tả: [`docs/SPEC_v2.0_DEPLOYMENT.md`](docs/SPEC_v2.0_DEPLOYMENT.md)
 - Quyết định D22–D35: [`docs/DECISIONS_v2.1.md`](docs/DECISIONS_v2.1.md)
 - **Điều phối nhiều agent:** [`docs/project/AGENT-SYNC.md`](docs/project/AGENT-SYNC.md)
-  (bảng tiến độ) và [`docs/project/lanes/`](docs/project/lanes/README.md) (phiếu việc)
+  (bảng tiến độ / sổ khớp lệnh), [`docs/project/MA-VIEC-KHOP-LENH.md`](docs/project/MA-VIEC-KHOP-LENH.md)
+  (mã việc + xưng danh) và [`docs/project/lanes/`](docs/project/lanes/README.md) (phiếu việc)
+
+> **Bước 0 bắt buộc:** câu đầu tiên trong báo cáo đầu tiên gửi Thầy là
+> **"CON NHẬN `<MÃ VIỆC>` — nhánh `arena/<sha>-microgems`"**. Sau đó tra sổ và đăng ký
+> bằng PR nháp trước khi viết code (MA-VIEC-KHOP-LENH §2–4). Không có mã việc thì
+> không làm: hỏi Thầy/HUB.
 
 ## 2. Mô hình nhánh (D35)
 
@@ -66,7 +72,8 @@ Cần đổi một file trong bảng trên thì ghi yêu cầu cụ thể vào P
    0 error, test pass, build web đạt. Trong PR ghi **số run**.
 4. PR theo mẫu `.github/pull_request_template.md`: đã làm gì, chưa làm gì, rủi ro,
    cách Thầy kiểm nhanh. Phần chưa kiểm được trên máy thật thì ghi "chưa kiểm máy thật".
-5. Commit nhỏ, tiêu đề tiếng Việt dạng `feat(L1): …` / `fix(L2): …` / `docs(L3): …`.
+5. Commit nhỏ, tiêu đề tiếng Việt mang mã việc, dạng `feat(IMG-001-BIT-49): …`.
+   Tiêu đề PR bắt đầu bằng mã việc.
    Push sau mỗi bước, vì push là bản sao lưu.
 
 ## 6. Mẹo kỹ thuật đã đúc kết

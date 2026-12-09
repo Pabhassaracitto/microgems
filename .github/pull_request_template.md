@@ -1,7 +1,11 @@
-## Lane / mục tiêu
+<!-- Tiêu đề PR phải bắt đầu bằng MÃ VIỆC, ví dụ: IMG-001-BIT-49 — Ảnh 49 Bit -->
 
-- Lane: <!-- L1 / L2 / L3 … -->
-- Phiếu: `docs/project/lanes/…`
+**CON NHẬN `<MÃ VIỆC>` — nhánh `arena/<sha>-microgems`**
+
+## Mã việc / mục tiêu
+
+- Mã việc: <!-- vd. TEST-001-ANDROID-CI -->
+- Phiếu: `docs/project/lanes/<MÃ>.md`
 - Đã rebase lên `origin/arena/fbcf9af0-microgems` lúc (SHA tip HUB):
 
 > PR vào **HUB `arena/fbcf9af0-microgems`**, không vào `main`. Không tự merge.

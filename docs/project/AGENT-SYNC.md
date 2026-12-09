@@ -1,40 +1,46 @@
-# AGENT-SYNC: bảng tiến độ liên agent
+# AGENT-SYNC: bảng tiến độ liên agent (sổ khớp lệnh)
 
 > Thầy chỉ cần đọc **file này** để biết ai đang làm gì và tới đâu, không phải mở
-> từng nhánh. **Chỉ HUB sửa file này** (`arena/fbcf9af0-microgems`). Agent báo
-> tiến độ trong **PR** theo mẫu; HUB chép vào đây khi đọc PR hoặc khi land.
+> từng nhánh. **Chỉ HUB sửa file này** (`arena/fbcf9af0-microgems`). Agent đăng
+> ký và báo tiến độ bằng **PR** mang mã việc; HUB chép vào đây.
+> Giao thức mã việc và xưng danh: [`MA-VIEC-KHOP-LENH.md`](MA-VIEC-KHOP-LENH.md).
 >
-> Luật: chỉ ghi những gì **đã push**. Chưa push thì không có dòng. Ô ✅ chỉ có
-> khi CI xanh.
+> Luật: chỉ ghi những gì **đã push**. Ô ✅ chỉ có khi CI xanh.
 
 ## Ký hiệu trạng thái
 
-`⬜ chưa giao` · `🟡 đã giao, chưa có commit` · `⏳ đang làm` (kèm commit gần nhất)
-· `🔵 PR mở, chờ HUB` · `✅ đã land vào HUB` · `🚀 đã lên main/Pages` · `🚫 bị chặn`
-(kèm lý do) · `🔴 CI đỏ` · `😴 im lặng` (quá 2 lượt hoặc 24 giờ không cập nhật thì
-HUB thu hồi lane)
+`⬜ chưa giao` · `🟡 đã nhận, chưa có commit code` · `⏳ đang làm` (kèm commit gần
+nhất) · `🔵 PR sẵn sàng, chờ HUB` · `✅ đã land vào HUB` · `🚀 đã lên main/Pages` ·
+`🚫 bị chặn` (kèm lý do) · `🔴 CI đỏ` · `😴 im lặng` (quá 2 lượt hoặc 24 giờ không
+cập nhật thì HUB thu hồi, người khác nhận lại được)
 
-## Bảng lane
+## Bảng tiến độ
 
-| Lane | Việc | Nhánh agent | Trạng thái | Commit / PR | CI | Chặn bởi |
-|---|---|---|---|---|---|---|
-| HUB | Điều phối · audio giọng `voice-01` (87/203) · land PR · đưa lên `main` | `arena/fbcf9af0-microgems` | ⏳ | xem `git log` | 🟢 | Hạn mức TTS mỗi lượt |
-| L1 | Ảnh 49 thẻ tên Bit ([phiếu](lanes/L1-anh-bit.md)) | — | ⬜ | — | — | — |
-| L2 | Test usecase/repo + CI build Android ([phiếu](lanes/L2-test-android.md)) | — | ⬜ | — | — | — |
-| L3 | Dung lượng + offline/PWA ([phiếu](lanes/L3-offline-dung-luong.md)) | — | ⬜ | — | — | — |
+| Mã việc | Việc (1 mục tiêu) | Nhánh agent | PR | Trạng thái | Commit | CI | Chặn bởi |
+|---|---|---|---|---|---|---|---|
+| `HUB-001-ORCHESTRATE` | Điều phối: phiếu việc, land PR, đưa lên `main` | `arena/fbcf9af0-microgems` | — | ⏳ | xem `git log` | 🟢 | — |
+| `AUDIO-001-VOICE01` | Đọc lại 203 clip tiếng Việt bằng giọng `voice-01` (**HUB giữ**) | `arena/fbcf9af0-microgems` | — | ⏳ 87/203 | `7a019fb` | 🟢 | Hạn mức TTS mỗi lượt; bộ lọc chặn lô 07/09/11 |
+| `IMG-001-BIT-49` | Ảnh 49 Bit ([phiếu](lanes/IMG-001-BIT-49.md)) | — | — | ⬜ | — | — | — |
+| `TEST-001-ANDROID-CI` | Test usecase/repo + CI build Android ([phiếu](lanes/TEST-001-ANDROID-CI.md)) | — | — | ⬜ | — | — | — |
+| `WEB-001-OFFLINE-SIZE` | Dung lượng + offline/PWA ([phiếu](lanes/WEB-001-OFFLINE-SIZE.md)) | — | — | ⬜ | — | — | — |
 
 ## Thứ tự land dự kiến
 
-L2 → L3 → L1. Lý do: L2 thêm CI Android, nên các lane sau được kiểm luôn trên
-Android. L1 nặng file nhất nên land cuối, khi đã có số đo dung lượng từ L3.
-Lane nào xong trước thì land trước, miễn là không đụng file của lane khác.
+`TEST-001-ANDROID-CI` → `WEB-001-OFFLINE-SIZE` → `IMG-001-BIT-49`.
+Lý do: TEST-001 thêm CI Android, nên các việc sau được kiểm luôn trên Android.
+IMG-001 nặng file nhất nên land cuối, khi đã có số đo dung lượng. Việc nào xong
+trước thì land trước, miễn là không đụng file của việc khác.
 
 ## Đưa lên `main` (Pages công khai)
 
 HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một giọng `voice-01`**
-(D34) và các lane đã land đều xanh. Pages chỉ build từ `main` (D33).
+(D34) và các việc đã land đều xanh. Pages chỉ build từ `main` (D33).
 
 ## Nhật ký (chỉ thêm, không xoá)
 
 - 2026-12-03 · HUB · Mở mô hình nhiều agent (D35). Mở 3 lane L1–L3. HUB tip
   `dd7ea43`: AC-37 nạp sẵn audio và AC-51 nhắc giờ học đã xanh CI.
+- 2026-12-03 · HUB · Kế thừa giao thức khớp lệnh của In4Up. Mỗi việc có mã
+  `<VÙNG>-<SỐ>-<VIỆC>`, agent xưng danh "CON NHẬN <MÃ> — nhánh …" và đăng ký bằng
+  PR nháp. Đổi tên lane: L1 → `IMG-001-BIT-49`, L2 → `TEST-001-ANDROID-CI`,
+  L3 → `WEB-001-OFFLINE-SIZE`.
