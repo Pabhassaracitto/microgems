@@ -1,4 +1,4 @@
-# L3: Dung lượng gói + offline/PWA (Spec 1.5 · 3.4 · chuẩn bị đo D27)
+# WEB-001-OFFLINE-SIZE — Dung lượng gói + offline/PWA (Spec 1.5 · 3.4 · chuẩn bị đo D27)
 
 ## Mục tiêu
 
@@ -7,7 +7,7 @@ Biết **bằng số** app nặng bao nhiêu và còn bao nhiêu chỗ. Bảo đ
 80–120 MB (1.5).
 
 Hiện trạng: audio khoảng 15 MB (105 clip; đủ 203 clip ước khoảng 35 MB), font khoảng
-1 MB, data khoảng 0,2 MB. Ảnh ước ≤ 10 MB (lane L1). `web/manifest.json` vẫn là bản
+1 MB, data khoảng 0,2 MB. Ảnh ước ≤ 10 MB (việc `IMG-001-BIT-49`). `web/manifest.json` vẫn là bản
 mặc định của Flutter (tên "microgems", mô tả "A new Flutter project.", màu xanh).
 
 ## Việc
@@ -40,13 +40,13 @@ mặc định của Flutter (tên "microgems", mô tả "A new Flutter project."
 ## File được chạm
 
 `tool/size_report.py` · `.github/workflows/size-report.yml` (mới) · `web/index.html`
-· `web/manifest.json` · `web/sw.js` (mới) · `test/**` · `docs/project/lanes/L3-ket-qua.md`
+· `web/manifest.json` · `web/sw.js` (mới) · `test/**` · `docs/project/lanes/WEB-001-ket-qua.md`
 (mới: bảng số đo và hướng dẫn thử offline).
 
 ## Nghiệm thu
 
 1. `size-report.yml` xanh, có bảng dung lượng hiện tại và dự phóng (ghi số run).
 2. Bản build web vẫn chạy (CI `Web preview build` xanh).
-3. `L3-ket-qua.md` có hướng dẫn Thầy thử offline: mở trang, nghe vài thẻ, bật chế
+3. `WEB-001-ket-qua.md` có hướng dẫn Thầy thử offline: mở trang, nghe vài thẻ, bật chế
    độ máy bay, tải lại. Phần **chưa kiểm trên trình duyệt thật** ghi rõ là chưa kiểm.
 4. Không thêm package Flutter mới. Nếu thật sự cần thì ghi yêu cầu vào PR.

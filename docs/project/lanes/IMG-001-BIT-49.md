@@ -1,4 +1,4 @@
-# L1: Ảnh cho 49 Bit (child-view, Spec §1.2 · task 0.4)
+# IMG-001-BIT-49 — Ảnh cho 49 Bit (child-view, Spec §1.2 · task 0.4)
 
 ## Mục tiêu
 
