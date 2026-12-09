@@ -19,7 +19,7 @@ cập nhật thì HUB thu hồi, người khác nhận lại được)
 | Mã việc | Việc (1 mục tiêu) | Nhánh agent | PR | Trạng thái | Commit | CI | Chặn bởi |
 |---|---|---|---|---|---|---|---|
 | `HUB-001-ORCHESTRATE` | Điều phối: phiếu việc, land PR, đưa lên `main` | `arena/fbcf9af0-microgems` | — | ⏳ | xem `git log` | 🟢 | — |
-| `AUDIO-001-VOICE01` | Đọc lại 203 clip tiếng Việt bằng giọng `voice-01` (**HUB giữ**) | `arena/fbcf9af0-microgems` | — | ⏳ 172/203 (còn lô 21, 23, 25–27) | xem log | 🟢 | Hạn mức TTS mỗi lượt; bộ lọc chặn lô 07/09/11 |
+| `AUDIO-001-VOICE01` | Đọc lại 203 clip tiếng Việt bằng giọng `voice-01` (**HUB giữ**) | `arena/fbcf9af0-microgems` | — | ✅ 203/203 | xem log | 🟢 | Hạn mức TTS mỗi lượt; bộ lọc chặn lô 07/09/11 |
 | `IMG-001-BIT-49` | Ảnh 49 Bit ([phiếu](lanes/IMG-001-BIT-49.md)) | `arena/adf02ffe-microgems` | [#7](https://github.com/Pabhassaracitto/microgems/pull/7) | 🟡 đã đăng ký (PR nháp) | — | 🟢 | — |
 | `TEST-001-ANDROID-CI` | Test usecase/repo + CI build Android ([phiếu](lanes/TEST-001-ANDROID-CI.md)) | `arena/edb7e51b-microgems` | [#5](https://github.com/Pabhassaracitto/microgems/pull/5) (đóng sau khi gom) | ✅ đã land vào HUB, gom thành 2 commit | `72fbeca` `0000edd` | 🟢 81 test · APK debug | Chưa kiểm máy thật: thông báo AC-51, quyền Android 13+ |
 | `WEB-001-OFFLINE-SIZE` | Dung lượng + offline/PWA ([phiếu](lanes/WEB-001-OFFLINE-SIZE.md)) | `arena/45c71816-microgems` | [#6](https://github.com/Pabhassaracitto/microgems/pull/6) (đóng sau khi gom) | ✅ đã land vào HUB, gom thành 2 commit · [kết quả](lanes/WEB-001-ket-qua.md) | `d9259ef` `7e67b36` | 🟢 Size report | Chưa kiểm trên trình duyệt thật |
