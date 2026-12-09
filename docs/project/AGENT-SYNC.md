@@ -21,8 +21,8 @@ cập nhật thì HUB thu hồi, người khác nhận lại được)
 | `HUB-001-ORCHESTRATE` | Điều phối: phiếu việc, land PR, đưa lên `main` | `arena/fbcf9af0-microgems` | — | ⏳ | xem `git log` | 🟢 | — |
 | `AUDIO-001-VOICE01` | Đọc lại 203 clip tiếng Việt bằng giọng `voice-01` (**HUB giữ**) | `arena/fbcf9af0-microgems` | — | ⏳ 87/203 | `7a019fb` | 🟢 | Hạn mức TTS mỗi lượt; bộ lọc chặn lô 07/09/11 |
 | `IMG-001-BIT-49` | Ảnh 49 Bit ([phiếu](lanes/IMG-001-BIT-49.md)) | `arena/adf02ffe-microgems` | [#7](https://github.com/Pabhassaracitto/microgems/pull/7) | 🟡 đã đăng ký (PR nháp) | — | 🟢 | — |
-| `TEST-001-ANDROID-CI` | Test usecase/repo + CI build Android ([phiếu](lanes/TEST-001-ANDROID-CI.md)) | `arena/edb7e51b-microgems` | [#5](https://github.com/Pabhassaracitto/microgems/pull/5) | ⏳ PR nháp, 3 commit | — | 🟢 | — |
-| `WEB-001-OFFLINE-SIZE` | Dung lượng + offline/PWA ([phiếu](lanes/WEB-001-OFFLINE-SIZE.md)) | `arena/45c71816-microgems` | [#6](https://github.com/Pabhassaracitto/microgems/pull/6) | ⏳ PR nháp, 2 commit | — | 🟢 | — |
+| `TEST-001-ANDROID-CI` | Test usecase/repo + CI build Android ([phiếu](lanes/TEST-001-ANDROID-CI.md)) | `arena/edb7e51b-microgems` | [#5](https://github.com/Pabhassaracitto/microgems/pull/5) (đóng sau khi gom) | ✅ đã land vào HUB, gom thành 2 commit | `72fbeca` `0000edd` | 🟢 81 test · APK debug | Chưa kiểm máy thật: thông báo AC-51, quyền Android 13+ |
+| `WEB-001-OFFLINE-SIZE` | Dung lượng + offline/PWA ([phiếu](lanes/WEB-001-OFFLINE-SIZE.md)) | `arena/45c71816-microgems` | [#6](https://github.com/Pabhassaracitto/microgems/pull/6) (đóng sau khi gom) | ✅ đã land vào HUB, gom thành 2 commit · [kết quả](lanes/WEB-001-ket-qua.md) | `d9259ef` `7e67b36` | 🟢 Size report | Chưa kiểm trên trình duyệt thật |
 
 ## Thứ tự land dự kiến
 
@@ -55,3 +55,11 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
 - 2026-12-03 · HUB · Thầy thêm luật **gom commit**: trước khi bỏ draft, agent gom
   thành 1–3 commit chính yếu (lanes/README §2b). Đã đưa vào 3 prompt và bình luận
   lên PR #5 #6 #7.
+- 2026-12-03 · HUB · **Nghiệm thu và land 2 việc:** `TEST-001-ANDROID-CI` (PR #5)
+  và `WEB-001-OFFLINE-SIZE` (PR #6). Hai PR làm xong trước khi có luật gom (8 và 2
+  commit), nên HUB gom khi land: 4 commit `72fbeca` `0000edd` `d9259ef` `7e67b36`
+  (path-checkout, giữ tác giả). Kiểm từng nhánh: **file khớp tuyệt đối** với HUB.
+  Sau đó đóng PR. `IMG-001-BIT-49` (PR #7) còn nháp, chưa có ảnh.
+- 2026-12-03 · HUB · `don_nhanh.py` sửa theo bài học In4Up vòng 3: chặn repo shallow
+  (exit 3), lỗi git thì GIỮ, ref đầy đủ, bỏ patch-id làm tiêu chí đủ (chỉ còn tổ tiên
+  hoặc file khớp), ghi sổ ✅/😴 TRƯỚC rồi mới xoá.
