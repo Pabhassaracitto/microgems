@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="vi">
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
@@ -18,12 +18,12 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="description" content="Học Tam Tạng Theravāda qua những thẻ kiến thức nhỏ.">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="microgems">
+  <meta name="apple-mobile-web-app-title" content="MicroGems">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
@@ -34,14 +34,51 @@
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
+  <script>
+    // Flutter thay hai token này khi build. Tự gọi loader để KHÔNG đăng ký
+    // flutter_service_worker.js đã bị Flutter bỏ chức năng offline.
+    {{flutter_js}}
+    {{flutter_build_config}}
 
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
-  <script src="flutter_bootstrap.js" async></script>
+    async function prepareOffline() {
+      if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
+      try {
+        // Hash artifact build, không dùng ngày giờ hay phiên bản viết tay.
+        // no-store: worker cũ không được trả bootstrap cũ khi kiểm bản mới.
+        const response = await fetch(new URL('flutter_bootstrap.js', document.baseURI), {
+          cache: 'no-store'
+        });
+        if (!response.ok) throw new Error('Không đọc được bootstrap');
+        const hash = await crypto.subtle.digest('SHA-256', await response.arrayBuffer());
+        const version = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('');
+        const workerURL = new URL('sw.js', document.baseURI);
+        workerURL.searchParams.set('build', version);
+        const registration = await navigator.serviceWorker.register(workerURL, {
+          scope: new URL('./', document.baseURI).pathname,
+          updateViaCache: 'none'
+        });
+        if (!registration.active) {
+          const worker = registration.installing || registration.waiting;
+          if (worker && worker.state !== 'activated') {
+            await new Promise((resolve, reject) => {
+              const timer = setTimeout(() => reject(new Error('Precache quá 60 giây')), 60000);
+              worker.addEventListener('statechange', () => {
+                if (worker.state === 'activated' || worker.state === 'redundant') {
+                  clearTimeout(timer);
+                  worker.state === 'activated' ? resolve() : reject(new Error('Precache thất bại'));
+                }
+              });
+            });
+          }
+        }
+      } catch (error) {
+        // Mất mạng/quota không được chặn app đã có trong cache.
+        console.warn('Offline: chưa cập nhật được shell', error);
+      }
+    }
+    prepareOffline().finally(() => _flutter.loader.load({
+      config: { canvasKitBaseUrl: new URL('canvaskit/', document.baseURI).href }
+    }));
+  </script>
 </body>
 </html>

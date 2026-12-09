@@ -1,11 +1,11 @@
 {
-    "name": "microgems",
-    "short_name": "microgems",
+    "name": "MicroGems",
+    "short_name": "MicroGems",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#FDFBF9",
+    "theme_color": "#5B4A3F",
+    "description": "Học Tam Tạng Theravāda qua những thẻ kiến thức nhỏ.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
@@ -31,5 +31,7 @@
             "type": "image/png",
             "purpose": "maskable"
         }
-    ]
+    ],
+    "lang": "vi",
+    "scope": "./"
 }
