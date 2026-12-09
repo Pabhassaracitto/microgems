@@ -15,7 +15,8 @@
 **Mã việc phải giống hệt nhau từng ký tự ở 4 chỗ:**
 
 1. **Tiêu đề prompt** Thầy gửi agent, và tên file phiếu `docs/project/lanes/<MÃ>.md`.
-2. **Subject commit đầu tiên** của nhánh: `chore(IMG-001-BIT-49): CON NHẬN — đăng ký`.
+2. **Subject commit đầu tiên** của nhánh: lúc đăng ký là `chore(IMG-001-BIT-49): CON NHẬN — đăng ký`.
+   Sau khi gom commit (lanes/README §2b) là `feat(IMG-001-BIT-49): …`. Lúc nào cũng mang mã.
 3. **Tiêu đề PR**: `IMG-001-BIT-49 — Ảnh 49 Bit`.
 4. **Cột 1 "Mã việc"** trong [`AGENT-SYNC.md`](AGENT-SYNC.md).
 
@@ -99,6 +100,16 @@ git log --oneline origin/main..HEAD   # chỉ còn commit CHƯA phát hành (th�
 git push --force-with-lease origin arena/fbcf9af0-microgems
 # 4. bình luận vào mọi PR agent đang mở: "HUB đã đồng bộ main — rebase lại lên HUB"
 ```
+
+**Nhịp phát hành:** chỉ đưa lên `main` theo **mốc**, ví dụ khi đủ bộ audio một giọng
+hoặc khi có một lô việc đã land, không phải sau mỗi PR. Mỗi lần mất khoảng 1 phút
+của HUB. Agent đang mở PR chỉ phải rebase lại 1 lần; git tự bỏ commit trùng patch.
+
+**Cách giữ nguyên SHA (tuỳ chọn):** sau lần phát hành đầu tiên, HUB đã nằm trên `main`.
+Từ đó Thầy có thể tự đẩy fast-forward bằng một lệnh, không cần PR và không phải
+đồng bộ lại: `git fetch origin && git push origin origin/arena/fbcf9af0-microgems:main`.
+Nếu không phải fast-forward, git sẽ từ chối, nên lệnh này an toàn. HUB không tự làm
+cách này, vì luật phiên chỉ cho HUB đẩy lên nhánh của mình.
 
 4 merge commit cũ trên `main` (PR #1–#4, tới `150067f`) được miễn, vì không viết
 lại lịch sử đã công khai. Từ sau mốc đó, `linear-history.yml` báo đỏ ngay khi có

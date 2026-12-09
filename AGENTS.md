@@ -79,9 +79,10 @@ Cần đổi một file trong bảng trên thì ghi yêu cầu cụ thể vào P
    0 error, test pass, build web đạt. Trong PR ghi **số run**.
 4. PR theo mẫu `.github/pull_request_template.md`: đã làm gì, chưa làm gì, rủi ro,
    cách Thầy kiểm nhanh. Phần chưa kiểm được trên máy thật thì ghi "chưa kiểm máy thật".
-5. Commit nhỏ, tiêu đề tiếng Việt mang mã việc, dạng `feat(IMG-001-BIT-49): …`.
+5. Trong lúc làm: commit nhỏ, push thường xuyên. **Trước khi bỏ draft: gom thành 1–3
+   commit chính yếu** (test / code / tài liệu), subject tiếng Việt mang mã việc, dạng
+   `feat(IMG-001-BIT-49): …`. Cách gom: `docs/project/lanes/README.md` §2b.
    Tiêu đề PR bắt đầu bằng mã việc.
-   Push sau mỗi bước, vì push là bản sao lưu.
 
 ## 6. Mẹo kỹ thuật đã đúc kết
 

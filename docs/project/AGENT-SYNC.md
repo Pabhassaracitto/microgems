@@ -52,3 +52,6 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
 - 2026-12-03 · HUB · Cả 3 agent đã đăng ký đúng giao thức: PR #5 TEST-001, #6
   WEB-001, #7 IMG-001. Thầy chốt **`main` luôn tuyến tính**: thêm
   `linear-history.yml`, land chỉ bằng `--rebase`, phát hành theo §6b của giao thức.
+- 2026-12-03 · HUB · Thầy thêm luật **gom commit**: trước khi bỏ draft, agent gom
+  thành 1–3 commit chính yếu (lanes/README §2b). Đã đưa vào 3 prompt và bình luận
+  lên PR #5 #6 #7.
