@@ -20,7 +20,8 @@ Phạm vi MVP gồm 49 Bit và 154 sự thật Level 1–3 (D23/D24).
 > **Bước 0 bắt buộc:** câu đầu tiên trong báo cáo đầu tiên gửi Thầy là
 > **"CON NHẬN `<MÃ VIỆC>` — nhánh `arena/<sha>-microgems`"**. Sau đó tra sổ và đăng ký
 > bằng PR nháp trước khi viết code (MA-VIEC-KHOP-LENH §2–4). Không có mã việc thì
-> không làm: hỏi Thầy/HUB.
+> không làm: hỏi Thầy/HUB. **Máy kiểm việc này:** `pr-identity.yml` đỏ nếu câu khai
+> trong thân PR lệch mã hoặc lệch nhánh thật; `ma_viec_guard.py --check` đỏ nếu sổ hoặc prompt sai.
 
 ## 2. Mô hình nhánh (D35)
 

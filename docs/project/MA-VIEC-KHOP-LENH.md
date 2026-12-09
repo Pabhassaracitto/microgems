@@ -54,7 +54,7 @@ gh pr list -R Pabhassaracitto/microgems --state all --search "$MA in:title"
 ```bash
 git commit --allow-empty -m "chore($MA): CON NHẬN — đăng ký"
 git push -u origin HEAD
-gh pr create --draft --base arena/fbcf9af0-microgems --title "$MA — <tên việc>" --body "CON NHẬN $MA — nhánh $(git branch --show-current)"
+gh pr create --draft --base arena/fbcf9af0-microgems --title "$MA — <tên việc>" --body "**CON NHẬN \`$MA\` — nhánh \`$(git branch --show-current)\`**"
 ```
 
 PR nháp là **sổ đăng ký thấy được ngay**: agent khác tra `gh pr list` sẽ thấy
@@ -80,12 +80,27 @@ Khi Thầy nhắn "**<MÃ> xong**":
 3. Land bằng `gh pr merge <số> --rebase`, rồi cập nhật dòng thành `✅` kèm SHA.
 4. PR thừa hoặc trùng thì đóng bằng `gh pr close <số>` kèm lý do.
 
-**Máy kiểm mã trùng** (HUB chạy định kỳ):
+## 7. Cổng máy (chạy thật trong CI, không phải lệnh chép trong tài liệu)
 
-```bash
-# mã trùng trong bảng (rỗng = tốt)
-grep -oE '^\| `?[A-Z]{3,7}-[0-9]{3}-[A-Z0-9-]+`? \|' docs/project/AGENT-SYNC.md | sort | uniq -d
-# một mã có hơn 1 PR đang mở (rỗng = tốt)
-gh pr list -R Pabhassaracitto/microgems --state open --json title -q '.[].title' \
-  | grep -oE '^[A-Z]{3,7}-[0-9]{3}-[A-Z0-9-]+' | sort | uniq -d
-```
+| Cổng | Chạy ở đâu | Kiểm gì |
+|---|---|---|
+| `tool/ma_viec_guard.py --check` | `web-preview.yml`, **mọi push** `arena/**` và `main`, không lọc path, **ngay sau checkout, trước Flutter** (đỏ sau khoảng 1 giây) | (1) mã trùng trong bảng · (2) mã sai dạng hoặc vùng lạ · (3) mã mồ côi (prompt hoặc phiếu không có dòng; prompt thiếu phiếu) · (4) prompt khai báo lệch · (5) prompt thiếu câu xưng danh |
+| `tool/ma_viec_guard.py --pr` | `pr-identity.yml`, mọi PR (mở, sửa tiêu đề/thân, push thêm) | tiêu đề PR bắt đầu bằng mã · thân PR có "CON NHẬN `<MÃ>` — nhánh `<nhánh>`" · **mã khai == mã tiêu đề · nhánh khai == nhánh thật của PR** · mã đã được HUB mở |
+| `tool/test_ma_viec_guard.py` | chạy ngay trước cổng `--check` | **thử phá** 6 kiểu (nhân đôi dòng bảng, lệch 1 ký tự, xoá câu xưng danh, mã rác, vùng lạ, prompt mồ côi) đều phải ĐỎ; thiếu file thì phải XANH và không tự tạo file; 8 ca PR (lệch nhánh, lệch mã, mẫu chưa điền…) |
+
+Nhánh chưa có file sổ hoặc prompt thì cổng **xanh** (bỏ qua phép kiểm cần file
+đó), để không đỏ oan rồi bị tắt cổng.
+
+## 8. Dọn nhánh đã hấp thụ
+
+`python3 tool/don_nhanh.py` mặc định **chỉ liệt kê**. Nhánh được coi là đã hấp
+thụ khi thoả một trong ba tiêu chí:
+
+1. là tổ tiên của HUB;
+2. `git cherry` không còn commit có nội dung (land bằng rebase; commit đăng ký
+   rỗng được bỏ qua);
+3. mọi file nhánh đã đổi đều khớp tuyệt đối với bản trên HUB (land bằng squash
+   hoặc path-checkout).
+
+Chỉ đề xuất **XOÁ** khi đã hấp thụ, **không còn PR mở**, và im lặng ≥ 3 ngày.
+Muốn xoá thật thì chạy `--xoa`; việc này do Thầy làm sau khi xem bảng.
