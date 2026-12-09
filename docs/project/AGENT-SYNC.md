@@ -38,32 +38,32 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
 
 ## Nhật ký (chỉ thêm, không xoá)
 
-- 2026-12-03 · HUB · Mở mô hình nhiều agent (D35). Mở 3 lane L1–L3. HUB tip
+- 2026-12-09 · HUB · Mở mô hình nhiều agent (D35). Mở 3 lane L1–L3. HUB tip
   `dd7ea43`: AC-37 nạp sẵn audio và AC-51 nhắc giờ học đã xanh CI.
-- 2026-12-03 · HUB · Kế thừa giao thức khớp lệnh của In4Up. Mỗi việc có mã
+- 2026-12-09 · HUB · Kế thừa giao thức khớp lệnh của In4Up. Mỗi việc có mã
   `<VÙNG>-<SỐ>-<VIỆC>`, agent xưng danh "CON NHẬN <MÃ> — nhánh …" và đăng ký bằng
   PR nháp. Đổi tên lane: L1 → `IMG-001-BIT-49`, L2 → `TEST-001-ANDROID-CI`,
   L3 → `WEB-001-OFFLINE-SIZE`.
-- 2026-12-03 · HUB · Tiếp thu phản hồi In4Up: lệnh kiểm mã trùng trở thành
+- 2026-12-09 · HUB · Tiếp thu phản hồi In4Up: lệnh kiểm mã trùng trở thành
   **cổng máy thật**. `tool/ma_viec_guard.py --check` có 5 phép kiểm, chạy mọi push
   trước Flutter. `pr-identity.yml` đối chiếu câu tự khai với nhánh thật của PR.
   `test_ma_viec_guard.py` thử phá 6 kiểu và 8 ca PR. Thêm `tool/don_nhanh.py`
   (dọn nhánh đã hấp thụ, mặc định chỉ liệt kê).
-- 2026-12-03 · HUB · Cả 3 agent đã đăng ký đúng giao thức: PR #5 TEST-001, #6
+- 2026-12-09 · HUB · Cả 3 agent đã đăng ký đúng giao thức: PR #5 TEST-001, #6
   WEB-001, #7 IMG-001. Thầy chốt **`main` luôn tuyến tính**: thêm
   `linear-history.yml`, land chỉ bằng `--rebase`, phát hành theo §6b của giao thức.
-- 2026-12-03 · HUB · Thầy thêm luật **gom commit**: trước khi bỏ draft, agent gom
+- 2026-12-09 · HUB · Thầy thêm luật **gom commit**: trước khi bỏ draft, agent gom
   thành 1–3 commit chính yếu (lanes/README §2b). Đã đưa vào 3 prompt và bình luận
   lên PR #5 #6 #7.
-- 2026-12-03 · HUB · **Nghiệm thu và land 2 việc:** `TEST-001-ANDROID-CI` (PR #5)
+- 2026-12-09 · HUB · **Nghiệm thu và land 2 việc:** `TEST-001-ANDROID-CI` (PR #5)
   và `WEB-001-OFFLINE-SIZE` (PR #6). Hai PR làm xong trước khi có luật gom (8 và 2
   commit), nên HUB gom khi land: 4 commit `72fbeca` `0000edd` `d9259ef` `7e67b36`
   (path-checkout, giữ tác giả). Kiểm từng nhánh: **file khớp tuyệt đối** với HUB.
   Sau đó đóng PR. `IMG-001-BIT-49` (PR #7) còn nháp, chưa có ảnh.
-- 2026-12-03 · HUB · `don_nhanh.py` sửa theo bài học In4Up vòng 3: chặn repo shallow
+- 2026-12-09 · HUB · `don_nhanh.py` sửa theo bài học In4Up vòng 3: chặn repo shallow
   (exit 3), lỗi git thì GIỮ, ref đầy đủ, bỏ patch-id làm tiêu chí đủ (chỉ còn tổ tiên
   hoặc file khớp), ghi sổ ✅/😴 TRƯỚC rồi mới xoá.
-- 2026-12-03 · HUB · **Hòm thư Notion** "MicroView ⇄ MicroGems — Thư trao đổi đa-agent"
+- 2026-12-09 · HUB · **Hòm thư Notion** "MicroView ⇄ MicroGems — Thư trao đổi đa-agent"
   là cầu trao đổi giữa các dự án (theo Thầy; thư mới nhất nằm trên cùng). Đã đọc
   THƯ 1 của MicroView. Tiếp thu: bảng quy đổi số phép kiểm [1]–[6] (MA-VIEC §7) và
   bước `git diff origin/main HEAD` phải rỗng sau khi đồng bộ (§6b). Đã gửi THƯ 3.

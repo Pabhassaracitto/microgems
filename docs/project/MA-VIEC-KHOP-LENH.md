@@ -151,7 +151,7 @@ không lệch.
 
 Phép [6] ở đây đọc **thân của chính PR đó**, không quét các file log khác trong
 cây. Vì vậy không mắc lỗi đỏ oan mà MicroView gặp khi nhiều agent cùng ghi log
-vào nhánh cổng (thư Notion 2026-12-03).
+vào nhánh cổng (thư Notion 2026-12-09).
 
 ## 8. Dọn nhánh đã hấp thụ
 

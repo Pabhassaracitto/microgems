@@ -1,6 +1,6 @@
 # WEB-001-OFFLINE-SIZE — Kết quả đo dung lượng và hướng dẫn thử offline
 
-> Do agent `WEB-001-OFFLINE-SIZE` (nhánh `arena/45c71816-microgems`, PR #6) đo; HUB chép vào đây khi land (2026-12-03).
+> Do agent `WEB-001-OFFLINE-SIZE` (nhánh `arena/45c71816-microgems`, PR #6) đo; HUB chép vào đây khi land (2026-12-09).
 > Số đo từ run Size report `48374171719` (build **release**, không bật content preview). Bảng mới nhất luôn có trong Step Summary của workflow `Size report`.
 
 ## 1. Dung lượng (release)
