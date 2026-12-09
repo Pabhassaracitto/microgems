@@ -34,6 +34,13 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # Cổng khớp lệnh (D35): chạy TRƯỚC Flutter, trên mọi push — đỏ sau ~1 giây.
+      # Thử phá trước (cổng chỉ xanh trên bản sạch là cổng chưa được kiểm), rồi kiểm thật.
+      - name: Cổng mã việc (ma_viec_guard)
+        run: |
+          python3 tool/test_ma_viec_guard.py
+          python3 tool/ma_viec_guard.py --check
+
       - uses: subosito/flutter-action@v2
         with:
           channel: stable

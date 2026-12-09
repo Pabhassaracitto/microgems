@@ -337,3 +337,4 @@ assets/whisper_models/
 windows\libs\ffmpeg.exe
 # Arena sandbox scratch (preview server, screenshots)
 .arena/
+__pycache__/

@@ -44,3 +44,8 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
   `<VÙNG>-<SỐ>-<VIỆC>`, agent xưng danh "CON NHẬN <MÃ> — nhánh …" và đăng ký bằng
   PR nháp. Đổi tên lane: L1 → `IMG-001-BIT-49`, L2 → `TEST-001-ANDROID-CI`,
   L3 → `WEB-001-OFFLINE-SIZE`.
+- 2026-12-03 · HUB · Tiếp thu phản hồi In4Up: lệnh kiểm mã trùng trở thành
+  **cổng máy thật**. `tool/ma_viec_guard.py --check` có 5 phép kiểm, chạy mọi push
+  trước Flutter. `pr-identity.yml` đối chiếu câu tự khai với nhánh thật của PR.
+  `test_ma_viec_guard.py` thử phá 6 kiểu và 8 ca PR. Thêm `tool/don_nhanh.py`
+  (dọn nhánh đã hấp thụ, mặc định chỉ liệt kê).

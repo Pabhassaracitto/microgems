@@ -1,0 +1,29 @@
+# Máy đối chiếu câu tự khai của agent với PR thật (D35, MA-VIEC-KHOP-LENH §6).
+#
+# Mỗi PR vào HUB phải có:
+#   - tiêu đề bắt đầu bằng mã việc (vd. IMG-001-BIT-49 — …)
+#   - trong thân PR câu "CON NHẬN `<MÃ>` — nhánh `<nhánh>`"
+# Máy kiểm <MÃ> == mã ở tiêu đề, <nhánh> == nhánh thật (head) của PR, và mã đã
+# được HUB mở trong docs/project/AGENT-SYNC.md. Chạy lại khi sửa tiêu đề/thân PR.
+name: PR identity
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  identity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Đối chiếu mã việc + nhánh tự khai
+        env:
+          # Truyền qua env (không nội suy thẳng vào script) để tránh chèn lệnh.
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_HEAD: ${{ github.event.pull_request.head.ref }}
+        run: python3 tool/ma_viec_guard.py --pr
