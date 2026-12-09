@@ -138,6 +138,33 @@ void main() {
     });
   });
 
+  group('Nạp sẵn audio (AC-37)', () {
+    test('cửa sổ 5 clip từ thẻ hiện tại, bỏ clip chưa có, không trùng', () {
+      final cards = [
+        for (var i = 0; i < 8; i++)
+          IntelligenceRenderer.cardFor(_bit(id: 'b$i'), i.isEven ? 0 : 30),
+      ];
+      // b3 chưa có audio; b5 xuất hiện hai lần
+      final withDup = [...cards.take(6), cards[5], ...cards.skip(6)];
+      final have = {
+        for (final c in withDup) IntelligenceRenderer.audioPathFor(c),
+      }..remove(IntelligenceRenderer.audioPathFor(cards[3]));
+      final paths =
+          IntelligenceRenderer.prefetchPaths(withDup, 1, have.contains);
+      expect(paths, [
+        'assets/audio/b1_l1_vi.mp3',
+        'assets/audio/b2_name_vi.mp3',
+        'assets/audio/b4_name_vi.mp3',
+        'assets/audio/b5_l1_vi.mp3',
+        'assets/audio/b6_name_vi.mp3',
+      ]);
+      expect(
+        IntelligenceRenderer.prefetchPaths(withDup, 8, have.contains),
+        ['assets/audio/b7_l1_vi.mp3'],
+      );
+    });
+  });
+
   group('Chọn thẻ cho buổi học', () {
     test('bỏ thẻ đã cất, tối đa 5 thẻ sự thật, tối đa maxCards thẻ', () {
       final input = [

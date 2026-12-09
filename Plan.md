@@ -74,7 +74,7 @@ MicroGems biến Tam Tạng Theravāda (Kinh — Luật — Luận) thành các 
 | AC-14 | Cất thẻ sau 30 lần xem, hỏi cha mẹ trước | ✅ Đã làm (`recordView`, `RetirementPromptOverlay`) |
 | AC-21 | Cảnh báo khi >70% thẻ đang retiring | ✅ Đã làm (`hasWarning`, badge cam trên thẻ danh mục) |
 | AC-22 | Tối đa 10 mục học đang hoạt động | ✅ Đã làm (`maxActiveCategories`, `canAddCategory`) |
-| AC-37 | Preload 5 audio, độ trễ audio ≤ 50ms | ⚠️ Khung — `prefetchAll()` còn rỗng |
+| AC-37 | Preload 5 audio, độ trễ audio ≤ 50ms | ✅ code (2026-12-08): cửa sổ 5 clip (thẻ hiện tại + kế tiếp) nạp sẵn, phát bằng tua về đầu · ⏳ đo độ trễ trên máy thật (3.3) |
 | AC-41 | Parser trích dẫn học thuật ("Sn 2.4" → "Sutta Nipāta 2.4") | ⚠️ Khung — `formatCitation()` mới trả `citationFull` |
 | AC-51 | Nhắc lịch học 08:30 / 13:00 / 17:30 | ❌ Stub — `NotificationService` rỗng |
 | AC-57 | Chỉ phát hành thẻ QA `approved`/`peerReviewed` | ✅ Đã làm (`QAGateService.canRelease`, repo chỉ lấy approved) |
@@ -158,7 +158,7 @@ lib/
 - [ ] 1.4b Admin/Reviewer panel đổi `qa_status` — *(đã có chế độ xem trước cho người duyệt: `--dart-define=MICROGEMS_CONTENT_PREVIEW=true`, chỉ bản debug, hiện `self_checked`/`peer_reviewed`, không bao giờ `draft`/`disputed`)*
 - [x] **1.6 Chế độ Hành giả (D22):** chọn loại hồ sơ (Cư sĩ / Người tu / Trẻ em), màn ôn chủ động (tên → nhớ → lật → Quên/Khó/Nhớ/Dễ, phím Space + 1–4), lịch SM-2 (`lib/domain/srs/srs_scheduler.dart`), mở level kế khi khoảng ôn ≥ 21 ngày, trích dẫn luôn hiển thị, tùy chọn ưu tiên Pali — ✅ code 2026-12-03 · ⏳ chờ `flutter test` + chạy thử 1 tuần
 - [ ] 1.5 Offline: cấu trúc starter pack 49 Bits; chiến lược tải dần cho Web (80–120MB)
-- [ ] Hoàn thiện kỹ thuật còn thiếu: preload audio (AC-37), nhắc lịch (AC-51), test usecase/repo — *(CI đã có: `.github/workflows/web-preview.yml`)*
+- [ ] Hoàn thiện kỹ thuật còn thiếu: ~~preload audio (AC-37)~~ ✅ 2026-12-08, nhắc lịch (AC-51), test usecase/repo — *(CI đã có: `.github/workflows/web-preview.yml`)*
 
 **Nghiệm thu:** import Bit mẫu Mangala đủ 10 levels, render đúng ở cả 2 chế độ; thẻ/level chưa approved bị chặn 100%; người lớn ôn được 1 tuần với lịch SM-2.
 

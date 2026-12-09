@@ -160,6 +160,12 @@ class SessionNotifier extends StateNotifier<SessionState> {
 
     final audioPath = IntelligenceRenderer.audioPathFor(card);
     final hasAudio = AssetCatalog.has(audioPath);
+    // AC-37: luôn giữ sẵn clip của thẻ này + các thẻ kế tiếp.
+    _audio.prefetchAll(IntelligenceRenderer.prefetchPaths(
+      state.cards,
+      state.currentIndex,
+      AssetCatalog.has,
+    ));
     state = state.copyWith(
       currentHasImage: AssetCatalog.has(card.bit.imagePath),
       currentHasAudio: hasAudio,
