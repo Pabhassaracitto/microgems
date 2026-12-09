@@ -9,6 +9,7 @@ on:
       - 'lib/**'
       - 'android/**'
       - 'pubspec.*'
+      - '.github/workflows/android-build.yml'
   workflow_dispatch:
 
 permissions:
