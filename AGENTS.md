@@ -71,6 +71,10 @@ nhánh agent (arena/<id>-microgems) ──PR──▶ HUB arena/fbcf9af0-microge
 
 Cần đổi một file trong bảng trên thì ghi yêu cầu cụ thể vào PR, HUB sẽ làm.
 
+**Ngoại lệ (file riêng của từng việc, không ai khác sửa nên không xung đột):**
+`docs/project/handoff/<MÃ>.md` (bàn giao khi hết lượt) và `docs/review/hoi_dong/<MÃ>.md`
+(kết luận của một thành viên Hội đồng AI, lane `CONTENT-00x-HOIDONG-…`).
+
 ## 5. Định nghĩa "xong" (DoD) cho mọi PR
 
 1. Chỉ sửa file thuộc phiếu lane (`git diff --name-only origin/arena/fbcf9af0-microgems`).

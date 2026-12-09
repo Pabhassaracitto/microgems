@@ -92,6 +92,192 @@ tiếng Việt, xưng con.
 
 ---
 
+## Đợt 2 (2026-12-09): bảng ưu tiên
+
+| Mã việc | Vùng | Ưu tiên | Lý do |
+|---|---|---|---|
+| `CONTENT-001-HOIDONG-AD1` | Hội đồng AI | **1** | Đường găng launch: 0/154 `approved`. Cột `ai_1`, nhóm A + D |
+| `CONTENT-002-HOIDONG-BC1` | Hội đồng AI | **1** | Cột `ai_1`, nhóm B + C |
+| `CONTENT-003-HOIDONG-AD2` | Hội đồng AI | **1** | Cột `ai_2`, nhóm A + D (phiên khác, nên khác mô hình) |
+| `CONTENT-004-HOIDONG-BC2` | Hội đồng AI | **1** | Cột `ai_2`, nhóm B + C (phiên khác, nên khác mô hình) |
+| `APP-001-REVIEW-PANEL` | App | 2 | PO xác nhận trên điện thoại/web thay vì Sheet (1.4b) |
+| `WEB-002-STARTER-PACK` | Web | 2 | Offline 49 Bit thật trên web + kiểm Chromium (1.5, 3.4) |
+
+Sáu việc **khác file nhau** (4 phiếu hội đồng, mỗi phiếu một file riêng), nên mở cả sáu phiên cùng lúc được.
+Nếu Arena cho thấy tên mô hình: hai phiên `…AD1`/`…AD2` (và `…BC1`/`…BC2`) nên là **hai mô hình khác nhau**.
+
+---
+
+## CONTENT-001-HOIDONG-AD1 — Hội đồng AI: cột ai_1, nhóm A + D
+
+```
+Mã việc: CONTENT-001-HOIDONG-AD1 — dự án MicroGems.
+
+Bước 0 — XƯNG DANH (bắt buộc, trước mọi việc khác): câu ĐẦU TIÊN trong báo cáo đầu tiên con gửi
+Thầy phải đúng mẫu, nguyên văn:
+  CON NHẬN `CONTENT-001-HOIDONG-AD1` — nhánh `<tên nhánh của con, lấy bằng git branch --show-current>`
+Lý do: Thầy không nhớ được chuỗi hex của nhánh; thiếu câu này thì sau khi nghiệm thu không biết
+đóng nhánh nào. Các báo cáo sau chỉ cần mở đầu bằng CONTENT-001-HOIDONG-AD1.
+
+Bước 1 — Rebase nhánh phiên của con lên origin/arena/fbcf9af0-microgems (HUB điều phối), rồi đọc
+AGENTS.md và docs/project/MA-VIEC-KHOP-LENH.md. Tra sổ đúng mục 3 của giao thức. Nếu đã có người
+giữ việc này thì DỪNG và báo Thầy.
+
+Bước 2 — Đăng ký bằng PR nháp đúng mục 4 của giao thức (commit rỗng
+"chore(CONTENT-001-HOIDONG-AD1): CON NHẬN — đăng ký", PR draft vào arena/fbcf9af0-microgems, tiêu đề
+bắt đầu bằng CONTENT-001-HOIDONG-AD1).
+
+Bước 3 — Làm đúng phiếu docs/project/lanes/CONTENT-001-HOIDONG-AD1.md. Con là MỘT thành viên Hội đồng AI (D32): chấm độc lập cột ai_1 cho nhóm A + D (79 sự thật)
+theo 5 tiêu chí trong docs/review/HOI_DONG_AI.md. Không đọc cột ai_*/po_xac_nhan, không mở file của
+thành viên khác trong docs/review/hoi_dong/. Chỉ tạo đúng một file kết luận như phiếu ghi. Không chắc
+thì chọn SỬA và nói rõ cần kiểm gì, không đoán, không nương tay. Tự kiểm bằng
+python3 tool/hoi_dong.py gop --thu <file của con> (phải đủ 79/79 dòng, 0 lỗi).
+Không sửa file chỉ HUB được sửa (AGENTS.md §4). Trước khi bỏ draft, gom commit thành 1–3 commit
+chính yếu (docs/project/lanes/README.md §2b), chỉ rebase, không merge. Không mở PR vào main, không
+tự merge. Ghi số run CI trong PR. Trả lời Thầy bằng tiếng Việt, xưng con.
+```
+
+## CONTENT-002-HOIDONG-BC1 — Hội đồng AI: cột ai_1, nhóm B + C
+
+```
+Mã việc: CONTENT-002-HOIDONG-BC1 — dự án MicroGems.
+
+Bước 0 — XƯNG DANH (bắt buộc, trước mọi việc khác): câu ĐẦU TIÊN trong báo cáo đầu tiên con gửi
+Thầy phải đúng mẫu, nguyên văn:
+  CON NHẬN `CONTENT-002-HOIDONG-BC1` — nhánh `<tên nhánh của con, lấy bằng git branch --show-current>`
+Lý do: Thầy không nhớ được chuỗi hex của nhánh; thiếu câu này thì sau khi nghiệm thu không biết
+đóng nhánh nào. Các báo cáo sau chỉ cần mở đầu bằng CONTENT-002-HOIDONG-BC1.
+
+Bước 1 — Rebase nhánh phiên của con lên origin/arena/fbcf9af0-microgems (HUB điều phối), rồi đọc
+AGENTS.md và docs/project/MA-VIEC-KHOP-LENH.md. Tra sổ đúng mục 3 của giao thức. Nếu đã có người
+giữ việc này thì DỪNG và báo Thầy.
+
+Bước 2 — Đăng ký bằng PR nháp đúng mục 4 của giao thức (commit rỗng
+"chore(CONTENT-002-HOIDONG-BC1): CON NHẬN — đăng ký", PR draft vào arena/fbcf9af0-microgems, tiêu đề
+bắt đầu bằng CONTENT-002-HOIDONG-BC1).
+
+Bước 3 — Làm đúng phiếu docs/project/lanes/CONTENT-002-HOIDONG-BC1.md. Con là MỘT thành viên Hội đồng AI (D32): chấm độc lập cột ai_1 cho nhóm B + C (75 sự thật)
+theo 5 tiêu chí trong docs/review/HOI_DONG_AI.md. Không đọc cột ai_*/po_xac_nhan, không mở file của
+thành viên khác trong docs/review/hoi_dong/. Chỉ tạo đúng một file kết luận như phiếu ghi. Không chắc
+thì chọn SỬA và nói rõ cần kiểm gì, không đoán, không nương tay. Tự kiểm bằng
+python3 tool/hoi_dong.py gop --thu <file của con> (phải đủ 75/75 dòng, 0 lỗi).
+Không sửa file chỉ HUB được sửa (AGENTS.md §4). Trước khi bỏ draft, gom commit thành 1–3 commit
+chính yếu (docs/project/lanes/README.md §2b), chỉ rebase, không merge. Không mở PR vào main, không
+tự merge. Ghi số run CI trong PR. Trả lời Thầy bằng tiếng Việt, xưng con.
+```
+
+## CONTENT-003-HOIDONG-AD2 — Hội đồng AI: cột ai_2, nhóm A + D
+
+```
+Mã việc: CONTENT-003-HOIDONG-AD2 — dự án MicroGems.
+
+Bước 0 — XƯNG DANH (bắt buộc, trước mọi việc khác): câu ĐẦU TIÊN trong báo cáo đầu tiên con gửi
+Thầy phải đúng mẫu, nguyên văn:
+  CON NHẬN `CONTENT-003-HOIDONG-AD2` — nhánh `<tên nhánh của con, lấy bằng git branch --show-current>`
+Lý do: Thầy không nhớ được chuỗi hex của nhánh; thiếu câu này thì sau khi nghiệm thu không biết
+đóng nhánh nào. Các báo cáo sau chỉ cần mở đầu bằng CONTENT-003-HOIDONG-AD2.
+
+Bước 1 — Rebase nhánh phiên của con lên origin/arena/fbcf9af0-microgems (HUB điều phối), rồi đọc
+AGENTS.md và docs/project/MA-VIEC-KHOP-LENH.md. Tra sổ đúng mục 3 của giao thức. Nếu đã có người
+giữ việc này thì DỪNG và báo Thầy.
+
+Bước 2 — Đăng ký bằng PR nháp đúng mục 4 của giao thức (commit rỗng
+"chore(CONTENT-003-HOIDONG-AD2): CON NHẬN — đăng ký", PR draft vào arena/fbcf9af0-microgems, tiêu đề
+bắt đầu bằng CONTENT-003-HOIDONG-AD2).
+
+Bước 3 — Làm đúng phiếu docs/project/lanes/CONTENT-003-HOIDONG-AD2.md. Con là MỘT thành viên Hội đồng AI (D32): chấm độc lập cột ai_2 cho nhóm A + D (79 sự thật)
+theo 5 tiêu chí trong docs/review/HOI_DONG_AI.md. Không đọc cột ai_*/po_xac_nhan, không mở file của
+thành viên khác trong docs/review/hoi_dong/. Chỉ tạo đúng một file kết luận như phiếu ghi. Không chắc
+thì chọn SỬA và nói rõ cần kiểm gì, không đoán, không nương tay. Tự kiểm bằng
+python3 tool/hoi_dong.py gop --thu <file của con> (phải đủ 79/79 dòng, 0 lỗi).
+Không sửa file chỉ HUB được sửa (AGENTS.md §4). Trước khi bỏ draft, gom commit thành 1–3 commit
+chính yếu (docs/project/lanes/README.md §2b), chỉ rebase, không merge. Không mở PR vào main, không
+tự merge. Ghi số run CI trong PR. Trả lời Thầy bằng tiếng Việt, xưng con.
+```
+
+## CONTENT-004-HOIDONG-BC2 — Hội đồng AI: cột ai_2, nhóm B + C
+
+```
+Mã việc: CONTENT-004-HOIDONG-BC2 — dự án MicroGems.
+
+Bước 0 — XƯNG DANH (bắt buộc, trước mọi việc khác): câu ĐẦU TIÊN trong báo cáo đầu tiên con gửi
+Thầy phải đúng mẫu, nguyên văn:
+  CON NHẬN `CONTENT-004-HOIDONG-BC2` — nhánh `<tên nhánh của con, lấy bằng git branch --show-current>`
+Lý do: Thầy không nhớ được chuỗi hex của nhánh; thiếu câu này thì sau khi nghiệm thu không biết
+đóng nhánh nào. Các báo cáo sau chỉ cần mở đầu bằng CONTENT-004-HOIDONG-BC2.
+
+Bước 1 — Rebase nhánh phiên của con lên origin/arena/fbcf9af0-microgems (HUB điều phối), rồi đọc
+AGENTS.md và docs/project/MA-VIEC-KHOP-LENH.md. Tra sổ đúng mục 3 của giao thức. Nếu đã có người
+giữ việc này thì DỪNG và báo Thầy.
+
+Bước 2 — Đăng ký bằng PR nháp đúng mục 4 của giao thức (commit rỗng
+"chore(CONTENT-004-HOIDONG-BC2): CON NHẬN — đăng ký", PR draft vào arena/fbcf9af0-microgems, tiêu đề
+bắt đầu bằng CONTENT-004-HOIDONG-BC2).
+
+Bước 3 — Làm đúng phiếu docs/project/lanes/CONTENT-004-HOIDONG-BC2.md. Con là MỘT thành viên Hội đồng AI (D32): chấm độc lập cột ai_2 cho nhóm B + C (75 sự thật)
+theo 5 tiêu chí trong docs/review/HOI_DONG_AI.md. Không đọc cột ai_*/po_xac_nhan, không mở file của
+thành viên khác trong docs/review/hoi_dong/. Chỉ tạo đúng một file kết luận như phiếu ghi. Không chắc
+thì chọn SỬA và nói rõ cần kiểm gì, không đoán, không nương tay. Tự kiểm bằng
+python3 tool/hoi_dong.py gop --thu <file của con> (phải đủ 75/75 dòng, 0 lỗi).
+Không sửa file chỉ HUB được sửa (AGENTS.md §4). Trước khi bỏ draft, gom commit thành 1–3 commit
+chính yếu (docs/project/lanes/README.md §2b), chỉ rebase, không merge. Không mở PR vào main, không
+tự merge. Ghi số run CI trong PR. Trả lời Thầy bằng tiếng Việt, xưng con.
+```
+
+## APP-001-REVIEW-PANEL — Bảng duyệt cho PO trong bản xem trước (Plan 1.4b)
+
+```
+Mã việc: APP-001-REVIEW-PANEL — dự án MicroGems.
+
+Bước 0 — XƯNG DANH (bắt buộc, trước mọi việc khác): câu ĐẦU TIÊN trong báo cáo đầu tiên con gửi
+Thầy phải đúng mẫu, nguyên văn:
+  CON NHẬN `APP-001-REVIEW-PANEL` — nhánh `<tên nhánh của con, lấy bằng git branch --show-current>`
+Lý do: Thầy không nhớ được chuỗi hex của nhánh; thiếu câu này thì sau khi nghiệm thu không biết
+đóng nhánh nào. Các báo cáo sau chỉ cần mở đầu bằng APP-001-REVIEW-PANEL.
+
+Bước 1 — Rebase nhánh phiên của con lên origin/arena/fbcf9af0-microgems (HUB điều phối), rồi đọc
+AGENTS.md và docs/project/MA-VIEC-KHOP-LENH.md. Tra sổ đúng mục 3 của giao thức. Nếu đã có người
+giữ việc này thì DỪNG và báo Thầy.
+
+Bước 2 — Đăng ký bằng PR nháp đúng mục 4 của giao thức (commit rỗng
+"chore(APP-001-REVIEW-PANEL): CON NHẬN — đăng ký", PR draft vào arena/fbcf9af0-microgems, tiêu đề
+bắt đầu bằng APP-001-REVIEW-PANEL).
+
+Bước 3 — Làm đúng phiếu docs/project/lanes/APP-001-REVIEW-PANEL.md. Màn "Bảng duyệt" CHỈ có ở bản xem trước (bản release không có
+lối vào). PO đánh dấu xác nhận dòng peer_reviewed rồi sao chép danh sách cho HUB. Không sửa asset nội dung.
+Không sửa file chỉ HUB được sửa (AGENTS.md §4). Trước khi bỏ draft, gom commit thành 1–3 commit
+chính yếu (docs/project/lanes/README.md §2b), chỉ rebase, không merge. Không mở PR vào main, không
+tự merge. Ghi số run CI trong PR. Trả lời Thầy bằng tiếng Việt, xưng con.
+```
+
+## WEB-002-STARTER-PACK — Gói 49 Bit offline trên web + kiểm offline bằng Chromium (Plan 1.5, 3.4)
+
+```
+Mã việc: WEB-002-STARTER-PACK — dự án MicroGems.
+
+Bước 0 — XƯNG DANH (bắt buộc, trước mọi việc khác): câu ĐẦU TIÊN trong báo cáo đầu tiên con gửi
+Thầy phải đúng mẫu, nguyên văn:
+  CON NHẬN `WEB-002-STARTER-PACK` — nhánh `<tên nhánh của con, lấy bằng git branch --show-current>`
+Lý do: Thầy không nhớ được chuỗi hex của nhánh; thiếu câu này thì sau khi nghiệm thu không biết
+đóng nhánh nào. Các báo cáo sau chỉ cần mở đầu bằng WEB-002-STARTER-PACK.
+
+Bước 1 — Rebase nhánh phiên của con lên origin/arena/fbcf9af0-microgems (HUB điều phối), rồi đọc
+AGENTS.md và docs/project/MA-VIEC-KHOP-LENH.md. Tra sổ đúng mục 3 của giao thức. Nếu đã có người
+giữ việc này thì DỪNG và báo Thầy.
+
+Bước 2 — Đăng ký bằng PR nháp đúng mục 4 của giao thức (commit rỗng
+"chore(WEB-002-STARTER-PACK): CON NHẬN — đăng ký", PR draft vào arena/fbcf9af0-microgems, tiêu đề
+bắt đầu bằng WEB-002-STARTER-PACK).
+
+Bước 3 — Làm đúng phiếu docs/project/lanes/WEB-002-STARTER-PACK.md. Nút tải gói (tải dần, tiếp tục được) trong service worker
+và Flutter; workflow mới web-e2e.yml kiểm offline bằng Playwright/Chromium. Không thêm package (cần thì ghi PR).
+Không sửa file chỉ HUB được sửa (AGENTS.md §4). Trước khi bỏ draft, gom commit thành 1–3 commit
+chính yếu (docs/project/lanes/README.md §2b), chỉ rebase, không merge. Không mở PR vào main, không
+tự merge. Ghi số run CI trong PR. Trả lời Thầy bằng tiếng Việt, xưng con.
+```
+
+---
+
 ## Khi agent báo xong
 
 Thầy chỉ cần nhắn HUB: **"`<MÃ VIỆC>` xong"**, ví dụ "TEST-001-ANDROID-CI xong".

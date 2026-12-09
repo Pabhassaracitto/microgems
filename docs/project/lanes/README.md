@@ -79,5 +79,11 @@ số run) · PR theo mẫu · ghi rõ phần chưa kiểm máy thật.
 | `IMG-001-BIT-49` | [IMG-001-BIT-49.md](IMG-001-BIT-49.md) | Ảnh 49 Bit, theo hướng mỹ thuật D35 |
 | `TEST-001-ANDROID-CI` | [TEST-001-ANDROID-CI.md](TEST-001-ANDROID-CI.md) | Test usecase/repo + workflow build Android |
 | `WEB-001-OFFLINE-SIZE` | [WEB-001-OFFLINE-SIZE.md](WEB-001-OFFLINE-SIZE.md) | Đo dung lượng gói + offline/PWA web |
+| `CONTENT-001-HOIDONG-AD1` | [CONTENT-001-HOIDONG-AD1.md](CONTENT-001-HOIDONG-AD1.md) | Hội đồng AI cột `ai_1`, nhóm A + D (79 sự thật) |
+| `CONTENT-002-HOIDONG-BC1` | [CONTENT-002-HOIDONG-BC1.md](CONTENT-002-HOIDONG-BC1.md) | Hội đồng AI cột `ai_1`, nhóm B + C (75 sự thật) |
+| `CONTENT-003-HOIDONG-AD2` | [CONTENT-003-HOIDONG-AD2.md](CONTENT-003-HOIDONG-AD2.md) | Hội đồng AI cột `ai_2`, nhóm A + D (79 sự thật) |
+| `CONTENT-004-HOIDONG-BC2` | [CONTENT-004-HOIDONG-BC2.md](CONTENT-004-HOIDONG-BC2.md) | Hội đồng AI cột `ai_2`, nhóm B + C (75 sự thật) |
+| `APP-001-REVIEW-PANEL` | [APP-001-REVIEW-PANEL.md](APP-001-REVIEW-PANEL.md) | Bảng duyệt cho PO trong bản xem trước (Plan 1.4b) |
+| `WEB-002-STARTER-PACK` | [WEB-002-STARTER-PACK.md](WEB-002-STARTER-PACK.md) | Gói 49 Bit offline trên web + kiểm offline bằng Chromium trong CI (Plan 1.5, 3.4) |
 
 Prompt giao việc (có mã việc và Bước 0 xưng danh): [PROMPTS.md](PROMPTS.md).

@@ -23,6 +23,12 @@ cập nhật thì HUB thu hồi, người khác nhận lại được)
 | `IMG-001-BIT-49` | Ảnh 49 Bit ([phiếu](lanes/IMG-001-BIT-49.md)) | `arena/adf02ffe-microgems` | [#7](https://github.com/Pabhassaracitto/microgems/pull/7) | 🟡 đã đăng ký (PR nháp) | — | 🟢 | — |
 | `TEST-001-ANDROID-CI` | Test usecase/repo + CI build Android ([phiếu](lanes/TEST-001-ANDROID-CI.md)) | `arena/edb7e51b-microgems` | [#5](https://github.com/Pabhassaracitto/microgems/pull/5) (đóng sau khi gom) | ✅ đã land vào HUB, gom thành 2 commit | `72fbeca` `0000edd` | 🟢 81 test · APK debug | Chưa kiểm máy thật: thông báo AC-51, quyền Android 13+ |
 | `WEB-001-OFFLINE-SIZE` | Dung lượng + offline/PWA ([phiếu](lanes/WEB-001-OFFLINE-SIZE.md)) | `arena/45c71816-microgems` | [#6](https://github.com/Pabhassaracitto/microgems/pull/6) (đóng sau khi gom) | ✅ đã land vào HUB, gom thành 2 commit · [kết quả](lanes/WEB-001-ket-qua.md) | `d9259ef` `7e67b36` | 🟢 Size report | Chưa kiểm trên trình duyệt thật |
+| `CONTENT-001-HOIDONG-AD1` | Hội đồng AI cột `ai_1`, nhóm A + D (79 sự thật) ([phiếu](lanes/CONTENT-001-HOIDONG-AD1.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `CONTENT-002-HOIDONG-BC1` | Hội đồng AI cột `ai_1`, nhóm B + C (75 sự thật) ([phiếu](lanes/CONTENT-002-HOIDONG-BC1.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `CONTENT-003-HOIDONG-AD2` | Hội đồng AI cột `ai_2`, nhóm A + D (79 sự thật) ([phiếu](lanes/CONTENT-003-HOIDONG-AD2.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `CONTENT-004-HOIDONG-BC2` | Hội đồng AI cột `ai_2`, nhóm B + C (75 sự thật) ([phiếu](lanes/CONTENT-004-HOIDONG-BC2.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `APP-001-REVIEW-PANEL` | Bảng duyệt cho PO trong bản xem trước (Plan 1.4b) ([phiếu](lanes/APP-001-REVIEW-PANEL.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `WEB-002-STARTER-PACK` | Gói 49 Bit offline trên web + kiểm offline bằng Chromium trong CI (Plan 1.5, 3.4) ([phiếu](lanes/WEB-002-STARTER-PACK.md)) | — | — | ⬜ chưa giao | — | — | — |
 
 ## Thứ tự land dự kiến
 
@@ -30,6 +36,12 @@ cập nhật thì HUB thu hồi, người khác nhận lại được)
 Lý do: TEST-001 thêm CI Android, nên các việc sau được kiểm luôn trên Android.
 IMG-001 nặng file nhất nên land cuối, khi đã có số đo dung lượng. Việc nào xong
 trước thì land trước, miễn là không đụng file của việc khác.
+
+## Thứ tự ưu tiên đợt 2 (2026-12-09)
+
+1. **Hội đồng AI** (4 phiếu `CONTENT-00x`): đường găng của launch, vì đang 0/154 `approved`. Bốn phiên chạy song song, mỗi phiên chỉ tạo **một file** nên không xung đột.
+2. `IMG-001-BIT-49`: đã có người giữ (PR #7); HUB đã nhắc làm ảnh mẫu.
+3. `APP-001-REVIEW-PANEL` và `WEB-002-STARTER-PACK`: chạy song song được. Cả hai chỉ chèn một chỗ nhỏ vào `dashboard_screen.dart` (AppBar ↔ thân màn), việc nào land sau thì rebase.
 
 ## Đưa lên `main` (Pages công khai)
 
@@ -67,3 +79,10 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
   là cầu trao đổi giữa các dự án (theo Thầy; thư mới nhất nằm trên cùng). Đã đọc
   THƯ 1 của MicroView. Tiếp thu: bảng quy đổi số phép kiểm [1]–[6] (MA-VIEC §7) và
   bước `git diff origin/main HEAD` phải rỗng sau khi đồng bộ (§6b). Đã gửi THƯ 3.
+- 2026-12-09 · HUB · `AUDIO-001-VOICE01` **xong 203/203** (49 tên + 154 sự thật, một
+  giọng `voice-01`). Ghi chú: commit `eb018e6` ghi nhầm "30 clip", thực tế là 28 (lô 15–18, 20).
+  Sửa mốc ngày 12-03 → 12-09 cho các việc làm ngày 12-09.
+- 2026-12-09 · HUB · **Mở đợt 2: 6 việc.** 4 phiếu Hội đồng AI (`CONTENT-001…004`:
+  2 cột × 2 cặp nhóm, mỗi phiên nộp một file `docs/review/hoi_dong/<MÃ>.md`), cộng
+  `APP-001-REVIEW-PANEL` (1.4b) và `WEB-002-STARTER-PACK` (1.5 + 3.4). Thêm
+  `tool/hoi_dong.py` (gộp kết luận vào cột `ai_N`, PO xác nhận, đếm) và 9 test chạy trong CI.
