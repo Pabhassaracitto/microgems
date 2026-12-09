@@ -22,8 +22,8 @@ tra sổ, đăng ký bằng PR nháp. Sau đó đọc **đúng phiếu `<MÃ>.md
 
 ## 2. Commit và PR
 
-1. Commit đầu tiên là commit rỗng đăng ký: `chore(<MÃ>): CON NHẬN — đăng ký`. Các commit sau
-   nhỏ, tiêu đề tiếng Việt mang mã việc: `feat(IMG-001-BIT-49): …`, `test(TEST-001-ANDROID-CI): …`.
+1. Commit đầu tiên là commit rỗng đăng ký: `chore(<MÃ>): CON NHẬN — đăng ký`. Trong lúc làm,
+   commit nhỏ thoải mái (tiêu đề mang mã việc). **Trước khi bỏ draft thì gom lại** (§2b).
 2. Không merge commit, không `git pull`. Trước khi mở hoặc cập nhật PR:
    `git fetch origin arena/fbcf9af0-microgems && git rebase origin/arena/fbcf9af0-microgems`,
    rồi `git push --force-with-lease` lên **nhánh của bạn**.
@@ -32,6 +32,30 @@ tra sổ, đăng ký bằng PR nháp. Sau đó đọc **đúng phiếu `<MÃ>.md
 4. **Không tự merge PR.** HUB kiểm rồi land bằng `--rebase` để lịch sử thẳng.
 5. PR nhỏ và land được: hơn 1 PR mỗi việc là bình thường (ví dụ IMG-001 chia "khung
    code + 5 ảnh mẫu", rồi "44 ảnh còn lại"). Mọi PR của một việc đều mang cùng mã việc.
+
+## 2b. Gom commit trước khi bỏ draft (lịch sử gọn, sạch)
+
+Trong lúc làm, cứ commit nhỏ và push thường xuyên, vì push là bản sao lưu.
+**Trước khi `gh pr ready`**, gom lại thành **1–3 commit chính yếu**. Mỗi commit là
+một phần logic trọn vẹn, ví dụ "test", "code", "tài liệu/ảnh". Subject mang mã việc:
+
+```bash
+git fetch origin arena/fbcf9af0-microgems
+git rebase origin/arena/fbcf9af0-microgems          # đứng trên tip HUB
+git reset --soft origin/arena/fbcf9af0-microgems    # giữ thay đổi, bỏ các commit lẻ
+git reset                                           # bỏ stage để add theo nhóm
+git add test/ && git commit -m "test(<MÃ>): …"       # nhóm 1
+git add lib/ tool/ && git commit -m "feat(<MÃ>): …"  # nhóm 2
+git add -A && git commit -m "docs(<MÃ>): …"          # nhóm 3 (phần còn lại, nếu có)
+git push --force-with-lease                          # CHỈ nhánh của con
+```
+
+- Commit rỗng "CON NHẬN — đăng ký" **rơi đi khi gom**, như vậy là đúng. Việc đăng ký
+  đã có PR nháp giữ. Sau khi gom, commit đầu tiên của nhánh vẫn mang mã việc.
+- Không gom tất cả thành 1 commit khổng lồ nếu PR có nhiều phần khác nhau, vì sẽ khó
+  kiểm. Cũng không để lại `wip`, `fix typo`, `thử lại CI`.
+- Mỗi commit sau khi gom phải để repo ở trạng thái build được. CI chạy lại sau
+  force-push; ghi số run **sau khi gom** vào PR.
 
 ## 3. Báo tiến độ (không được im lặng)
 

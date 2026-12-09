@@ -34,7 +34,8 @@ Bước 2 — Đăng ký bằng PR nháp đúng mục 4 của giao thức (commi
 bắt đầu bằng TEST-001-ANDROID-CI).
 
 Bước 3 — Làm đúng phiếu docs/project/lanes/TEST-001-ANDROID-CI.md. Không sửa file chỉ HUB được sửa
-(AGENTS.md §4). Không mở PR vào main, không tự merge. Ghi số run CI trong PR. Trả lời Thầy bằng
+(AGENTS.md §4). Trước khi bỏ draft, gom commit thành 1–3 commit chính yếu
+(docs/project/lanes/README.md §2b), chỉ rebase, không merge. Không mở PR vào main, không tự merge. Ghi số run CI trong PR. Trả lời Thầy bằng
 tiếng Việt, xưng con.
 ```
 
@@ -58,7 +59,8 @@ Bước 2 — Đăng ký bằng PR nháp đúng mục 4 của giao thức (commi
 bắt đầu bằng WEB-001-OFFLINE-SIZE).
 
 Bước 3 — Làm đúng phiếu docs/project/lanes/WEB-001-OFFLINE-SIZE.md. Không sửa file chỉ HUB được
-sửa (AGENTS.md §4). Không mở PR vào main, không tự merge. Ghi số run CI trong PR. Trả lời Thầy bằng
+sửa (AGENTS.md §4). Trước khi bỏ draft, gom commit thành 1–3 commit chính yếu
+(docs/project/lanes/README.md §2b), chỉ rebase, không merge. Không mở PR vào main, không tự merge. Ghi số run CI trong PR. Trả lời Thầy bằng
 tiếng Việt, xưng con.
 ```
 
@@ -83,7 +85,8 @@ bắt đầu bằng IMG-001-BIT-49).
 
 Bước 3 — Làm đúng phiếu docs/project/lanes/IMG-001-BIT-49.md: ảnh đầu tiên (Mangala) cho Thầy chọn
 phong cách, sau đó làm các ảnh còn lại theo ảnh mẫu. Không sửa file chỉ HUB được sửa
-(AGENTS.md §4). Không mở PR vào main, không tự merge. Ghi số run CI trong PR. Trả lời Thầy bằng
+(AGENTS.md §4). Trước khi bỏ draft, gom commit thành 1–3 commit chính yếu
+(docs/project/lanes/README.md §2b), chỉ rebase, không merge. Không mở PR vào main, không tự merge. Ghi số run CI trong PR. Trả lời Thầy bằng
 tiếng Việt, xưng con.
 ```
 
