@@ -52,6 +52,18 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Cache Gradle + NDK/CMake
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            /usr/local/lib/android/sdk/ndk
+            /usr/local/lib/android/sdk/cmake
+          key: gradle-android-${{ runner.os }}-${{ hashFiles('android/**/*.gradle*', 'android/gradle-wrapper.properties', 'pubspec.lock') }}
+          restore-keys: |
+            gradle-android-${{ runner.os }}-
+
       # GitHub-hosted Ubuntu cần bật KVM để chạy emulator có tăng tốc
       # (README của reactivecircus/android-emulator-runner).
       - name: Enable KVM
@@ -74,7 +86,7 @@ jobs:
           arch: x86_64
           target: google_apis
           disable-animations: true
-          script: flutter drive --no-dds --dart-define=MICROGEMS_CONTENT_PREVIEW=true --driver=test_driver/hieu_nang_driver.dart --target=integration_test/hieu_nang_test.dart > hieu-nang.log 2>&1; s=$?; tail -n 150 hieu-nang.log; exit $s
+          script: echo "::notice::BAT DAU flutter drive"; flutter drive --no-dds --dart-define=MICROGEMS_CONTENT_PREVIEW=true --driver=test_driver/hieu_nang_driver.dart --target=integration_test/hieu_nang_test.dart > hieu-nang.log 2>&1; s=$?; echo "::notice::DRIVE XONG exit=$s"; tail -n 150 hieu-nang.log; exit $s
 
       # Annotation đọc build/hieu_nang/hieu_nang.json do driver ghi — có mặt
       # cả khi drive lỗi sớm (lúc đó báo warning "không có kết quả"). Kèm tail
