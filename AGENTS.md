@@ -74,6 +74,8 @@ Cần đổi một file trong bảng trên thì ghi yêu cầu cụ thể vào P
 **Ngoại lệ (file riêng của từng việc, không ai khác sửa nên không xung đột):**
 `docs/project/handoff/<MÃ>.md` (bàn giao khi hết lượt) và `docs/review/hoi_dong/<MÃ>.md`
 (kết luận của một thành viên Hội đồng AI, lane `CONTENT-00x-HOIDONG-…`).
+Lane `CONTENT-005-SUA-HOIDONG` được sửa `assets/data/**` và `docs/review/review_nhom_*.csv`
+trong thời gian giữ việc (D36). HUB không sửa song song các file đó.
 
 ## 5. Định nghĩa "xong" (DoD) cho mọi PR
 

@@ -302,6 +302,88 @@ chính yếu (docs/project/lanes/README.md §2b), chỉ rebase, không merge. Kh
 tự merge. Bỏ draft (gh pr ready) khi xong. Ghi số run CI trong PR. Trả lời Thầy bằng tiếng Việt, xưng con.
 ```
 
+## CONTENT-005-SUA-HOIDONG — Sửa 69 dòng Hội đồng yêu cầu SỬA + tách chú giải (D36)
+
+```
+Mã việc: CONTENT-005-SUA-HOIDONG — dự án MicroGems.
+
+Bước 0 — XƯNG DANH (bắt buộc, trước mọi việc khác): câu ĐẦU TIÊN trong báo cáo đầu tiên con gửi
+Thầy phải đúng mẫu, nguyên văn:
+  CON NHẬN `CONTENT-005-SUA-HOIDONG` — nhánh `<tên nhánh của con, lấy bằng git branch --show-current>`
+Lý do: Thầy không nhớ được chuỗi hex của nhánh; thiếu câu này thì sau khi nghiệm thu không biết
+đóng nhánh nào. Các báo cáo sau chỉ cần mở đầu bằng CONTENT-005-SUA-HOIDONG.
+
+Bước 1 — Rebase nhánh phiên của con lên origin/arena/fbcf9af0-microgems (HUB điều phối), rồi đọc
+AGENTS.md và docs/project/MA-VIEC-KHOP-LENH.md. Tra sổ đúng mục 3 của giao thức. Nếu đã có người
+giữ việc này thì DỪNG và báo Thầy.
+
+Bước 2 — Đăng ký bằng PR nháp đúng mục 4 của giao thức (commit rỗng
+"chore(CONTENT-005-SUA-HOIDONG): CON NHẬN — đăng ký", PR draft vào arena/fbcf9af0-microgems, tiêu đề
+bắt đầu bằng CONTENT-005-SUA-HOIDONG).
+
+Bước 3 — Làm đúng phiếu docs/project/lanes/CONTENT-005-SUA-HOIDONG.md. Đọc D36 trong docs/DECISIONS_v2.1.md trước.
+Sửa đúng 69 dòng có SỬA, tách câu chú giải sang chu_giai_vi/chu_giai_nguon (không bịa nguồn), đặt lại
+self_checked và xoá cột ai_* của dòng đã đổi, giữ nguyên 85 dòng ĐẠT kép, ghi nhật ký đủ 69 dòng.
+Không sửa file chỉ HUB được sửa (AGENTS.md §4), trừ quyền phiếu ghi rõ. Trước khi bỏ draft, gom
+commit thành 1–3 commit chính yếu (docs/project/lanes/README.md §2b), chỉ rebase, không merge.
+Không mở PR vào main, không tự merge. Xong thì bỏ draft (gh pr ready) và ghi số run CI trong PR;
+mọi commit phải nằm trong PR, không push lẻ sau khi PR đã land. Trả lời Thầy bằng tiếng Việt, xưng con.
+```
+
+## APP-002-CHU-GIAI-TOGGLE — Công tắc hiện/ẩn chú giải, mặc định ẩn (D36)
+
+```
+Mã việc: APP-002-CHU-GIAI-TOGGLE — dự án MicroGems.
+
+Bước 0 — XƯNG DANH (bắt buộc, trước mọi việc khác): câu ĐẦU TIÊN trong báo cáo đầu tiên con gửi
+Thầy phải đúng mẫu, nguyên văn:
+  CON NHẬN `APP-002-CHU-GIAI-TOGGLE` — nhánh `<tên nhánh của con, lấy bằng git branch --show-current>`
+Lý do: Thầy không nhớ được chuỗi hex của nhánh; thiếu câu này thì sau khi nghiệm thu không biết
+đóng nhánh nào. Các báo cáo sau chỉ cần mở đầu bằng APP-002-CHU-GIAI-TOGGLE.
+
+Bước 1 — Rebase nhánh phiên của con lên origin/arena/fbcf9af0-microgems (HUB điều phối), rồi đọc
+AGENTS.md và docs/project/MA-VIEC-KHOP-LENH.md. Tra sổ đúng mục 3 của giao thức. Nếu đã có người
+giữ việc này thì DỪNG và báo Thầy.
+
+Bước 2 — Đăng ký bằng PR nháp đúng mục 4 của giao thức (commit rỗng
+"chore(APP-002-CHU-GIAI-TOGGLE): CON NHẬN — đăng ký", PR draft vào arena/fbcf9af0-microgems, tiêu đề
+bắt đầu bằng APP-002-CHU-GIAI-TOGGLE).
+
+Bước 3 — Làm đúng phiếu docs/project/lanes/APP-002-CHU-GIAI-TOGGLE.md. Thêm trường chu_giai_vi/chu_giai_nguon vào model, công tắc
+"Hiện chú giải" mặc định tắt; buổi học của bé không bao giờ hiện chú giải. Không sửa assets/data.
+Không sửa file chỉ HUB được sửa (AGENTS.md §4), trừ quyền phiếu ghi rõ. Trước khi bỏ draft, gom
+commit thành 1–3 commit chính yếu (docs/project/lanes/README.md §2b), chỉ rebase, không merge.
+Không mở PR vào main, không tự merge. Xong thì bỏ draft (gh pr ready) và ghi số run CI trong PR;
+mọi commit phải nằm trong PR, không push lẻ sau khi PR đã land. Trả lời Thầy bằng tiếng Việt, xưng con.
+```
+
+## IMG-002-BIT-34 — 34 ảnh Bit còn lại
+
+```
+Mã việc: IMG-002-BIT-34 — dự án MicroGems.
+
+Bước 0 — XƯNG DANH (bắt buộc, trước mọi việc khác): câu ĐẦU TIÊN trong báo cáo đầu tiên con gửi
+Thầy phải đúng mẫu, nguyên văn:
+  CON NHẬN `IMG-002-BIT-34` — nhánh `<tên nhánh của con, lấy bằng git branch --show-current>`
+Lý do: Thầy không nhớ được chuỗi hex của nhánh; thiếu câu này thì sau khi nghiệm thu không biết
+đóng nhánh nào. Các báo cáo sau chỉ cần mở đầu bằng IMG-002-BIT-34.
+
+Bước 1 — Rebase nhánh phiên của con lên origin/arena/fbcf9af0-microgems (HUB điều phối), rồi đọc
+AGENTS.md và docs/project/MA-VIEC-KHOP-LENH.md. Tra sổ đúng mục 3 của giao thức. Nếu đã có người
+giữ việc này thì DỪNG và báo Thầy.
+
+Bước 2 — Đăng ký bằng PR nháp đúng mục 4 của giao thức (commit rỗng
+"chore(IMG-002-BIT-34): CON NHẬN — đăng ký", PR draft vào arena/fbcf9af0-microgems, tiêu đề
+bắt đầu bằng IMG-002-BIT-34).
+
+Bước 3 — Làm đúng phiếu docs/project/lanes/IMG-002-BIT-34.md. Đọc trước file bàn giao ảnh mà phiếu trỏ tới. Dùng
+ảnh mẫu assets/bits/snp2.4.webp, lô 10 ảnh mỗi lượt, commit + push sau mỗi lô.
+Không sửa file chỉ HUB được sửa (AGENTS.md §4), trừ quyền phiếu ghi rõ. Trước khi bỏ draft, gom
+commit thành 1–3 commit chính yếu (docs/project/lanes/README.md §2b), chỉ rebase, không merge.
+Không mở PR vào main, không tự merge. Xong thì bỏ draft (gh pr ready) và ghi số run CI trong PR;
+mọi commit phải nằm trong PR, không push lẻ sau khi PR đã land. Trả lời Thầy bằng tiếng Việt, xưng con.
+```
+
 ---
 
 ## Khi agent báo xong

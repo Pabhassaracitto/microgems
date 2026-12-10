@@ -86,5 +86,8 @@ số run) · PR theo mẫu · ghi rõ phần chưa kiểm máy thật.
 | `APP-001-REVIEW-PANEL` | [APP-001-REVIEW-PANEL.md](APP-001-REVIEW-PANEL.md) | Bảng duyệt cho PO trong bản xem trước (Plan 1.4b) |
 | `WEB-002-STARTER-PACK` | [WEB-002-STARTER-PACK.md](WEB-002-STARTER-PACK.md) | Gói 49 Bit offline trên web + kiểm offline bằng Chromium trong CI (Plan 1.5, 3.4) |
 | `WEB-003-MEDIA-CACHE` | [WEB-003-MEDIA-CACHE.md](WEB-003-MEDIA-CACHE.md) | Giữ gói media offline qua các lần cập nhật web |
+| `CONTENT-005-SUA-HOIDONG` | [CONTENT-005-SUA-HOIDONG.md](CONTENT-005-SUA-HOIDONG.md) | Sửa 69 dòng SỬA + tách chú giải (D36) |
+| `APP-002-CHU-GIAI-TOGGLE` | [APP-002-CHU-GIAI-TOGGLE.md](APP-002-CHU-GIAI-TOGGLE.md) | Công tắc chú giải, mặc định ẩn |
+| `IMG-002-BIT-34` | [IMG-002-BIT-34.md](IMG-002-BIT-34.md) | 34 ảnh còn lại |
 
 Prompt giao việc (có mã việc và Bước 0 xưng danh): [PROMPTS.md](PROMPTS.md).

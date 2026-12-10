@@ -20,7 +20,7 @@ cập nhật thì HUB thu hồi, người khác nhận lại được)
 |---|---|---|---|---|---|---|---|
 | `HUB-001-ORCHESTRATE` | Điều phối: phiếu việc, land PR, đưa lên `main` | `arena/fbcf9af0-microgems` | — | ⏳ | xem `git log` | 🟢 | — |
 | `AUDIO-001-VOICE01` | Đọc lại 203 clip tiếng Việt bằng giọng `voice-01` (**HUB giữ**) | `arena/fbcf9af0-microgems` | [#8](https://github.com/Pabhassaracitto/microgems/pull/8) | 🚀 203/203, đã lên `main` | xem log | 🟢 | Hạn mức TTS mỗi lượt; bộ lọc chặn lô 07/09/11 |
-| `IMG-001-BIT-49` | Ảnh 49 Bit ([phiếu](lanes/IMG-001-BIT-49.md)) | `arena/2a974197-microgems` (nhận lại từ `adf02ffe`, #7 đã đóng) | [#15](https://github.com/Pabhassaracitto/microgems/pull/15) | ⏳ PR 1 đã land: code + 5 ảnh (mẫu phong cách A); còn 44 ảnh | `f8b9abf` `e52c783` `f479b3d` | 🟢 web · Android | — |
+| `IMG-001-BIT-49` | Ảnh 49 Bit ([phiếu](lanes/IMG-001-BIT-49.md)) | `arena/2a974197-microgems` (nhận lại từ `adf02ffe`) | [#15](https://github.com/Pabhassaracitto/microgems/pull/15) | ✅ 15/49 đã land (PR 1 + lô 2 HUB cherry-pick); phiên đã bàn giao → phần còn lại là `IMG-002-BIT-34` | `f479b3d` `f5168f0` | 🟢 | — |
 | `TEST-001-ANDROID-CI` | Test usecase/repo + CI build Android ([phiếu](lanes/TEST-001-ANDROID-CI.md)) | `arena/edb7e51b-microgems` | [#5](https://github.com/Pabhassaracitto/microgems/pull/5) (đóng sau khi gom) | 🚀 đã lên `main` (PR #8), gom thành 2 commit | `72fbeca` `0000edd` | 🟢 81 test · APK debug | Chưa kiểm máy thật: thông báo AC-51, quyền Android 13+ |
 | `WEB-001-OFFLINE-SIZE` | Dung lượng + offline/PWA ([phiếu](lanes/WEB-001-OFFLINE-SIZE.md)) | `arena/45c71816-microgems` | [#6](https://github.com/Pabhassaracitto/microgems/pull/6) (đóng sau khi gom) | 🚀 đã lên `main` (PR #8), gom thành 2 commit · [kết quả](lanes/WEB-001-ket-qua.md) | `d9259ef` `7e67b36` | 🟢 Size report | Chưa kiểm trên trình duyệt thật |
 | `CONTENT-001-HOIDONG-AD1` | Hội đồng AI cột `ai_1`, nhóm A + D (79 sự thật) ([phiếu](lanes/CONTENT-001-HOIDONG-AD1.md)) | `arena/1cfba73d-microgems` | [#9](https://github.com/Pabhassaracitto/microgems/pull/9) | ✅ 79/79 · 57 ĐẠT / 22 SỬA / 0 SAI | `292641d` | 🟢 | — |
@@ -30,6 +30,9 @@ cập nhật thì HUB thu hồi, người khác nhận lại được)
 | `APP-001-REVIEW-PANEL` | Bảng duyệt cho PO trong bản xem trước (Plan 1.4b) ([phiếu](lanes/APP-001-REVIEW-PANEL.md)) | `arena/afdaf798-microgems` | [#13](https://github.com/Pabhassaracitto/microgems/pull/13) | ✅ đã land vào HUB (27 test) | `b59b990` `6ab64f0` | 🟢 web · Android | — |
 | `WEB-002-STARTER-PACK` | Gói 49 Bit offline trên web + kiểm offline bằng Chromium trong CI (Plan 1.5, 3.4) ([phiếu](lanes/WEB-002-STARTER-PACK.md)) | `arena/4d489364-microgems` | [#14](https://github.com/Pabhassaracitto/microgems/pull/14) | ✅ đã land (HUB bỏ draft: đủ nghiệm thu, agent im 3,5 giờ) | `e63df4e` `610aa7a` | 🟢 Chromium offline · web · Android | Cache media bị xoá mỗi lần đăng bản mới → `WEB-003-MEDIA-CACHE` |
 | `WEB-003-MEDIA-CACHE` | Giữ gói media offline qua các lần cập nhật web ([phiếu](lanes/WEB-003-MEDIA-CACHE.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `CONTENT-005-SUA-HOIDONG` | Sửa 69 dòng Hội đồng yêu cầu SỬA + tách chú giải D36 ([phiếu](lanes/CONTENT-005-SUA-HOIDONG.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `APP-002-CHU-GIAI-TOGGLE` | Công tắc hiện/ẩn chú giải, mặc định ẩn (D36) ([phiếu](lanes/APP-002-CHU-GIAI-TOGGLE.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `IMG-002-BIT-34` | 34 ảnh Bit còn lại ([phiếu](lanes/IMG-002-BIT-34.md)) | — | — | ⬜ chưa giao | — | — | — |
 
 ## Thứ tự land dự kiến
 
@@ -37,6 +40,12 @@ cập nhật thì HUB thu hồi, người khác nhận lại được)
 Lý do: TEST-001 thêm CI Android, nên các việc sau được kiểm luôn trên Android.
 IMG-001 nặng file nhất nên land cuối, khi đã có số đo dung lượng. Việc nào xong
 trước thì land trước, miễn là không đụng file của việc khác.
+
+## Thứ tự ưu tiên đợt 3 (2026-12-10)
+
+1. `CONTENT-005-SUA-HOIDONG`: đường găng, sửa 69 dòng rồi chấm lại.
+2. `APP-002-CHU-GIAI-TOGGLE`: song song với 1. Tên trường đã chốt ở D36; lane này **không** chạm `assets/data`.
+3. `IMG-002-BIT-34` và `WEB-003-MEDIA-CACHE`: độc lập, chạy song song được.
 
 ## Thứ tự ưu tiên đợt 2 (2026-12-09)
 
@@ -103,3 +112,9 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
   `peer_reviewed`** (A 28 · B 13 · C 21 · D 23); 69 dòng SỬA, 0 SAI. Gói nội dung v9.
   Phát hiện lỗi thiết kế: gói media nằm chung cache với shell nên bị xoá mỗi lần đăng bản
   mới. Mở `WEB-003-MEDIA-CACHE`.
+- 2026-12-10 · HUB · Quét lần 3: không còn PR mở. Nhánh `IMG-001` đã push thêm lô 2 (10 ảnh)
+  và file bàn giao **sau khi** #15 land, nhưng không mở PR. HUB kiểm ảnh và cherry-pick
+  `f5168f0` `3d7ef42` → **15/49 ảnh**. Thầy giao chốt 3 điểm nội dung → **D36**: giữ
+  `anicchāsaññā` (CST); kinh văn xuôi đánh số SuttaCentral, kệ đánh số CST có nhãn (AN 3.89 và
+  Bv 2 đã đúng); chú giải tách sang `chu_giai_vi`/`chu_giai_nguon`, mặc định ẩn. Mở đợt 3:
+  `CONTENT-005`, `APP-002`, `IMG-002` (cùng `WEB-003` đã mở trước).
