@@ -99,5 +99,7 @@ số run) · PR theo mẫu · ghi rõ phần chưa kiểm máy thật.
 | `WEB-004-WEBKIT-FIREFOX` | [WEB-004-WEBKIT-FIREFOX.md](WEB-004-WEBKIT-FIREFOX.md) | Kiểm offline trên WebKit (gần Safari) và Firefox |
 | `APP-003-VONG-DOI-D28` | [APP-003-VONG-DOI-D28.md](APP-003-VONG-DOI-D28.md) | Đối chiếu Lifecycle + Dashboard với MicroView PRD v4.0 |
 | `CONTENT-011-SUA-VONG2` | [CONTENT-011-SUA-VONG2.md](CONTENT-011-SUA-VONG2.md) | Sửa 22 dòng Hội đồng vòng 2 còn SỬA |
+| `CONTENT-012-NOTICE` | [CONTENT-012-NOTICE.md](CONTENT-012-NOTICE.md) | Kiểm kê giấy phép package gián tiếp + bản nháp NOTICE |
+| `CONTENT-013-THU-XIN-PHEP` | [CONTENT-013-THU-XIN-PHEP.md](CONTENT-013-THU-XIN-PHEP.md) | Bản nháp thư xin phép VRI và đơn vị giữ bản dịch HT. Minh Châu |
 
 Prompt giao việc (có mã việc và Bước 0 xưng danh): [PROMPTS.md](PROMPTS.md).
