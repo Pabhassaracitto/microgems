@@ -24,11 +24,12 @@ cập nhật thì HUB thu hồi, người khác nhận lại được)
 | `TEST-001-ANDROID-CI` | Test usecase/repo + CI build Android ([phiếu](lanes/TEST-001-ANDROID-CI.md)) | `arena/edb7e51b-microgems` | [#5](https://github.com/Pabhassaracitto/microgems/pull/5) (đóng sau khi gom) | 🚀 đã lên `main` (PR #8), gom thành 2 commit | `72fbeca` `0000edd` | 🟢 81 test · APK debug | Chưa kiểm máy thật: thông báo AC-51, quyền Android 13+ |
 | `WEB-001-OFFLINE-SIZE` | Dung lượng + offline/PWA ([phiếu](lanes/WEB-001-OFFLINE-SIZE.md)) | `arena/45c71816-microgems` | [#6](https://github.com/Pabhassaracitto/microgems/pull/6) (đóng sau khi gom) | 🚀 đã lên `main` (PR #8), gom thành 2 commit · [kết quả](lanes/WEB-001-ket-qua.md) | `d9259ef` `7e67b36` | 🟢 Size report | Chưa kiểm trên trình duyệt thật |
 | `CONTENT-001-HOIDONG-AD1` | Hội đồng AI cột `ai_1`, nhóm A + D (79 sự thật) ([phiếu](lanes/CONTENT-001-HOIDONG-AD1.md)) | `arena/1cfba73d-microgems` | [#9](https://github.com/Pabhassaracitto/microgems/pull/9) | ✅ 79/79 · 57 ĐẠT / 22 SỬA / 0 SAI | `292641d` | 🟢 | — |
-| `CONTENT-002-HOIDONG-BC1` | Hội đồng AI cột `ai_1`, nhóm B + C (75 sự thật) ([phiếu](lanes/CONTENT-002-HOIDONG-BC1.md)) | `arena/c4cd612f-microgems` | [#11](https://github.com/Pabhassaracitto/microgems/pull/11) | 🟡 đã đăng ký (PR nháp), chưa nộp | — | 🟢 | Nhóm B + C chưa đủ 2 kết luận |
+| `CONTENT-002-HOIDONG-BC1` | Hội đồng AI cột `ai_1`, nhóm B + C (75 sự thật) ([phiếu](lanes/CONTENT-002-HOIDONG-BC1.md)) | `arena/c4cd612f-microgems` | [#11](https://github.com/Pabhassaracitto/microgems/pull/11) | ✅ 75/75 · 72 ĐẠT / 3 SỬA / 0 SAI | `4a815cb` | 🟢 | — |
 | `CONTENT-003-HOIDONG-AD2` | Hội đồng AI cột `ai_2`, nhóm A + D (79 sự thật) ([phiếu](lanes/CONTENT-003-HOIDONG-AD2.md)) | `arena/b735af9f-microgems` | [#10](https://github.com/Pabhassaracitto/microgems/pull/10) | ✅ 79/79 · 59 ĐẠT / 20 SỬA / 0 SAI | `cde79eb` | 🟢 | — |
 | `CONTENT-004-HOIDONG-BC2` | Hội đồng AI cột `ai_2`, nhóm B + C (75 sự thật) ([phiếu](lanes/CONTENT-004-HOIDONG-BC2.md)) | `arena/b49085d1-microgems` | [#12](https://github.com/Pabhassaracitto/microgems/pull/12) | ✅ 75/75 · 35 ĐẠT / 40 SỬA / 0 SAI | `62bbbf9` | 🟢 | — |
 | `APP-001-REVIEW-PANEL` | Bảng duyệt cho PO trong bản xem trước (Plan 1.4b) ([phiếu](lanes/APP-001-REVIEW-PANEL.md)) | `arena/afdaf798-microgems` | [#13](https://github.com/Pabhassaracitto/microgems/pull/13) | ✅ đã land vào HUB (27 test) | `b59b990` `6ab64f0` | 🟢 web · Android | — |
-| `WEB-002-STARTER-PACK` | Gói 49 Bit offline trên web + kiểm offline bằng Chromium trong CI (Plan 1.5, 3.4) ([phiếu](lanes/WEB-002-STARTER-PACK.md)) | `arena/4d489364-microgems` | [#14](https://github.com/Pabhassaracitto/microgems/pull/14) | ⏳ PR nháp, 2 commit | `636af82` | 🔴 `chromium-offline` đỏ | Đang sửa |
+| `WEB-002-STARTER-PACK` | Gói 49 Bit offline trên web + kiểm offline bằng Chromium trong CI (Plan 1.5, 3.4) ([phiếu](lanes/WEB-002-STARTER-PACK.md)) | `arena/4d489364-microgems` | [#14](https://github.com/Pabhassaracitto/microgems/pull/14) | ✅ đã land (HUB bỏ draft: đủ nghiệm thu, agent im 3,5 giờ) | `e63df4e` `610aa7a` | 🟢 Chromium offline · web · Android | Cache media bị xoá mỗi lần đăng bản mới → `WEB-003-MEDIA-CACHE` |
+| `WEB-003-MEDIA-CACHE` | Giữ gói media offline qua các lần cập nhật web ([phiếu](lanes/WEB-003-MEDIA-CACHE.md)) | — | — | ⬜ chưa giao | — | — | — |
 
 ## Thứ tự land dự kiến
 
@@ -95,3 +96,10 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
   (IMG nhận lại bởi `2a974197`). `hoi_dong.py gop` điền 233 ô; `content_sheet import` →
   **51/154 `peer_reviewed`** (A 28, D 23); B + C chờ cột `ai_1` (`CONTENT-002`). 68 dòng SỬA,
   0 SAI. Gói nội dung v8. Còn mở: #11 `CONTENT-002` (mới đăng ký), #14 `WEB-002` (CI Chromium đỏ).
+- 2026-12-10 · HUB · **Quét lần 2:** land #11 `CONTENT-002` (cột `ai_1` nhóm B + C) và #14
+  `WEB-002-STARTER-PACK`. #14 vẫn là PR nháp, nhưng CI xanh đủ (Chromium offline: 203 mp3 +
+  5 webp trả 200 khi offline, Range 206, tải tiếp tục được; 118 test Flutter; Android) và PR đã
+  ghi đủ nghiệm thu. Agent im 3,5 giờ, nên HUB bỏ draft rồi land. Gộp kết luận → **85/154
+  `peer_reviewed`** (A 28 · B 13 · C 21 · D 23); 69 dòng SỬA, 0 SAI. Gói nội dung v9.
+  Phát hiện lỗi thiết kế: gói media nằm chung cache với shell nên bị xoá mỗi lần đăng bản
+  mới. Mở `WEB-003-MEDIA-CACHE`.

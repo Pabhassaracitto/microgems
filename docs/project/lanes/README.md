@@ -85,5 +85,6 @@ số run) · PR theo mẫu · ghi rõ phần chưa kiểm máy thật.
 | `CONTENT-004-HOIDONG-BC2` | [CONTENT-004-HOIDONG-BC2.md](CONTENT-004-HOIDONG-BC2.md) | Hội đồng AI cột `ai_2`, nhóm B + C (75 sự thật) |
 | `APP-001-REVIEW-PANEL` | [APP-001-REVIEW-PANEL.md](APP-001-REVIEW-PANEL.md) | Bảng duyệt cho PO trong bản xem trước (Plan 1.4b) |
 | `WEB-002-STARTER-PACK` | [WEB-002-STARTER-PACK.md](WEB-002-STARTER-PACK.md) | Gói 49 Bit offline trên web + kiểm offline bằng Chromium trong CI (Plan 1.5, 3.4) |
+| `WEB-003-MEDIA-CACHE` | [WEB-003-MEDIA-CACHE.md](WEB-003-MEDIA-CACHE.md) | Giữ gói media offline qua các lần cập nhật web |
 
 Prompt giao việc (có mã việc và Bước 0 xưng danh): [PROMPTS.md](PROMPTS.md).
