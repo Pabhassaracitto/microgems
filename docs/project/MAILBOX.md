@@ -75,12 +75,14 @@ Trả lời Thầy bằng tiếng Việt, xưng con.
 | THƯ-02 | `CONTENT-007-HOIDONG-V2B` | Hội đồng AI vòng 2, cột ai_2, 69 dòng | ✅ ĐÃ LAND (PR #22, `83e9879`) |
 | THƯ-03 | `IMG-003-VE-LAI-DC11` | Vẽ lại ảnh dc11 | ✅ ĐÃ LAND (PR #21, `f163be6`) |
 | THƯ-04 | `CONTENT-008-KIEM-TRICH-DAN` | Máy kiểm trích dẫn Pali 154 sự thật (Verified_Citations_v1) | 🔨 ĐANG LÀM (PR #23) |
-| THƯ-05 | `CONTENT-009-TEN-VIET-49` | Đề xuất chuẩn hoá tên Việt 49 Bit theo HT. Thích Minh Châu | 🔨 ĐANG LÀM (PR #24) |
-| THƯ-06 | `CONTENT-010-GIAY-PHEP` | Bản kiểm tra giấy phép v1 (Plan 0.3) | 🔨 ĐANG LÀM (PR #25) |
+| THƯ-05 | `CONTENT-009-TEN-VIET-49` | Đề xuất chuẩn hoá tên Việt 49 Bit theo HT. Thích Minh Châu | ✅ ĐÃ LAND (PR #24, `3513328`) |
+| THƯ-06 | `CONTENT-010-GIAY-PHEP` | Bản kiểm tra giấy phép v1 (Plan 0.3) | ✅ ĐÃ LAND (PR #25, `8270028`) |
 | THƯ-07 | `TEST-002-HIEU-NANG` | Công cụ đo hiệu năng D27 + 60 FPS | 🔨 ĐANG LÀM (PR #26) |
 | THƯ-08 | `WEB-004-WEBKIT-FIREFOX` | Kiểm offline trên WebKit (gần Safari) và Firefox | 🔨 ĐANG LÀM (PR #27) |
 | THƯ-09 | `APP-003-VONG-DOI-D28` | Đối chiếu Lifecycle + Dashboard với MicroView PRD v4.0 | ✅ ĐÃ LAND (PR #28, `d30af85`) |
 | THƯ-10 | `CONTENT-011-SUA-VONG2` | Sửa 22 dòng Hội đồng vòng 2 còn SỬA | 📬 CHỜ NHẬN |
+| THƯ-11 | `CONTENT-012-NOTICE` | Kiểm kê giấy phép package gián tiếp + bản nháp NOTICE | 📬 CHỜ NHẬN |
+| THƯ-12 | `CONTENT-013-THU-XIN-PHEP` | Bản nháp thư xin phép VRI và đơn vị giữ bản dịch HT. Thích Minh Châu | 📬 CHỜ NHẬN |
 
 Ký hiệu: 📬 CHỜ NHẬN · 🔨 ĐANG LÀM (có PR nháp) · ✅ ĐÃ ĐÓNG (đã land) · 🚫 HUỶ.
 Các việc trước THƯ-01 được giao bằng prompt dán tay (xem [`lanes/PROMPTS.md`](lanes/PROMPTS.md)).
@@ -88,7 +90,8 @@ Các việc trước THƯ-01 được giao bằng prompt dán tay (xem [`lanes/P
 Thứ tự nên nhận: THƯ-01 và THƯ-02 trước (đường găng tới launch), chạy song song. THƯ-03
 đến THƯ-09 độc lập với nhau và với THƯ-01/02 (mỗi thư một vùng file riêng), nhận song song
 được hết. Trong nhóm này, THƯ-04 (kiểm trích dẫn) và THƯ-07 (đo hiệu năng) phục vụ trực tiếp
-tiêu chí launch #5, #6, #7 nên ưu tiên hơn.
+tiêu chí launch #5, #6, #7 nên ưu tiên hơn. THƯ-10 là đường găng của vòng 3; THƯ-11 và
+THƯ-12 độc lập (mỗi thư một vùng file riêng trong `docs/legal/`), nhận song song được.
 
 ---
 
@@ -205,3 +208,20 @@ tiêu chí launch #5, #6, #7 nên ưu tiên hơn.
 - **Loại trừ:** phiên đã làm THƯ-01 hoặc THƯ-02 (thành viên Hội đồng vòng 2) không nhận thư này, vì vòng 3 cần người sửa khác người chấm.
 - **Nghiệm thu:** nhật ký đủ 22/22 dòng, `hoi_dong.py tinh-trang` vẫn 132 ĐẠT kép, CI web xanh; PR ghi số dòng đã sửa / không sửa kèm lý do.
 
+### THƯ-11 — HUB → agent: Kiểm kê giấy phép package gián tiếp + bản nháp NOTICE (2026-12-10)
+
+> CẤP VIỆC: `CONTENT-012-NOTICE`
+
+- **Phiếu:** [`lanes/CONTENT-012-NOTICE.md`](lanes/CONTENT-012-NOTICE.md)
+- **Việc:** tra giấy phép mọi package trong `pubspec.lock` (113 gián tiếp còn "cần xác minh"), đánh dấu package không permissive, viết `docs/legal/KIEM_KE_PACKAGE_v1.md` và bản nháp `docs/legal/THIRD_PARTY_NOTICES.md`.
+- **Ràng buộc:** chỉ chạm hai file trên. Không thêm `LICENSE`, không sửa code hay `pubspec.*`. Không tra được thì ghi "cần xác minh".
+- **Nghiệm thu:** đủ mọi package, mỗi dòng có link; PR ghi số package theo loại giấy phép; CI xanh.
+
+### THƯ-12 — HUB → agent: Bản nháp thư xin phép VRI và đơn vị giữ bản dịch HT. Thích Minh Châu (2026-12-10)
+
+> CẤP VIỆC: `CONTENT-013-THU-XIN-PHEP`
+
+- **Phiếu:** [`lanes/CONTENT-013-THU-XIN-PHEP.md`](lanes/CONTENT-013-THU-XIN-PHEP.md)
+- **Việc:** soạn thư tiếng Anh gửi VRI (kèm bản Việt) và thư tiếng Việt gửi đơn vị giữ quyền bản dịch HT. Thích Minh Châu, cùng README hướng dẫn gửi, trong `docs/legal/thu_xin_phep/`.
+- **Ràng buộc:** chỉ chạm `docs/legal/thu_xin_phep/**`. Không gửi thư. Số đoạn trích phải đếm từ `assets/data/*.json`; địa chỉ liên lạc phải có link nguồn.
+- **Nghiệm thu:** đủ 4 file, giọng lễ độ, dưới 1 trang mỗi thư; CI xanh.

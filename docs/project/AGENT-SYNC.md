@@ -37,12 +37,14 @@ cập nhật thì HUB thu hồi, người khác nhận lại được)
 | `CONTENT-007-HOIDONG-V2B` | Hội đồng vòng 2, cột ai_2, 69 dòng ([phiếu](lanes/CONTENT-007-HOIDONG-V2B.md)) | `arena/2b080d3f-microgems` | [#22](https://github.com/Pabhassaracitto/microgems/pull/22) | ✅ đã land: 69/69 dòng cột ai_2 — 58 ĐẠT · 11 SỬA · 0 SAI; độc lập (nhánh tách từ `29cad9f`, không có file ai_1). HUB `gop` 2 cột → **132/154 ĐẠT kép**, 22 SỬA, index v11 | `83e9879` | 🟢 PR checks | 22 dòng SỬA → `CONTENT-011-SUA-VONG2` |
 | `IMG-003-VE-LAI-DC11` | Vẽ lại ảnh dc11 ([phiếu](lanes/IMG-003-VE-LAI-DC11.md)) | `arena/585e9b78-microgems` | [#21](https://github.com/Pabhassaracitto/microgems/pull/21) | ✅ đã land: sen vàng + bốn đèn dầu trên vòng tròn (đặt chéo), hết bố cục chữ thập; 33 KB | `f163be6` | 🟢 PR checks | — |
 | `CONTENT-008-KIEM-TRICH-DAN` | Máy kiểm trích dẫn Pali 154 sự thật (Verified_Citations_v1) ([phiếu](lanes/CONTENT-008-KIEM-TRICH-DAN.md)) | `arena/5a2797ce-microgems` | [#23](https://github.com/Pabhassaracitto/microgems/pull/23) | 🟡 đã nhận qua hòm thư (PR nháp) | — | — | — |
-| `CONTENT-009-TEN-VIET-49` | Đề xuất chuẩn hoá tên Việt 49 Bit theo HT. Thích Minh Châu ([phiếu](lanes/CONTENT-009-TEN-VIET-49.md)) | `arena/70cac896-microgems` | [#24](https://github.com/Pabhassaracitto/microgems/pull/24) | 🟡 đã nhận qua hòm thư (PR nháp) | — | — | — |
-| `CONTENT-010-GIAY-PHEP` | Bản kiểm tra giấy phép v1 (Plan 0.3) ([phiếu](lanes/CONTENT-010-GIAY-PHEP.md)) | `arena/57474be7-microgems` | [#25](https://github.com/Pabhassaracitto/microgems/pull/25) | 🟡 đã nhận qua hòm thư (PR nháp) | — | — | — |
+| `CONTENT-009-TEN-VIET-49` | Đề xuất chuẩn hoá tên Việt 49 Bit theo HT. Thích Minh Châu ([phiếu](lanes/CONTENT-009-TEN-VIET-49.md)) | `arena/70cac896-microgems` | [#24](https://github.com/Pabhassaracitto/microgems/pull/24) | ✅ đã land: [bảng 49 tên](../review/ten_viet/CONTENT-009-TEN-VIET-49.md) — 30 giữ · 18 đề xuất đổi (đều có URL) · 1 chưa có nguồn (dc14, Bv); kèm dạng ngắn cho 10 tên dài | `3513328` | 🟢 web · android · chromium-offline | HUB chốt tên (quyết định mới) **sau khi CONTENT-011 land** (cùng vùng `assets/data`), rồi đọc lại clip tên Bit đổi |
+| `CONTENT-010-GIAY-PHEP` | Bản kiểm tra giấy phép v1 (Plan 0.3) ([phiếu](lanes/CONTENT-010-GIAY-PHEP.md)) | `arena/57474be7-microgems` | [#25](https://github.com/Pabhassaracitto/microgems/pull/25) | ✅ đã land: [bản kiểm tra](../legal/KIEM_TRA_GIAY_PHEP_v1.md) 15 thành phần, 23 package trực tiếp (đều permissive), 3 lựa chọn LICENSE, 8 việc PO; rủi ro CAO: Pali CST/VRI, bản dịch HT. Minh Châu | `8270028` | 🟢 web · android · chromium-offline | Thầy chọn LICENSE; → `CONTENT-012-NOTICE`, `CONTENT-013-THU-XIN-PHEP` |
 | `TEST-002-HIEU-NANG` | Công cụ đo hiệu năng D27 + 60 FPS ([phiếu](lanes/TEST-002-HIEU-NANG.md)) | `arena/29875fb1-microgems` | [#26](https://github.com/Pabhassaracitto/microgems/pull/26) | 🟡 đã nhận qua hòm thư (PR nháp) | — | — | — |
 | `WEB-004-WEBKIT-FIREFOX` | Kiểm offline trên WebKit (gần Safari) và Firefox ([phiếu](lanes/WEB-004-WEBKIT-FIREFOX.md)) | `arena/cb48324c-microgems` | [#27](https://github.com/Pabhassaracitto/microgems/pull/27) | ⏳ đang làm: đã có commit ma trận 3 engine (PR nháp) | — | — | — |
 | `APP-003-VONG-DOI-D28` | Đối chiếu Lifecycle + Dashboard với MicroView PRD v4.0 ([phiếu](lanes/APP-003-VONG-DOI-D28.md)) | `arena/3c5cb54f-microgems` | [#28](https://github.com/Pabhassaracitto/microgems/pull/28) | ✅ đã land: bảng [D28-VONG-DOI](../qa/D28-VONG-DOI.md) 14 điều — 7 khớp · 3 lệch đã sửa (phase lặp theo stage 30 lượt D32; chỉ báo Level TB theo category; thẻ mở lại Bit đủ 30 ngày) · 4 không áp dụng (D21/D24/D26/D32); +5 file test | `d30af85` | 🟢 web · android · chromium-offline | xác nhận trên máy thật cùng TEST-002 |
 | `CONTENT-011-SUA-VONG2` | Sửa 22 dòng Hội đồng vòng 2 còn SỬA ([phiếu](lanes/CONTENT-011-SUA-VONG2.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `CONTENT-012-NOTICE` | Kiểm kê giấy phép package gián tiếp + bản nháp NOTICE ([phiếu](lanes/CONTENT-012-NOTICE.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `CONTENT-013-THU-XIN-PHEP` | Bản nháp thư xin phép VRI và đơn vị giữ bản dịch HT. Minh Châu ([phiếu](lanes/CONTENT-013-THU-XIN-PHEP.md)) | — | — | ⬜ chưa giao | — | — | — |
 
 ## Thứ tự land dự kiến
 
@@ -174,3 +176,9 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
   `assets/**`/`web/**`; 3 sửa lệch đều nằm trong D28 (không vượt D21). Nhánh agent tách từ HUB
   trước khi PR #29 viết lại SHA nên HUB cherry-pick đúng 1 commit việc (`54f1987` → `d30af85`;
   commit nhận việc rỗng, bỏ), đóng PR #28. Cập nhật SHA mới sau phát hành cho THƯ-01..03.
+- 2026-12-10 · HUB · Nghiệm thu #25 `CONTENT-010-GIAY-PHEP` và #24 `CONTENT-009-TEN-VIET-49` → ✅
+  (THƯ-06, THƯ-05 đóng). Cả hai đã rebase lên `89aa26f`, mỗi PR 1 commit, đúng vùng file, CI đủ
+  6 check xanh. #25: đủ thành phần phiếu, 5 rủi ro trong PR. #24: 49/49 dòng, 30/18/1, mỗi đề xuất
+  đổi có URL (HUB chưa mở được link vì sandbox không ra mạng ngoài; Thầy kiểm ngẫu nhiên vài link).
+  Tên Việt **chưa áp dụng**: chờ CONTENT-011 land để tránh hai việc cùng sửa `assets/data`.
+  Mở THƯ-11 `CONTENT-012-NOTICE` và THƯ-12 `CONTENT-013-THU-XIN-PHEP` (từ mục 4 bản kiểm tra).
