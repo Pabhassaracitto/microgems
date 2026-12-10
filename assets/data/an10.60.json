@@ -29,9 +29,10 @@
       "fact_pali": "Katamā dasa? Aniccasaññā, anattasaññā, asubhasaññā, ādīnavasaññā, pahānasaññā, virāgasaññā, nirodhasaññā, sabbaloke anabhiratasaññā, sabbasaṅkhāresu anicchāsaññā, ānāpānassati.",
       "citation": "AN 10.60",
       "citation_full": "Aṅguttara Nikāya 10.60 · Girimānandasutta",
-      "qa_status": "self_checked",
+      "qa_status": "peer_reviewed",
       "chu_giai_vi": "Một số bản PTS/SuttaCentral đọc tưởng thứ chín là ‘aniccasaññā’ (vô thường nơi mọi hành). Bản này giữ ‘anicchāsaññā’ (không mong cầu đối với mọi hành) theo CST.",
-      "chu_giai_nguon": "Đối chiếu dị bản: CST/VRI (VipassanaTech tipitaka-xml) ‘anicchāsaññā’; bản PTS/SuttaCentral ‘aniccasaññā’."
+      "chu_giai_nguon": "Đối chiếu dị bản: CST/VRI (VipassanaTech tipitaka-xml) ‘anicchāsaññā’; bản PTS/SuttaCentral ‘aniccasaññā’.",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
     },
     {
       "level": 3,
