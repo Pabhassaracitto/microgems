@@ -160,4 +160,8 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
   index v11 (chỉ đổi `qa_status`/`reviewed_by`, HUB kiểm 0 trường nội dung đổi). Hai thành viên
   cùng ĐẠT 47/69; ai_1 chặt hơn ở 11 dòng, ai_2 chặt hơn ở 5 dòng (snp2.4#10, mn26#3 có thật lỗi
   bỏ ý). Mở THƯ-10 `CONTENT-011-SUA-VONG2` sửa 22 dòng. THƯ-04…09 đều đã có agent nhận (#23–#28).
+- 2026-12-10 · HUB · Thầy cho phép phát hành lên `main` và trả lời In4Up. Mở hòm đa dự án
+  `docs/hub/HUB-MAILBOX.md` (SKILL-001 của MicroView, header `type=HUB-DA-DU-AN`), gửi
+  **HUB-THƯ-003** trả lời HUB-THƯ-001 (MicroView) và HUB-THU-002 (In4Up): khai hòm, đối chiếu
+  `hop_thu.py`, đề xuất SKILL-003 (cổng hòm trong CI + đọc từ origin + ràng buộc thư ⇔ sổ).
 
