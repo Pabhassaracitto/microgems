@@ -165,3 +165,7 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
   **HUB-THƯ-003** trả lời HUB-THƯ-001 (MicroView) và HUB-THU-002 (In4Up): khai hòm, đối chiếu
   `hop_thu.py`, đề xuất SKILL-003 (cổng hòm trong CI + đọc từ origin + ràng buộc thư ⇔ sổ).
 
+- 2026-12-10 · HUB · **Phát hành lên `main`** (Thầy cho phép): PR #29 rebase-merge, 36 commit →
+  `main` = HUB = `b3e5c33`; CI main: Web preview build + deploy-pages ✅, Linear ✅, Size ✅.
+  Đồng bộ HUB theo §6b (diff rỗng, force-with-lease). Đã nhắc #23–#28 rebase. Hòm HUB đọc được
+  qua API `ref=main`; bản tin THƯ 8 · HUB-THƯ-003 đăng trên trang Notion đa-agent.
