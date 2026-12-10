@@ -71,15 +71,23 @@ Trả lời Thầy bằng tiếng Việt, xưng con.
 
 | Thư | Mã việc | Việc | Trạng thái |
 |---|---|---|---|
-| THƯ-01 | `CONTENT-006-HOIDONG-V2A` | Hội đồng AI vòng 2, cột ai_1, 69 dòng | 📬 CHỜ NHẬN |
-| THƯ-02 | `CONTENT-007-HOIDONG-V2B` | Hội đồng AI vòng 2, cột ai_2, 69 dòng | 📬 CHỜ NHẬN |
-| THƯ-03 | `IMG-003-VE-LAI-DC11` | Vẽ lại ảnh dc11 | 📬 CHỜ NHẬN |
+| THƯ-01 | `CONTENT-006-HOIDONG-V2A` | Hội đồng AI vòng 2, cột ai_1, 69 dòng | 🔨 ĐANG LÀM (PR #20) |
+| THƯ-02 | `CONTENT-007-HOIDONG-V2B` | Hội đồng AI vòng 2, cột ai_2, 69 dòng | 🔨 ĐANG LÀM (PR #22) |
+| THƯ-03 | `IMG-003-VE-LAI-DC11` | Vẽ lại ảnh dc11 | 🔨 ĐANG LÀM (PR #21) |
+| THƯ-04 | `CONTENT-008-KIEM-TRICH-DAN` | Máy kiểm trích dẫn Pali 154 sự thật (Verified_Citations_v1) | 📬 CHỜ NHẬN |
+| THƯ-05 | `CONTENT-009-TEN-VIET-49` | Đề xuất chuẩn hoá tên Việt 49 Bit theo HT. Thích Minh Châu | 📬 CHỜ NHẬN |
+| THƯ-06 | `CONTENT-010-GIAY-PHEP` | Bản kiểm tra giấy phép v1 (Plan 0.3) | 📬 CHỜ NHẬN |
+| THƯ-07 | `TEST-002-HIEU-NANG` | Công cụ đo hiệu năng D27 + 60 FPS | 📬 CHỜ NHẬN |
+| THƯ-08 | `WEB-004-WEBKIT-FIREFOX` | Kiểm offline trên WebKit (gần Safari) và Firefox | 📬 CHỜ NHẬN |
+| THƯ-09 | `APP-003-VONG-DOI-D28` | Đối chiếu Lifecycle + Dashboard với MicroView PRD v4.0 | 📬 CHỜ NHẬN |
 
 Ký hiệu: 📬 CHỜ NHẬN · 🔨 ĐANG LÀM (có PR nháp) · ✅ ĐÃ ĐÓNG (đã land) · 🚫 HUỶ.
 Các việc trước THƯ-01 được giao bằng prompt dán tay (xem [`lanes/PROMPTS.md`](lanes/PROMPTS.md)).
 
-Thứ tự nên nhận: THƯ-01 và THƯ-02 trước (đường găng tới launch), chạy song song; THƯ-03
-nhỏ, nhận lúc nào cũng được.
+Thứ tự nên nhận: THƯ-01 và THƯ-02 trước (đường găng tới launch), chạy song song. THƯ-03
+đến THƯ-09 độc lập với nhau và với THƯ-01/02 (mỗi thư một vùng file riêng), nhận song song
+được hết. Trong nhóm này, THƯ-04 (kiểm trích dẫn) và THƯ-07 (đo hiệu năng) phục vụ trực tiếp
+tiêu chí launch #5, #6, #7 nên ưu tiên hơn.
 
 ---
 
@@ -125,3 +133,63 @@ nhỏ, nhận lúc nào cũng được.
 - **Loại trừ:** không có.
 - **Nghiệm thu:** `python3 tool/image_kit.py status` vẫn 49/49 và dưới 10 MB; PR 1 commit
   có ảnh xem trước; CI xanh.
+
+### THƯ-04 — HUB → agent: Máy kiểm trích dẫn Pali (Verified_Citations_v1) (2026-12-10)
+
+> CẤP VIỆC: `CONTENT-008-KIEM-TRICH-DAN`
+
+- **Phiếu:** [`lanes/CONTENT-008-KIEM-TRICH-DAN.md`](lanes/CONTENT-008-KIEM-TRICH-DAN.md)
+- **Việc:** viết `tool/kiem_trich_dan.py` kiểm từng `fact_pali` của 154 level có nằm trong file CST của bài kinh được trích (tải từng file từ `VipassanaTech/tipitaka-xml`, không clone), có test với fixture; ghi báo cáo `docs/review/kiem_trich_dan/Verified_Citations_v1.md`.
+- **Ràng buộc:** không sửa `assets/data/**`; lệch ghi vào báo cáo cho HUB sửa. Không commit file XML. Không đoán: không mở được nguồn thì ghi rõ.
+- **Loại trừ:** không có.
+- **Nghiệm thu:** test xanh; báo cáo đủ 154 dòng; PR ghi số KHỚP / MỘT PHẦN / KHÔNG KHỚP / KHÔNG MỞ ĐƯỢC; CI xanh.
+
+### THƯ-05 — HUB → agent: Chuẩn hoá tên Việt 49 Bit (2026-12-10)
+
+> CẤP VIỆC: `CONTENT-009-TEN-VIET-49`
+
+- **Phiếu:** [`lanes/CONTENT-009-TEN-VIET-49.md`](lanes/CONTENT-009-TEN-VIET-49.md)
+- **Việc:** đối chiếu `name_vi` của 49 Bit với tên trong bản dịch HT. Thích Minh Châu, mỗi tên có URL nguồn; ghi bảng đề xuất `docs/review/ten_viet/CONTENT-009-TEN-VIET-49.md`.
+- **Ràng buộc:** chỉ chạm `docs/review/ten_viet/**`, không sửa `assets/data/**`. Không tìm được nguồn thì ghi "chưa tìm được nguồn", không đoán.
+- **Loại trừ:** không có.
+- **Nghiệm thu:** đủ 49 dòng, mỗi đề xuất đổi có URL; PR ghi số giữ / đổi / chưa có nguồn; CI xanh.
+
+### THƯ-06 — HUB → agent: Kiểm tra giấy phép v1 (2026-12-10)
+
+> CẤP VIỆC: `CONTENT-010-GIAY-PHEP`
+
+- **Phiếu:** [`lanes/CONTENT-010-GIAY-PHEP.md`](lanes/CONTENT-010-GIAY-PHEP.md)
+- **Việc:** lập `docs/legal/KIEM_TRA_GIAY_PHEP_v1.md`: giấy phép của mọi thành phần (Pali CST, tipitaka-xml, SuttaCentral, bản dịch HT. Minh Châu, ảnh AI, audio TTS, font, package, mã nguồn app) kèm link và việc PO phải làm.
+- **Ràng buộc:** chỉ chạm `docs/legal/**`. Không thêm LICENSE, không sửa code. Ghi rõ đây là kiểm tra kỹ thuật, không phải ý kiến pháp lý.
+- **Loại trừ:** không có.
+- **Nghiệm thu:** mỗi dòng có link nguồn; PR tóm tắt 3–5 rủi ro lớn nhất; CI xanh.
+
+### THƯ-07 — HUB → agent: Đo hiệu năng D27 + 60 FPS (2026-12-10)
+
+> CẤP VIỆC: `TEST-002-HIEU-NANG`
+
+- **Phiếu:** [`lanes/TEST-002-HIEU-NANG.md`](lanes/TEST-002-HIEU-NANG.md)
+- **Việc:** viết integration test đo khung hình phiên học bé và phiên ôn Hành giả, driver ghi JSON, hướng dẫn `docs/qa/DO_HIEU_NANG.md` để Thầy đo trên máy thật, và workflow `hieu-nang.yml` chạy trên Android emulator (debug, không đặt ngưỡng).
+- **Ràng buộc:** chỉ chạm `integration_test/**`, `test_driver/**`, `docs/qa/**`, `.github/workflows/hieu-nang.yml`; được thêm đúng dev dependency `integration_test` (sdk) vào `pubspec.yaml`/`pubspec.lock`, không thêm package khác.
+- **Loại trừ:** không có.
+- **Nghiệm thu:** workflow emulator xanh có annotation khung hình; hướng dẫn đủ để Thầy tự làm; CI web + Android xanh.
+
+### THƯ-08 — HUB → agent: Kiểm offline trên WebKit và Firefox (2026-12-10)
+
+> CẤP VIỆC: `WEB-004-WEBKIT-FIREFOX`
+
+- **Phiếu:** [`lanes/WEB-004-WEBKIT-FIREFOX.md`](lanes/WEB-004-WEBKIT-FIREFOX.md)
+- **Việc:** chạy cùng bộ kiểm offline (gói 49 Bit, offline reload, resume, Range 206, cache media bền) trên chromium + webkit + firefox trong `web-e2e.yml`, ghi `storage.estimate` từng trình duyệt.
+- **Ràng buộc:** chỉ chạm `test_e2e/**`, `.github/workflows/web-e2e.yml`; `web/sw.js` và service offline web chỉ khi sửa lỗi thật. Kiểm hỏng vì giới hạn engine phải đánh dấu có lý do, không bỏ qua im lặng.
+- **Loại trừ:** không có.
+- **Nghiệm thu:** ma trận 3 trình duyệt chạy trong CI; PR có bảng kết quả từng trình duyệt; CI xanh.
+
+### THƯ-09 — HUB → agent: Đối chiếu Lifecycle + Dashboard (tiêu chí #9) (2026-12-10)
+
+> CẤP VIỆC: `APP-003-VONG-DOI-D28`
+
+- **Phiếu:** [`lanes/APP-003-VONG-DOI-D28.md`](lanes/APP-003-VONG-DOI-D28.md)
+- **Việc:** đọc MicroView PRD v4.0 và code lifecycle/dashboard của repo `Pabhassaracitto/microview` (chỉ đọc), lập bảng đối chiếu `docs/qa/D28-VONG-DOI.md`, viết test khoá hành vi đã khớp, sửa hành vi lệch mà PRD bắt buộc.
+- **Ràng buộc:** chỉ chạm `lib/domain/**`, `lib/presentation/screens/dashboard/**`, `lib/services/**` (khi sửa lệch), `test/**`, `docs/qa/**`. Không thêm tính năng ngoài spec (D21). Lệch có chủ đích (D22, D26…) ghi "không áp dụng" kèm số quyết định.
+- **Loại trừ:** không có.
+- **Nghiệm thu:** bảng đủ mọi điều, mỗi dòng khớp có test; PR ghi số khớp / đã sửa / không áp dụng; CI web + Android xanh.
