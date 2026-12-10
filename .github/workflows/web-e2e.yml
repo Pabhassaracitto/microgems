@@ -1,4 +1,7 @@
-name: Web offline E2E (Chromium)
+name: Web offline E2E (Chromium, WebKit, Firefox)
+
+# WEB-004-WEBKIT-FIREFOX: cùng một bộ kiểm offline chạy trên ba engine.
+# Build web một lần, ba job song song tải cùng artifact rồi kiểm riêng từng engine.
 
 on:
   push:
@@ -11,6 +14,17 @@ on:
       - 'tool/media_manifest.py'
       - '.github/workflows/web-e2e.yml'
   workflow_dispatch:
+    inputs:
+      browser:
+        description: 'Engine chạy thử (all = ma trận 3 engine)'
+        required: false
+        default: all
+        type: choice
+        options:
+          - all
+          - chromium
+          - webkit
+          - firefox
 
 permissions:
   contents: read
@@ -19,10 +33,14 @@ concurrency:
   group: web-e2e-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  PLAYWRIGHT_VERSION: '1.65.2'
+
 jobs:
-  chromium-offline:
+  build-web:
+    name: Build web release
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
 
@@ -45,21 +63,71 @@ jobs:
       - name: Generate media manifest
         run: python3 tool/media_manifest.py build/web
 
-      - name: Install Playwright
-        run: npm install --no-save --no-package-lock playwright@1.65.2
+      - name: Upload web build
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-build
+          path: build/web
+          retention-days: 3
 
-      - name: Locate preinstalled Chromium
+  select-browsers:
+    name: Chọn engine
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      browsers: ${{ steps.pick.outputs.browsers }}
+    steps:
+      - id: pick
+        env:
+          REQUESTED: ${{ inputs.browser || 'all' }}
         run: |
-          for browser in chromium chromium-browser google-chrome google-chrome-stable; do
-            if command -v "$browser" >/dev/null 2>&1; then
-              executable=$(command -v "$browser")
-              echo "CHROMIUM_EXECUTABLE_PATH=$executable" >> "$GITHUB_ENV"
-              "$executable" --version
-              exit 0
-            fi
-          done
-          echo "::error::GitHub runner does not have Chromium/Chrome preinstalled"
-          exit 1
+          case "$REQUESTED" in
+            chromium|webkit|firefox)
+              echo "browsers=[\"$REQUESTED\"]" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo 'browsers=["chromium","webkit","firefox"]' >> "$GITHUB_OUTPUT"
+              ;;
+          esac
+
+  offline:
+    name: offline-${{ matrix.browser }}
+    needs: [build-web, select-browsers]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: ${{ fromJSON(needs.select-browsers.outputs.browsers) }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Download web build
+        uses: actions/download-artifact@v4
+        with:
+          name: web-build
+          path: build/web
+
+      - name: Install Playwright
+        run: npm install --no-save --no-package-lock playwright@${{ env.PLAYWRIGHT_VERSION }}
+
+      # WebKit và Firefox cần tải bản build Playwright; Chromium cũng dùng bản
+      # Playwright pin theo version để ba engine cùng một bộ đo.
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-${{ matrix.browser }}
+
+      # Trần 15 phút: CDN/apt của runner đôi khi treo, phải đỏ nhanh để chạy lại
+      # chứ không đốt hết 45 phút của job.
+      - name: Install ${{ matrix.browser }} browser
+        timeout-minutes: 15
+        run: npx playwright install --with-deps ${{ matrix.browser }}
 
       - name: Serve the release build
         run: |
@@ -74,8 +142,9 @@ jobs:
           cat /tmp/microgems-web-e2e-server.log
           exit 1
 
-      - name: Verify starter pack offline and resumable in Chromium
+      - name: Verify starter pack offline and resumable in ${{ matrix.browser }}
         env:
+          WEB_E2E_BROWSER: ${{ matrix.browser }}
           WEB_BUILD_DIR: build/web
           WEB_E2E_BASE_URL: http://127.0.0.1:4173/microgems/
         run: node test_e2e/offline.spec.cjs
