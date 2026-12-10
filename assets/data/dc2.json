@@ -11,7 +11,7 @@
   "image": "",
   "audio_vi": "",
   "audio_pali": "",
-  "qa_status": "self_checked",
+  "qa_status": "peer_reviewed",
   "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — AN 8.39 (s0404m1), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 5 (nhóm D) — chờ Hội đồng AI duyệt (D32).",
   "intelligence_programs": [
     {
@@ -20,7 +20,8 @@
       "fact_pali": "Ariyasāvako pāṇātipātaṃ pahāya pāṇātipātā paṭivirato hoti. … ariyasāvako adinnādānaṃ pahāya adinnādānā paṭivirato hoti…pe… kāmesumicchācāraṃ pahāya kāmesumicchācārā paṭivirato hoti…pe… musāvādaṃ pahāya musāvādā paṭivirato hoti…pe… surāmerayamajjapamādaṭṭhānaṃ pahāya surāmerayamajjapamādaṭṭhānā paṭivirato hoti.",
       "citation": "AN 8.39",
       "citation_full": "Aṅguttara Nikāya 8.39 · Abhisandasutta",
-      "qa_status": "self_checked"
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
     },
     {
       "level": 2,
@@ -28,7 +29,8 @@
       "fact_pali": "Pāṇātipātā paṭivirato, bhikkhave, ariyasāvako aparimāṇānaṃ sattānaṃ abhayaṃ deti, averaṃ deti, abyābajjhaṃ deti. Aparimāṇānaṃ sattānaṃ abhayaṃ datvā averaṃ datvā abyābajjhaṃ datvā aparimāṇassa abhayassa averassa abyābajjhassa bhāgī hoti.",
       "citation": "AN 8.39",
       "citation_full": "Aṅguttara Nikāya 8.39 · Abhisandasutta",
-      "qa_status": "self_checked"
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
     },
     {
       "level": 3,

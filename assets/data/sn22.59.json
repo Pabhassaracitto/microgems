@@ -11,7 +11,7 @@
   "image": "",
   "audio_vi": "",
   "audio_pali": "",
-  "qa_status": "self_checked",
+  "qa_status": "peer_reviewed",
   "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — SN 22.59 (CST s0303m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 2 — chờ học giả Pali duyệt.",
   "intelligence_programs": [
     {
@@ -20,7 +20,8 @@
       "fact_pali": "Rūpaṃ, bhikkhave, anattā. Rūpañca hidaṃ, bhikkhave, attā abhavissa, nayidaṃ rūpaṃ ābādhāya saṃvatteyya, labbhetha ca rūpe – ‘evaṃ me rūpaṃ hotu, evaṃ me rūpaṃ mā ahosī’ti.",
       "citation": "SN 22.59",
       "citation_full": "Saṃyutta Nikāya 22.59 · Khandhasaṃyutta",
-      "qa_status": "self_checked"
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
     },
     {
       "level": 2,
@@ -28,7 +29,8 @@
       "fact_pali": "“Taṃ kiṃ maññatha, bhikkhave, rūpaṃ niccaṃ vā aniccaṃ vā”ti? “Aniccaṃ, bhante”. “Yaṃ panāniccaṃ dukkhaṃ vā taṃ sukhaṃ vā”ti? “Dukkhaṃ, bhante”. “Yaṃ panāniccaṃ dukkhaṃ vipariṇāmadhammaṃ, kallaṃ nu taṃ samanupassituṃ – ‘etaṃ mama, esohamasmi, eso me attā’”ti? “No hetaṃ, bhante”.",
       "citation": "SN 22.59",
       "citation_full": "Saṃyutta Nikāya 22.59 · Khandhasaṃyutta",
-      "qa_status": "self_checked"
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
     },
     {
       "level": 3,

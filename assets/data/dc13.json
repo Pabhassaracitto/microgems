@@ -11,7 +11,7 @@
   "image": "",
   "audio_vi": "",
   "audio_pali": "",
-  "qa_status": "self_checked",
+  "qa_status": "peer_reviewed",
   "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — SN 46.5, SN 46.14 (s0305m), MN 118 (s0203m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 5 (nhóm D) — chờ Hội đồng AI duyệt (D32).",
   "intelligence_programs": [
     {
@@ -20,7 +20,8 @@
       "fact_pali": "Bodhāya saṃvattantīti kho, bhikkhu, tasmā ‘bojjhaṅgā’ti vuccanti. Idha, bhikkhu, satisambojjhaṅgaṃ bhāveti vivekanissitaṃ virāganissitaṃ nirodhanissitaṃ vossaggapariṇāmiṃ…pe… upekkhāsambojjhaṅgaṃ bhāveti vivekanissitaṃ virāganissitaṃ nirodhanissitaṃ vossaggapariṇāmiṃ.",
       "citation": "SN 46.5",
       "citation_full": "Saṃyutta Nikāya 46.5 · Bhikkhusutta",
-      "qa_status": "self_checked"
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
     },
     {
       "level": 2,
@@ -36,7 +37,8 @@
       "fact_pali": "Ānāpānassati, bhikkhave, bhāvitā bahulīkatā cattāro satipaṭṭhāne paripūreti. Cattāro satipaṭṭhānā bhāvitā bahulīkatā satta bojjhaṅge paripūrenti. Satta bojjhaṅgā bhāvitā bahulīkatā vijjāvimuttiṃ paripūrenti.",
       "citation": "MN 118",
       "citation_full": "Majjhima Nikāya 118 · Ānāpānassatisutta",
-      "qa_status": "self_checked"
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
     }
   ]
 }

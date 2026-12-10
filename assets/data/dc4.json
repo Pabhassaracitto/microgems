@@ -11,7 +11,7 @@
   "image": "",
   "audio_vi": "",
   "audio_pali": "",
-  "qa_status": "self_checked",
+  "qa_status": "peer_reviewed",
   "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — SN 56.21, 56.11, 56.31 (s0305m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 5 (nhóm D) — chờ Hội đồng AI duyệt (D32).",
   "intelligence_programs": [
     {
@@ -20,7 +20,8 @@
       "fact_pali": "Catunnaṃ, bhikkhave, ariyasaccānaṃ ananubodhā appaṭivedhā evamidaṃ dīghamaddhānaṃ sandhāvitaṃ saṃsaritaṃ mamañceva tumhākañca … ucchinnā bhavataṇhā, khīṇā bhavanetti; natthidāni punabbhavo.",
       "citation": "SN 56.21",
       "citation_full": "Saṃyutta Nikāya 56.21 · Koṭigāmasutta",
-      "qa_status": "self_checked"
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
     },
     {
       "level": 2,
@@ -28,7 +29,8 @@
       "fact_pali": "Taṃ kho panidaṃ dukkhaṃ ariyasaccaṃ pariññeyya’nti … Taṃ kho panidaṃ dukkhasamudayaṃ ariyasaccaṃ pahātabba’nti … Taṃ kho panidaṃ dukkhanirodhaṃ ariyasaccaṃ sacchikātabba’nti … Taṃ kho panidaṃ dukkhanirodhagāminī paṭipadā ariyasaccaṃ bhāvetabba’nti … imesu catūsu ariyasaccesu evaṃ tiparivaṭṭaṃ dvādasākāraṃ.",
       "citation": "SN 56.11",
       "citation_full": "Saṃyutta Nikāya 56.11 · Dhammacakkappavattanasutta",
-      "qa_status": "self_checked"
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
     },
     {
       "level": 3,

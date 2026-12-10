@@ -114,11 +114,11 @@ tiêu chí launch #5 (sign-off người) vẫn giữ nguyên (D32).
 
 | Bảng | Số sự thật | Đã có kết luận hội đồng | approved |
 |---|---|---|---|
-| Nhóm A — Kinh nền tảng (`review_nhom_A.csv`) | 37 | 0 | 0 |
-| Nhóm D — Khái niệm Pháp học (`review_nhom_D.csv`) | 42 | 0 | 0 |
-| Nhóm C — Trung Bộ (`review_nhom_C.csv`) | 45 | 0 | 0 |
-| Nhóm B — Trường Bộ (`review_nhom_B.csv`) | 30 | 0 | 0 |
-| **Tổng** | **154** | 0 | 0 |
+| Nhóm A — Kinh nền tảng (`review_nhom_A.csv`) | 37 | 2 cột (28 ĐẠT kép · 9 SỬA) | 0 (28 `peer_reviewed`) |
+| Nhóm D — Khái niệm Pháp học (`review_nhom_D.csv`) | 42 | 2 cột (23 ĐẠT kép · 19 SỬA) | 0 (23 `peer_reviewed`) |
+| Nhóm C — Trung Bộ (`review_nhom_C.csv`) | 45 | 1 cột `ai_2` (24 SỬA); chờ `ai_1` | 0 |
+| Nhóm B — Trường Bộ (`review_nhom_B.csv`) | 30 | 1 cột `ai_2` (16 SỬA); chờ `ai_1` | 0 |
+| **Tổng** | **154** | 233/308 kết luận · 0 SAI (2026-12-10) | 0 (51 `peer_reviewed`) |
 
 Nhóm D có những dòng **cần hội đồng chú ý** (xem `ghi_chu_soan_thao`): số kinh AN 3.89 (gợi ý cũ AN 3.88) và AN 11.15/11.16; số kệ Bv 2 theo CST; các câu diễn giải theo Chú giải (dc6 L3, dc13 L2).
 
