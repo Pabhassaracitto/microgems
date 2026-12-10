@@ -8,6 +8,7 @@ on:
       - 'web/**'
       - 'lib/**'
       - 'test_e2e/**'
+      - 'tool/media_manifest.py'
       - '.github/workflows/web-e2e.yml'
   workflow_dispatch:
 
@@ -39,6 +40,10 @@ jobs:
 
       - name: Build web release
         run: flutter build web --release --no-web-resources-cdn --base-href /microgems/
+
+      # WEB-003: hash media cho service worker chỉ tải lại file đã đổi.
+      - name: Generate media manifest
+        run: python3 tool/media_manifest.py build/web
 
       - name: Install Playwright
         run: npm install --no-save --no-package-lock playwright@1.65.2
