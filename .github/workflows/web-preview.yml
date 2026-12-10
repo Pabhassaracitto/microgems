@@ -79,6 +79,10 @@ jobs:
           echo "${GITHUB_SHA}" > build/web/BUILD_SHA.txt
           cp content_report.md build/web/ || true
 
+      # WEB-003-MEDIA-CACHE: hash media để service worker chỉ tải lại file đã đổi.
+      - name: Generate media manifest
+        run: python3 tool/media_manifest.py build/web
+
       - name: Report analyze/test as annotations
         if: always()
         run: python3 .github/scripts/report_annotations.py

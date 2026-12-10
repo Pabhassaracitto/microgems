@@ -386,6 +386,113 @@ mọi commit phải nằm trong PR, không push lẻ sau khi PR đã land. Trả
 
 ---
 
+## Đợt 4 (2026-12-10): bảng ưu tiên
+
+| Mã việc | Vùng | Ưu tiên | Lý do |
+|---|---|---|---|
+| `CONTENT-006-HOIDONG-V2A` | Nội dung | **1** | Hội đồng vòng 2, cột ai_1: 69 dòng đã sửa. Đường găng tới launch |
+| `CONTENT-007-HOIDONG-V2B` | Nội dung | **1** | Hội đồng vòng 2, cột ai_2: chạy song song, độc lập với V2A |
+| `IMG-003-VE-LAI-DC11` | Ảnh | 2 | Vẽ lại 1 ảnh có bố cục chữ thập |
+
+Ba việc chạy song song được. Nên giao V2A và V2B cho hai phiên khác nhau, nếu được thì khác mô hình.
+
+---
+
+## CONTENT-006-HOIDONG-V2A — Hội đồng AI vòng 2: cột ai_1, 69 dòng đã sửa
+
+```
+Mã việc: CONTENT-006-HOIDONG-V2A — dự án MicroGems.
+
+Bước 0 — XƯNG DANH (bắt buộc, trước mọi việc khác): câu ĐẦU TIÊN trong báo cáo đầu tiên con gửi
+Thầy phải đúng mẫu, nguyên văn:
+  CON NHẬN `CONTENT-006-HOIDONG-V2A` — nhánh `<tên nhánh của con, lấy bằng git branch --show-current>`
+Lý do: Thầy không nhớ được chuỗi hex của nhánh; thiếu câu này thì sau khi nghiệm thu không biết
+đóng nhánh nào. Các báo cáo sau chỉ cần mở đầu bằng CONTENT-006-HOIDONG-V2A.
+
+Bước 1 — Rebase nhánh phiên của con lên origin/arena/fbcf9af0-microgems (HUB điều phối), rồi đọc
+AGENTS.md và docs/project/MA-VIEC-KHOP-LENH.md. Tra sổ đúng mục 3 của giao thức. Nếu đã có người
+giữ việc này thì DỪNG và báo Thầy.
+
+Bước 2 — Đăng ký bằng PR nháp đúng mục 4 của giao thức (commit rỗng
+"chore(CONTENT-006-HOIDONG-V2A): CON NHẬN — đăng ký", PR draft vào arena/fbcf9af0-microgems, tiêu đề
+bắt đầu bằng CONTENT-006-HOIDONG-V2A).
+
+Bước 3 — Làm đúng phiếu docs/project/lanes/CONTENT-006-HOIDONG-V2A.md. Con là MỘT thành viên Hội đồng AI vòng 2 (D32): chấm độc lập cột ai_1 cho 69 dòng
+trong docs/review/vong2_danh_sach.txt, theo 5 tiêu chí của docs/review/HOI_DONG_AI.md và tiêu chí
+D36 trong phiếu. Không đọc cột ai_*/po_xac_nhan, không mở file của thành viên khác trong
+docs/review/hoi_dong/. Chỉ tạo đúng một file kết luận như phiếu ghi. Không chắc thì chọn SỬA và
+nói rõ cần kiểm gì, không đoán, không nương tay. Tự kiểm bằng
+python3 tool/hoi_dong.py gop --thu <file của con> (đủ 69 dòng, 0 lỗi).
+Không sửa file chỉ HUB được sửa (AGENTS.md §4). Trước khi bỏ draft, gom commit thành 1–3 commit
+chính yếu (docs/project/lanes/README.md §2b), chỉ rebase, không merge. Không mở PR vào main, không
+tự merge. Xong thì bỏ draft (gh pr ready) và ghi số run CI trong PR; mọi commit phải nằm trong PR,
+không push lẻ sau khi PR đã land. Trả lời Thầy bằng tiếng Việt, xưng con.
+```
+
+---
+
+## CONTENT-007-HOIDONG-V2B — Hội đồng AI vòng 2: cột ai_2, 69 dòng đã sửa
+
+```
+Mã việc: CONTENT-007-HOIDONG-V2B — dự án MicroGems.
+
+Bước 0 — XƯNG DANH (bắt buộc, trước mọi việc khác): câu ĐẦU TIÊN trong báo cáo đầu tiên con gửi
+Thầy phải đúng mẫu, nguyên văn:
+  CON NHẬN `CONTENT-007-HOIDONG-V2B` — nhánh `<tên nhánh của con, lấy bằng git branch --show-current>`
+Lý do: Thầy không nhớ được chuỗi hex của nhánh; thiếu câu này thì sau khi nghiệm thu không biết
+đóng nhánh nào. Các báo cáo sau chỉ cần mở đầu bằng CONTENT-007-HOIDONG-V2B.
+
+Bước 1 — Rebase nhánh phiên của con lên origin/arena/fbcf9af0-microgems (HUB điều phối), rồi đọc
+AGENTS.md và docs/project/MA-VIEC-KHOP-LENH.md. Tra sổ đúng mục 3 của giao thức. Nếu đã có người
+giữ việc này thì DỪNG và báo Thầy.
+
+Bước 2 — Đăng ký bằng PR nháp đúng mục 4 của giao thức (commit rỗng
+"chore(CONTENT-007-HOIDONG-V2B): CON NHẬN — đăng ký", PR draft vào arena/fbcf9af0-microgems, tiêu đề
+bắt đầu bằng CONTENT-007-HOIDONG-V2B).
+
+Bước 3 — Làm đúng phiếu docs/project/lanes/CONTENT-007-HOIDONG-V2B.md. Con là MỘT thành viên Hội đồng AI vòng 2 (D32): chấm độc lập cột ai_2 cho 69 dòng
+trong docs/review/vong2_danh_sach.txt, theo 5 tiêu chí của docs/review/HOI_DONG_AI.md và tiêu chí
+D36 trong phiếu. Không đọc cột ai_*/po_xac_nhan, không mở file của thành viên khác trong
+docs/review/hoi_dong/. Chỉ tạo đúng một file kết luận như phiếu ghi. Không chắc thì chọn SỬA và
+nói rõ cần kiểm gì, không đoán, không nương tay. Tự kiểm bằng
+python3 tool/hoi_dong.py gop --thu <file của con> (đủ 69 dòng, 0 lỗi).
+Không sửa file chỉ HUB được sửa (AGENTS.md §4). Trước khi bỏ draft, gom commit thành 1–3 commit
+chính yếu (docs/project/lanes/README.md §2b), chỉ rebase, không merge. Không mở PR vào main, không
+tự merge. Xong thì bỏ draft (gh pr ready) và ghi số run CI trong PR; mọi commit phải nằm trong PR,
+không push lẻ sau khi PR đã land. Trả lời Thầy bằng tiếng Việt, xưng con.
+```
+
+---
+
+## IMG-003-VE-LAI-DC11 — Vẽ lại ảnh dc11
+
+```
+Mã việc: IMG-003-VE-LAI-DC11 — dự án MicroGems.
+
+Bước 0 — XƯNG DANH (bắt buộc, trước mọi việc khác): câu ĐẦU TIÊN trong báo cáo đầu tiên con gửi
+Thầy phải đúng mẫu, nguyên văn:
+  CON NHẬN `IMG-003-VE-LAI-DC11` — nhánh `<tên nhánh của con, lấy bằng git branch --show-current>`
+Lý do: Thầy không nhớ được chuỗi hex của nhánh; thiếu câu này thì sau khi nghiệm thu không biết
+đóng nhánh nào. Các báo cáo sau chỉ cần mở đầu bằng IMG-003-VE-LAI-DC11.
+
+Bước 1 — Rebase nhánh phiên của con lên origin/arena/fbcf9af0-microgems (HUB điều phối), rồi đọc
+AGENTS.md và docs/project/MA-VIEC-KHOP-LENH.md. Tra sổ đúng mục 3 của giao thức. Nếu đã có người
+giữ việc này thì DỪNG và báo Thầy.
+
+Bước 2 — Đăng ký bằng PR nháp đúng mục 4 của giao thức (commit rỗng
+"chore(IMG-003-VE-LAI-DC11): CON NHẬN — đăng ký", PR draft vào arena/fbcf9af0-microgems, tiêu đề
+bắt đầu bằng IMG-003-VE-LAI-DC11).
+
+Bước 3 — Làm đúng phiếu docs/project/lanes/IMG-003-VE-LAI-DC11.md. Vẽ lại đúng một ảnh assets/bits/dc11.webp theo phong cách A
+(mẫu assets/bits/snp2.4.webp), không bố cục chữ thập, rồi chuẩn hóa bằng tool/image_kit.py.
+Không sửa file chỉ HUB được sửa (AGENTS.md §4). Trước khi bỏ draft, gom commit thành 1–3 commit
+chính yếu (docs/project/lanes/README.md §2b), chỉ rebase, không merge. Không mở PR vào main, không
+tự merge. Xong thì bỏ draft (gh pr ready) và ghi số run CI trong PR; mọi commit phải nằm trong PR,
+không push lẻ sau khi PR đã land. Trả lời Thầy bằng tiếng Việt, xưng con.
+```
+
+---
+
 ## Khi agent báo xong
 
 Thầy chỉ cần nhắn HUB: **"`<MÃ VIỆC>` xong"**, ví dụ "TEST-001-ANDROID-CI xong".

@@ -167,6 +167,7 @@ lib/
 
 - [x] 2.1 Content Pipeline ✅ 2026-12-08 — `tool/content_sheet.py export/import` (CSV ⇄ JSON cho Google Sheets/Excel) + `tool/validate_content.dart` chặn CI
 - [ ] **Hội đồng AI vòng 1 xong (2026-12-10):** 308/308 kết luận, **85/154 `peer_reviewed`**, 69 dòng SỬA, 0 SAI → `CONTENT-005-SUA-HOIDONG` sửa rồi chấm lại; chú giải tách riêng, mặc định ẩn (D36, `APP-002-CHU-GIAI-TOGGLE`). Ảnh **15/49** (`IMG-002-BIT-34` làm 34 ảnh còn lại)
+- [ ] **Đợt 3 đã land (2026-12-10):** 69 dòng đã sửa + 9 chú giải có nguồn (`CONTENT-005`), công tắc chú giải mặc định tắt (`APP-002`), **ảnh 49/49** 1,60 MB (`IMG-002`), cache media bền qua các lần cập nhật web (`WEB-003`). Còn: Hội đồng vòng 2 cho 69 dòng (`CONTENT-006` + `CONTENT-007`), thu lại 41 clip audio cũ sau vòng 2, vẽ lại ảnh dc11 (`IMG-003`)
 - [ ] Batch 1: A1 Mangala ★ đủ 10 level — Bit mẫu, QA 3 tầng (Tuần 3–4, sau 0.1) — *bản nháp `assets/data/sn2.4.json` đã có: Pali đối chiếu CST (VRI), tiếng Việt là diễn ý **chưa đối chiếu** bản HT. Thích Minh Châu → `self_checked`, chờ học giả*
 - [ ] Batch 2: A2–A10 Kinh nền tảng, Level 1–3 (Tuần 5–8) — *bản nháp 27 sự thật đã có (Pali nguyên văn CST, tiếng Việt diễn ý) → `self_checked`, chờ học giả*
 - [ ] Batch 3: B1–B10 Trường Bộ, Level 1–3 (Tuần 7–11) — *bản nháp 10 Bit / 30 sự thật đã có (`dn1`…`dn31`, Pali CST, tiếng Việt diễn ý) → `self_checked`, chờ Hội đồng AI (D32) (2026-12-08)*
