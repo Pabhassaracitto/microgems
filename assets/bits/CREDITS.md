@@ -25,6 +25,11 @@ Prompt rút gọn của mỗi ảnh: "flashcard Phật giáo cho bé, màu nư�
 nền `#FDFBF9`, một chủ thể ở giữa, không chữ, không hình người cận mặt" + câu mô tả
 nội dung ở cột trên.
 
+Prompt riêng `dc11.webp` (vẽ lại `IMG-003-VE-LAI-DC11`): “đóa sen vàng thanh nhã
+trên mặt nước tĩnh, bốn đèn dầu nhỏ phát sáng êm dịu đặt cách đều trên một vòng tròn
+quanh sen, màu nước vàng nhạt và xanh ô-liu, nền kem ấm, không tia sáng định hướng,
+không chữ, không người”.
+
 ## Lô 2 — 10 ảnh (PR 2, đợt 1)
 
 | File | Bit | Nội dung (Level 1) | KB |
@@ -49,7 +54,7 @@ nội dung ở cột trên.
 | `dc8.webp` | Thập Nhị Nhân Duyên | vòng tròn 12 chiếc lá vàng–ô-liu nối cuống–đầu liên hoàn | 31 |
 | `dc9.webp` | Nghiệp (Kamma) | một hạt giống phát sáng trong đất ấm nảy ba mầm xanh (thân–lời–ý) | 20 |
 | `dc10.webp` | Tam Học (Giới – Định – Tuệ) | cây bồ-đề non với rễ vững, thân thẳng và tán lá tỏa sáng | 29 |
-| `dc11.webp` | Tứ Vô Lượng Tâm | đóa sen bốn cánh tỏa bốn luồng sáng ấm đều bốn phương | 16 |
+| `dc11.webp` | Tứ Vô Lượng Tâm | đóa sen vàng nở trên mặt nước, bốn đèn dầu nhỏ tỏa ấm đều quanh sen theo vòng tròn | 33 |
 | `dc12.webp` | Năm Triền Cái | chậu nước gốm với năm làn sương mờ tan dần, lộ ánh nắng soi rõ giữa mặt nước | 29 |
 | `dc13.webp` | Thất Giác Chi | một nhành mảnh mang bảy đóa hoa sen vàng nở dần từ nụ tới hoa | 34 |
 | `dc14.webp` | Mười Ba-la-mật | chiếc thuyền gỗ nhỏ chở mười nụ sen vàng hướng về bình minh dịu | 21 |
