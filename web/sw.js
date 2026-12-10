@@ -1,4 +1,4 @@
-/* Offline app shell; ảnh/audio chỉ lưu sau khi được yêu cầu. */
+/* App shell offline; audio/ảnh starter pack tải theo yêu cầu. */
 'use strict';
 
 // index.html truyền SHA-256 của flutter_bootstrap.js của đúng bản build.
@@ -104,6 +104,218 @@ async function cachedResponse(request) {
   return request.headers.has('Range') && response.status === 200
     ? rangeResponse(response, request.headers.get('Range')) : response;
 }
+
+function normalizeAssetPath(path) {
+  let normalized = String(path).replace(/^\.\//, '').replace(/^\/+/, '');
+  if (!normalized.startsWith('assets/assets/')) {
+    normalized = `assets/${normalized}`;
+  }
+  return normalized;
+}
+
+function decodeAssetManifestBinary(encoded) {
+  const binary = atob(encoded);
+  const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+  const state = { offset: 0 };
+  const align = (boundary) => {
+    while (state.offset % boundary !== 0) state.offset += 1;
+  };
+  const readByte = () => {
+    if (state.offset >= bytes.length) throw new Error('AssetManifest.bin.json bị cắt');
+    return bytes[state.offset++];
+  };
+  const readSize = () => {
+    const marker = readByte();
+    if (marker < 254) return marker;
+    if (marker === 254) {
+      align(2);
+      const size = bytes[state.offset] | (bytes[state.offset + 1] << 8);
+      state.offset += 2;
+      return size;
+    }
+    align(4);
+    const size = (bytes[state.offset] | (bytes[state.offset + 1] << 8) |
+      (bytes[state.offset + 2] << 16) | (bytes[state.offset + 3] << 24)) >>> 0;
+    state.offset += 4;
+    return size;
+  };
+  const readValue = () => {
+    const type = readByte();
+    if (type === 7) {
+      const length = readSize();
+      const end = state.offset + length;
+      if (end > bytes.length) throw new Error('Chuỗi AssetManifest.bin bị cắt');
+      const value = new TextDecoder().decode(bytes.subarray(state.offset, end));
+      state.offset = end;
+      return value;
+    }
+    if (type === 12) {
+      const length = readSize();
+      const values = [];
+      for (let index = 0; index < length; index += 1) values.push(readValue());
+      return values;
+    }
+    if (type === 13) {
+      const length = readSize();
+      const value = Object.create(null);
+      for (let index = 0; index < length; index += 1) {
+        value[readValue()] = readValue();
+      }
+      return value;
+    }
+    throw new Error(`Kiểu dữ liệu AssetManifest.bin chưa hỗ trợ: ${type}`);
+  };
+
+  const manifest = readValue();
+  if (state.offset !== bytes.length) throw new Error('AssetManifest.bin có dữ liệu thừa');
+  return manifest;
+}
+
+function collectManifestPaths(value, paths) {
+  if (typeof value === 'string') {
+    paths.add(value);
+    return;
+  }
+  if (Array.isArray(value)) {
+    for (const child of value) collectManifestPaths(child, paths);
+    return;
+  }
+  if (!value || typeof value !== 'object') return;
+  for (const [key, child] of Object.entries(value)) {
+    // AssetManifest.bin.json contains a base64 StandardMessageCodec map on web.
+    // Also collect nested variant paths from compatible JSON manifest formats.
+    if (typeof key === 'string') paths.add(key);
+    collectManifestPaths(child, paths);
+  }
+}
+
+async function starterPackFiles(cache) {
+  const manifestURL = localURL('assets/AssetManifest.bin.json');
+  let manifestResponse = await cache.match(manifestURL);
+  if (!manifestResponse) {
+    manifestResponse = await fetch(manifestURL);
+    if (manifestResponse.ok && manifestResponse.type !== 'opaque') {
+      await cache.put(manifestURL, manifestResponse.clone());
+    }
+  }
+  if (!manifestResponse || !manifestResponse.ok) {
+    throw new Error(`Không đọc được AssetManifest.bin.json: ${manifestResponse?.status || 0}`);
+  }
+
+  const manifestJSON = await manifestResponse.json();
+  const manifest = typeof manifestJSON === 'string'
+    ? decodeAssetManifestBinary(manifestJSON)
+    : manifestJSON;
+  const candidates = new Set();
+  collectManifestPaths(manifest, candidates);
+  const files = new Set();
+  for (const candidate of candidates) {
+    const path = normalizeAssetPath(candidate);
+    if (/^assets\/assets\/audio\/[^/]+\.mp3$/.test(path) ||
+        /^assets\/assets\/bits\/[^/]+\.webp$/.test(path)) {
+      files.add(path);
+    }
+  }
+  if (files.size === 0) {
+    throw new Error('AssetManifest.bin.json không có audio MP3 hoặc ảnh WebP');
+  }
+  return [...files].sort();
+}
+
+async function responseBytes(response) {
+  const contentLength = response.headers.get('Content-Length');
+  if (contentLength !== null) {
+    const header = Number(contentLength);
+    if (Number.isFinite(header) && header >= 0) return header;
+  }
+  return (await response.clone().arrayBuffer()).byteLength;
+}
+
+async function packSnapshot(cache, files) {
+  let done = 0;
+  let bytes = 0;
+  for (const path of files) {
+    const response = await cache.match(localURL(path));
+    if (response && response.status === 200) {
+      done += 1;
+      bytes += await responseBytes(response);
+    }
+  }
+  return { done, total: files.length, bytes };
+}
+
+function messageSender(event) {
+  const port = event.ports && event.ports[0];
+  return (message) => {
+    if (port) {
+      port.postMessage(message);
+    } else if (event.source && typeof event.source.postMessage === 'function') {
+      event.source.postMessage(message);
+    }
+  };
+}
+
+async function handleStarterPack(event, send) {
+  let state = { done: 0, total: 0, bytes: 0 };
+  try {
+    const cache = await caches.open(CACHE_NAME);
+    const files = await starterPackFiles(cache);
+    state = await packSnapshot(cache, files);
+    send({ type: 'starter-pack-progress', ...state });
+
+    // Tuần tự để giới hạn bộ nhớ và đảm bảo resume đúng ở ranh giới từng tệp.
+    // Cache Storage chỉ ghi response hoàn chỉnh; lỗi giữa chừng không xóa file đã có.
+    for (const path of files) {
+      const url = localURL(path);
+      const cached = await cache.match(url);
+      if (cached && cached.status === 200) continue;
+
+      const response = await fetch(url);
+      if (!response.ok || response.status !== 200 || response.type === 'opaque') {
+        throw new Error(`Không tải được ${path}: ${response.status}`);
+      }
+      const bytes = await responseBytes(response);
+      await cache.put(url, response.clone());
+      state = { done: state.done + 1, total: state.total, bytes: state.bytes + bytes };
+      send({ type: 'starter-pack-progress', ...state });
+    }
+    send({ type: 'starter-pack-complete', ...state });
+  } catch (error) {
+    send({
+      type: 'starter-pack-error',
+      ...state,
+      error: String(error && error.message ? error.message : error),
+    });
+  }
+}
+
+self.addEventListener('message', (event) => {
+  const type = event.data && event.data.type;
+  if (type !== 'starter-pack' && type !== 'starter-pack-status') return;
+
+  const send = messageSender(event);
+  const task = (async () => {
+    try {
+      if (type === 'starter-pack-status') {
+        const cache = await caches.open(CACHE_NAME);
+        const files = await starterPackFiles(cache);
+        const state = await packSnapshot(cache, files);
+        send({ type: 'starter-pack-status', ...state });
+      } else {
+        await handleStarterPack(event, send);
+      }
+    } catch (error) {
+      send({
+        type: 'starter-pack-error',
+        done: 0,
+        total: 0,
+        bytes: 0,
+        error: String(error && error.message ? error.message : error),
+      });
+    }
+  })();
+  event.waitUntil(task);
+});
 
 self.addEventListener('fetch', (event) => {
   const request = event.request;
