@@ -101,6 +101,21 @@ class IntelligenceRenderer {
   static String levelAudioPath(String bitId, int level, {bool pali = false}) =>
       'assets/audio/${bitId}_l${level}_${pali ? 'pi' : 'vi'}.mp3';
 
+  /// Quy ước đường dẫn ảnh (IMG-001-BIT-49) — thư mục phẳng, vì Flutter không
+  /// đóng gói thư mục con của `assets/bits/`:
+  /// `assets/bits/<bitId>.webp`. Danh sách ảnh: `python3 tool/image_kit.py status`.
+  static String bitImagePath(String bitId) => 'assets/bits/$bitId.webp';
+
+  /// Ảnh của Bit: trường `image` trong JSON (file của HUB) nếu đã điền, nếu
+  /// không thì theo quy ước [bitImagePath].
+  static String imagePathFor(BitEntity bit) => bit.imagePath.isNotEmpty
+      ? bit.imagePath
+      : bitImagePath(bit.id);
+
+  /// Ảnh của thẻ trong buổi học: dùng chung cho thẻ tên và mọi thẻ sự thật
+  /// của cùng một Bit (Spec §1.2).
+  static String cardImagePathFor(ChildCard card) => imagePathFor(card.bit);
+
   /// Thẻ tên: `audio_vi` trong JSON nếu có, nếu không theo quy ước.
   static String audioPathFor(ChildCard card) => card.level == 0
       ? (card.bit.audioViPath.isNotEmpty

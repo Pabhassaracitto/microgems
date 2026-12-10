@@ -167,7 +167,8 @@ class SessionNotifier extends StateNotifier<SessionState> {
       AssetCatalog.has,
     ));
     state = state.copyWith(
-      currentHasImage: AssetCatalog.has(card.bit.imagePath),
+      currentHasImage:
+          AssetCatalog.has(IntelligenceRenderer.cardImagePathFor(card)),
       currentHasAudio: hasAudio,
       isAudioPlaying: hasAudio,
     );
