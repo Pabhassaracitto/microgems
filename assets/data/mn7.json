@@ -34,11 +34,13 @@
     },
     {
       "level": 3,
-      "fact_vi": "Bà-la-môn Sundarikabhāradvāja tin rằng tắm ở các dòng sông thiêng như Bāhukā rửa sạch được tội. Đức Phật dạy: hãy tắm ngay tại đây — hãy đem an ổn đến cho mọi loài. Nếu không nói dối, không hại sinh mạng, không lấy của không cho, có niềm tin và không keo kiệt, thì đi đến Gayā làm gì? Giếng nước nhà ngươi cũng là Gayā.",
+      "fact_vi": "Đức Phật dạy: hãy tắm ngay tại đây — hãy đem an ổn đến cho mọi loài. Nếu không nói dối, không hại sinh mạng, không lấy của không cho, có niềm tin và không keo kiệt, thì đi đến Gayā làm gì? Giếng nước nhà ngươi cũng là Gayā.",
       "fact_pali": "Idheva sināhi brāhmaṇa, sabbabhūtesu karohi khemataṃ. “Sace musā na bhaṇasi, sace pāṇaṃ na hiṃsasi; Sace adinnaṃ nādiyasi, saddahāno amaccharī; Kiṃ kāhasi gayaṃ gantvā, udapānopi te gayā”ti.",
       "citation": "MN 7",
       "citation_full": "Majjhima Nikāya 7 · Vatthasutta",
-      "qa_status": "self_checked"
+      "qa_status": "self_checked",
+      "chu_giai_vi": "Bối cảnh: Bà-la-môn Sundarikabhāradvāja tin rằng tắm ở các dòng sông thiêng như Bāhukā có thể rửa sạch tội.",
+      "chu_giai_nguon": "Bối cảnh kinh văn MN 7 (CST/VRI); tên sông Bāhukā nằm ở phần trước đoạn kệ được trích."
     }
   ]
 }

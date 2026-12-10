@@ -16,7 +16,7 @@
   "intelligence_programs": [
     {
       "level": 1,
-      "fact_vi": "Daṇḍapāṇi hỏi Đức Phật chủ trương gì. Ngài đáp: chủ trương của Ta là không tranh cãi với bất cứ ai ở đời — dù là chư thiên, Ma vương, Phạm thiên, sa-môn, bà-la-môn hay người đời — và các tưởng không còn ám ảnh vị đã lìa dục, hết nghi, dứt hối hận, không còn khát ái đối với hữu và phi hữu.",
+      "fact_vi": "Daṇḍapāṇi hỏi Đức Phật chủ trương gì. Ngài đáp: chủ trương của Ta là không tranh cãi với bất cứ ai ở đời — dù là chư thiên, Ma vương, Phạm thiên, sa-môn, bà-la-môn hay người đời — và các tưởng không còn ám ảnh vị bà-la-môn đã lìa dục, hết nghi, dứt hối hận, không còn khát ái đối với hữu và phi hữu.",
       "fact_pali": "Yathāvādī kho, āvuso, sadevake loke samārake sabrahmake sassamaṇabrāhmaṇiyā pajāya sadevamanussāya na kenaci loke viggayha tiṭṭhati, yathā ca pana kāmehi visaṃyuttaṃ viharantaṃ taṃ brāhmaṇaṃ akathaṃkathiṃ chinnakukkuccaṃ bhavābhave vītataṇhaṃ saññā nānusenti – evaṃvādī kho ahaṃ, āvuso, evamakkhāyī.",
       "citation": "MN 18",
       "citation_full": "Majjhima Nikāya 18 · Madhupiṇḍikasutta",
@@ -33,8 +33,8 @@
     },
     {
       "level": 3,
-      "fact_vi": "Tôn giả Ānanda ví: như người đói lả gặp được viên bánh mật, ăn chỗ nào cũng thấy ngọt ngon; vị tỳ-khưu có trí, quán sát nghĩa của bài pháp này ở chỗ nào cũng được hoan hỷ, tâm tịnh tín. Đức Phật dạy: hãy gọi bài pháp này là “Pháp môn Viên bánh mật”.",
-      "fact_pali": "Jighacchādubbalyapareto madhupiṇḍikaṃ adhigaccheyya, so yato yato sāyeyya, labhetheva sādurasaṃ asecanakaṃ. Evameva kho, bhante, cetaso bhikkhu dabbajātiko, yato yato imassa dhammapariyāyassa paññāya atthaṃ upaparikkheyya, labhetheva attamanataṃ, labhetheva cetaso pasādaṃ. … “Tasmātiha tvaṃ, ānanda, imaṃ dhammapariyāyaṃ madhupiṇḍikapariyāyo tveva naṃ dhārehī”ti.",
+      "fact_vi": "Tôn giả Ānanda ví: như người đói lả gặp được viên bánh mật, ăn chỗ nào cũng thấy ngọt ngon; cũng vậy, vị tỳ-khưu, ở chỗ nào khảo sát nghĩa của bài pháp này bằng trí tuệ, chỗ ấy cũng được hoan hỷ, tâm tịnh tín. Đức Phật dạy: hãy gọi bài pháp này là “Pháp môn Viên bánh mật”.",
+      "fact_pali": "Seyyathāpi, bhante, puriso jighacchādubbalyapareto madhupiṇḍikaṃ adhigaccheyya, so yato yato sāyeyya, labhetheva sādurasaṃ asecanakaṃ. Evameva kho, bhante, cetaso bhikkhu dabbajātiko, yato yato imassa dhammapariyāyassa paññāya atthaṃ upaparikkheyya, labhetheva attamanataṃ, labhetheva cetaso pasādaṃ. … “Tasmātiha tvaṃ, ānanda, imaṃ dhammapariyāyaṃ madhupiṇḍikapariyāyo tveva naṃ dhārehī”ti.",
       "citation": "MN 18",
       "citation_full": "Majjhima Nikāya 18 · Madhupiṇḍikasutta",
       "qa_status": "self_checked"
