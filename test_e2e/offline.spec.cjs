@@ -1,9 +1,15 @@
 'use strict';
 
 const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
+
+// 16 ký tự đầu sha256 — đúng định dạng tool/media_manifest.py và web/sw.js.
+function sha256_16(buffer) {
+  return crypto.createHash('sha256').update(buffer).digest('hex').slice(0, 16);
+}
 
 const appUrl = new URL(process.env.WEB_E2E_BASE_URL || 'http://127.0.0.1:4173/microgems/');
 if (!appUrl.pathname.endsWith('/')) appUrl.pathname += '/';
@@ -52,6 +58,19 @@ async function run() {
   assert.ok(audioPaths.length > 0, 'Flutter build contains no MP3 assets');
   assert.ok(fs.existsSync(path.join(buildRoot, 'assets', 'AssetManifest.bin.json')),
     'Flutter AssetManifest.bin.json is missing');
+
+  // WEB-003: manifest media phải có và hash phải đúng với byte thật trong build.
+  const mediaManifestFile = path.join(buildRoot, 'media-manifest.json');
+  assert.ok(fs.existsSync(mediaManifestFile),
+    'thiếu media-manifest.json — chạy python3 tool/media_manifest.py build/web sau khi build');
+  const mediaManifest = JSON.parse(fs.readFileSync(mediaManifestFile, 'utf8'));
+  assert.deepEqual(Object.keys(mediaManifest).sort(), [...packPaths].sort(),
+    'media-manifest.json không khớp tập MP3/WebP của build');
+  for (const asset of packPaths) {
+    assert.equal(mediaManifest[asset],
+      sha256_16(fs.readFileSync(path.join(buildRoot, asset))),
+      `sai hash trong media-manifest.json: ${asset}`);
+  }
   await waitForServer();
 
   const launchOptions = { headless: true, args: ['--no-sandbox'] };
@@ -60,7 +79,7 @@ async function run() {
   }
   const browser = await chromium.launch(launchOptions);
   const context = await browser.newContext({ serviceWorkers: 'allow' });
-  const page = await context.newPage();
+  let page = await context.newPage();
   page.setDefaultTimeout(60000);
   const pageErrors = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
@@ -142,9 +161,10 @@ async function run() {
     await context.setOffline(false);
     await page.evaluate(async (assets) => {
       const scope = new URL('./', document.baseURI).href;
-      const prefix = `microgems:${scope}:`;
-      const cacheName = (await caches.keys()).find((name) => name.startsWith(prefix));
-      if (!cacheName) throw new Error('starter-pack cache not found');
+      const cacheName = `microgems:${scope}:media:v1`;
+      if (!(await caches.keys()).includes(cacheName)) {
+        throw new Error(`media cache not found: ${cacheName}`);
+      }
       const cache = await caches.open(cacheName);
       await Promise.all(assets.map((asset) => cache.delete(new URL(asset, document.baseURI).href)));
     }, packPaths);
@@ -175,8 +195,7 @@ async function run() {
     assert.ok(partialState.done < partialState.total, 'interruption occurred after the entire pack finished');
     const alreadyCachedPaths = await page.evaluate(async (assets) => {
       const scope = new URL('./', document.baseURI).href;
-      const prefix = `microgems:${scope}:`;
-      const cacheName = (await caches.keys()).find((name) => name.startsWith(prefix));
+      const cacheName = `microgems:${scope}:media:v1`;
       const cache = await caches.open(cacheName);
       const cached = [];
       for (const asset of assets) {
@@ -208,6 +227,133 @@ async function run() {
     assert.equal(resumeFetchCount, missingPaths.length,
       'resume fetched an unexpected number of missing media files');
 
+    // 5. WEB-003-MEDIA-CACHE: đổi build hash → SW mới kích hoạt →
+    //    offline mọi file media vẫn 200 MÀ KHÔNG tải lại (0 request mạng).
+    const scopePrefix = await page.evaluate(() =>
+      `microgems:${new URL('./', document.baseURI).href}:`);
+    const mediaCacheName = `${scopePrefix}media:v1`;
+    const beforeUpdate = await page.evaluate(async ({ prefix, media }) => {
+      const names = await caches.keys();
+      return {
+        names,
+        shell: names.filter((name) => name.startsWith(prefix) && name !== media),
+        mediaPresent: names.includes(media),
+      };
+    }, { prefix: scopePrefix, media: mediaCacheName });
+    assert.ok(beforeUpdate.mediaPresent, 'media cache chưa tồn tại sau khi tải gói');
+    assert.ok(beforeUpdate.shell.length >= 1, 'chưa thấy cache shell của build hiện tại');
+
+    fs.appendFileSync(path.join(buildRoot, 'flutter_bootstrap.js'),
+      '\n/* WEB-003-MEDIA-CACHE: e2e giả lập bản build mới */\n');
+    const newBuildHash = crypto.createHash('sha256')
+      .update(fs.readFileSync(path.join(buildRoot, 'flutter_bootstrap.js')))
+      .digest('hex');
+    await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
+    await page.waitForFunction(async () => {
+      const registration = await navigator.serviceWorker.getRegistration();
+      return Boolean(registration && registration.waiting);
+    }, null, { timeout: 60000 });
+
+    // Tab cũ còn mở thì SW mới chờ; đóng hết trang thì nó tự kích hoạt.
+    let updated = false;
+    for (let attempt = 0; attempt < 10 && !updated; attempt += 1) {
+      await page.close();
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      page = await context.newPage();
+      page.setDefaultTimeout(60000);
+      page.on('pageerror', (error) => pageErrors.push(error.message));
+      await page.goto(appUrl.href, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      updated = await page.evaluate((build) => {
+        const controller = navigator.serviceWorker.controller;
+        return Boolean(controller && controller.scriptURL.includes(`build=${build}`));
+      }, newBuildHash);
+    }
+    assert.ok(updated, 'SW build mới không kích hoạt sau khi đóng tab cũ');
+
+    const afterUpdate = await page.evaluate(async ({ shell, media }) => {
+      const names = await caches.keys();
+      return {
+        shellGone: shell.every((name) => !names.includes(name)),
+        mediaPresent: names.includes(media),
+        names,
+      };
+    }, { shell: beforeUpdate.shell, media: mediaCacheName });
+    assert.ok(afterUpdate.shellGone,
+      `cache shell build cũ chưa bị dọn: ${afterUpdate.names.join(', ')}`);
+    assert.ok(afterUpdate.mediaPresent, 'cache media bị xoá khi SW mới kích hoạt');
+
+    await admin('/__e2e__/stats/reset');
+    await context.setOffline(true);
+    const swUpdateReload = await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
+    assert.equal(swUpdateReload && swUpdateReload.status(), 200,
+      'reload offline sau khi cập nhật SW thất bại');
+    await page.waitForFunction(() => Boolean(
+      document.querySelector('flutter-view, flt-glass-pane, canvas')),
+    null, { timeout: 45000 });
+    const survivedOffline = await page.evaluate(async (assets) => {
+      const check = async (list) => Promise.all(list.map(async (asset) => {
+        try {
+          const response = await fetch(asset);
+          return { asset, status: response.status };
+        } catch (error) {
+          return { asset, status: 0, error: String(error) };
+        }
+      }));
+      const status = JSON.parse(await window.microgemsStarterPackStatus());
+      return { audio: await check(assets.mp3), images: await check(assets.webp), status };
+    }, { mp3: audioPaths, webp: imagePaths });
+    const failedAfterUpdate = [
+      ...survivedOffline.audio.filter((item) => item.status !== 200),
+      ...survivedOffline.images.filter((item) => item.status !== 200),
+    ];
+    assert.deepEqual(failedAfterUpdate, [],
+      `file media offline sau cập nhật SW: ${JSON.stringify(failedAfterUpdate.slice(0, 5))}`);
+    assert.equal(survivedOffline.status.done, packPaths.length,
+      'status sau cập nhật SW không khớp số file đã cache');
+    assert.equal(survivedOffline.status.total, packPaths.length);
+    await context.setOffline(false);
+    const survivedStats = await admin('/__e2e__/stats');
+    const survivedRequestCount = Object.values(survivedStats.mediaRequests)
+      .reduce((sum, count) => sum + count, 0);
+    assert.equal(survivedRequestCount, 0,
+      `media bị tải lại sau cập nhật SW: ${JSON.stringify(survivedStats.mediaRequests)}`);
+
+    // 6. WEB-003: đổi nội dung 1 mp3 (manifest khác hash) → chỉ file đó tải lại.
+    const changedAsset = audioPaths[0];
+    fs.appendFileSync(path.join(buildRoot, changedAsset), Buffer.from('WEB-003'));
+    const mediaManifestPath = path.join(buildRoot, 'media-manifest.json');
+    const diskManifest = JSON.parse(fs.readFileSync(mediaManifestPath, 'utf8'));
+    diskManifest[changedAsset] = sha256_16(fs.readFileSync(path.join(buildRoot, changedAsset)));
+    fs.writeFileSync(mediaManifestPath, `${JSON.stringify(diskManifest, null, 1)}\n`);
+    await admin('/__e2e__/stats/reset');
+    const changedResult = JSON.parse(await page.evaluate(() => window.microgemsStarterPackStart()));
+    assert.equal(changedResult.done, packPaths.length, 'gói phải đủ file sau khi đổi 1 mp3');
+    assert.equal(changedResult.total, packPaths.length);
+    const changedStats = await admin('/__e2e__/stats');
+    assert.deepEqual(changedStats.mediaRequests, { [`/microgems/${changedAsset}`]: 1 },
+      `chỉ file đổi nội dung được tải lại: ${JSON.stringify(changedStats.mediaRequests)}`);
+
+    // 7. WEB-003: file xoá khỏi manifest thì mất khỏi cache media, không tải lại gì.
+    const removedAsset = audioPaths[1];
+    const manifestAfterChange = JSON.parse(fs.readFileSync(mediaManifestPath, 'utf8'));
+    delete manifestAfterChange[removedAsset];
+    fs.writeFileSync(mediaManifestPath, `${JSON.stringify(manifestAfterChange, null, 1)}\n`);
+    await admin('/__e2e__/stats/reset');
+    const removedResult = JSON.parse(await page.evaluate(() => window.microgemsStarterPackStart()));
+    assert.equal(removedResult.total, packPaths.length - 1,
+      'total phải trừ file đã xoá khỏi manifest');
+    assert.equal(removedResult.done, packPaths.length - 1);
+    const removedStillCached = await page.evaluate(async (asset) => {
+      const scope = new URL('./', document.baseURI).href;
+      const cache = await caches.open(`microgems:${scope}:media:v1`);
+      return Boolean(await cache.match(new URL(asset, document.baseURI).href));
+    }, removedAsset);
+    assert.equal(removedStillCached, false,
+      `file ${removedAsset} đã xoá khỏi manifest nhưng vẫn còn trong cache media`);
+    const removedStats = await admin('/__e2e__/stats');
+    assert.deepEqual(removedStats.mediaRequests, {},
+      `không được tải lại file nào: ${JSON.stringify(removedStats.mediaRequests)}`);
+
     assert.deepEqual(pageErrors, [], `Flutter page errors: ${pageErrors.join('; ')}`);
     const report = [
       `${audioPaths.length} MP3 + ${imagePaths.length} WebP cached (${(finalState.bytes / 1000000).toFixed(3)} MB)`,
@@ -217,9 +363,17 @@ async function run() {
     ].join(' · ');
     console.log(`::notice title=WEB-002-STARTER-PACK::${report}`);
     console.log(`WEB-002-STARTER-PACK: ${report}`);
+    const mediaReport = [
+      `cập nhật build hash: cache media còn ${packPaths.length} file, offline 200, 0 request mạng`,
+      `đổi 1 mp3: chỉ ${Object.keys(changedStats.mediaRequests).length} file được tải lại`,
+      `xoá 1 file khỏi manifest: cache còn ${removedResult.done} file, không tải lại gì`,
+    ].join(' · ');
+    console.log(`::notice title=WEB-003-MEDIA-CACHE::${mediaReport}`);
+    console.log(`WEB-003-MEDIA-CACHE: ${mediaReport}`);
     if (process.env.GITHUB_STEP_SUMMARY) {
       fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
-        `\n## WEB-002-STARTER-PACK · Chromium offline\n\n- ${report}\n`);
+        `\n## WEB-002-STARTER-PACK · Chromium offline\n\n- ${report}\n` +
+        `\n## WEB-003-MEDIA-CACHE · Chromium\n\n- ${mediaReport}\n`);
     }
   } finally {
     await context.close();
