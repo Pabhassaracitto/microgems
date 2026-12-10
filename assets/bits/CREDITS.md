@@ -24,3 +24,18 @@ Toàn bộ ảnh trong thư mục này do **AI tạo trên Arena.ai**, ngày 202
 Prompt rút gọn của mỗi ảnh: "flashcard Phật giáo cho bé, màu nước mềm, vuông 1:1,
 nền `#FDFBF9`, một chủ thể ở giữa, không chữ, không hình người cận mặt" + câu mô tả
 nội dung ở cột trên.
+
+## Lô 2 — 10 ảnh (PR 2, đợt 1)
+
+| File | Bit | Nội dung (Level 1) | KB |
+|---|---|---|---|
+| `snp1.8.webp` | Sn 1.8 Kinh Từ Bi | hoa sen tỏa sáng đều bốn phía, chim–hươu–cây–bướm cùng được ánh sáng | 35 |
+| `an3.65.webp` | AN 3.65 Kinh Kālāma | ngọn đèn ở ngã ba, soi cả ba lối như nhau; khói cuộn thành dấu hỏi | 38 |
+| `snp1.1.webp` | Sn 1.1 Kinh Rắn | da rắn lột bỏ trên cỏ (không có con rắn), hai mầm non mới | 58 |
+| `snp1.6.webp` | Sn 1.6 Kinh Bại Vong | ngã rẽ: lối trái mờ lạnh có gai, lối phải lên dốc ấm sáng | 53 |
+| `an10.60.webp` | AN 10.60 Girimānanda | chén thuốc ấm bốc khói + mười viên sỏi phát sáng (mười tưởng) | 33 |
+| `dc1.webp` | Quy y Tam Bảo | ba ngọn đèn đất nằm cạnh nhau, ba ngọn lửa đều nhau | 29 |
+| `dc2.webp` | Ngũ Giới | năm hạt ngọc trên một sợi chỉ mảnh, treo thành vòng cung | 18 |
+| `dc3.webp` | Bát Quan Trai Giới | hoa sen trắng tám cánh trên mặt nước tĩnh, trăng tròn sau lưng | 48 |
+| `dc4.webp` | Tứ Diệu Đế | bốn phiến đá phẳng xếp bậc thang nhẹ lên | 25 |
+| `dc5.webp` | Bát Chánh Đạo | con đường tám phiến đá nhỏ uốn lên phía ánh sáng | 24 |
