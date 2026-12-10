@@ -7,11 +7,42 @@ const path = require('node:path');
 const source = fs.readFileSync('web/sw.js', 'utf8');
 const scope = 'https://example.test/microgems/';
 
-function harness({ version = 'a'.repeat(64), failPath, quota = false } = {}) {
+function encodeManifestValue(value) {
+  if (typeof value === 'string') {
+    const text = Buffer.from(value, 'utf8');
+    assert(text.length < 254);
+    return Buffer.concat([Buffer.from([7, text.length]), text]);
+  }
+  if (Array.isArray(value)) {
+    assert(value.length < 254);
+    return Buffer.concat([Buffer.from([12, value.length]), ...value.map(encodeManifestValue)]);
+  }
+  if (value && typeof value === 'object') {
+    const entries = Object.entries(value);
+    assert(entries.length < 254);
+    return Buffer.concat([
+      Buffer.from([13, entries.length]),
+      ...entries.flatMap(([key, child]) => [encodeManifestValue(key), encodeManifestValue(child)])
+    ]);
+  }
+  throw new TypeError(`Unsupported test manifest value: ${value}`);
+}
+
+const manifestBase64 = encodeManifestValue({
+  'assets/audio/a.mp3': [{ asset: 'assets/audio/a.mp3' }],
+  'assets/audio/b.mp3': [{ asset: 'assets/audio/b.mp3' }],
+  'assets/bits/a.webp': [{ asset: 'assets/bits/a.webp' }],
+  'assets/audio/nested/not-flat.mp3': [{ asset: 'assets/audio/nested/not-flat.mp3' }],
+  'assets/audio/ignored.ogg': [{ asset: 'assets/audio/ignored.ogg' }],
+}).toString('base64');
+
+function harness({ version = 'a'.repeat(64), failPath, quota = false, failAfterAudio = Infinity } = {}) {
   const listeners = {};
   const stores = new Map();
   const requests = [];
   let offline = false;
+  let audioFetches = 0;
+  let audioFailureLimit = failAfterAudio;
   const caches = {
     async open(name) {
       if (!stores.has(name)) stores.set(name, new Map());
@@ -29,7 +60,8 @@ function harness({ version = 'a'.repeat(64), failPath, quota = false } = {}) {
     async delete(name) { return stores.delete(name); }
   };
   const context = vm.createContext({
-    URL, Request, Response, Headers, Set, console: { warn() {} }, caches,
+    URL, Request, Response, Headers, Set, Uint8Array, TextDecoder, atob,
+    console: { warn() {} }, caches,
     self: {
       location: { href: `${scope}sw.js?build=${version}` },
       registration: { scope },
@@ -47,9 +79,17 @@ function harness({ version = 'a'.repeat(64), failPath, quota = false } = {}) {
       if (url.endsWith('assets/FontManifest.json')) {
         return Response.json([{ fonts: [{ asset: 'assets/fonts/a.ttf' }] }]);
       }
+      if (url.endsWith('assets/AssetManifest.bin.json')) {
+        return Response.json(manifestBase64);
+      }
       if (url.endsWith('.mp3')) {
-        assert.equal(input.headers.get('Range'), null);
+        if (typeof input !== 'string') assert.equal(input.headers.get('Range'), null);
+        audioFetches += 1;
+        if (audioFetches > audioFailureLimit) throw new Error('offline');
         return new Response('0123456789', { headers: { 'Content-Type': 'audio/mpeg' } });
+      }
+      if (url.endsWith('.webp')) {
+        return new Response('image', { headers: { 'Content-Type': 'image/webp' } });
       }
       return new Response(url);
     }
@@ -68,7 +108,25 @@ function harness({ version = 'a'.repeat(64), failPath, quota = false } = {}) {
     });
     return task;
   }
-  return { context, stores, requests, lifecycle, request, setOffline() { offline = true; } };
+  async function message(type) {
+    let task;
+    const messages = [];
+    const port = { postMessage(value) { messages.push(value); } };
+    listeners.message({
+      data: { type },
+      ports: [port],
+      source: { postMessage(value) { messages.push(value); } },
+      waitUntil(promise) { task = promise; }
+    });
+    await task;
+    return messages;
+  }
+  return {
+    context, stores, requests, lifecycle, request, message,
+    setOffline(value = true) { offline = value; },
+    setPackFailureAfter(value) { audioFailureLimit = value; },
+    clearRequests() { requests.length = 0; }
+  };
 }
 
 test('precache shell/data/font, không tải audio/ảnh; offline reload ở /microgems/', async () => {
@@ -116,6 +174,40 @@ test('audio cache-first, tải trọn rồi trả Range kể cả khi offline', 
   assert.equal(await (await h.request('assets/assets/audio/a.mp3')).text(), '0123456789');
   assert.equal(h.requests.length, 1);
   await assert.rejects(h.request('assets/assets/audio/unheard.mp3'), /offline/);
+});
+
+test('starter pack bỏ qua tệp đã cache, giữ phần hoàn tất khi lỗi và chỉ tải phần thiếu khi tiếp tục', async () => {
+  const h = harness({ failAfterAudio: 1 });
+  await h.lifecycle('install');
+
+  const interruptedMessages = await h.message('starter-pack');
+  const interrupted = interruptedMessages.at(-1);
+  assert.equal(interrupted.type, 'starter-pack-error');
+  assert.equal(interrupted.done, 1);
+  assert.equal(interrupted.total, 3);
+  assert.equal(interrupted.bytes, 10);
+  assert(h.stores.size > 0, 'lỗi giữa chừng không được xóa cache');
+
+  const status = (await h.message('starter-pack-status')).at(-1);
+  assert.equal(status.type, 'starter-pack-status');
+  assert.equal(status.done, 1);
+  assert.equal(status.total, 3);
+  assert.equal(status.bytes, 10);
+
+  h.clearRequests();
+  h.setPackFailureAfter(Infinity);
+  const completed = (await h.message('starter-pack')).at(-1);
+  assert.equal(completed.type, 'starter-pack-complete');
+  assert.equal(completed.done, 3);
+  assert.equal(completed.total, 3);
+  assert.equal(completed.bytes, 25);
+
+  const mediaRequests = h.requests.filter((url) =>
+    url.includes('/assets/assets/audio/') || url.includes('/assets/assets/bits/'));
+  assert.deepEqual(mediaRequests, [
+    `${scope}assets/assets/audio/b.mp3`,
+    `${scope}assets/assets/bits/a.webp`,
+  ]);
 });
 
 test('cache quota không chặn phát online; bỏ qua origin khác, POST, API và no-store', async () => {

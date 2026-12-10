@@ -1,0 +1,84 @@
+name: Web offline E2E (Chromium)
+
+on:
+  push:
+    branches:
+      - 'arena/**'
+    paths:
+      - 'web/**'
+      - 'lib/**'
+      - 'test_e2e/**'
+      - '.github/workflows/web-e2e.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  chromium-offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install Flutter dependencies
+        run: flutter pub get
+
+      - name: Build web release
+        run: flutter build web --release --no-web-resources-cdn --base-href /microgems/
+
+      - name: Install Playwright
+        run: npm install --no-save --no-package-lock playwright@1.65.2
+
+      - name: Locate preinstalled Chromium
+        run: |
+          for browser in chromium chromium-browser google-chrome google-chrome-stable; do
+            if command -v "$browser" >/dev/null 2>&1; then
+              executable=$(command -v "$browser")
+              echo "CHROMIUM_EXECUTABLE_PATH=$executable" >> "$GITHUB_ENV"
+              "$executable" --version
+              exit 0
+            fi
+          done
+          echo "::error::GitHub runner does not have Chromium/Chrome preinstalled"
+          exit 1
+
+      - name: Serve the release build
+        run: |
+          node test_e2e/serve.cjs build/web > /tmp/microgems-web-e2e-server.log 2>&1 &
+          echo "$!" > /tmp/microgems-web-e2e-server.pid
+          for attempt in $(seq 1 40); do
+            if curl --fail --silent http://127.0.0.1:4173/__e2e__/health >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/microgems-web-e2e-server.log
+          exit 1
+
+      - name: Verify starter pack offline and resumable in Chromium
+        env:
+          WEB_BUILD_DIR: build/web
+          WEB_E2E_BASE_URL: http://127.0.0.1:4173/microgems/
+        run: node test_e2e/offline.spec.cjs
+
+      - name: Stop static server
+        if: always()
+        run: |
+          if [ -f /tmp/microgems-web-e2e-server.pid ]; then
+            kill "$(cat /tmp/microgems-web-e2e-server.pid)" || true
+          fi
+          cat /tmp/microgems-web-e2e-server.log 2>/dev/null || true
