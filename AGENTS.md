@@ -68,6 +68,7 @@ nhánh agent (arena/<id>-microgems) ──PR──▶ HUB arena/fbcf9af0-microge
 | File / thư mục | Lý do |
 |---|---|
 | `Plan.md`, `README.md`, `AGENTS.md`, `docs/DECISIONS_v2.1.md`, `docs/project/**` | Tiến độ và quyết định có một nguồn duy nhất |
+| `docs/hub/HUB-MAILBOX.md` | Hòm thư đa dự án (MicroView ⇄ MicroGems ⇄ In4Up): chỉ cổng của dự án được sửa |
 | `assets/data/**`, `docs/review/**` | Nội dung Pháp và hồ sơ Hội đồng (D29/D32) |
 | `assets/audio/**`, `docs/audio/**`, `tool/audio_kit.py` | Giọng `voice-01` chỉ có trong phiên HUB, nên agent khác không đọc cùng giọng được (D34) |
 | `pubspec.yaml`, `pubspec.lock` | Cần thêm package thì ghi vào PR, HUB thêm |
