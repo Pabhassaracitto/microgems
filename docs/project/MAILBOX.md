@@ -12,7 +12,8 @@
 > Muốn chỉ định thư thì thay "thư 📬 cổ nhất còn trống" bằng "THƯ-02". Khi mở
 > **nhiều agent cùng lúc**, nên chỉ định thư cho từng agent để khỏi tranh nhau.
 > Bản đọc trên điện thoại (có sẵn câu cho từng thư): trang Notion
-> "MicroGems — Hòm thư giao việc".
+> ["MicroGems — Hòm thư giao việc"](https://app.notion.com/p/MicroGems-H-m-th-giao-vi-c-43291a0be48e8198b90efc5f8670b008)
+> (id `43291a0b-e48e-8198-b90e-fc5f8670b008`, HUB cập nhật khi mở hoặc đóng thư).
 
 - **Nguồn sự thật là Git**, không phải Notion. Trạng thái việc vẫn ở
   [`AGENT-SYNC.md`](AGENT-SYNC.md); hòm thư chỉ nói *việc nào đang chờ người nhận*.
