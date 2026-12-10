@@ -29,9 +29,10 @@
       "fact_pali": "Katame ca, bhikkhave, pañcupādānakkhandhā? Yaṃ kiñci, bhikkhave, rūpaṃ atītānāgatapaccuppannaṃ…pe… yaṃ dūre santike vā sāsavaṃ upādāniyaṃ, ayaṃ vuccati rūpupādānakkhandho. … Ime vuccanti, bhikkhave, pañcupādānakkhandhā.",
       "citation": "SN 22.48",
       "citation_full": "Saṃyutta Nikāya 22.48 · Khandhasutta",
-      "qa_status": "self_checked",
+      "qa_status": "peer_reviewed",
       "chu_giai_vi": "Kinh Chuyển Pháp Luân (SN 56.11) tóm lược: ‘Tóm lại, năm thủ uẩn là khổ’ (saṃkhittena pañcupādānakkhandhā dukkhā).",
-      "chu_giai_nguon": "SN 56.11 (Dhammacakkappavattanasutta), CST/VRI."
+      "chu_giai_nguon": "SN 56.11 (Dhammacakkappavattanasutta), CST/VRI.",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
     },
     {
       "level": 3,

@@ -72,14 +72,15 @@ Trả lời Thầy bằng tiếng Việt, xưng con.
 | Thư | Mã việc | Việc | Trạng thái |
 |---|---|---|---|
 | THƯ-01 | `CONTENT-006-HOIDONG-V2A` | Hội đồng AI vòng 2, cột ai_1, 69 dòng | ✅ ĐÃ LAND (PR #20, `b0b7155`) |
-| THƯ-02 | `CONTENT-007-HOIDONG-V2B` | Hội đồng AI vòng 2, cột ai_2, 69 dòng | 🔨 ĐANG LÀM (PR #22) |
+| THƯ-02 | `CONTENT-007-HOIDONG-V2B` | Hội đồng AI vòng 2, cột ai_2, 69 dòng | ✅ ĐÃ LAND (PR #22, `5cbc81f`) |
 | THƯ-03 | `IMG-003-VE-LAI-DC11` | Vẽ lại ảnh dc11 | ✅ ĐÃ LAND (PR #21, `c807cfc`) |
-| THƯ-04 | `CONTENT-008-KIEM-TRICH-DAN` | Máy kiểm trích dẫn Pali 154 sự thật (Verified_Citations_v1) | 📬 CHỜ NHẬN |
-| THƯ-05 | `CONTENT-009-TEN-VIET-49` | Đề xuất chuẩn hoá tên Việt 49 Bit theo HT. Thích Minh Châu | 📬 CHỜ NHẬN |
-| THƯ-06 | `CONTENT-010-GIAY-PHEP` | Bản kiểm tra giấy phép v1 (Plan 0.3) | 📬 CHỜ NHẬN |
-| THƯ-07 | `TEST-002-HIEU-NANG` | Công cụ đo hiệu năng D27 + 60 FPS | 📬 CHỜ NHẬN |
-| THƯ-08 | `WEB-004-WEBKIT-FIREFOX` | Kiểm offline trên WebKit (gần Safari) và Firefox | 📬 CHỜ NHẬN |
-| THƯ-09 | `APP-003-VONG-DOI-D28` | Đối chiếu Lifecycle + Dashboard với MicroView PRD v4.0 | 📬 CHỜ NHẬN |
+| THƯ-04 | `CONTENT-008-KIEM-TRICH-DAN` | Máy kiểm trích dẫn Pali 154 sự thật (Verified_Citations_v1) | 🔨 ĐANG LÀM (PR #23) |
+| THƯ-05 | `CONTENT-009-TEN-VIET-49` | Đề xuất chuẩn hoá tên Việt 49 Bit theo HT. Thích Minh Châu | 🔨 ĐANG LÀM (PR #24) |
+| THƯ-06 | `CONTENT-010-GIAY-PHEP` | Bản kiểm tra giấy phép v1 (Plan 0.3) | 🔨 ĐANG LÀM (PR #25) |
+| THƯ-07 | `TEST-002-HIEU-NANG` | Công cụ đo hiệu năng D27 + 60 FPS | 🔨 ĐANG LÀM (PR #26) |
+| THƯ-08 | `WEB-004-WEBKIT-FIREFOX` | Kiểm offline trên WebKit (gần Safari) và Firefox | 🔨 ĐANG LÀM (PR #27) |
+| THƯ-09 | `APP-003-VONG-DOI-D28` | Đối chiếu Lifecycle + Dashboard với MicroView PRD v4.0 | 🔨 ĐANG LÀM (PR #28) |
+| THƯ-10 | `CONTENT-011-SUA-VONG2` | Sửa 22 dòng Hội đồng vòng 2 còn SỬA | 📬 CHỜ NHẬN |
 
 Ký hiệu: 📬 CHỜ NHẬN · 🔨 ĐANG LÀM (có PR nháp) · ✅ ĐÃ ĐÓNG (đã land) · 🚫 HUỶ.
 Các việc trước THƯ-01 được giao bằng prompt dán tay (xem [`lanes/PROMPTS.md`](lanes/PROMPTS.md)).
@@ -193,3 +194,14 @@ tiêu chí launch #5, #6, #7 nên ưu tiên hơn.
 - **Ràng buộc:** chỉ chạm `lib/domain/**`, `lib/presentation/screens/dashboard/**`, `lib/services/**` (khi sửa lệch), `test/**`, `docs/qa/**`. Không thêm tính năng ngoài spec (D21). Lệch có chủ đích (D22, D26…) ghi "không áp dụng" kèm số quyết định.
 - **Loại trừ:** không có.
 - **Nghiệm thu:** bảng đủ mọi điều, mỗi dòng khớp có test; PR ghi số khớp / đã sửa / không áp dụng; CI web + Android xanh.
+
+### THƯ-10 — HUB → agent: Sửa 22 dòng Hội đồng vòng 2 còn SỬA (2026-12-10)
+
+> CẤP VIỆC: `CONTENT-011-SUA-VONG2`
+
+- **Phiếu:** [`lanes/CONTENT-011-SUA-VONG2.md`](lanes/CONTENT-011-SUA-VONG2.md)
+- **Việc:** đọc đề xuất của hai thành viên Hội đồng vòng 2 (`docs/review/hoi_dong/CONTENT-006-HOIDONG-V2A.md` và `CONTENT-007-HOIDONG-V2B.md`), sửa 22 dòng còn SỬA trong `assets/data/*.json` và CSV nhóm, đặt lại `self_checked` cho dòng đã đổi, ghi nhật ký từng dòng.
+- **Ràng buộc:** chỉ chạm `assets/data/**`, `docs/review/review_nhom_*.csv`, `docs/review/sua_doi/CONTENT-011-SUA-VONG2.md`. Pali chỉ theo CST. Không bịa nguồn chú giải. Không đụng 132 dòng ĐẠT kép, không đụng audio.
+- **Loại trừ:** phiên đã làm THƯ-01 hoặc THƯ-02 (thành viên Hội đồng vòng 2) không nhận thư này, vì vòng 3 cần người sửa khác người chấm.
+- **Nghiệm thu:** nhật ký đủ 22/22 dòng, `hoi_dong.py tinh-trang` vẫn 132 ĐẠT kép, CI web xanh; PR ghi số dòng đã sửa / không sửa kèm lý do.
+

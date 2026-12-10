@@ -78,7 +78,7 @@ Cần đổi một file trong bảng trên thì ghi yêu cầu cụ thể vào P
 **Ngoại lệ (file riêng của từng việc, không ai khác sửa nên không xung đột):**
 `docs/project/handoff/<MÃ>.md` (bàn giao khi hết lượt) và `docs/review/hoi_dong/<MÃ>.md`
 (kết luận của một thành viên Hội đồng AI, lane `CONTENT-00x-HOIDONG-…`).
-Lane `CONTENT-005-SUA-HOIDONG` được sửa `assets/data/**` và `docs/review/review_nhom_*.csv`
+Lane `CONTENT-005-SUA-HOIDONG` và lane `CONTENT-011-SUA-VONG2` được sửa `assets/data/**` và `docs/review/review_nhom_*.csv`
 trong thời gian giữ việc (D36). HUB không sửa song song các file đó.
 Lane `CONTENT-008-KIEM-TRICH-DAN` được ghi `docs/review/kiem_trich_dan/**`; lane
 `CONTENT-009-TEN-VIET-49` được ghi `docs/review/ten_viet/**`. Lane `TEST-002-HIEU-NANG` được

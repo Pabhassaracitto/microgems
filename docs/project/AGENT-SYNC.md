@@ -33,15 +33,16 @@ cập nhật thì HUB thu hồi, người khác nhận lại được)
 | `CONTENT-005-SUA-HOIDONG` | Sửa 69 dòng Hội đồng yêu cầu SỬA + tách chú giải D36 ([phiếu](lanes/CONTENT-005-SUA-HOIDONG.md)) | `arena/528e1d8c-microgems` | [#17](https://github.com/Pabhassaracitto/microgems/pull/17) | ✅ đã land: 64 level sửa → `self_checked`, 9 chú giải có nguồn, index v10; [nhật ký](../review/sua_doi/CONTENT-005-SUA-HOIDONG.md) | `0485130` | 🟢 web · size | 5 dòng không đổi (D36 §2): HUB xoá `ai_*` để vòng 2 chấm lại · 41 clip audio cũ |
 | `APP-002-CHU-GIAI-TOGGLE` | Công tắc hiện/ẩn chú giải, mặc định ẩn (D36) ([phiếu](lanes/APP-002-CHU-GIAI-TOGGLE.md)) | `arena/f49f3f8c-microgems` | [#16](https://github.com/Pabhassaracitto/microgems/pull/16) | ✅ đã land: trường Hive 8/9, công tắc Dashboard mặc định tắt, buổi học bé không hiện, màn duyệt luôn hiện | `424dee2` `e1f8f34` | 🟢 web · Android · Chromium | — |
 | `IMG-002-BIT-34` | 34 ảnh Bit còn lại ([phiếu](lanes/IMG-002-BIT-34.md)) | `arena/0098bf55-microgems` | [#18](https://github.com/Pabhassaracitto/microgems/pull/18) | ✅ đã land: **49/49 ảnh**, 1,60 MB / 10 MB; an3.65 đã vẽ lại | `91df1b8` `1c4a8bc` | 🟢 web · size | dc11 có bố cục chữ thập → `IMG-003-VE-LAI-DC11` |
-| `CONTENT-006-HOIDONG-V2A` | Hội đồng vòng 2, cột ai_1, 69 dòng ([phiếu](lanes/CONTENT-006-HOIDONG-V2A.md)) | `arena/efbd80b7-microgems` | [#20](https://github.com/Pabhassaracitto/microgems/pull/20) | ✅ đã land: 69/69 dòng cột ai_1 — 52 ĐẠT · 17 SỬA · 0 SAI; HUB đối chiếu 5 dòng SỬA với Pali: đúng. **Chưa `gop`**: chờ ai_2 (giữ độc lập vòng 2) | `b0b7155` | 🟢 PR checks | `gop` cùng CONTENT-007 |
-| `CONTENT-007-HOIDONG-V2B` | Hội đồng vòng 2, cột ai_2, 69 dòng ([phiếu](lanes/CONTENT-007-HOIDONG-V2B.md)) | `arena/2b080d3f-microgems` | [#22](https://github.com/Pabhassaracitto/microgems/pull/22) | 🟡 đã nhận qua hòm thư (PR nháp) | — | — | — |
+| `CONTENT-006-HOIDONG-V2A` | Hội đồng vòng 2, cột ai_1, 69 dòng ([phiếu](lanes/CONTENT-006-HOIDONG-V2A.md)) | `arena/efbd80b7-microgems` | [#20](https://github.com/Pabhassaracitto/microgems/pull/20) | ✅ đã land: 69/69 dòng cột ai_1 — 52 ĐẠT · 17 SỬA · 0 SAI; HUB đối chiếu 5 dòng SỬA với Pali: đúng. Đã `gop` cùng ai_2 | `b0b7155` | 🟢 PR checks | 22 dòng SỬA → `CONTENT-011-SUA-VONG2` |
+| `CONTENT-007-HOIDONG-V2B` | Hội đồng vòng 2, cột ai_2, 69 dòng ([phiếu](lanes/CONTENT-007-HOIDONG-V2B.md)) | `arena/2b080d3f-microgems` | [#22](https://github.com/Pabhassaracitto/microgems/pull/22) | ✅ đã land: 69/69 dòng cột ai_2 — 58 ĐẠT · 11 SỬA · 0 SAI; độc lập (nhánh tách từ `29cad9f`, không có file ai_1). HUB `gop` 2 cột → **132/154 ĐẠT kép**, 22 SỬA, index v11 | `5cbc81f` | 🟢 PR checks | 22 dòng SỬA → `CONTENT-011-SUA-VONG2` |
 | `IMG-003-VE-LAI-DC11` | Vẽ lại ảnh dc11 ([phiếu](lanes/IMG-003-VE-LAI-DC11.md)) | `arena/585e9b78-microgems` | [#21](https://github.com/Pabhassaracitto/microgems/pull/21) | ✅ đã land: sen vàng + bốn đèn dầu trên vòng tròn (đặt chéo), hết bố cục chữ thập; 33 KB | `c807cfc` | 🟢 PR checks | — |
-| `CONTENT-008-KIEM-TRICH-DAN` | Máy kiểm trích dẫn Pali 154 sự thật (Verified_Citations_v1) ([phiếu](lanes/CONTENT-008-KIEM-TRICH-DAN.md)) | — | — | ⬜ chưa giao | — | — | — |
-| `CONTENT-009-TEN-VIET-49` | Đề xuất chuẩn hoá tên Việt 49 Bit theo HT. Thích Minh Châu ([phiếu](lanes/CONTENT-009-TEN-VIET-49.md)) | — | — | ⬜ chưa giao | — | — | — |
-| `CONTENT-010-GIAY-PHEP` | Bản kiểm tra giấy phép v1 (Plan 0.3) ([phiếu](lanes/CONTENT-010-GIAY-PHEP.md)) | — | — | ⬜ chưa giao | — | — | — |
-| `TEST-002-HIEU-NANG` | Công cụ đo hiệu năng D27 + 60 FPS ([phiếu](lanes/TEST-002-HIEU-NANG.md)) | — | — | ⬜ chưa giao | — | — | — |
-| `WEB-004-WEBKIT-FIREFOX` | Kiểm offline trên WebKit (gần Safari) và Firefox ([phiếu](lanes/WEB-004-WEBKIT-FIREFOX.md)) | — | — | ⬜ chưa giao | — | — | — |
-| `APP-003-VONG-DOI-D28` | Đối chiếu Lifecycle + Dashboard với MicroView PRD v4.0 ([phiếu](lanes/APP-003-VONG-DOI-D28.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `CONTENT-008-KIEM-TRICH-DAN` | Máy kiểm trích dẫn Pali 154 sự thật (Verified_Citations_v1) ([phiếu](lanes/CONTENT-008-KIEM-TRICH-DAN.md)) | `arena/5a2797ce-microgems` | [#23](https://github.com/Pabhassaracitto/microgems/pull/23) | 🟡 đã nhận qua hòm thư (PR nháp) | — | — | — |
+| `CONTENT-009-TEN-VIET-49` | Đề xuất chuẩn hoá tên Việt 49 Bit theo HT. Thích Minh Châu ([phiếu](lanes/CONTENT-009-TEN-VIET-49.md)) | `arena/70cac896-microgems` | [#24](https://github.com/Pabhassaracitto/microgems/pull/24) | 🟡 đã nhận qua hòm thư (PR nháp) | — | — | — |
+| `CONTENT-010-GIAY-PHEP` | Bản kiểm tra giấy phép v1 (Plan 0.3) ([phiếu](lanes/CONTENT-010-GIAY-PHEP.md)) | `arena/57474be7-microgems` | [#25](https://github.com/Pabhassaracitto/microgems/pull/25) | 🟡 đã nhận qua hòm thư (PR nháp) | — | — | — |
+| `TEST-002-HIEU-NANG` | Công cụ đo hiệu năng D27 + 60 FPS ([phiếu](lanes/TEST-002-HIEU-NANG.md)) | `arena/29875fb1-microgems` | [#26](https://github.com/Pabhassaracitto/microgems/pull/26) | 🟡 đã nhận qua hòm thư (PR nháp) | — | — | — |
+| `WEB-004-WEBKIT-FIREFOX` | Kiểm offline trên WebKit (gần Safari) và Firefox ([phiếu](lanes/WEB-004-WEBKIT-FIREFOX.md)) | `arena/cb48324c-microgems` | [#27](https://github.com/Pabhassaracitto/microgems/pull/27) | ⏳ đang làm: đã có commit ma trận 3 engine (PR nháp) | — | — | — |
+| `APP-003-VONG-DOI-D28` | Đối chiếu Lifecycle + Dashboard với MicroView PRD v4.0 ([phiếu](lanes/APP-003-VONG-DOI-D28.md)) | `arena/3c5cb54f-microgems` | [#28](https://github.com/Pabhassaracitto/microgems/pull/28) | 🟡 đã nhận qua hòm thư (PR nháp) | — | — | — |
+| `CONTENT-011-SUA-VONG2` | Sửa 22 dòng Hội đồng vòng 2 còn SỬA ([phiếu](lanes/CONTENT-011-SUA-VONG2.md)) | — | — | ⬜ chưa giao | — | — | — |
 
 ## Thứ tự land dự kiến
 
@@ -154,3 +155,9 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
   **Chưa chạy `hoi_dong.py gop` cho ai_1**: nếu gộp vào CSV thì phiên ai_2 (#22, còn nháp, chưa có
   kết luận) sẽ nhìn thấy cột ai_1 khi đọc CSV, mất tính độc lập. HUB gộp cả hai cột cùng lúc khi
   `CONTENT-007` land. THƯ-01, THƯ-03 → ✅.
+- 2026-12-10 · HUB · Land #22 `CONTENT-007` (ai_2: 58 ĐẠT · 11 SỬA · 0 SAI, độc lập). HUB `gop` cả
+  hai cột vòng 2 rồi `content_sheet.py import` → **132/154 `peer_reviewed`**, 22 `self_checked`;
+  index v11 (chỉ đổi `qa_status`/`reviewed_by`, HUB kiểm 0 trường nội dung đổi). Hai thành viên
+  cùng ĐẠT 47/69; ai_1 chặt hơn ở 11 dòng, ai_2 chặt hơn ở 5 dòng (snp2.4#10, mn26#3 có thật lỗi
+  bỏ ý). Mở THƯ-10 `CONTENT-011-SUA-VONG2` sửa 22 dòng. THƯ-04…09 đều đã có agent nhận (#23–#28).
+

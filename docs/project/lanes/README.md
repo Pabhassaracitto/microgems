@@ -98,5 +98,6 @@ số run) · PR theo mẫu · ghi rõ phần chưa kiểm máy thật.
 | `TEST-002-HIEU-NANG` | [TEST-002-HIEU-NANG.md](TEST-002-HIEU-NANG.md) | Công cụ đo hiệu năng D27 + 60 FPS |
 | `WEB-004-WEBKIT-FIREFOX` | [WEB-004-WEBKIT-FIREFOX.md](WEB-004-WEBKIT-FIREFOX.md) | Kiểm offline trên WebKit (gần Safari) và Firefox |
 | `APP-003-VONG-DOI-D28` | [APP-003-VONG-DOI-D28.md](APP-003-VONG-DOI-D28.md) | Đối chiếu Lifecycle + Dashboard với MicroView PRD v4.0 |
+| `CONTENT-011-SUA-VONG2` | [CONTENT-011-SUA-VONG2.md](CONTENT-011-SUA-VONG2.md) | Sửa 22 dòng Hội đồng vòng 2 còn SỬA |
 
 Prompt giao việc (có mã việc và Bước 0 xưng danh): [PROMPTS.md](PROMPTS.md).
