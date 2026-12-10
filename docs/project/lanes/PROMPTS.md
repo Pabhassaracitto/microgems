@@ -276,6 +276,32 @@ chính yếu (docs/project/lanes/README.md §2b), chỉ rebase, không merge. Kh
 tự merge. Ghi số run CI trong PR. Trả lời Thầy bằng tiếng Việt, xưng con.
 ```
 
+## WEB-003-MEDIA-CACHE — Giữ gói media offline qua các lần cập nhật web
+
+```
+Mã việc: WEB-003-MEDIA-CACHE — dự án MicroGems.
+
+Bước 0 — XƯNG DANH (bắt buộc, trước mọi việc khác): câu ĐẦU TIÊN trong báo cáo đầu tiên con gửi
+Thầy phải đúng mẫu, nguyên văn:
+  CON NHẬN `WEB-003-MEDIA-CACHE` — nhánh `<tên nhánh của con, lấy bằng git branch --show-current>`
+Lý do: Thầy không nhớ được chuỗi hex của nhánh; thiếu câu này thì sau khi nghiệm thu không biết
+đóng nhánh nào. Các báo cáo sau chỉ cần mở đầu bằng WEB-003-MEDIA-CACHE.
+
+Bước 1 — Rebase nhánh phiên của con lên origin/arena/fbcf9af0-microgems (HUB điều phối), rồi đọc
+AGENTS.md và docs/project/MA-VIEC-KHOP-LENH.md. Tra sổ đúng mục 3 của giao thức. Nếu đã có người
+giữ việc này thì DỪNG và báo Thầy.
+
+Bước 2 — Đăng ký bằng PR nháp đúng mục 4 của giao thức (commit rỗng
+"chore(WEB-003-MEDIA-CACHE): CON NHẬN — đăng ký", PR draft vào arena/fbcf9af0-microgems, tiêu đề
+bắt đầu bằng WEB-003-MEDIA-CACHE).
+
+Bước 3 — Làm đúng phiếu docs/project/lanes/WEB-003-MEDIA-CACHE.md. Tách cache media bền khỏi cache shell theo
+build, có hash để chỉ tải lại file đã đổi; mở rộng kiểm Chromium trong web-e2e.yml.
+Không sửa file chỉ HUB được sửa (AGENTS.md §4). Trước khi bỏ draft, gom commit thành 1–3 commit
+chính yếu (docs/project/lanes/README.md §2b), chỉ rebase, không merge. Không mở PR vào main, không
+tự merge. Bỏ draft (gh pr ready) khi xong. Ghi số run CI trong PR. Trả lời Thầy bằng tiếng Việt, xưng con.
+```
+
 ---
 
 ## Khi agent báo xong

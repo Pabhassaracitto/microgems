@@ -157,7 +157,7 @@ lib/
 - [x] 1.4a QA Gate chỉ `approved` + theo từng level ✅ 2026-12-03
 - [x] 1.4b Admin/Reviewer panel đổi `qa_status` ✅ 2026-12-10 — *`APP-001-REVIEW-PANEL` (PR #13) (bảng duyệt chỉ có ở bản xem trước, PO xác nhận rồi xuất danh sách cho `tool/hoi_dong.py po`)* — *(đã có chế độ xem trước cho người duyệt: `--dart-define=MICROGEMS_CONTENT_PREVIEW=true`, chỉ bản debug, hiện `self_checked`/`peer_reviewed`, không bao giờ `draft`/`disputed`)*
 - [x] **1.6 Chế độ Hành giả (D22):** chọn loại hồ sơ (Cư sĩ / Người tu / Trẻ em), màn ôn chủ động (tên → nhớ → lật → Quên/Khó/Nhớ/Dễ, phím Space + 1–4), lịch SM-2 (`lib/domain/srs/srs_scheduler.dart`), mở level kế khi khoảng ôn ≥ 21 ngày, trích dẫn luôn hiển thị, tùy chọn ưu tiên Pali — ✅ code 2026-12-03 · ⏳ chờ `flutter test` + chạy thử 1 tuần
-- [ ] 1.5 Offline: cấu trúc starter pack 49 Bits; chiến lược tải dần cho Web (80–120MB) — *giao `WEB-002-STARTER-PACK`: nút tải gói 49 Bit (tải dần, tiếp tục được) + kiểm offline bằng Chromium trong CI* — *web offline (service worker) + đo dung lượng tự động đã có (`WEB-001-OFFLINE-SIZE`, [kết quả](docs/project/lanes/WEB-001-ket-qua.md)): release 58,7 MB / 120 MB; chưa kiểm trình duyệt thật*
+- [x] 1.5 Offline: cấu trúc starter pack 49 Bits; chiến lược tải dần cho Web (80–120MB) ✅ 2026-12-10 — *Android: mọi asset nằm trong APK. Web: `WEB-002-STARTER-PACK` (PR #14) có nút tải gói (tải dần, tiếp tục được) và kiểm offline bằng Chromium trong CI. Còn `WEB-003-MEDIA-CACHE`: giữ gói qua các lần cập nhật* — *web offline (service worker) + đo dung lượng tự động đã có (`WEB-001-OFFLINE-SIZE`, [kết quả](docs/project/lanes/WEB-001-ket-qua.md)): release 58,7 MB / 120 MB; chưa kiểm trình duyệt thật*
 - [ ] **Làm song song nhiều agent (D35):** HUB `arena/fbcf9af0-microgems` điều phối. Tiến độ xem tại [`docs/project/AGENT-SYNC.md`](docs/project/AGENT-SYNC.md), phiếu việc ở [`docs/project/lanes/`](docs/project/lanes/README.md). Đợt 1: `TEST-001-ANDROID-CI` ✅ · `WEB-001-OFFLINE-SIZE` ✅ · `IMG-001-BIT-49` ảnh (đang làm). **Đợt 2 (2026-12-09):** 4 phiếu Hội đồng AI `CONTENT-001…004` (đường găng: 0/154 `approved`) · `APP-001-REVIEW-PANEL` (1.4b) · `WEB-002-STARTER-PACK` (1.5 + 3.4) ([giao thức khớp lệnh](docs/project/MA-VIEC-KHOP-LENH.md))
 - [ ] Hoàn thiện kỹ thuật còn thiếu: ~~preload audio (AC-37)~~ ✅ 2026-12-08, ~~nhắc lịch (AC-51)~~ ✅ 2026-12-08, ~~test usecase/repo~~ ✅ 2026-12-09 (`TEST-001-ANDROID-CI`: 81 test + CI build APK Android) — *(CI đã có: `.github/workflows/web-preview.yml`)*
 
@@ -180,7 +180,7 @@ lib/
 - [ ] 3.1 Thử nghiệm người dùng (D30): 5 gia đình (completion ≥80%) + 5 cư sĩ + 5 người tu (nhớ đúng ≥80% sau 4 tuần)
 - [ ] 3.2 Academic Final Check → `Verified_Citations_v2.pdf` có sign-off
 - [ ] 3.3 Performance (D27) — cold start ≤2,0s, warm ≤500ms, audio lag ≤50ms, 60FPS (Samsung A52, Redmi Note 10)
-- [ ] 3.4 Offline — airplane mode 49 Bits, resume download, ≤150MB
+- [ ] 3.4 Offline — airplane mode 49 Bits, resume download, ≤150MB — *phần web đã kiểm bằng Chromium headless trong CI (`web-e2e.yml`: offline reload, resume, Range 206); còn thiếu thiết bị thật (Android chế độ máy bay, Safari iOS)*
 
 **Nghiệm thu:** đạt đủ 9/9 Launch Criteria (D19) → 🚀 LAUNCH.
 
