@@ -71,9 +71,9 @@ Trả lời Thầy bằng tiếng Việt, xưng con.
 
 | Thư | Mã việc | Việc | Trạng thái |
 |---|---|---|---|
-| THƯ-01 | `CONTENT-006-HOIDONG-V2A` | Hội đồng AI vòng 2, cột ai_1, 69 dòng | 🔨 ĐANG LÀM (PR #20) |
+| THƯ-01 | `CONTENT-006-HOIDONG-V2A` | Hội đồng AI vòng 2, cột ai_1, 69 dòng | ✅ ĐÃ LAND (PR #20, `b0b7155`) |
 | THƯ-02 | `CONTENT-007-HOIDONG-V2B` | Hội đồng AI vòng 2, cột ai_2, 69 dòng | 🔨 ĐANG LÀM (PR #22) |
-| THƯ-03 | `IMG-003-VE-LAI-DC11` | Vẽ lại ảnh dc11 | 🔨 ĐANG LÀM (PR #21) |
+| THƯ-03 | `IMG-003-VE-LAI-DC11` | Vẽ lại ảnh dc11 | ✅ ĐÃ LAND (PR #21, `c807cfc`) |
 | THƯ-04 | `CONTENT-008-KIEM-TRICH-DAN` | Máy kiểm trích dẫn Pali 154 sự thật (Verified_Citations_v1) | 📬 CHỜ NHẬN |
 | THƯ-05 | `CONTENT-009-TEN-VIET-49` | Đề xuất chuẩn hoá tên Việt 49 Bit theo HT. Thích Minh Châu | 📬 CHỜ NHẬN |
 | THƯ-06 | `CONTENT-010-GIAY-PHEP` | Bản kiểm tra giấy phép v1 (Plan 0.3) | 📬 CHỜ NHẬN |
