@@ -11,7 +11,7 @@
   "image": "",
   "audio_vi": "",
   "audio_pali": "",
-  "qa_status": "self_checked",
+  "qa_status": "peer_reviewed",
   "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — AN 3.65 (CST [66], s0402m2), AN 11.15 (CST [15], s0404m4), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 5 (nhóm D) — chờ Hội đồng AI duyệt (D32).",
   "intelligence_programs": [
     {
@@ -20,7 +20,8 @@
       "fact_pali": "Mettāsahagatena cetasā ekaṃ disaṃ pharitvā viharati, tathā dutiyaṃ, tathā tatiyaṃ, tathā catutthaṃ, iti uddhamadho tiriyaṃ sabbadhi sabbattatāya sabbāvantaṃ lokaṃ mettāsahagatena cetasā vipulena mahaggatena appamāṇena averena abyāpajjhena pharitvā viharati. Karuṇāsahagatena cetasā…pe… muditāsahagatena cetasā…pe… upekkhāsahagatena cetasā.",
       "citation": "AN 3.65",
       "citation_full": "Aṅguttara Nikāya 3.65 · Kesamuttisutta",
-      "qa_status": "self_checked"
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
     },
     {
       "level": 2,

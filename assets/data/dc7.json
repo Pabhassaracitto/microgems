@@ -11,7 +11,7 @@
   "image": "",
   "audio_vi": "",
   "audio_pali": "",
-  "qa_status": "self_checked",
+  "qa_status": "peer_reviewed",
   "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — SN 22.48, SN 22.95 (s0303m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 5 (nhóm D) — chờ Hội đồng AI duyệt (D32).",
   "intelligence_programs": [
     {
@@ -20,7 +20,8 @@
       "fact_pali": "Katame ca, bhikkhave, pañcakkhandhā? Yaṃ kiñci, bhikkhave, rūpaṃ atītānāgatapaccuppannaṃ ajjhattaṃ vā bahiddhā vā oḷārikaṃ vā sukhumaṃ vā hīnaṃ vā paṇītaṃ vā yaṃ dūre santike vā, ayaṃ vuccati rūpakkhandho. … Ime vuccanti, bhikkhave, pañcakkhandhā.",
       "citation": "SN 22.48",
       "citation_full": "Saṃyutta Nikāya 22.48 · Khandhasutta",
-      "qa_status": "self_checked"
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
     },
     {
       "level": 2,
@@ -36,7 +37,8 @@
       "fact_pali": "Pheṇapiṇḍūpamaṃ rūpaṃ, vedanā bubbuḷūpamā; Marīcikūpamā saññā, saṅkhārā kadalūpamā; Māyūpamañca viññāṇaṃ, desitādiccabandhunā. … Yathā yathā nijjhāyati, yoniso upaparikkhati; Rittakaṃ tucchakaṃ hoti, yo naṃ passati yoniso.",
       "citation": "SN 22.95",
       "citation_full": "Saṃyutta Nikāya 22.95 · Pheṇapiṇḍūpamasutta",
-      "qa_status": "self_checked"
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
     }
   ]
 }
