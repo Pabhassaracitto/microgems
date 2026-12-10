@@ -36,7 +36,7 @@ class ChildCardView extends StatelessWidget {
           Expanded(
             child: hasImage
                 ? Image.asset(
-                    card.bit.imagePath,
+                    IntelligenceRenderer.cardImagePathFor(card),
                     key: const ValueKey('child-card-image'),
                     fit: BoxFit.contain,
                     width: double.infinity,
