@@ -16,6 +16,98 @@ import '../../widgets/offline_pack_card.dart';
 import '../../../services/notification_service.dart';
 import '../../../services/chu_giai_settings.dart';
 import '../../../domain/schedule/reminder_schedule.dart';
+import '../../../domain/content/intelligence_renderer.dart';
+import '../../../domain/entities/bit_entity.dart';
+
+final _dashboardLevelProgressProvider = FutureProvider.family<
+    _CategoryIntelligenceProgress, (String, String)>((ref, params) async {
+  final (childId, categoryId) = params;
+  final repository = ref.read(bitRepositoryProvider);
+  final bits = await repository.getApprovedBitsForCategory(
+    childId: childId,
+    categoryId: categoryId,
+  );
+  if (bits.isEmpty) return const _CategoryIntelligenceProgress.empty();
+
+  var currentLevels = 0;
+  var availableLevels = 0;
+  var openedBits = 0;
+  for (final bit in bits) {
+    final progress = await repository.getProgress(
+      childId: childId,
+      bitId: bit.id,
+    );
+    final current =
+        IntelligenceRenderer.unlockedLevel(bit, progress?.viewCount ?? 0);
+    currentLevels += current;
+    availableLevels += IntelligenceRenderer.availableLevels(bit);
+    if (current > 0) openedBits++;
+  }
+
+  return _CategoryIntelligenceProgress(
+    averageCurrentLevel: currentLevels / bits.length,
+    averageAvailableLevels: availableLevels / bits.length,
+    openedBits: openedBits,
+    totalBits: bits.length,
+  );
+});
+
+class _CategoryIntelligenceProgress {
+  final double averageCurrentLevel;
+  final double averageAvailableLevels;
+  final int openedBits;
+  final int totalBits;
+
+  const _CategoryIntelligenceProgress({
+    required this.averageCurrentLevel,
+    required this.averageAvailableLevels,
+    required this.openedBits,
+    required this.totalBits,
+  });
+
+  const _CategoryIntelligenceProgress.empty()
+      : averageCurrentLevel = 0,
+        averageAvailableLevels = 0,
+        openedBits = 0,
+        totalBits = 0;
+
+  String get label =>
+      'Level TB ${averageCurrentLevel.toStringAsFixed(1)}/'
+      '${averageAvailableLevels.toStringAsFixed(1)} · '
+      '$openedBits/$totalBits thẻ đã mở';
+}
+
+/// Chỉ báo mức Intelligence hiện mở theo category trên Dashboard (PRD AC-07).
+class CategoryLevelProgressIndicator extends ConsumerWidget {
+  final String childId;
+  final String categoryId;
+
+  const CategoryLevelProgressIndicator({
+    super.key,
+    required this.childId,
+    required this.categoryId,
+  });
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final progress = ref.watch(
+      _dashboardLevelProgressProvider((childId, categoryId)),
+    );
+    return progress.when(
+      data: (value) => value.totalBits == 0
+          ? const SizedBox.shrink()
+          : Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                value.label,
+                style: const TextStyle(fontSize: 11, color: AppTheme.textSub),
+              ),
+            ),
+      loading: () => const SizedBox.shrink(),
+      error: (_, __) => const SizedBox.shrink(),
+    );
+  }
+}
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
@@ -384,6 +476,15 @@ class _DashboardBody extends ConsumerWidget {
           // Hiện chú giải (D36 §3) — mặc định TẮT, lưu bền trong meta_box.
           const SizedBox(height: 12),
           const ChuGiaiSwitch(),
+
+          // Doman lifecycle (D22/D32): chỉ mở lại thẻ sau cooldown 30 ngày.
+          if (categories.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            ReintroducibleBitsCard(
+              childId: profile.id,
+              categoryIds: categories,
+            ),
+          ],
         ],
       ),
     );
@@ -400,6 +501,143 @@ class _DashboardBody extends ConsumerWidget {
       profile: profile,
     );
   }
+}
+
+/// Các thẻ đã được cha mẹ cất, đủ 30 ngày nghỉ và có thể mở lại (PRD §4.2).
+/// Chỉ dùng ở Dashboard chế độ Bé; Hành giả theo lịch SM-2 của D22.
+class ReintroducibleBitsCard extends ConsumerStatefulWidget {
+  final String childId;
+  final List<String> categoryIds;
+
+  const ReintroducibleBitsCard({
+    super.key,
+    required this.childId,
+    required this.categoryIds,
+  });
+
+  @override
+  ConsumerState<ReintroducibleBitsCard> createState() =>
+      _ReintroducibleBitsCardState();
+}
+
+class _ReintroducibleBitsCardState
+    extends ConsumerState<ReintroducibleBitsCard> {
+  late Future<List<_ReintroducibleBit>> _bits;
+  String? _busyBitId;
+
+  @override
+  void initState() {
+    super.initState();
+    _bits = _loadReintroducibleBits();
+  }
+
+  @override
+  void didUpdateWidget(covariant ReintroducibleBitsCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.childId != widget.childId ||
+        oldWidget.categoryIds != widget.categoryIds) {
+      _bits = _loadReintroducibleBits();
+    }
+  }
+
+  Future<List<_ReintroducibleBit>> _loadReintroducibleBits() async {
+    final repository = ref.read(bitRepositoryProvider);
+    final seenIds = <String>{};
+    final result = <_ReintroducibleBit>[];
+
+    for (final categoryId in widget.categoryIds) {
+      final bits = await repository.getApprovedBitsForCategory(
+        childId: widget.childId,
+        categoryId: categoryId,
+      );
+      for (final bit in bits) {
+        if (!seenIds.add(bit.id)) continue;
+        final progress = await repository.getProgress(
+          childId: widget.childId,
+          bitId: bit.id,
+        );
+        if (progress?.canReintroduce ?? false) {
+          result.add(_ReintroducibleBit(id: bit.id, name: bit.nameVi));
+        }
+      }
+    }
+    return result;
+  }
+
+  Future<void> _reintroduce(_ReintroducibleBit bit) async {
+    setState(() => _busyBitId = bit.id);
+    await ref.read(bitRepositoryProvider).reintroduceBit(
+          childId: widget.childId,
+          bitId: bit.id,
+        );
+    ref.invalidate(categoryStatsProvider);
+    if (!mounted) return;
+    setState(() {
+      _busyBitId = null;
+      _bits = _loadReintroducibleBits();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<List<_ReintroducibleBit>>(
+      future: _bits,
+      builder: (context, snapshot) {
+        final candidates = snapshot.data;
+        if (snapshot.hasError || candidates == null || candidates.isEmpty) {
+          return const SizedBox.shrink();
+        }
+
+        return Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                '🔁 Có thể mở lại',
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.bold,
+                  color: AppTheme.textMain,
+                ),
+              ),
+              const SizedBox(height: 8),
+              for (final bit in candidates)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(bit.name),
+                  subtitle: const Text('Đã nghỉ đủ 30 ngày'),
+                  trailing: TextButton(
+                    key: Key('reintroduce-${bit.id}'),
+                    onPressed: _busyBitId == null
+                        ? () => _reintroduce(bit)
+                        : null,
+                    child: _busyBitId == bit.id
+                        ? const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Text('Mở lại'),
+                  ),
+                ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _ReintroducibleBit {
+  final String id;
+  final String name;
+
+  const _ReintroducibleBit({required this.id, required this.name});
 }
 
 /// Mở buổi học, khi quay lại Dashboard thì làm mới số buổi hôm nay + thống kê.
@@ -421,6 +659,7 @@ Future<void> openSessionAndRefresh(
   );
   container.invalidate(todaySessionCountProvider);
   container.invalidate(categoryStatsProvider);
+  container.invalidate(_dashboardLevelProgressProvider);
 }
 
 /// Công tắc nhắc giờ học 08:30 · 13:00 · 17:30 (AC-51).
@@ -924,6 +1163,10 @@ class _CategoryCard extends ConsumerWidget {
                             fontSize: 12,
                             color: AppTheme.textSub,
                           ),
+                        ),
+                        CategoryLevelProgressIndicator(
+                          childId: childId,
+                          categoryId: categoryId,
                         ),
                       ],
                     ),
