@@ -69,6 +69,34 @@ void main() {
       );
     });
 
+    test('reintroduces an archived Bit and advances its Intelligence level', () async {
+      await HiveInit.progress.put(
+        'learner-a_dc1',
+        ChildBitProgressHive(
+          childId: 'learner-a',
+          bitId: 'dc1',
+          viewCount: 120,
+          currentIntelligenceLevel: 3,
+          retiredAt: DateTime.now().subtract(const Duration(days: 31)),
+          reintroductionCount: 2,
+          isRetired: true,
+        ),
+      );
+
+      await repository.reintroduceBit(childId: 'learner-a', bitId: 'dc1');
+      final progress = await repository.getProgress(
+        childId: 'learner-a',
+        bitId: 'dc1',
+      );
+
+      expect(progress, isNotNull);
+      expect(progress!.isRetired, isFalse);
+      expect(progress.retiredAt, isNull);
+      expect(progress.currentIntelligenceLevel, 4);
+      expect(progress.reintroductionCount, 3);
+      expect(progress.viewCount, 120);
+    });
+
     test('releases only approved Bits and levels in the default non-preview mode',
         () async {
       await HiveInit.bits.put(

@@ -123,6 +123,19 @@ void main() {
       p.activeCategories = [...p.activeCategories, 'khuddaka_sutta_nipata'];
       expect(p.activeCategories, ['khuddaka_sutta_nipata']);
     });
+
+    test('giới hạn Dashboard tối đa 10 mục học đang hoạt động (AC-22)', () {
+      final p = ChildProfileHive(
+        id: 'a',
+        name: 'Bé An',
+        createdAt: DateTime(2026, 1, 1),
+        activeCategories: List.generate(9, (i) => 'category-$i'),
+      );
+      expect(p.canAddCategory, isTrue);
+
+      p.activeCategories = List.generate(10, (i) => 'category-$i');
+      expect(p.canAddCategory, isFalse);
+    });
   });
 
   group('QA Gate — Spec v2.0 §1.4 (chỉ approved)', () {

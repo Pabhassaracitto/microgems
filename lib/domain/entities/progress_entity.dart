@@ -21,12 +21,20 @@ class ProgressEntity {
     this.isRetired = false,
   });
 
+  /// Lifecycle bucket for the current 30-view Doman stage (D32).
+  ///
+  /// Unlike MicroView's single-stage 30-view lifecycle, MicroGems advances
+  /// through one approved Intelligence level per 30 views. A view count above
+  /// 30 therefore does not mean the Bit is archived: only an explicit parent
+  /// retirement does. Keep these ranges aligned with MicroView PRD v4.0 §4.2
+  /// for each stage while preserving MicroGems' multi-stage D32 behavior.
   BitLifecycle get lifecycle {
     if (isRetired) return BitLifecycle.archived;
-    if (viewCount == 0) return BitLifecycle.newBit;
-    // Thẻ đã thuộc tên (≥ 30 lượt) và đang học các level → coi như "đã biết"
-    if (viewCount >= 30) return BitLifecycle.archived;
-    if (viewCount <= 25) return BitLifecycle.learning;
+    if (viewCount <= 0) return BitLifecycle.newBit;
+
+    final viewsInStage = ((viewCount - 1) % 30) + 1;
+    if (viewsInStage <= 10) return BitLifecycle.newBit;
+    if (viewsInStage <= 25) return BitLifecycle.learning;
     return BitLifecycle.retiring;
   }
 
