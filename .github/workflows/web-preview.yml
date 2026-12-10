@@ -41,6 +41,8 @@ jobs:
           python3 tool/test_ma_viec_guard.py
           python3 tool/ma_viec_guard.py --check
           python3 tool/test_hoi_dong.py
+          python3 tool/test_hop_thu.py
+          python3 tool/hop_thu.py --kiem
 
       - uses: subosito/flutter-action@v2
         with:
