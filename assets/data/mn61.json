@@ -11,7 +11,7 @@
   "image": "",
   "audio_vi": "",
   "audio_pali": "",
-  "qa_status": "self_checked",
+  "qa_status": "peer_reviewed",
   "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — MN 61 (CST s0202m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-08); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 4 (nhóm C) — chờ Hội đồng AI duyệt (D32).",
   "intelligence_programs": [
     {
@@ -20,7 +20,8 @@
       "fact_pali": "“Passasi no tvaṃ, rāhula, imaṃ parittaṃ udakāvasesaṃ udakādhāne ṭhapita”nti? “Evaṃ, bhante”. “Evaṃ parittakaṃ kho, rāhula, tesaṃ sāmaññaṃ yesaṃ natthi sampajānamusāvāde lajjā”ti. … “Evaṃ chaḍḍitaṃ kho, rāhula, tesaṃ sāmaññaṃ yesaṃ natthi sampajānamusāvāde lajjā”ti.",
       "citation": "MN 61",
       "citation_full": "Majjhima Nikāya 61 · Ambalaṭṭhikarāhulovādasutta",
-      "qa_status": "self_checked"
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
     },
     {
       "level": 2,
