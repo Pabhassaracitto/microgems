@@ -62,6 +62,10 @@ BitHiveModel makeBitHiveModel({
   QAStatus bitStatus = QAStatus.approved,
   Map<int, QAStatus> levelStatuses = const {},
   int levelCount = 3,
+
+  /// APP-002-CHU-GIAI-TOGGLE — chú giải (D36 §3); rỗng = không có.
+  String chuGiaiVi = '',
+  String chuGiaiNguon = '',
 }) {
   return BitHiveModel(
     id: id,
@@ -84,6 +88,8 @@ BitHiveModel makeBitHiveModel({
           citation: 'Sn 2.4',
           citationFull: 'Sutta Nipāta 2.4',
           qaStatus: levelStatuses[level] ?? bitStatus,
+          chuGiaiVi: chuGiaiVi,
+          chuGiaiNguon: chuGiaiNguon,
         ),
     ],
     qaStatus: bitStatus,
