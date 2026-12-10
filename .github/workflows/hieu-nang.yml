@@ -86,7 +86,10 @@ jobs:
           arch: x86_64
           target: google_apis
           disable-animations: true
-          script: echo "::notice::BAT DAU flutter drive"; flutter drive --no-dds --dart-define=MICROGEMS_CONTENT_PREVIEW=true --driver=test_driver/hieu_nang_driver.dart --target=integration_test/hieu_nang_test.dart > hieu-nang.log 2>&1; s=$?; echo "::notice::DRIVE XONG exit=$s"; tail -n 150 hieu-nang.log; exit $s
+          # Bắt logcat THIẾT BI song song (crash/ANR là nghi vấn treo sau install)
+          # và "timeout 1200" để treo ở drive chỉ tốn 20 phút rồi fail — chừa
+          # chỗ cho annotation + cache save, thay vì ăn hết 45 phút của job.
+          script: echo "::notice::BAT DAU flutter drive"; adb logcat -c 2>/dev/null; adb logcat -v time > logcat-ung-bo.txt 2>/dev/null & LP=$!; timeout -k 30 1200 flutter drive --no-dds --dart-define=MICROGEMS_CONTENT_PREVIEW=true --driver=test_driver/hieu_nang_driver.dart --target=integration_test/hieu_nang_test.dart > hieu-nang.log 2>&1; s=$?; kill $LP 2>/dev/null; echo "::notice::DRIVE XONG exit=$s"; { echo "=== APP CON SONG? (pidof/dumpsys) ==="; adb shell pidof com.example.microgems; adb shell dumpsys activity activities 2>/dev/null | grep -i -E "microgems|ResumedActivity" | head -n 8; echo "=== NHAT KY THIET BI — crash/ANR ==="; grep -i -E "FATAL EXCEPTION|AndroidRuntime|beginning of crash|ANR in|Force finishing|has died|E/flutter" logcat-ung-bo.txt | head -n 40; echo "=== 300 DONG CUOI LOGCAT ==="; tail -n 300 logcat-ung-bo.txt; } >> hieu-nang.log 2>&1; exit $s
 
       # Annotation đọc build/hieu_nang/hieu_nang.json do driver ghi — có mặt
       # cả khi drive lỗi sớm (lúc đó báo warning "không có kết quả"). Kèm tail
@@ -109,8 +112,10 @@ jobs:
               tail = ' | '.join(r[:180] for r in rows[-25:])
               if tail:
                   print(f'::notice title=Tail hieu-nang.log::{esc(tail)}')
-              bad = [r for r in rows
-                     if re.search(r'error|failure|exception|unable|could not|failed|not found', r, re.I)][:15]
+              crash = [r for r in rows
+                       if re.search(r'FATAL EXCEPTION|AndroidRuntime|beginning of crash|ANR in|Force finishing|has died|E/flutter', r, re.I)][:10]
+              bad = crash or [r for r in rows
+                              if re.search(r'error|failure|exception|unable|could not|failed|not found', r, re.I)][:10]
               if bad:
                   joined = ' | '.join(b[:300] for b in bad)
                   print(f'::error title=flutter drive::{esc(joined)}')
