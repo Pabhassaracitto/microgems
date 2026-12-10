@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/app_theme.dart';
@@ -11,6 +12,7 @@ import '../review/review_screen.dart';
 import '../reviewer/reviewer_panel_screen.dart';
 import '../../../services/qa_gate_service.dart';
 import '../../providers/review_provider.dart';
+import '../../widgets/offline_pack_card.dart';
 import '../../../services/notification_service.dart';
 import '../../../domain/schedule/reminder_schedule.dart';
 
@@ -53,6 +55,7 @@ class DashboardScreen extends ConsumerWidget {
         child: Column(
           children: [
             _DashboardHeader(profile: profile),
+            if (kIsWeb) const OfflinePackCard(),
             Expanded(
               child: profile == null
                   ? const _NoProfileView()

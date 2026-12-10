@@ -40,6 +40,91 @@
     {{flutter_js}}
     {{flutter_build_config}}
 
+    // Cầu nối nhỏ để Flutter gọi Service Worker mà không thêm package.
+    (() => {
+      let progress = { done: 0, total: 0, bytes: 0, status: 'idle', error: null };
+
+      function publish(data) {
+        progress = {
+          done: Number(data.done) || 0,
+          total: Number(data.total) || 0,
+          bytes: Number(data.bytes) || 0,
+          status: data.type || 'starter-pack-progress',
+          error: data.error || null,
+        };
+        window.__microgemsStarterPackProgress = progress;
+        window.dispatchEvent(new CustomEvent('microgems-starter-pack-progress', {
+          detail: progress
+        }));
+      }
+
+      function waitForRegistration() {
+        return new Promise((resolve, reject) => {
+          const timer = setTimeout(() => reject(new Error('Service Worker chưa sẵn sàng')), 30000);
+          navigator.serviceWorker.ready.then((registration) => {
+            clearTimeout(timer);
+            resolve(registration);
+          }, (error) => {
+            clearTimeout(timer);
+            reject(error);
+          });
+        });
+      }
+
+      async function sendToWorker(type) {
+        const registration = await waitForRegistration();
+        const worker = navigator.serviceWorker.controller || registration.active;
+        if (!worker) throw new Error('Service Worker chưa sẵn sàng');
+
+        const channel = new MessageChannel();
+        return new Promise((resolve, reject) => {
+          let settled = false;
+          const timeoutMs = type === 'starter-pack-status' ? 30000 : 15 * 60 * 1000;
+          const timer = setTimeout(() => {
+            finish(reject, new Error('Service Worker không trả kết quả kịp thời'));
+          }, timeoutMs);
+          const finish = (callback, value) => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            channel.port1.close();
+            callback(value);
+          };
+          channel.port1.onmessage = ({ data }) => {
+            if (!data || !String(data.type || '').startsWith('starter-pack-')) return;
+            publish(data);
+            if (data.type === 'starter-pack-complete' || data.type === 'starter-pack-status') {
+              finish(resolve, JSON.stringify(progress));
+            } else if (data.type === 'starter-pack-error') {
+              finish(reject, new Error(data.error || 'Không tải được gói offline'));
+            }
+          };
+          channel.port1.onmessageerror = () => {
+            finish(reject, new Error('Không nhận được tiến độ từ Service Worker'));
+          };
+          worker.postMessage({ type }, [channel.port2]);
+        });
+      }
+
+      window.microgemsStarterPackSupported = () =>
+        window.isSecureContext && 'serviceWorker' in navigator && typeof MessageChannel === 'function';
+      window.microgemsStarterPackProgress = () => JSON.stringify(progress);
+      window.microgemsStarterPackStatus = () => sendToWorker('starter-pack-status');
+      window.microgemsStarterPackStart = async () => {
+        // Không để tiến độ của lần tải trước làm UI tưởng lần mới đã hoàn tất.
+        publish({ type: 'starter-pack-starting', done: 0, total: 0, bytes: 0 });
+        // Yêu cầu quota bền vững đúng lúc người dùng bấm; bị từ chối không chặn tải.
+        try {
+          if (navigator.storage && typeof navigator.storage.persist === 'function') {
+            await navigator.storage.persist();
+          }
+        } catch (error) {
+          console.warn('Trình duyệt chưa cấp lưu trữ bền vững', error);
+        }
+        return sendToWorker('starter-pack');
+      };
+    })();
+
     async function prepareOffline() {
       if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
       try {
