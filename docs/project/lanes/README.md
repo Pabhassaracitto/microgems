@@ -89,5 +89,8 @@ số run) · PR theo mẫu · ghi rõ phần chưa kiểm máy thật.
 | `CONTENT-005-SUA-HOIDONG` | [CONTENT-005-SUA-HOIDONG.md](CONTENT-005-SUA-HOIDONG.md) | Sửa 69 dòng SỬA + tách chú giải (D36) |
 | `APP-002-CHU-GIAI-TOGGLE` | [APP-002-CHU-GIAI-TOGGLE.md](APP-002-CHU-GIAI-TOGGLE.md) | Công tắc chú giải, mặc định ẩn |
 | `IMG-002-BIT-34` | [IMG-002-BIT-34.md](IMG-002-BIT-34.md) | 34 ảnh còn lại |
+| `CONTENT-006-HOIDONG-V2A` | [CONTENT-006-HOIDONG-V2A.md](CONTENT-006-HOIDONG-V2A.md) | Hội đồng vòng 2, cột ai_1, 69 dòng |
+| `CONTENT-007-HOIDONG-V2B` | [CONTENT-007-HOIDONG-V2B.md](CONTENT-007-HOIDONG-V2B.md) | Hội đồng vòng 2, cột ai_2, 69 dòng |
+| `IMG-003-VE-LAI-DC11` | [IMG-003-VE-LAI-DC11.md](IMG-003-VE-LAI-DC11.md) | Vẽ lại ảnh dc11 |
 
 Prompt giao việc (có mã việc và Bước 0 xưng danh): [PROMPTS.md](PROMPTS.md).

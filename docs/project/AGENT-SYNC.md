@@ -29,10 +29,13 @@ cập nhật thì HUB thu hồi, người khác nhận lại được)
 | `CONTENT-004-HOIDONG-BC2` | Hội đồng AI cột `ai_2`, nhóm B + C (75 sự thật) ([phiếu](lanes/CONTENT-004-HOIDONG-BC2.md)) | `arena/b49085d1-microgems` | [#12](https://github.com/Pabhassaracitto/microgems/pull/12) | ✅ 75/75 · 35 ĐẠT / 40 SỬA / 0 SAI | `62bbbf9` | 🟢 | — |
 | `APP-001-REVIEW-PANEL` | Bảng duyệt cho PO trong bản xem trước (Plan 1.4b) ([phiếu](lanes/APP-001-REVIEW-PANEL.md)) | `arena/afdaf798-microgems` | [#13](https://github.com/Pabhassaracitto/microgems/pull/13) | ✅ đã land vào HUB (27 test) | `b59b990` `6ab64f0` | 🟢 web · Android | — |
 | `WEB-002-STARTER-PACK` | Gói 49 Bit offline trên web + kiểm offline bằng Chromium trong CI (Plan 1.5, 3.4) ([phiếu](lanes/WEB-002-STARTER-PACK.md)) | `arena/4d489364-microgems` | [#14](https://github.com/Pabhassaracitto/microgems/pull/14) | ✅ đã land (HUB bỏ draft: đủ nghiệm thu, agent im 3,5 giờ) | `e63df4e` `610aa7a` | 🟢 Chromium offline · web · Android | Cache media bị xoá mỗi lần đăng bản mới → `WEB-003-MEDIA-CACHE` |
-| `WEB-003-MEDIA-CACHE` | Giữ gói media offline qua các lần cập nhật web ([phiếu](lanes/WEB-003-MEDIA-CACHE.md)) | — | — | ⬜ chưa giao | — | — | — |
-| `CONTENT-005-SUA-HOIDONG` | Sửa 69 dòng Hội đồng yêu cầu SỬA + tách chú giải D36 ([phiếu](lanes/CONTENT-005-SUA-HOIDONG.md)) | — | — | ⬜ chưa giao | — | — | — |
-| `APP-002-CHU-GIAI-TOGGLE` | Công tắc hiện/ẩn chú giải, mặc định ẩn (D36) ([phiếu](lanes/APP-002-CHU-GIAI-TOGGLE.md)) | — | — | ⬜ chưa giao | — | — | — |
-| `IMG-002-BIT-34` | 34 ảnh Bit còn lại ([phiếu](lanes/IMG-002-BIT-34.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `WEB-003-MEDIA-CACHE` | Giữ gói media offline qua các lần cập nhật web ([phiếu](lanes/WEB-003-MEDIA-CACHE.md)) | `arena/15b083e3-microgems` | [#19](https://github.com/Pabhassaracitto/microgems/pull/19) | ✅ đã land: cache media bền + manifest sha256; HUB thêm bước sinh manifest vào `web-preview.yml` | `3286b5c` `84bb230` | 🟢 Chromium offline (3 kiểm mới) · web · size | Chưa kiểm máy thật / Safari (Plan 3.4) |
+| `CONTENT-005-SUA-HOIDONG` | Sửa 69 dòng Hội đồng yêu cầu SỬA + tách chú giải D36 ([phiếu](lanes/CONTENT-005-SUA-HOIDONG.md)) | `arena/528e1d8c-microgems` | [#17](https://github.com/Pabhassaracitto/microgems/pull/17) | ✅ đã land: 64 level sửa → `self_checked`, 9 chú giải có nguồn, index v10; [nhật ký](../review/sua_doi/CONTENT-005-SUA-HOIDONG.md) | `0485130` | 🟢 web · size | 5 dòng không đổi (D36 §2): HUB xoá `ai_*` để vòng 2 chấm lại · 41 clip audio cũ |
+| `APP-002-CHU-GIAI-TOGGLE` | Công tắc hiện/ẩn chú giải, mặc định ẩn (D36) ([phiếu](lanes/APP-002-CHU-GIAI-TOGGLE.md)) | `arena/f49f3f8c-microgems` | [#16](https://github.com/Pabhassaracitto/microgems/pull/16) | ✅ đã land: trường Hive 8/9, công tắc Dashboard mặc định tắt, buổi học bé không hiện, màn duyệt luôn hiện | `424dee2` `e1f8f34` | 🟢 web · Android · Chromium | — |
+| `IMG-002-BIT-34` | 34 ảnh Bit còn lại ([phiếu](lanes/IMG-002-BIT-34.md)) | `arena/0098bf55-microgems` | [#18](https://github.com/Pabhassaracitto/microgems/pull/18) | ✅ đã land: **49/49 ảnh**, 1,60 MB / 10 MB; an3.65 đã vẽ lại | `91df1b8` `1c4a8bc` | 🟢 web · size | dc11 có bố cục chữ thập → `IMG-003-VE-LAI-DC11` |
+| `CONTENT-006-HOIDONG-V2A` | Hội đồng vòng 2, cột ai_1, 69 dòng ([phiếu](lanes/CONTENT-006-HOIDONG-V2A.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `CONTENT-007-HOIDONG-V2B` | Hội đồng vòng 2, cột ai_2, 69 dòng ([phiếu](lanes/CONTENT-007-HOIDONG-V2B.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `IMG-003-VE-LAI-DC11` | Vẽ lại ảnh dc11 ([phiếu](lanes/IMG-003-VE-LAI-DC11.md)) | — | — | ⬜ chưa giao | — | — | — |
 
 ## Thứ tự land dự kiến
 
@@ -40,6 +43,13 @@ cập nhật thì HUB thu hồi, người khác nhận lại được)
 Lý do: TEST-001 thêm CI Android, nên các việc sau được kiểm luôn trên Android.
 IMG-001 nặng file nhất nên land cuối, khi đã có số đo dung lượng. Việc nào xong
 trước thì land trước, miễn là không đụng file của việc khác.
+
+## Thứ tự ưu tiên đợt 4 (2026-12-10)
+
+1. `CONTENT-006-HOIDONG-V2A` + `CONTENT-007-HOIDONG-V2B`: song song, độc lập. Đường găng tới launch.
+2. `IMG-003-VE-LAI-DC11`: nhỏ, chạy song song.
+3. HUB giữ: thu lại 41 clip audio `voice-01` bị cũ **sau** khi vòng 2 xong (tránh thu hai lần),
+   rồi gộp kết luận vòng 2 và đưa lên `main` khi Thầy cho phép.
 
 ## Thứ tự ưu tiên đợt 3 (2026-12-10)
 
@@ -118,3 +128,8 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
   `anicchāsaññā` (CST); kinh văn xuôi đánh số SuttaCentral, kệ đánh số CST có nhãn (AN 3.89 và
   Bv 2 đã đúng); chú giải tách sang `chu_giai_vi`/`chu_giai_nguon`, mặc định ẩn. Mở đợt 3:
   `CONTENT-005`, `APP-002`, `IMG-002` (cùng `WEB-003` đã mở trước).
+- 2026-12-10 · HUB · Nghiệm thu đợt 3: land #16 `APP-002`, #17 `CONTENT-005`, #19 `WEB-003`,
+  #18 `IMG-002` (rebase). Ảnh 49/49 (1,60 MB). Hội đồng còn 85 `peer_reviewed`, 69 dòng chờ
+  vòng 2 (HUB xoá `ai_*` của 5 dòng D36 không đổi nội dung: dc10#1, dc10#2, dc11#2, dc14#2,
+  dc14#3). Audio: 41 clip `_vi` cũ vì `fact_vi` đổi. HUB thêm bước `media_manifest.py` vào
+  `web-preview.yml` theo yêu cầu của WEB-003. Mở đợt 4: `CONTENT-006`, `CONTENT-007`, `IMG-003`.
