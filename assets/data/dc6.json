@@ -25,19 +25,23 @@
     },
     {
       "level": 2,
-      "fact_vi": "Cũng vậy, dù Như Lai có xuất hiện hay không: tất cả các hành là khổ — vì vô thường, không có gì do duyên tạo thành mà đem lại an ổn lâu dài.",
+      "fact_vi": "Cũng vậy, dù Như Lai có xuất hiện hay không: tất cả các hành là khổ.",
       "fact_pali": "Sabbe saṅkhārā dukkhā. Taṃ tathāgato abhisambujjhati abhisameti. Abhisambujjhitvā abhisametvā ācikkhati deseti paññāpeti paṭṭhapeti vivarati vibhajati uttānīkaroti – ‘sabbe saṅkhārā dukkhā’ti.",
       "citation": "AN 3.136",
       "citation_full": "Aṅguttara Nikāya 3.136 · Uppādāsutta",
-      "qa_status": "self_checked"
+      "qa_status": "self_checked",
+      "chu_giai_vi": "Diễn giải: vì vô thường, không có gì do duyên tạo thành mà đem lại an ổn lâu dài.",
+      "chu_giai_nguon": "Chú giải, cần dẫn cụ thể"
     },
     {
       "level": 3,
-      "fact_vi": "Và: tất cả các pháp là vô ngã. Lưu ý: kinh nói “các hành” là vô thường và khổ, nhưng nói “các pháp” là vô ngã — vô ngã bao trùm cả những gì không do duyên tạo thành.",
+      "fact_vi": "Cũng vậy, dù Như Lai có xuất hiện hay không: tất cả các pháp là vô ngã.",
       "fact_pali": "Sabbe dhammā anattā. Taṃ tathāgato abhisambujjhati abhisameti. Abhisambujjhitvā abhisametvā ācikkhati deseti paññāpeti paṭṭhapeti vivarati vibhajati uttānīkaroti – ‘sabbe dhammā anattā’ti.",
       "citation": "AN 3.136",
       "citation_full": "Aṅguttara Nikāya 3.136 · Uppādāsutta",
-      "qa_status": "self_checked"
+      "qa_status": "self_checked",
+      "chu_giai_vi": "Lưu ý: kinh nói ‘các hành’ (saṅkhārā) là vô thường và khổ, nhưng nói ‘các pháp’ (dhammā) là vô ngã. Theo diễn giải truyền thống, vô ngã bao trùm cả những gì không do duyên tạo thành.",
+      "chu_giai_nguon": "Chú giải, cần dẫn cụ thể"
     }
   ]
 }

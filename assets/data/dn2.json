@@ -34,11 +34,13 @@
     },
     {
       "level": 3,
-      "fact_vi": "Vua Ajātasattu sám hối đã giết vua cha vì quyền lực. Đức Phật dạy: vì ngài thấy lỗi là lỗi và sám hối đúng pháp, chúng tôi chấp nhận. Trong giới luật của bậc Thánh, đây là sự tăng trưởng: ai thấy lỗi là lỗi, sửa chữa đúng pháp và giữ gìn về sau.",
-      "fact_pali": "Yato ca kho tvaṃ, mahārāja, accayaṃ accayato disvā yathādhammaṃ paṭikarosi, taṃ te mayaṃ paṭiggaṇhāma. … “Vuddhihesā, mahārāja, ariyassa vinaye, yo accayaṃ accayato disvā yathādhammaṃ paṭikaroti, āyatiṃ saṃvaraṃ āpajjatī”ti.",
+      "fact_vi": "Vì ngài thấy lỗi là lỗi và sám hối đúng pháp, Ta chấp nhận. Trong giới luật của bậc Thánh, đây là sự tăng trưởng: ai thấy lỗi là lỗi, sửa chữa đúng pháp và giữ gìn về sau.",
+      "fact_pali": "‘Yato ca kho tvaṃ, mahārāja, accayaṃ accayato disvā yathādhammaṃ paṭikarosi, taṃ te mayaṃ paṭiggaṇhāma. … Vuddhihesā, mahārāja, ariyassa vinaye, yo accayaṃ accayato disvā yathādhammaṃ paṭikaroti, āyatiṃ saṃvaraṃ āpajjatī’ti.",
       "citation": "DN 2",
       "citation_full": "Dīgha Nikāya 2 · Sāmaññaphalasutta",
-      "qa_status": "self_checked"
+      "qa_status": "self_checked",
+      "chu_giai_vi": "Bối cảnh: lời này nói với vua Ajātasattu sau khi vua sám hối tội đã giết vua cha (Pāli: issariyakāraṇā jīvitā voropesiṃ).",
+      "chu_giai_nguon": "Bối cảnh đoạn trước câu trích, DN 2 (CST/VRI, s0101m)."
     }
   ]
 }
