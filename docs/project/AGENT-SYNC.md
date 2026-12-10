@@ -20,15 +20,15 @@ cập nhật thì HUB thu hồi, người khác nhận lại được)
 |---|---|---|---|---|---|---|---|
 | `HUB-001-ORCHESTRATE` | Điều phối: phiếu việc, land PR, đưa lên `main` | `arena/fbcf9af0-microgems` | — | ⏳ | xem `git log` | 🟢 | — |
 | `AUDIO-001-VOICE01` | Đọc lại 203 clip tiếng Việt bằng giọng `voice-01` (**HUB giữ**) | `arena/fbcf9af0-microgems` | [#8](https://github.com/Pabhassaracitto/microgems/pull/8) | 🚀 203/203, đã lên `main` | xem log | 🟢 | Hạn mức TTS mỗi lượt; bộ lọc chặn lô 07/09/11 |
-| `IMG-001-BIT-49` | Ảnh 49 Bit ([phiếu](lanes/IMG-001-BIT-49.md)) | `arena/adf02ffe-microgems` | [#7](https://github.com/Pabhassaracitto/microgems/pull/7) | 🟡 đã đăng ký (PR nháp) | — | 🟢 | — |
+| `IMG-001-BIT-49` | Ảnh 49 Bit ([phiếu](lanes/IMG-001-BIT-49.md)) | `arena/2a974197-microgems` (nhận lại từ `adf02ffe`, #7 đã đóng) | [#15](https://github.com/Pabhassaracitto/microgems/pull/15) | ⏳ PR 1 đã land: code + 5 ảnh (mẫu phong cách A); còn 44 ảnh | `f8b9abf` `e52c783` `f479b3d` | 🟢 web · Android | — |
 | `TEST-001-ANDROID-CI` | Test usecase/repo + CI build Android ([phiếu](lanes/TEST-001-ANDROID-CI.md)) | `arena/edb7e51b-microgems` | [#5](https://github.com/Pabhassaracitto/microgems/pull/5) (đóng sau khi gom) | 🚀 đã lên `main` (PR #8), gom thành 2 commit | `72fbeca` `0000edd` | 🟢 81 test · APK debug | Chưa kiểm máy thật: thông báo AC-51, quyền Android 13+ |
 | `WEB-001-OFFLINE-SIZE` | Dung lượng + offline/PWA ([phiếu](lanes/WEB-001-OFFLINE-SIZE.md)) | `arena/45c71816-microgems` | [#6](https://github.com/Pabhassaracitto/microgems/pull/6) (đóng sau khi gom) | 🚀 đã lên `main` (PR #8), gom thành 2 commit · [kết quả](lanes/WEB-001-ket-qua.md) | `d9259ef` `7e67b36` | 🟢 Size report | Chưa kiểm trên trình duyệt thật |
-| `CONTENT-001-HOIDONG-AD1` | Hội đồng AI cột `ai_1`, nhóm A + D (79 sự thật) ([phiếu](lanes/CONTENT-001-HOIDONG-AD1.md)) | — | — | ⬜ chưa giao | — | — | — |
-| `CONTENT-002-HOIDONG-BC1` | Hội đồng AI cột `ai_1`, nhóm B + C (75 sự thật) ([phiếu](lanes/CONTENT-002-HOIDONG-BC1.md)) | — | — | ⬜ chưa giao | — | — | — |
-| `CONTENT-003-HOIDONG-AD2` | Hội đồng AI cột `ai_2`, nhóm A + D (79 sự thật) ([phiếu](lanes/CONTENT-003-HOIDONG-AD2.md)) | — | — | ⬜ chưa giao | — | — | — |
-| `CONTENT-004-HOIDONG-BC2` | Hội đồng AI cột `ai_2`, nhóm B + C (75 sự thật) ([phiếu](lanes/CONTENT-004-HOIDONG-BC2.md)) | — | — | ⬜ chưa giao | — | — | — |
-| `APP-001-REVIEW-PANEL` | Bảng duyệt cho PO trong bản xem trước (Plan 1.4b) ([phiếu](lanes/APP-001-REVIEW-PANEL.md)) | — | — | ⬜ chưa giao | — | — | — |
-| `WEB-002-STARTER-PACK` | Gói 49 Bit offline trên web + kiểm offline bằng Chromium trong CI (Plan 1.5, 3.4) ([phiếu](lanes/WEB-002-STARTER-PACK.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `CONTENT-001-HOIDONG-AD1` | Hội đồng AI cột `ai_1`, nhóm A + D (79 sự thật) ([phiếu](lanes/CONTENT-001-HOIDONG-AD1.md)) | `arena/1cfba73d-microgems` | [#9](https://github.com/Pabhassaracitto/microgems/pull/9) | ✅ 79/79 · 57 ĐẠT / 22 SỬA / 0 SAI | `292641d` | 🟢 | — |
+| `CONTENT-002-HOIDONG-BC1` | Hội đồng AI cột `ai_1`, nhóm B + C (75 sự thật) ([phiếu](lanes/CONTENT-002-HOIDONG-BC1.md)) | `arena/c4cd612f-microgems` | [#11](https://github.com/Pabhassaracitto/microgems/pull/11) | 🟡 đã đăng ký (PR nháp), chưa nộp | — | 🟢 | Nhóm B + C chưa đủ 2 kết luận |
+| `CONTENT-003-HOIDONG-AD2` | Hội đồng AI cột `ai_2`, nhóm A + D (79 sự thật) ([phiếu](lanes/CONTENT-003-HOIDONG-AD2.md)) | `arena/b735af9f-microgems` | [#10](https://github.com/Pabhassaracitto/microgems/pull/10) | ✅ 79/79 · 59 ĐẠT / 20 SỬA / 0 SAI | `cde79eb` | 🟢 | — |
+| `CONTENT-004-HOIDONG-BC2` | Hội đồng AI cột `ai_2`, nhóm B + C (75 sự thật) ([phiếu](lanes/CONTENT-004-HOIDONG-BC2.md)) | `arena/b49085d1-microgems` | [#12](https://github.com/Pabhassaracitto/microgems/pull/12) | ✅ 75/75 · 35 ĐẠT / 40 SỬA / 0 SAI | `62bbbf9` | 🟢 | — |
+| `APP-001-REVIEW-PANEL` | Bảng duyệt cho PO trong bản xem trước (Plan 1.4b) ([phiếu](lanes/APP-001-REVIEW-PANEL.md)) | `arena/afdaf798-microgems` | [#13](https://github.com/Pabhassaracitto/microgems/pull/13) | ✅ đã land vào HUB (27 test) | `b59b990` `6ab64f0` | 🟢 web · Android | — |
+| `WEB-002-STARTER-PACK` | Gói 49 Bit offline trên web + kiểm offline bằng Chromium trong CI (Plan 1.5, 3.4) ([phiếu](lanes/WEB-002-STARTER-PACK.md)) | `arena/4d489364-microgems` | [#14](https://github.com/Pabhassaracitto/microgems/pull/14) | ⏳ PR nháp, 2 commit | `636af82` | 🔴 `chromium-offline` đỏ | Đang sửa |
 
 ## Thứ tự land dự kiến
 
@@ -90,3 +90,8 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
   (`main` = `ad64255`, tuyến tính từ `150067f`). HUB đồng bộ lại: `git log origin/main..HEAD`
   và `git diff origin/main HEAD` đều rỗng, force-with-lease. Đã nhắc PR #7 rebase.
   Size report: build/web 86,13/120 MB (còn 33,87 MB; ảnh ≤ 10 MB).
+- 2026-12-10 · HUB · **Quét đợt 2 và land 5 PR** (rebase, tuần tự): #9 `CONTENT-001`, #10
+  `CONTENT-003`, #12 `CONTENT-004`, #13 `APP-001-REVIEW-PANEL`, #15 `IMG-001` PR 1. Đóng #7
+  (IMG nhận lại bởi `2a974197`). `hoi_dong.py gop` điền 233 ô; `content_sheet import` →
+  **51/154 `peer_reviewed`** (A 28, D 23); B + C chờ cột `ai_1` (`CONTENT-002`). 68 dòng SỬA,
+  0 SAI. Gói nội dung v8. Còn mở: #11 `CONTENT-002` (mới đăng ký), #14 `WEB-002` (CI Chromium đỏ).
