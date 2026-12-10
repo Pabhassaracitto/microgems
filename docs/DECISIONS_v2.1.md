@@ -172,6 +172,45 @@ Lý do: mức 200ms cho cold start không khả thi với Flutter. Nếu giữ n
 - **`main` luôn tuyến tính** (Thầy chốt 2026-12-09): mọi PR chỉ land bằng rebase-merge. Agent chỉ rebase, không merge. Sau mỗi lần phát hành, HUB đồng bộ lại theo `main` (MA-VIEC-KHOP-LENH §6b). CI `linear-history.yml` chặn merge commit mới. 4 merge commit cũ (PR #1–#4) được miễn. Owner cần bật thêm khoá phía GitHub (ruleset "Require linear history", chỉ cho phép Rebase merge), vì token của agent không có quyền administration.
 - **Việc mở đầu tiên:** `IMG-001-BIT-49` ảnh 49 Bit · `TEST-001-ANDROID-CI` test usecase/repo + CI build Android · `WEB-001-OFFLINE-SIZE` dung lượng + offline/PWA. Tất cả đều nằm trong Spec (D21).
 
+### D36 — Dị bản, cách đánh số trích dẫn, và câu chú giải (ẩn mặc định) 🧱 (2026-12-10)
+
+Thầy giao con chọn phương án hợp lý nhất cho 3 điểm Hội đồng AI nêu (D32). Thầy yêu cầu
+thêm: câu chú giải **mặc định ẩn, bật lên được khi cần**.
+
+**1. Dị bản AN 10.60, tưởng thứ 9: giữ `sabbasaṅkhāresu anicchāsaññā` (CST).**
+- Bản Pali gốc của dự án là CST/VRI (D29). Nếu đổi sang dị bản thì câu Pali không còn khớp
+  nguồn đã ghi.
+- Danh sách mười tưởng đã có *aniccasaññā* ở vị trí số 1. Đọc *anicchā* (không mong cầu) ở
+  vị trí số 9 thì không bị lặp, và khớp với tưởng số 8 *anabhirata* (không thích thú) đứng ngay trước.
+- Tiếng Việt giữ "tưởng không mong cầu mọi hành". Dị bản PTS *aniccasaññā* ghi vào trường
+  chú giải (mục 3) để minh bạch, không đưa vào câu học.
+
+**2. Cách đánh số trích dẫn: một quy tắc cho cả gói.**
+- **Kinh văn xuôi (DN, MN, SN, AN):** dùng **số SuttaCentral** (trùng hệ PTS mà bản dịch
+  Anh/Việt hiện đại dùng). Mã Bit cũng theo hệ này (D31). Số đoạn CST ghi trong
+  `source_note` khi lệch. Ví dụ: ba học là **AN 3.89** (CST đoạn [90]); AN 3.136 = CST [137].
+  Hai điểm Hội đồng hỏi (dc10 AN 3.89, dc14 Bv 2) **đã đúng quy tắc, không cần sửa số**.
+- **Kệ (Dhp, Sn, Bv, Thag…):** các bản in đánh số kệ khác nhau, và câu Pali của dự án lấy
+  từ CST. Vì vậy ghi **số kệ theo CST, có nhãn rõ**, đúng như dữ liệu hiện có: `Buddhavaṃsa 2, kệ 118–119 (CST)`. Không ghi
+  số kệ PTS nếu chưa đối chiếu được, vì ghi sai còn tệ hơn để trống.
+
+**3. Câu diễn giải theo Chú giải hoặc truyền thống: giữ, nhưng tách ra và ẩn mặc định.**
+- `fact_vi` **chỉ được nói điều có trong đoạn Pali trích**. Phần diễn giải (ví dụ dc6
+  "các pháp và các hành", dc13 liên hệ Bojjhaṅga paritta) chuyển sang hai trường mới
+  của từng level:
+  - `chu_giai_vi`: câu giải thích, viết ngắn;
+  - `chu_giai_nguon`: nguồn cụ thể, ví dụ "Chú giải Sāratthappakāsinī (SN 46.14)" hoặc
+    "Truyền thống tụng hộ trì (paritta), không có trong kinh". **Không bịa nguồn.**
+    Chưa tra được thì ghi "Chú giải, cần dẫn cụ thể" để Hội đồng kiểm.
+- **Hiển thị:** công tắc "Hiện chú giải" ở Cài đặt, **mặc định tắt**. Khi bật thì hiện
+  dưới câu học ở màn cha mẹ, màn Hành giả (mặt sau thẻ) và màn "Nguồn & trích dẫn". Buổi
+  học của bé **không bao giờ** hiện chú giải, vì thẻ Doman phải ngắn.
+- Chú giải không có audio và không chặn launch. Hội đồng AI chấm nó như một dòng riêng
+  khi duyệt lại.
+- **Thực hiện:** dữ liệu do `CONTENT-005-SUA-HOIDONG` làm, app do `APP-002-CHU-GIAI-TOGGLE`
+  làm. Hai việc chạy song song được: tên trường đã chốt ở đây, và app hiện tại bỏ qua
+  trường lạ trong JSON.
+
 ## 2. Launch Criteria v2.1 (thay Phần 5 của Spec v2.0 — vẫn áp dụng D19: thiếu 1 = không launch)
 
 | # | Tiêu chí | Thay đổi so với v2.0 |
