@@ -80,6 +80,9 @@ Cần đổi một file trong bảng trên thì ghi yêu cầu cụ thể vào P
 (kết luận của một thành viên Hội đồng AI, lane `CONTENT-00x-HOIDONG-…`).
 Lane `CONTENT-005-SUA-HOIDONG` được sửa `assets/data/**` và `docs/review/review_nhom_*.csv`
 trong thời gian giữ việc (D36). HUB không sửa song song các file đó.
+Lane `CONTENT-008-KIEM-TRICH-DAN` được ghi `docs/review/kiem_trich_dan/**`; lane
+`CONTENT-009-TEN-VIET-49` được ghi `docs/review/ten_viet/**`. Lane `TEST-002-HIEU-NANG` được
+thêm đúng dev dependency `integration_test` (sdk) vào `pubspec.yaml`/`pubspec.lock`.
 
 ## 5. Định nghĩa "xong" (DoD) cho mọi PR
 

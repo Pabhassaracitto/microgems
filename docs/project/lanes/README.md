@@ -92,5 +92,11 @@ số run) · PR theo mẫu · ghi rõ phần chưa kiểm máy thật.
 | `CONTENT-006-HOIDONG-V2A` | [CONTENT-006-HOIDONG-V2A.md](CONTENT-006-HOIDONG-V2A.md) | Hội đồng vòng 2, cột ai_1, 69 dòng |
 | `CONTENT-007-HOIDONG-V2B` | [CONTENT-007-HOIDONG-V2B.md](CONTENT-007-HOIDONG-V2B.md) | Hội đồng vòng 2, cột ai_2, 69 dòng |
 | `IMG-003-VE-LAI-DC11` | [IMG-003-VE-LAI-DC11.md](IMG-003-VE-LAI-DC11.md) | Vẽ lại ảnh dc11 |
+| `CONTENT-008-KIEM-TRICH-DAN` | [CONTENT-008-KIEM-TRICH-DAN.md](CONTENT-008-KIEM-TRICH-DAN.md) | Máy kiểm trích dẫn Pali 154 sự thật (Verified_Citations_v1) |
+| `CONTENT-009-TEN-VIET-49` | [CONTENT-009-TEN-VIET-49.md](CONTENT-009-TEN-VIET-49.md) | Đề xuất chuẩn hoá tên Việt 49 Bit theo HT. Thích Minh Châu |
+| `CONTENT-010-GIAY-PHEP` | [CONTENT-010-GIAY-PHEP.md](CONTENT-010-GIAY-PHEP.md) | Bản kiểm tra giấy phép v1 (Plan 0.3) |
+| `TEST-002-HIEU-NANG` | [TEST-002-HIEU-NANG.md](TEST-002-HIEU-NANG.md) | Công cụ đo hiệu năng D27 + 60 FPS |
+| `WEB-004-WEBKIT-FIREFOX` | [WEB-004-WEBKIT-FIREFOX.md](WEB-004-WEBKIT-FIREFOX.md) | Kiểm offline trên WebKit (gần Safari) và Firefox |
+| `APP-003-VONG-DOI-D28` | [APP-003-VONG-DOI-D28.md](APP-003-VONG-DOI-D28.md) | Đối chiếu Lifecycle + Dashboard với MicroView PRD v4.0 |
 
 Prompt giao việc (có mã việc và Bước 0 xưng danh): [PROMPTS.md](PROMPTS.md).
