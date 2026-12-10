@@ -33,9 +33,9 @@ cập nhật thì HUB thu hồi, người khác nhận lại được)
 | `CONTENT-005-SUA-HOIDONG` | Sửa 69 dòng Hội đồng yêu cầu SỬA + tách chú giải D36 ([phiếu](lanes/CONTENT-005-SUA-HOIDONG.md)) | `arena/528e1d8c-microgems` | [#17](https://github.com/Pabhassaracitto/microgems/pull/17) | ✅ đã land: 64 level sửa → `self_checked`, 9 chú giải có nguồn, index v10; [nhật ký](../review/sua_doi/CONTENT-005-SUA-HOIDONG.md) | `0485130` | 🟢 web · size | 5 dòng không đổi (D36 §2): HUB xoá `ai_*` để vòng 2 chấm lại · 41 clip audio cũ |
 | `APP-002-CHU-GIAI-TOGGLE` | Công tắc hiện/ẩn chú giải, mặc định ẩn (D36) ([phiếu](lanes/APP-002-CHU-GIAI-TOGGLE.md)) | `arena/f49f3f8c-microgems` | [#16](https://github.com/Pabhassaracitto/microgems/pull/16) | ✅ đã land: trường Hive 8/9, công tắc Dashboard mặc định tắt, buổi học bé không hiện, màn duyệt luôn hiện | `424dee2` `e1f8f34` | 🟢 web · Android · Chromium | — |
 | `IMG-002-BIT-34` | 34 ảnh Bit còn lại ([phiếu](lanes/IMG-002-BIT-34.md)) | `arena/0098bf55-microgems` | [#18](https://github.com/Pabhassaracitto/microgems/pull/18) | ✅ đã land: **49/49 ảnh**, 1,60 MB / 10 MB; an3.65 đã vẽ lại | `91df1b8` `1c4a8bc` | 🟢 web · size | dc11 có bố cục chữ thập → `IMG-003-VE-LAI-DC11` |
-| `CONTENT-006-HOIDONG-V2A` | Hội đồng vòng 2, cột ai_1, 69 dòng ([phiếu](lanes/CONTENT-006-HOIDONG-V2A.md)) | `arena/efbd80b7-microgems` | [#20](https://github.com/Pabhassaracitto/microgems/pull/20) | 🟡 đã nhận qua hòm thư (PR nháp) | — | — | — |
+| `CONTENT-006-HOIDONG-V2A` | Hội đồng vòng 2, cột ai_1, 69 dòng ([phiếu](lanes/CONTENT-006-HOIDONG-V2A.md)) | `arena/efbd80b7-microgems` | [#20](https://github.com/Pabhassaracitto/microgems/pull/20) | ✅ đã land: 69/69 dòng cột ai_1 — 52 ĐẠT · 17 SỬA · 0 SAI; HUB đối chiếu 5 dòng SỬA với Pali: đúng. **Chưa `gop`**: chờ ai_2 (giữ độc lập vòng 2) | `b0b7155` | 🟢 PR checks | `gop` cùng CONTENT-007 |
 | `CONTENT-007-HOIDONG-V2B` | Hội đồng vòng 2, cột ai_2, 69 dòng ([phiếu](lanes/CONTENT-007-HOIDONG-V2B.md)) | `arena/2b080d3f-microgems` | [#22](https://github.com/Pabhassaracitto/microgems/pull/22) | 🟡 đã nhận qua hòm thư (PR nháp) | — | — | — |
-| `IMG-003-VE-LAI-DC11` | Vẽ lại ảnh dc11 ([phiếu](lanes/IMG-003-VE-LAI-DC11.md)) | `arena/585e9b78-microgems` | [#21](https://github.com/Pabhassaracitto/microgems/pull/21) | 🟡 đã nhận qua hòm thư (PR nháp) | — | — | — |
+| `IMG-003-VE-LAI-DC11` | Vẽ lại ảnh dc11 ([phiếu](lanes/IMG-003-VE-LAI-DC11.md)) | `arena/585e9b78-microgems` | [#21](https://github.com/Pabhassaracitto/microgems/pull/21) | ✅ đã land: sen vàng + bốn đèn dầu trên vòng tròn (đặt chéo), hết bố cục chữ thập; 33 KB | `c807cfc` | 🟢 PR checks | — |
 | `CONTENT-008-KIEM-TRICH-DAN` | Máy kiểm trích dẫn Pali 154 sự thật (Verified_Citations_v1) ([phiếu](lanes/CONTENT-008-KIEM-TRICH-DAN.md)) | — | — | ⬜ chưa giao | — | — | — |
 | `CONTENT-009-TEN-VIET-49` | Đề xuất chuẩn hoá tên Việt 49 Bit theo HT. Thích Minh Châu ([phiếu](lanes/CONTENT-009-TEN-VIET-49.md)) | — | — | ⬜ chưa giao | — | — | — |
 | `CONTENT-010-GIAY-PHEP` | Bản kiểm tra giấy phép v1 (Plan 0.3) ([phiếu](lanes/CONTENT-010-GIAY-PHEP.md)) | — | — | ⬜ chưa giao | — | — | — |
@@ -149,3 +149,8 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
   `CONTENT-009` tên Việt 49 Bit (Plan 0.5), `CONTENT-010` giấy phép (Plan 0.3), `TEST-002` đo
   hiệu năng (tiêu chí #6–7), `WEB-004` offline WebKit/Firefox (Plan 3.4), `APP-003` đối chiếu
   Lifecycle/Dashboard (tiêu chí #9).
+- 2026-12-10 · HUB · Nghiệm thu đợt 4 (một phần). Land #21 `IMG-003` (dc11 vẽ lại, hết chữ thập) và
+  #20 `CONTENT-006` (ai_1: 52 ĐẠT · 17 SỬA · 0 SAI; HUB đối chiếu ngẫu nhiên 5 dòng SỬA: đều đúng).
+  **Chưa chạy `hoi_dong.py gop` cho ai_1**: nếu gộp vào CSV thì phiên ai_2 (#22, còn nháp, chưa có
+  kết luận) sẽ nhìn thấy cột ai_1 khi đọc CSV, mất tính độc lập. HUB gộp cả hai cột cùng lúc khi
+  `CONTENT-007` land. THƯ-01, THƯ-03 → ✅.
