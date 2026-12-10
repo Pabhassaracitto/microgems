@@ -20,6 +20,7 @@ class HiveTestDatabase {
     await Hive.openBox<ChildProfileHive>(HiveInit.profilesBox);
     await Hive.openBox<ReviewCardHive>(HiveInit.reviewsBox);
     await Hive.openBox<dynamic>(HiveInit.metaBox);
+    await Hive.openBox<String>(HiveInit.poConfirmationsBox);
   }
 
   Future<void> close() async {
