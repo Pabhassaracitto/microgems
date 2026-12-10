@@ -1,0 +1,138 @@
+# TEST-002-HIEU-NANG — Đo hiệu năng D27 + 60 FPS trên Android emulator.
+#
+# MỤC ĐÍCH: giữ CÔNG CỤ đo chạy tốt theo thời gian — KHÔNG đặt ngưỡng đạt/
+# bất đạt. Số trên emulator + chế độ debug chậm hơn nhiều so với máy thật +
+# profile nên chỉ dùng để theo dõi xu hướng; annotation ghi rõ điều này.
+# Số CHÍNH THỨC: Thầy tự chạy `flutter drive --profile` trên máy thật theo
+# docs/qa/DO_HIEU_NANG.md.
+#
+# Chạy khi đổi lib/**, integration_test/**, test_driver/** hoặc bấm
+# workflow_dispatch. Kết quả: annotation tóm tắt khung hình + artifact
+# build/hieu_nang/*.json.
+name: Đo hiệu năng (D27)
+
+on:
+  push:
+    branches:
+      - 'arena/**'
+      - main
+    paths:
+      - 'lib/**'
+      - 'integration_test/**'
+      - 'test_driver/**'
+      - '.github/workflows/hieu-nang.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: hieu-nang-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  hieu-nang:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      # GitHub-hosted Ubuntu cần bật KVM để chạy emulator có tăng tốc
+      # (README của reactivecircus/android-emulator-runner).
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      # Chế độ DEBUG (không có --profile): chậm hơn thật — số chỉ để theo dõi
+      # xu hướng, KHÔNG chấm điểm. --no-dds để traceAction nối được VM service
+      # ghi timeline. --dart-define preview: gói nội dung chưa có Bit approved.
+      - name: Chạy integration test trên emulator (debug)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: |
+            set -o pipefail
+            flutter drive \
+              --no-dds \
+              --dart-define=MICROGEMS_CONTENT_PREVIEW=true \
+              --driver=test_driver/hieu_nang_driver.dart \
+              --target=integration_test/hieu_nang_test.dart \
+              2>&1 | tee hieu-nang.log
+
+      # Annotation đọc build/hieu_nang/hieu_nang.json do driver ghi — có mặt
+      # cả khi drive lỗi sớm (lúc đó báo warning "không có kết quả").
+      - name: Annotation tóm tắt khung hình
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+
+          lines = []
+          out = pathlib.Path('build/hieu_nang/hieu_nang.json')
+          if not out.exists():
+              print('::warning title=Đo hiệu năng::Không có build/hieu_nang/hieu_nang.json — flutter drive chưa ghi được kết quả (xem log).')
+              lines.append('- Không tìm thấy kết quả — xem log run.')
+          else:
+              d = json.loads(out.read_text(encoding='utf-8'))
+              tom = d.get('tom_tat_khung_hinh') or {}
+              for ten, s in tom.items():
+                  msg = (
+                      f"{ten}: {s.get('so_khung')} khung · "
+                      f"build TB {s.get('build_tb_ms')} ms (p90 {s.get('build_p90_ms')} · p99 {s.get('build_p99_ms')}) · "
+                      f"raster TB {s.get('raster_tb_ms')} ms (p90 {s.get('raster_p90_ms')} · p99 {s.get('raster_p99_ms')}) · "
+                      f"khung >16 ms: build {s.get('khung_build_gt_16ms')} / raster {s.get('khung_raster_gt_16ms')} / gộp {s.get('khung_gt_16ms')}"
+                  )
+                  print(f'::notice title=Tóm tắt khung hình ({ten})::{msg}')
+                  lines.append(f'- **{ten}** — {msg}')
+              audio = (d.get('du_lieu') or {}).get('audio_lag')
+              if isinstance(audio, dict):
+                  msg = (
+                      f"{audio.get('clip')} · {audio.get('trang_thai')} · "
+                      f"gọi phát → đang phát = {audio.get('goi_phat_toi_dang_phat_ms')} ms · "
+                      f"nạp {audio.get('thoi_gian_nap_ms')} ms"
+                  )
+                  print(f'::notice title=Độ trễ audio::{msg}')
+                  lines.append(f'- **audio** — {msg}')
+              for k, v in (d.get('du_lieu') or {}).items():
+                  if k.endswith('_loi'):
+                      print(f'::warning title=Công cụ đo::{k}: {v}')
+                      lines.append(f'- ⚠️ `{k}`: {v}')
+          print('::notice title=Chế độ đo::Emulator + debug — CHỈ để theo dõi xu hướng, KHÔNG đặt ngưỡng. Số chính thức đo `flutter drive --profile` trên máy thật (docs/qa/DO_HIEU_NANG.md).')
+          lines.append('- Chế độ: **debug trên emulator — không đặt ngưỡng**; số chính thức xem `docs/qa/DO_HIEU_NANG.md`.')
+          summary = os.environ.get('GITHUB_STEP_SUMMARY')
+          if summary:
+              with open(summary, 'a', encoding='utf-8') as f:
+                  f.write('## Đo hiệu năng D27 (emulator · debug — không chấm điểm)\n\n')
+                  f.write('\n'.join(lines) + '\n')
+          PY
+
+      - name: Upload kết quả JSON + log
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: hieu-nang
+          path: |
+            build/hieu_nang/*.json
+            hieu-nang.log
+          if-no-files-found: warn
+          retention-days: 14
