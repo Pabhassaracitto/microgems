@@ -14,6 +14,7 @@ import '../../../services/qa_gate_service.dart';
 import '../../providers/review_provider.dart';
 import '../../widgets/offline_pack_card.dart';
 import '../../../services/notification_service.dart';
+import '../../../services/chu_giai_settings.dart';
 import '../../../domain/schedule/reminder_schedule.dart';
 
 class DashboardScreen extends ConsumerWidget {
@@ -379,6 +380,10 @@ class _DashboardBody extends ConsumerWidget {
             const SizedBox(height: 12),
             const _ReminderSwitch(),
           ],
+
+          // Hiện chú giải (D36 §3) — mặc định TẮT, lưu bền trong meta_box.
+          const SizedBox(height: 12),
+          const ChuGiaiSwitch(),
         ],
       ),
     );
@@ -454,6 +459,44 @@ class _ReminderSwitchState extends State<_ReminderSwitch> {
       activeColor: AppTheme.primary,
       title: const Text('Nhắc giờ học'),
       subtitle: Text(ReminderSchedule.label),
+      onChanged: _busy ? null : _toggle,
+    );
+  }
+}
+
+/// Công tắc **"Hiện chú giải"** (D36 §3) — APP-002-CHU-GIAI-TOGGLE.
+///
+/// Mặc định **tắt**, lưu bền trong Hive `meta_box`. Khi bật thì màn cha mẹ,
+/// mặt sau thẻ màn Hành giả và màn "Nguồn & trích dẫn" hiện chú giải dưới câu
+/// học. Buổi học của bé **không bao giờ** hiện (không đọc cài đặt này).
+class ChuGiaiSwitch extends ConsumerStatefulWidget {
+  const ChuGiaiSwitch({super.key});
+
+  @override
+  ConsumerState<ChuGiaiSwitch> createState() => _ChuGiaiSwitchState();
+}
+
+class _ChuGiaiSwitchState extends ConsumerState<ChuGiaiSwitch> {
+  bool _busy = false;
+
+  Future<void> _toggle(bool value) async {
+    setState(() => _busy = true);
+    await ref.read(chuGiaiProvider.notifier).setEnabled(value);
+    if (mounted) setState(() => _busy = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final on = ref.watch(chuGiaiProvider);
+    return SwitchListTile(
+      key: const Key('chu-giai-switch'),
+      contentPadding: EdgeInsets.zero,
+      value: on,
+      activeColor: AppTheme.primary,
+      title: const Text('Hiện chú giải'),
+      subtitle: const Text(
+        'Câu chú giải dưới sự thật — chỉ màn cha mẹ / Hành giả (D36)',
+      ),
       onChanged: _busy ? null : _toggle,
     );
   }
@@ -546,6 +589,10 @@ class _PractitionerBody extends ConsumerWidget {
                 .read(profileNotifierProvider.notifier)
                 .setPaliFirst(profileId: profile.id, value: v),
           ),
+
+          // Hiện chú giải (D36 §3) — cũng cần cho màn Hành giả (mặt sau thẻ).
+          const SizedBox(height: 8),
+          const ChuGiaiSwitch(),
         ],
       ),
     );

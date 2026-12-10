@@ -80,6 +80,15 @@ class IntelligenceUnitHive extends HiveObject {
   @HiveField(7)
   final String? disputeNote;
 
+  /// APP-002-CHU-GIAI-TOGGLE / D36 §3: câu chú giải — mặc định ẩn.
+  /// Hive cũ không có field này thì đọc ra `''` (defaultValue).
+  @HiveField(8, defaultValue: '')
+  final String chuGiaiVi;
+
+  /// Nguồn của [chuGiaiVi] — không bịa (D36 §3).
+  @HiveField(9, defaultValue: '')
+  final String chuGiaiNguon;
+
   IntelligenceUnitHive({
     required this.level,
     required this.factVi,
@@ -89,6 +98,8 @@ class IntelligenceUnitHive extends HiveObject {
     this.qaStatus = QAStatus.draft,
     this.reviewedBy,
     this.disputeNote,
+    this.chuGiaiVi = '',
+    this.chuGiaiNguon = '',
   });
 
   // Spec v2.0 §1.4 / D26: chỉ "approved" mới được hiển thị.
@@ -104,6 +115,8 @@ class IntelligenceUnitHive extends HiveObject {
       qaStatus: _parseQAStatus(json['qa_status'] as String? ?? 'draft'),
       reviewedBy: json['reviewed_by'] as String?,
       disputeNote: json['dispute_note'] as String?,
+      chuGiaiVi: json['chu_giai_vi'] as String? ?? '',
+      chuGiaiNguon: json['chu_giai_nguon'] as String? ?? '',
     );
   }
 

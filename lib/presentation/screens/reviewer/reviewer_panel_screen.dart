@@ -478,6 +478,15 @@ void _showDetail(BuildContext context, ReviewRow row) {
                 label: 'Trích dẫn',
                 body: '${row.citationFull}\n${row.citation}',
               ),
+              // APP-002-CHU-GIAI-TOGGLE (D36 §3): người duyệt luôn thấy chú
+              // giải — không phụ thuộc công tắc "Hiện chú giải" của người học.
+              if (row.chuGiaiVi.isNotEmpty)
+                _DetailBlock(
+                  label: row.chuGiaiNguon.isEmpty
+                      ? 'Chú giải'
+                      : 'Chú giải · ${row.chuGiaiNguon}',
+                  body: row.chuGiaiVi,
+                ),
               if ((row.disputeNote ?? '').isNotEmpty)
                 _DetailBlock(
                   label: 'Ghi chú tranh luận',

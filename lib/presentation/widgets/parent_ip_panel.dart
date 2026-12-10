@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/models/bit_hive_model.dart';
 import '../../domain/entities/bit_entity.dart';
+import '../../services/chu_giai_settings.dart';
 
 /// Thẻ trích dẫn cho cha mẹ / người hướng dẫn — Spec v2.0 §1.3 (parent-only).
 ///
@@ -108,6 +110,10 @@ class _LevelTile extends StatelessWidget {
               ),
             ),
           ],
+          ChuGiaiBlock(
+            chuGiaiVi: ip.chuGiaiVi,
+            chuGiaiNguon: ip.chuGiaiNguon,
+          ),
           const SizedBox(height: 8),
           Text(
             'Nguồn: ${ip.citationFull.isNotEmpty ? ip.citationFull : ip.citation}',
@@ -145,4 +151,66 @@ class _LevelTile extends StatelessWidget {
         QAStatus.disputed => Colors.red,
         _ => Colors.orange,
       };
+}
+
+/// Khối "Chú giải · <nguồn>" (D36 §3) — APP-002-CHU-GIAI-TOGGLE.
+///
+/// Chỉ hiện khi công tắc **"Hiện chú giải"** (Dashboard) đang bật; mặc định
+/// tắt. Dùng ở màn cha mẹ (`parent_ip_panel` → màn "Nguồn & trích dẫn") và
+/// mặt sau thẻ màn Hành giả (`review_screen`).
+///
+/// **Không dùng** ở buổi học của bé: `session_screen` / `child_card_view` không
+/// import widget này, nên buổi học không bao giờ hiện chú giải (D36 §3).
+class ChuGiaiBlock extends ConsumerWidget {
+  final String chuGiaiVi;
+  final String chuGiaiNguon;
+
+  const ChuGiaiBlock({
+    super.key,
+    required this.chuGiaiVi,
+    this.chuGiaiNguon = '',
+  });
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final enabled = ref.watch(chuGiaiProvider);
+    if (!enabled || chuGiaiVi.trim().isEmpty) return const SizedBox.shrink();
+
+    final label = chuGiaiNguon.trim().isEmpty
+        ? 'Chú giải'
+        : 'Chú giải · ${chuGiaiNguon.trim()}';
+
+    return Container(
+      key: const ValueKey('chu-giai-block'),
+      width: double.infinity,
+      margin: const EdgeInsets.only(top: 8),
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+      decoration: BoxDecoration(
+        color: AppTheme.primary.withOpacity(0.06),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+              color: AppTheme.textSub,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            chuGiaiVi,
+            style: const TextStyle(
+              fontSize: 13,
+              height: 1.5,
+              color: AppTheme.textSub,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
