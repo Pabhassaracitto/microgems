@@ -115,6 +115,8 @@ class BitRepositoryImpl implements BitRepository {
                 qaStatus: u.qaStatus,
                 reviewedBy: u.reviewedBy,
                 disputeNote: u.disputeNote,
+                chuGiaiVi: u.chuGiaiVi,
+                chuGiaiNguon: u.chuGiaiNguon,
               ))
           .toList(),
       qaStatus: model.qaStatus,

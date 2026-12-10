@@ -10,6 +10,13 @@ class IntelligenceUnit {
   final String? reviewedBy;
   final String? disputeNote;
 
+  /// APP-002-CHU-GIAI-TOGGLE / D36 §3: câu chú giải (ẩn mặc định, bật bằng
+  /// công tắc "Hiện chú giải"). Rỗng = level không có chú giải.
+  final String chuGiaiVi;
+
+  /// Nguồn của [chuGiaiVi] (không bịa — D36 §3).
+  final String chuGiaiNguon;
+
   const IntelligenceUnit({
     required this.level,
     required this.factVi,
@@ -19,6 +26,8 @@ class IntelligenceUnit {
     this.qaStatus = QAStatus.draft,
     this.reviewedBy,
     this.disputeNote,
+    this.chuGiaiVi = '',
+    this.chuGiaiNguon = '',
   });
 
   // Spec v2.0 §1.4: mỗi level phải "approved" mới được hiển thị.

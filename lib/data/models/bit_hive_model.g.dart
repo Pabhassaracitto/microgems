@@ -246,12 +246,15 @@ class IntelligenceUnitHiveAdapter extends TypeAdapter<IntelligenceUnitHive> {
       qaStatus: fields[5] == null ? QAStatus.draft : fields[5] as QAStatus,
       reviewedBy: fields[6] as String?,
       disputeNote: fields[7] as String?,
+      // APP-002-CHU-GIAI-TOGGLE: Hive cũ (trước D36) dừng ở field 7 → đọc ''.
+      chuGiaiVi: fields[8] == null ? '' : fields[8] as String,
+      chuGiaiNguon: fields[9] == null ? '' : fields[9] as String,
     );
   }
 
   @override
   void write(BinaryWriter writer, IntelligenceUnitHive obj) {
-    writer.writeByte(8);
+    writer.writeByte(10);
     writer.writeByte(0);
     writer.write(obj.level);
     writer.writeByte(1);
@@ -268,6 +271,10 @@ class IntelligenceUnitHiveAdapter extends TypeAdapter<IntelligenceUnitHive> {
     writer.write(obj.reviewedBy);
     writer.writeByte(7);
     writer.write(obj.disputeNote);
+    writer.writeByte(8);
+    writer.write(obj.chuGiaiVi);
+    writer.writeByte(9);
+    writer.write(obj.chuGiaiNguon);
   }
 
   @override
