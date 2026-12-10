@@ -174,6 +174,16 @@ class ContentValidator {
       if (_blank(u['citation_full'])) {
         warn('no_citation_full', '$where: chưa có "citation_full"');
       }
+      // APP-002-CHU-GIAI-TOGGLE / D36 §3: chú giải phải có nguồn.
+      // Có câu mà thiếu nguồn → LỖI; có nguồn mà thiếu câu → CẢNH BÁO.
+      if (!_blank(u['chu_giai_vi']) && _blank(u['chu_giai_nguon'])) {
+        err('chu_giai_no_source',
+            '$where: có "chu_giai_vi" nhưng thiếu "chu_giai_nguon" (D36 §3)');
+      }
+      if (_blank(u['chu_giai_vi']) && !_blank(u['chu_giai_nguon'])) {
+        warn('chu_giai_no_text',
+            '$where: có "chu_giai_nguon" nhưng thiếu "chu_giai_vi"');
+      }
       for (final key in ['fact_vi', 'fact_pali']) {
         final v = u[key];
         if (v is String && _combining.hasMatch(v)) {

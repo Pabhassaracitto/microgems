@@ -22,6 +22,11 @@ class ReviewRow {
   final String citationFull;
   final String? disputeNote;
 
+  /// APP-002-CHU-GIAI-TOGGLE / D36 §3: màn duyệt **luôn** hiện chú giải
+  /// (không phụ thuộc công tắc "Hiện chú giải" của người học).
+  final String chuGiaiVi;
+  final String chuGiaiNguon;
+
   const ReviewRow({
     required this.bitId,
     required this.level,
@@ -35,6 +40,8 @@ class ReviewRow {
     required this.citation,
     required this.citationFull,
     required this.disputeNote,
+    this.chuGiaiVi = '',
+    this.chuGiaiNguon = '',
   });
 
   /// Khoá dòng — đúng định dạng `python3 tool/hoi_dong.py po <file>` nhận.
@@ -66,6 +73,8 @@ class ReviewRow {
             citation: unit.citation,
             citationFull: unit.citationFull,
             disputeNote: unit.disputeNote,
+            chuGiaiVi: unit.chuGiaiVi,
+            chuGiaiNguon: unit.chuGiaiNguon,
           ),
         );
       }

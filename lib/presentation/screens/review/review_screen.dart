@@ -9,6 +9,7 @@ import '../../../domain/srs/srs_scheduler.dart';
 import '../../../services/asset_catalog.dart';
 import '../../../services/audio_service.dart';
 import '../../providers/review_provider.dart';
+import '../../widgets/parent_ip_panel.dart';
 
 /// Mở phiên ôn tập (chế độ Hành giả), khi quay lại thì làm mới tóm tắt.
 Future<void> openReviewAndRefresh(
@@ -265,6 +266,12 @@ class _CardView extends StatelessWidget {
                       fact: fact,
                       paliFirst: paliFirst,
                       bitId: bit.id,
+                    ),
+                    // APP-002-CHU-GIAI-TOGGLE (D36 §3): chú giải dưới câu
+                    // học, chỉ khi công tắc "Hiện chú giải" đang bật.
+                    ChuGiaiBlock(
+                      chuGiaiVi: fact.chuGiaiVi,
+                      chuGiaiNguon: fact.chuGiaiNguon,
                     ),
                     const SizedBox(height: 18),
                     _CitationBox(fact: fact),
