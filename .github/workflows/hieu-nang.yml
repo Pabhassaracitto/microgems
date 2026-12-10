@@ -89,7 +89,9 @@ jobs:
           # Bắt logcat THIẾT BI song song (crash/ANR là nghi vấn treo sau install)
           # và "timeout 1200" để treo ở drive chỉ tốn 20 phút rồi fail — chừa
           # chỗ cho annotation + cache save, thay vì ăn hết 45 phút của job.
-          script: echo "::notice::BAT DAU flutter drive"; adb logcat -c 2>/dev/null; adb logcat -v time > logcat-ung-bo.txt 2>/dev/null & LP=$!; timeout -k 30 1200 flutter drive --no-dds --dart-define=MICROGEMS_CONTENT_PREVIEW=true --driver=test_driver/hieu_nang_driver.dart --target=integration_test/hieu_nang_test.dart > hieu-nang.log 2>&1; s=$?; kill $LP 2>/dev/null; echo "::notice::DRIVE XONG exit=$s"; { echo "=== APP CON SONG? (pidof/dumpsys) ==="; adb shell pidof com.example.microgems; adb shell dumpsys activity activities 2>/dev/null | grep -i -E "microgems|ResumedActivity" | head -n 8; echo "=== NHAT KY THIET BI — crash/ANR ==="; grep -i -E "FATAL EXCEPTION|AndroidRuntime|beginning of crash|ANR in|Force finishing|has died|E/flutter" logcat-ung-bo.txt | head -n 40; echo "=== 300 DONG CUOI LOGCAT ==="; tail -n 300 logcat-ung-bo.txt; } >> hieu-nang.log 2>&1; exit $s
+          # 3 file RIÊNG: hieu-nang.log (drive), logcat-ung-bo.txt (thiết bị),
+          # app-song.txt (pidof/dumpsys) — annotation đọc từng cái.
+          script: echo "::notice::BAT DAU flutter drive"; adb logcat -c 2>/dev/null; adb logcat -v time > logcat-ung-bo.txt 2>/dev/null & LP=$!; timeout -k 30 1200 flutter drive --no-dds --dart-define=MICROGEMS_CONTENT_PREVIEW=true --driver=test_driver/hieu_nang_driver.dart --target=integration_test/hieu_nang_test.dart > hieu-nang.log 2>&1; s=$?; kill $LP 2>/dev/null; echo "::notice::DRIVE XONG exit=$s"; { echo "=== pidof com.example.microgems ==="; adb shell pidof com.example.microgems; echo "=== dumpsys — app dang o foreground ==="; adb shell dumpsys window 2>/dev/null | grep -i -E "mCurrentFocus|mFocusedApp"; adb shell dumpsys activity activities 2>/dev/null | grep -i -E "microgems|ResumedActivity" | head -n 8; } > app-song.txt 2>&1; exit $s
 
       # Annotation đọc build/hieu_nang/hieu_nang.json do driver ghi — có mặt
       # cả khi drive lỗi sớm (lúc đó báo warning "không có kết quả"). Kèm tail
@@ -111,18 +113,40 @@ jobs:
               rows = log.read_text(errors='replace').splitlines()
               tail = ' | '.join(r[:180] for r in rows[-25:])
               if tail:
-                  print(f'::notice title=Tail hieu-nang.log::{esc(tail)}')
+                  print(f'::notice title=Tail hieu-nang.log (host — flutter drive)::{esc(tail)}')
               crash = [r for r in rows
-                       if re.search(r'FATAL EXCEPTION|AndroidRuntime|beginning of crash|ANR in|Force finishing|has died|E/flutter', r, re.I)][:10]
-              bad = crash or [r for r in rows
-                              if re.search(r'error|failure|exception|unable|could not|failed|not found', r, re.I)][:10]
-              if bad:
-                  joined = ' | '.join(b[:300] for b in bad)
+                       if re.search(r'FATAL EXCEPTION|AndroidRuntime|beginning of crash|ANR in|Force finishing|E/flutter|error|failed', r, re.I)][:8]
+              if crash:
+                  joined = ' | '.join(b[:300] for b in crash)
                   print(f'::error title=flutter drive::{esc(joined)}')
                   lines.append(f'- ❌ log: {joined[:500]}')
           else:
               print('::warning title=Đo hiệu năng::Không có hieu-nang.log — script trong emulator-runner chưa chạy được.')
               lines.append('- Không có hieu-nang.log.')
+
+          # App trên emulator: pidof/dumpsys do script ghi sau khi drive xong
+          ap = pathlib.Path('app-song.txt')
+          if ap.exists():
+              txt = ap.read_text(errors='replace').strip()
+              print(f'::notice title=App tren emulator::{esc(txt[:700] or "(trống — không có pid)")}')
+              lines.append(f'- App trên emulator: `{txt[:300] or "không có pid"}`')
+
+          # Logcat: app có được nhắc tới / có crash không?
+          lc = pathlib.Path('logcat-ung-bo.txt')
+          if lc.exists():
+              lrows = lc.read_text(errors='replace').splitlines()
+              men = [r for r in lrows if 'microgems' in r.lower()][:12]
+              if men:
+                  print(f'::notice title=logcat nhắc microgems::{esc(" | ".join(m[:240] for m in men))}')
+              else:
+                  print('::warning title=logcat::KHÔNG dòng nào nhắc microgems — nhiều khả năng app CHƯA BAO GIỜ ĐƯỢC KHỞI CHẠY.')
+              cr = [r for r in lrows
+                    if re.search(r'FATAL EXCEPTION|beginning of crash|ANR in|Force finishing|E/flutter|ActivityManager: Start', r, re.I)][:8]
+              if cr:
+                  print(f'::error title=logcat (thiết bị)::{esc(" | ".join(c[:300] for c in cr))}')
+                  lines.append(f'- ❌ logcat: {cr[0][:300]}')
+          else:
+              print('::warning title=logcat::Không bắt được logcat-ung-bo.txt.')
 
           out = pathlib.Path('build/hieu_nang/hieu_nang.json')
           if not out.exists():
@@ -170,5 +194,7 @@ jobs:
           path: |
             build/hieu_nang/*.json
             hieu-nang.log
+            logcat-ung-bo.txt
+            app-song.txt
           if-no-files-found: warn
           retention-days: 14
