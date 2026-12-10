@@ -4,6 +4,9 @@ Thầy mở một phiên agent Arena mới trên repo `Pabhassaracitto/microgems
 **nguyên một khối** dưới đây. Không cần dán thêm ngữ cảnh: agent tự đọc repo.
 Giao thức: [`../MA-VIEC-KHOP-LENH.md`](../MA-VIEC-KHOP-LENH.md).
 
+> **Từ 2026-12-10 có cách nhanh hơn:** hòm thư [`../MAILBOX.md`](../MAILBOX.md).
+> Thầy chỉ nói một câu "vào hòm thư nhận việc", không phải dán khối nào dưới đây.
+
 | Mã việc | Vùng | Ưu tiên | Lý do |
 |---|---|---|---|
 | `TEST-001-ANDROID-CI` | Test + CI | **1** | Phần Android (nhắc giờ học) chưa được build lần nào. Có CI Android thì mọi việc sau được kiểm luôn |

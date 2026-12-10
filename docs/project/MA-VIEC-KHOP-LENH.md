@@ -4,6 +4,15 @@
 > Mục đích: (1) Thầy không phải nhớ chuỗi hex của nhánh; (2) agent mới tra một
 > lệnh là biết việc của mình đã có ai làm chưa; (3) HUB biết đóng đúng PR/nhánh.
 
+## 0. Giao việc nhanh: hòm thư (từ 2026-12-10)
+
+Thầy không phải dán prompt nữa. HUB viết mỗi việc thành một **thư** trong
+[`MAILBOX.md`](MAILBOX.md) (có dòng máy đọc được `> CẤP VIỆC: \`<MÃ>\``). Thầy chỉ
+nói với agent mới **một câu** "vào hòm thư nhận việc" (câu đầy đủ ở đầu `MAILBOX.md`
+và trên trang Notion "MicroGems — Hòm thư giao việc"). Agent tự chọn thư 📬 cổ nhất,
+chống trùng 3 lớp, rồi đi tiếp các bước 0–4 dưới đây như cũ. Khối prompt trong
+`lanes/PROMPTS.md` vẫn giữ, dùng khi muốn dán tay.
+
 ## 1. Mã việc
 
 Định dạng `<VÙNG>-<SỐ>-<VIỆC>`: viết HOA, nối bằng gạch, không dấu cách, không dấu tiếng Việt.
@@ -129,6 +138,7 @@ merge commit mới trên `main`, HUB, nhánh agent hoặc PR.
 |---|---|---|
 | `tool/ma_viec_guard.py --check` | `web-preview.yml`, **mọi push** `arena/**` và `main`, không lọc path, **ngay sau checkout, trước Flutter** (đỏ sau khoảng 1 giây) | (1) mã trùng trong bảng · (2) mã sai dạng hoặc vùng lạ · (3) mã mồ côi (prompt hoặc phiếu không có dòng; prompt thiếu phiếu) · (4) prompt khai báo lệch · (5) prompt thiếu câu xưng danh |
 | `tool/ma_viec_guard.py --pr` | `pr-identity.yml`, mọi PR (mở, sửa tiêu đề/thân, push thêm) | tiêu đề PR bắt đầu bằng mã · thân PR có "CON NHẬN `<MÃ>` — nhánh `<nhánh>`" · **mã khai == mã tiêu đề · nhánh khai == nhánh thật của PR** · mã đã được HUB mở |
+| `tool/hop_thu.py --kiem` (+ `tool/test_hop_thu.py`) | `web-preview.yml`, cùng bước với `--check` | hòm thư giao việc [`MAILBOX.md`](MAILBOX.md) khớp sổ: thư 📬 ⇔ mã ⬜, mỗi mã ⬜ có phiếu (trừ HUB/AUDIO) có thư, mỗi thư đúng một dòng `> CẤP VIỆC:`, không còn chỗ giữ chỗ `<...>`; 13 ca thử phá |
 | `linear-history.yml` | mọi push `main`/`arena/**` và mọi PR (kiểm đúng commit đầu PR) | 0 merge commit kể từ `150067f` |
 | `tool/test_ma_viec_guard.py` | chạy ngay trước cổng `--check` | **thử phá** 6 kiểu (nhân đôi dòng bảng, lệch 1 ký tự, xoá câu xưng danh, mã rác, vùng lạ, prompt mồ côi) đều phải ĐỎ; thiếu file thì phải XANH và không tự tạo file; 8 ca PR (lệch nhánh, lệch mã, mẫu chưa điền…) |
 

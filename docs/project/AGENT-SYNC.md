@@ -133,3 +133,8 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
   vòng 2 (HUB xoá `ai_*` của 5 dòng D36 không đổi nội dung: dc10#1, dc10#2, dc11#2, dc14#2,
   dc14#3). Audio: 41 clip `_vi` cũ vì `fact_vi` đổi. HUB thêm bước `media_manifest.py` vào
   `web-preview.yml` theo yêu cầu của WEB-003. Mở đợt 4: `CONTENT-006`, `CONTENT-007`, `IMG-003`.
+- 2026-12-10 · HUB · Theo yêu cầu của Thầy, mở **hòm thư giao việc** `docs/project/MAILBOX.md`
+  (mẫu hòm nội bộ của MicroView/In4Up): Thầy chỉ nói một câu, agent tự nhận thư 📬 cổ nhất,
+  chống trùng 3 lớp, nhận bằng PR nháp. Cổng `tool/hop_thu.py --kiem` + 13 ca thử phá chạy
+  trong CI. THƯ-01 `CONTENT-006`, THƯ-02 `CONTENT-007`, THƯ-03 `IMG-003`. Bản đọc trên điện
+  thoại: trang Notion "MicroGems — Hòm thư giao việc".

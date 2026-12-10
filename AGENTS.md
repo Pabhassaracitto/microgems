@@ -4,6 +4,10 @@
 > Owner là **Thầy** (Pabhassaracitto). Agent xưng **con**, gọi owner là **Thầy**,
 > và viết báo cáo, commit, tài liệu bằng **tiếng Việt**.
 
+> **Nhận việc:** đọc hòm thư [`docs/project/MAILBOX.md`](docs/project/MAILBOX.md)
+> trên nhánh HUB `arena/fbcf9af0-microgems` (đọc từ origin, không đọc bản cũ trong
+> worktree), nhận thư 📬 cổ nhất còn trống và làm đúng quy trình trong hòm.
+
 ## 1. Dự án là gì
 
 MicroGems là app Flutter dạy Tam Tạng Theravāda theo phương pháp Glenn Doman.
