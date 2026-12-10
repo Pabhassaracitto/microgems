@@ -63,6 +63,10 @@ jobs:
       # Chế độ DEBUG (không có --profile): chậm hơn thật — số chỉ để theo dõi
       # xu hướng, KHÔNG chấm điểm. --no-dds để traceAction nối được VM service
       # ghi timeline. --dart-define preview: gói nội dung chưa có Bit approved.
+      #
+      # LƯU Ý: action này cắt script theo TỪNG DÒNG rồi chạy từng dòng một bằng
+      # `sh -c` (dash) → KHÔNG được dùng `set -o pipefail` hay nối dòng bằng `\`.
+      # Ghi log bằng `> file` rồi `exit $s` để không nuốt mã lỗi của flutter drive.
       - name: Chạy integration test trên emulator (debug)
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -70,24 +74,39 @@ jobs:
           arch: x86_64
           target: google_apis
           disable-animations: true
-          script: |
-            set -o pipefail
-            flutter drive \
-              --no-dds \
-              --dart-define=MICROGEMS_CONTENT_PREVIEW=true \
-              --driver=test_driver/hieu_nang_driver.dart \
-              --target=integration_test/hieu_nang_test.dart \
-              2>&1 | tee hieu-nang.log
+          script: flutter drive --no-dds --dart-define=MICROGEMS_CONTENT_PREVIEW=true --driver=test_driver/hieu_nang_driver.dart --target=integration_test/hieu_nang_test.dart > hieu-nang.log 2>&1; s=$?; tail -n 150 hieu-nang.log; exit $s
 
       # Annotation đọc build/hieu_nang/hieu_nang.json do driver ghi — có mặt
-      # cả khi drive lỗi sớm (lúc đó báo warning "không có kết quả").
+      # cả khi drive lỗi sớm (lúc đó báo warning "không có kết quả"). Kèm tail
+      # + dòng lỗi của hieu-nang.log dạng annotation để chẩn đoán không cần
+      # tải log.
       - name: Annotation tóm tắt khung hình
         if: always()
         run: |
           python3 - <<'PY'
-          import json, os, pathlib
+          import json, os, pathlib, re
+
+          def esc(s):
+              return s.replace('%', '%25').replace('\r', '%0D')
 
           lines = []
+
+          log = pathlib.Path('hieu-nang.log')
+          if log.exists():
+              rows = log.read_text(errors='replace').splitlines()
+              tail = ' | '.join(r[:180] for r in rows[-25:])
+              if tail:
+                  print(f'::notice title=Tail hieu-nang.log::{esc(tail)}')
+              bad = [r for r in rows
+                     if re.search(r'error|failure|exception|unable|could not|failed|not found', r, re.I)][:15]
+              if bad:
+                  joined = ' | '.join(b[:300] for b in bad)
+                  print(f'::error title=flutter drive::{esc(joined)}')
+                  lines.append(f'- ❌ log: {joined[:500]}')
+          else:
+              print('::warning title=Đo hiệu năng::Không có hieu-nang.log — script trong emulator-runner chưa chạy được.')
+              lines.append('- Không có hieu-nang.log.')
+
           out = pathlib.Path('build/hieu_nang/hieu_nang.json')
           if not out.exists():
               print('::warning title=Đo hiệu năng::Không có build/hieu_nang/hieu_nang.json — flutter drive chưa ghi được kết quả (xem log).')
