@@ -9,6 +9,10 @@ class HiveInit {
   static const String reviewsBox = 'reviews_box'; // D22 — chế độ Hành giả
   static const String metaBox = 'meta_box'; // phiên bản gói nội dung đã seed
 
+  /// APP-001-REVIEW-PANEL: dòng `peer_reviewed` PO đã đánh dấu xác nhận
+  /// (khoá `"<bit_id>#<level>"` → ngày xác nhận). Chỉ dùng ở bản xem trước.
+  static const String poConfirmationsBox = 'po_confirmations';
+
   static Future<void> initialize() async {
     await Hive.initFlutter();
 
@@ -32,6 +36,7 @@ class HiveInit {
     await Hive.openBox<ChildProfileHive>(profilesBox);
     await Hive.openBox<ReviewCardHive>(reviewsBox);
     await Hive.openBox<dynamic>(metaBox);
+    await Hive.openBox<String>(poConfirmationsBox);
   }
 
   // Accessor helpers
@@ -45,4 +50,6 @@ class HiveInit {
   static Box<ReviewCardHive> get reviews =>
       Hive.box<ReviewCardHive>(reviewsBox);
   static Box<dynamic> get meta => Hive.box<dynamic>(metaBox);
+  static Box<String> get poConfirmations =>
+      Hive.box<String>(poConfirmationsBox);
 }

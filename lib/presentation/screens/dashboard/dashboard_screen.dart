@@ -8,6 +8,7 @@ import '../../providers/bit_provider.dart';
 import '../session/session_screen.dart';
 import '../intelligence/intelligence_program_screen.dart';
 import '../review/review_screen.dart';
+import '../reviewer/reviewer_panel_screen.dart';
 import '../../../services/qa_gate_service.dart';
 import '../../providers/review_provider.dart';
 import '../../../services/notification_service.dart';
@@ -24,6 +25,30 @@ class DashboardScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: AppTheme.backgroundWarm,
+      // APP-001-REVIEW-PANEL: lối vào duy nhất của Bảng duyệt. Chỉ có ở bản xem
+      // trước (D26) — bản release `QAGateService.contentPreview` luôn false nên
+      // AppBar không có nút này, và màn cũng tự chặn (xem reviewer_panel_screen).
+      appBar: QAGateService.contentPreview
+          ? AppBar(
+              backgroundColor: AppTheme.primary,
+              foregroundColor: Colors.white,
+              title: const Text('Bản xem trước'),
+              actions: [
+                IconButton(
+                  key: const Key('dashboard-reviewer-entry'),
+                  tooltip: 'Bảng duyệt (bản xem trước)',
+                  icon: const Icon(Icons.fact_check),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const ReviewerPanelScreen(
+                        enabled: QAGateService.contentPreview,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            )
+          : null,
       body: SafeArea(
         child: Column(
           children: [
