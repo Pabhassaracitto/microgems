@@ -1,4 +1,5 @@
-import 'package:flutter/foundation.dart' show LicenseEntry, LicenseRegistry;
+import 'package:flutter/foundation.dart'
+    show LicenseEntryWithLineBreaks, LicenseRegistry;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19,7 +20,10 @@ void main() async {
   // trong assets/fonts/ (flutter.assets).
   LicenseRegistry.addLicense(() async* {
     final ofl = await rootBundle.loadString('assets/fonts/NotoSans-OFL.txt');
-    yield LicenseEntry(const ['SIL Open Font License 1.1', 'Noto Sans'], ofl);
+    yield LicenseEntryWithLineBreaks(
+      const ['SIL Open Font License 1.1', 'Noto Sans'],
+      ofl,
+    );
   });
 
   // 1. Khởi tạo Local DB (Hive) — AC-02
