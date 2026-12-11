@@ -275,3 +275,6 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
   `Pabhassaracitto@gmail.com` và ngày gửi là hôm nay. Điền xong cả 3 thư xin phép (`VRI_en.md`, `VRI_vi.md`,
   `BAN_DICH_MINH_CHAU_vi.md`): ngày 11/12/2026, không còn chỗ trống. Thư Minh Châu vẫn cần xác minh đơn vị giữ quyền
   trước khi gửi. Thầy ra lệnh “Phát hành”.
+- 2026-12-11 · HUB · **Phát hành** PR #47 (HUB → `main`, rebase-merge) theo lệnh Thầy: `main` = `5bf53cc`. Gồm sổ phát
+  hành #46 (`90bb5f6`) và 3 thư xin phép đã điền đủ (`5bf53cc`). HUB đồng bộ theo `main` (§6b). Việc tiếp: Thầy gửi thư
+  VRI (`VRI_en.md` → `help@tipitaka.org`); giao THƯ-21/22 cho 2 phiên.
