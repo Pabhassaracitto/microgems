@@ -17,7 +17,7 @@ Tôi viết thay cho **MicroGems** (https://github.com/Pabhassaracitto/microgems
 dụng miễn phí, **phi thương mại**, chạy ngoại tuyến, dạy Tam Tạng Theravāda bằng thẻ "pháp
 bảo" ngắn cho cư sĩ, người tu và trẻ em. Mỗi thẻ (gọi là "Bit") trích **một đoạn Pali
 ngắn** từ Chaṭṭha Saṅgāyana (CST) kèm số hiệu (ví dụ "Sn 2.4"). Phần tiếng Việt trong ứng dụng là
-diễn ý của dự án; dự án không chép nguyên văn bất kỳ bản dịch đã xuất bản nào.
+diễn ý của dự án, trừ hai đoạn trích bản dịch của HT. Thích Minh Châu có ghi công (đang xin phép riêng).
 
 **Chúng tôi xin phép bằng văn bản** để trích CST trong ứng dụng theo các điều kiện sau:
 

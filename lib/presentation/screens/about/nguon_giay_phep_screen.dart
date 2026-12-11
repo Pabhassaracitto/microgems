@@ -54,7 +54,9 @@ class NguonGiayPhepScreen extends StatelessWidget {
               title: 'Tên kinh tiếng Việt',
               body:
                   'Tên kinh tiếng Việt theo bản dịch của HT. Thích Minh '
-                  'Châu. Phần tiếng Việt trên thẻ là diễn ý của dự án.',
+                  'Châu. Phần tiếng Việt trên thẻ là diễn ý của dự án; '
+                  'thẻ AN 8.39 và AN 3.65 trích nguyên văn bản dịch của '
+                  'Ngài, có ghi nguồn ở phần chú giải.',
             ),
 
             // 4. Ảnh & giọng đọc — Arena.ai.

@@ -18,8 +18,8 @@ I am writing on behalf of **MicroGems** (https://github.com/Pabhassaracitto/micr
 free, **non-commercial**, offline app that teaches the Theravāda Tipiṭaka as short "Dhamma
 cards" for lay practitioners, monastics and children. Each card (called a "Bit") quotes **a short
 Pali excerpt** from the Chaṭṭha Saṅgāyana (CST) together with its reference (for example
-"Sn 2.4"). The Vietnamese text in the app is our own paraphrase; it never copies a
-published translation.
+"Sn 2.4"). The Vietnamese text in the app is our own paraphrase, except two credited
+passages from the translation of Ven. Thích Minh Châu (permission requested separately).
 
 **We request your written permission** to quote the CST in the app on the following terms:
 

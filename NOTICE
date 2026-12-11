@@ -41,7 +41,10 @@ LICENSING MAP (Decision D37, docs/DECISIONS_v2.1.md)
    - Sutta numbering: SuttaCentral (https://suttacentral.net), CC0 1.0.
    - Vietnamese sutta titles follow the translation of the Most Venerable
      Thích Minh Châu (Đại Tạng Kinh Việt Nam); titles are cited with credit,
-     sutta text is paraphrased, never copied (D29).
+     sutta text is paraphrased (D29). Exception (D39): the cards AN 8.39
+     (dc2, level 3) and AN 3.65 (dc11, level 3) quote that translation
+     verbatim, with credit in the card note; a permission request is in
+     docs/legal/thu_xin_phep/BAN_DICH_MINH_CHAU_vi.md.
    - Font Noto Sans: SIL Open Font License 1.1 (assets/fonts/NotoSans-OFL.txt).
    - Dart/Flutter packages: their own permissive licenses
      (docs/legal/KIEM_TRA_GIAY_PHEP_v1.md; full list:
