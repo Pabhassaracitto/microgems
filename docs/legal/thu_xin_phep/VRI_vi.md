@@ -6,8 +6,8 @@
   (nguồn: [README tipitaka-xml](https://github.com/VipassanaTech/tipitaka-xml#readme),
   [issue #2152](https://github.com/VipassanaTech/tipitaka-xml/issues/2152))
 - **Từ:** Pabhassara Citto (tên đời: Phan Đình Thái), tu học tại Thiền viện Na Uyana, Sri Lanka, dự án MicroGems — https://github.com/Pabhassaracitto/microgems
-- **Ngày:** [NGÀY]
-- **Trả lời về:** [ĐỊA CHỈ LIÊN LẠC]
+- **Ngày:** 11 tháng 12 năm 2026
+- **Trả lời về:** Pabhassaracitto@gmail.com
 
 ---
 
@@ -48,5 +48,5 @@ hoặc quy trình khác, chúng tôi mong được hướng dẫn.
 Kính trọng và tri ân công sức làm cho Tipiṭaka được phổ biến của VRI,
 
 **Pabhassara Citto (tên đời: Phan Đình Thái), tu học tại Thiền viện Na Uyana, Sri Lanka**
-[ĐỊA CHỈ LIÊN LẠC]
+Pabhassaracitto@gmail.com
 Dự án MicroGems — https://github.com/Pabhassaracitto/microgems

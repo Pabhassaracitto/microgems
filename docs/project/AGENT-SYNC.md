@@ -271,4 +271,7 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
 - 2026-12-11 · HUB · **Phát hành** PR #46 (HUB → `main`, rebase-merge): `main` = `d49a112`. Gồm audio thu lại lô 1–9
   (`2f4ce0c`) và lô 10–17 (`ef68337`) → 203/203 câu tiếng Việt khớp chữ v19; mở THƯ-21/22 + điền người gửi thư xin phép
   (`d49a112`); sổ phát hành #45 (`fcd9f77`). HUB đồng bộ theo `main` (§6b).
-
+- 2026-12-11 · HUB · Thầy xác nhận tên thiền viện **Na Uyana** (Na Uyana Forest Monastery), cho địa chỉ trả lời
+  `Pabhassaracitto@gmail.com` và ngày gửi là hôm nay. Điền xong cả 3 thư xin phép (`VRI_en.md`, `VRI_vi.md`,
+  `BAN_DICH_MINH_CHAU_vi.md`): ngày 11/12/2026, không còn chỗ trống. Thư Minh Châu vẫn cần xác minh đơn vị giữ quyền
+  trước khi gửi. Thầy ra lệnh “Phát hành”.
