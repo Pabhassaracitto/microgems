@@ -1,0 +1,53 @@
+# Draft letter (English) — Permission request to VRI for CST quotations
+
+> **Draft for Thầy to review and send.** Agents do not send mail (lane `CONTENT-013-THU-XIN-PHEP`).
+> Vietnamese translation for reading: [`VRI_vi.md`](VRI_vi.md).
+
+- **To:** Vipassana Research Institute — `help@tipitaka.org`
+  (source: [tipitaka-xml README](https://github.com/VipassanaTech/tipitaka-xml#readme),
+  [issue #2152](https://github.com/VipassanaTech/tipitaka-xml/issues/2152))
+- **From:** [TÊN NGƯỜI GỬI], MicroGems project — https://github.com/Pabhassaracitto/microgems
+- **Date:** [NGÀY]
+- **Reply to:** [ĐỊA CHỈ LIÊN LẠC]
+
+---
+
+Dear Vipassana Research Institute,
+
+I am writing on behalf of **MicroGems** (https://github.com/Pabhassaracitto/microgems), a
+free, **non-commercial**, offline app that teaches the Theravāda Tipiṭaka as short "Dhamma
+cards" for lay practitioners, monastics and children. Each card (called a "Bit") quotes **one
+short Pali sentence** from the Chaṭṭha Saṅgāyana (CST) together with its reference (for
+example "Sn 2.4"). The Vietnamese text in the app is our own paraphrase; it never copies a
+published translation.
+
+**We request your written permission** to quote the CST in the app on the following terms:
+
+1. **Scope of quotation** (counted from our data files: 49 sutta files, 154 levels):
+   - **154 short Pali excerpts** — one single sentence per learning level;
+   - **49 Pali sutta titles**;
+   - no other CST content.
+2. **No redistribution of raw files:** the app does **not** distribute, bundle or re-host the
+   tipitaka-xml files; only the short excerpts above appear inside the app package.
+3. **Attribution:** we display the following notice, verbatim, in our `NOTICE` file and in the
+   app's "Sources & Licenses" settings section:
+
+   > Pali text (`fact_pali`, `name_pali`): Chaṭṭha Saṅgāyana Tipiṭaka (CST),
+   > © Vipassana Research Institute (VRI), https://tipitaka.org — used for
+   > non-commercial study with attribution to VRI, per
+   > https://github.com/VipassanaTech/tipitaka-xml (README). Written
+   > permission requested (docs/legal/thu_xin_phep/).
+
+4. **Non-commercial:** MicroGems source code is licensed under PolyForm Noncommercial 1.0.0
+   and project content under CC BY-NC-SA 4.0. **The CST text is not re-licensed under these
+   licenses** — it keeps VRI's own conditions (non-commercial use with attribution to VRI).
+
+If you grant permission, please confirm by email; we will follow any additional conditions you
+specify (for example a specific credit line or version pinning). If you would prefer a
+different contact or process, we would be grateful for your guidance.
+
+With respect and gratitude for your work in making the Tipiṭaka available,
+
+**[TÊN NGƯỜI GỬI]**
+[ĐỊA CHỈ LIÊN LẠC]
+MicroGems project — https://github.com/Pabhassaracitto/microgems
