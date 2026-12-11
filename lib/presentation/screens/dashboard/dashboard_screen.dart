@@ -197,39 +197,48 @@ class _DashboardHeader extends ConsumerWidget {
               ),
               const Spacer(),
               if (profile != null)
-                GestureDetector(
-                  onTap: () => _showProfileSwitcher(context, ref),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 6,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.2),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Row(
-                      children: [
-                        Text(
-                          profile!.avatarEmoji,
-                          style: const TextStyle(fontSize: 18),
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          profile!.name,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
+                // Flexible + ellipsis: tên profile dài (vd "Hành giả Đo Hiệu
+                // Năng") từng làm Row tràn 102px trên máy 411dp → test đỏ.
+                Flexible(
+                  child: GestureDetector(
+                    onTap: () => _showProfileSwitcher(context, ref),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.2),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            profile!.avatarEmoji,
+                            style: const TextStyle(fontSize: 18),
                           ),
-                        ),
-                        const SizedBox(width: 4),
-                        const Icon(
-                          Icons.expand_more,
-                          color: Colors.white,
-                          size: 18,
-                        ),
-                      ],
+                          const SizedBox(width: 6),
+                          Flexible(
+                            child: Text(
+                              profile!.name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 4),
+                          const Icon(
+                            Icons.expand_more,
+                            color: Colors.white,
+                            size: 18,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -321,7 +330,10 @@ class _TodaySessionBadge extends ConsumerWidget {
     final sessionCount = ref.watch(todaySessionCountProvider(childId));
 
     return sessionCount.when(
-      data: (count) => Row(
+      // Wrap thay Row: 4 badge "Buổi N" cố định từng tràn width khi tên
+      // dài/màn hẹp — để badge tự xuống dòng thay vì vỡ layout.
+      data: (count) => Wrap(
+        runSpacing: 8,
         children: List.generate(
           AppConstants.sessionsPerDay,
           (i) => Padding(
