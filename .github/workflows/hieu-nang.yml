@@ -6,9 +6,9 @@
 # Số CHÍNH THỨC: Thầy tự chạy `flutter drive --profile` trên máy thật theo
 # docs/qa/DO_HIEU_NANG.md.
 #
-# Chạy khi đổi lib/**, integration_test/**, test_driver/** hoặc bấm
-# workflow_dispatch. Kết quả: annotation tóm tắt khung hình + artifact
-# build/hieu_nang/*.json.
+# Chạy khi đổi lib/**, integration_test/**, test_driver/**, tool script đo,
+# pubspec hoặc bấm workflow_dispatch. Kết quả: annotation tóm tắt khung hình
+# + artifact build/hieu_nang/*.json.
 name: Đo hiệu năng (D27)
 
 on:
@@ -20,6 +20,9 @@ on:
       - 'lib/**'
       - 'integration_test/**'
       - 'test_driver/**'
+      - 'tool/chay_do_hieu_nang.sh'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
       - '.github/workflows/hieu-nang.yml'
   workflow_dispatch:
 
