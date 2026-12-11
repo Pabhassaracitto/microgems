@@ -29,11 +29,17 @@ D37 ([`../../DECISIONS_v2.1.md`](../../DECISIONS_v2.1.md)).
      (địa chỉ 750 Nguyễn Kiệm trùng với Thư Viện Phật Giáo – Viện NCPH VN);
    - dự phòng: NXB Tôn Giáo (bản in 1991 — [trang sách trên thuvienphatgiao.com](https://www.thuvienphatgiao.com/buddhistbook/detail/book-1538/Kinh-Truong-Bo-tap-1.html))
      hoặc GHPGVN (Trung ương). **Không chắc thì ghi "cần xác minh", không đoán (D18).**
-   Gửi [`BAN_DICH_MINH_CHAU_vi.md`](BAN_DICH_MINH_CHAU_vi.md).
+   Gửi [`BAN_DICH_MINH_CHAU_vi.md`](BAN_DICH_MINH_CHAU_vi.md). Căn cứ chủ thể quyền: bản in
+   1991 của NXB Tôn Giáo, tái bản 2012 của Viện NCPH VN — xem
+   [`KIEM_TRA_GIAY_PHEP_v1.md`](../KIEM_TRA_GIAY_PHEP_v1.md). Danh sách tên đính kèm lấy từ
+   [`CONTENT-009-TEN-VIET-49.md`](../../review/ten_viet/CONTENT-009-TEN-VIET-49.md)
+   (30 giữ / 18 đề xuất đổi / 1 chưa nguồn) — **HUB chưa chốt áp dụng bảng này**, nên thư
+   không hứa đổi tên; chỉ đính kèm các tên đang dùng thực tế trong ứng dụng lúc gửi.
 
 ## Cần đính kèm khi gửi
 
-- Danh sách trích dẫn: **154 đoạn Pali ngắn** (`fact_pali`) + **49 tên kinh** — đếm từ
+- Danh sách trích dẫn: **154 đoạn Pali ngắn** (`fact_pali`; thường một đến vài câu/dòng kệ,
+  121/154 đoạn có hơn một câu hoặc có lược "…") + **49 tên kinh** — đếm từ
   `assets/data/*.json` ngày 2026-12-11 (49 file Bit, 154 level, `index.json` không có
   level). Gợi ý đếm lại trước khi gửi:
   ```bash
@@ -42,6 +48,8 @@ D37 ([`../../DECISIONS_v2.1.md`](../../DECISIONS_v2.1.md)).
   f=[d for d in (json.load(open(p,encoding='utf-8')) for p in glob.glob('assets/data/*.json')) if 'intelligence_programs' in d]
   print('bits:',len(f),'| fact_pali:',sum(1 for d in f for l in d['intelligence_programs'] if l.get('fact_pali','').strip()),'| name:',sum(1 for d in f if d.get('name_pali')))"
   ```
+- Dòng ghi công VRI trong thư là bản gọn (không đường dẫn repo); khi VRI trả lời, cập nhật
+  `NOTICE` và màn "Nguồn & giấy phép" theo đúng câu VRI muốn.
 - Mô tả app (đoạn mở đầu trong thư) + ảnh chụp màn hình mục **"Nguồn & giấy phép"** trong
   Cài đặt (việc `APP-004-NGUON-GIAY-PHEP`) và file `NOTICE`.
 - Thư VRI gửi bằng **tiếng Anh** (`VRI_en.md`); `VRI_vi.md` chỉ để Thầy đọc.
