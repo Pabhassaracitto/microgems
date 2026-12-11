@@ -16,11 +16,13 @@
   "intelligence_programs": [
     {
       "level": 1,
-      "fact_vi": "Ngày trai giới (uposatha) đủ tám chi thì có quả lớn, lợi ích lớn, rực rỡ lớn, lan tỏa lớn. Tám chi gồm năm giới — với giới thứ ba là sống phạm hạnh, không hành dâm — cùng ba chi thêm: không ăn sai giờ; tránh ca múa, xem trình diễn và trang sức; không nằm giường cao rộng.",
+      "fact_vi": "Ngày trai giới (uposatha) đủ tám chi thì có quả lớn, lợi ích lớn, rực rỡ lớn, lan tỏa lớn.",
       "fact_pali": "Aṭṭhaṅgasamannāgato, bhikkhave, uposatho upavuttho mahapphalo hoti mahānisaṃso mahājutiko mahāvipphāro …",
       "citation": "AN 8.41",
       "citation_full": "Aṅguttara Nikāya 8.41 · Saṅkhittūposathasutta",
-      "qa_status": "self_checked"
+      "qa_status": "self_checked",
+      "chu_giai_vi": "Tám chi: không sát sinh; không lấy của không cho; sống phạm hạnh; không nói dối; không dùng chất say; không ăn phi thời; không xem múa hát, nhạc, trình diễn, không trang sức hay xức hương; không dùng giường cao rộng.",
+      "chu_giai_nguon": "Aṅguttara Nikāya 8.41 · Saṅkhittūposathasutta (CST, s0404m1)."
     },
     {
       "level": 2,

@@ -12,7 +12,7 @@
   "audio_vi": "",
   "audio_pali": "",
   "qa_status": "self_checked",
-  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — Buddhavaṃsa 2 (s0511m; số kệ theo CST), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 5 (nhóm D) — chờ Hội đồng AI duyệt (D32).",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — Buddhavaṃsa 2 (s0511m; số kệ theo CST), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 5 (nhóm D) — chờ Hội đồng AI duyệt (D32). Level 1 trích rời các kệ 116, 161 và 165 của chương 2 theo CST; hai dấu “…” lược các kệ ở giữa.",
   "intelligence_programs": [
     {
       "level": 1,
