@@ -49,8 +49,10 @@ cập nhật thì HUB thu hồi, người khác nhận lại được)
 | `CONTENT-014-HOIDONG-V3A` | Hội đồng vòng 3, cột ai_1, 22 dòng ([phiếu](lanes/CONTENT-014-HOIDONG-V3A.md)) | `arena/5d7fd250-microgems` | [#35](https://github.com/Pabhassaracitto/microgems/pull/35) | ✅ đã land (HUB cherry-pick): 21 ĐẠT · 1 SỬA (mn21#3) · 0 SAI; Pali khớp CST 22/22 | `40ba018` | 🟢 web | — |
 | `CONTENT-015-HOIDONG-V3B` | Hội đồng vòng 3, cột ai_2, 22 dòng ([phiếu](lanes/CONTENT-015-HOIDONG-V3B.md)) | `arena/47f6ac45-microgems` | [#36](https://github.com/Pabhassaracitto/microgems/pull/36) | ✅ đã land (HUB cherry-pick): 20 ĐẠT · 2 SỬA (dc2#3, dc11#3) · 0 SAI. Gộp với #35 → **151/154 `peer_reviewed`** | `7a7de26` | 🟢 web | 3 dòng → vòng 4 (CONTENT-017/018) |
 | `CONTENT-016-SUA-TRICH-DAN` | Xử lý 7 dòng lệch trích dẫn + lệch định dạng D36 §2 ([phiếu](lanes/CONTENT-016-SUA-TRICH-DAN.md)) | `arena/3873cc65-microgems` | [#37](https://github.com/Pabhassaracitto/microgems/pull/37) | ✅ đã land (HUB cherry-pick): máy kiểm nhận sandhi `’nti`/`ī’ti` (+6 test, 32/32); 5 `fact_pali` sửa theo CST; `(CST)` + số kệ cho 22 `citation_full`; **154/154 KHỚP**; 22 dòng vòng 3 không bị đụng (HUB kiểm) | `c774f18` | 🟢 web | HUB tự đếm lại số kệ snp: đúng; snp2.4#10 HUB ghi 270–272 |
-| `CONTENT-017-HOIDONG-V4A` | Hội đồng vòng 4, cột ai_1, 3 dòng ([phiếu](lanes/CONTENT-017-HOIDONG-V4A.md)) | `arena/9090caa2-microgems` | [#39](https://github.com/Pabhassaracitto/microgems/pull/39) | 🔵 đã nộp, chờ cột ai_2 rồi mới gộp | — | 🟢 web | — |
-| `CONTENT-018-HOIDONG-V4B` | Hội đồng vòng 4, cột ai_2, 3 dòng ([phiếu](lanes/CONTENT-018-HOIDONG-V4B.md)) | `arena/50221169-microgems` | [#40](https://github.com/Pabhassaracitto/microgems/pull/40) | 🔵 đang làm (nháp) | — | — | — |
+| `CONTENT-017-HOIDONG-V4A` | Hội đồng vòng 4, cột ai_1, 3 dòng ([phiếu](lanes/CONTENT-017-HOIDONG-V4A.md)) | `arena/9090caa2-microgems` | [#39](https://github.com/Pabhassaracitto/microgems/pull/39) | ✅ đã land (HUB cherry-pick): 3 ĐẠT · 0 SỬA · 0 SAI | `aaccc42` | 🟢 web | — |
+| `CONTENT-018-HOIDONG-V4B` | Hội đồng vòng 4, cột ai_2, 3 dòng ([phiếu](lanes/CONTENT-018-HOIDONG-V4B.md)) | `arena/50221169-microgems` | [#40](https://github.com/Pabhassaracitto/microgems/pull/40) | ✅ đã land (HUB cherry-pick): 3 ĐẠT · 0 SỬA · 0 SAI. Gộp với #39 → **154/154 `peer_reviewed`** (index v16) | `8029197` | 🟢 web | dc11#3 bản mới theo PO → vòng 5 |
+| `CONTENT-019-HOIDONG-V5A` | Hội đồng vòng 5, cột ai_1, dc11#3 ([phiếu](lanes/CONTENT-019-HOIDONG-V5A.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `CONTENT-020-HOIDONG-V5B` | Hội đồng vòng 5, cột ai_2, dc11#3 ([phiếu](lanes/CONTENT-020-HOIDONG-V5B.md)) | — | — | ⬜ chưa giao | — | — | — |
 
 ## Thứ tự land dự kiến
 
@@ -224,4 +226,9 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
   máy kiểm KHỚP (`docs/review/sua_doi/HUB-SUA-DC11-3.md`). Theo D38 chưa áp vì vòng 4 đang chạy (#39 (THƯ-17) đã nộp,
   #40 (THƯ-18) nháp); áp sau `gop` vòng 4, dc11#3 vào vòng 5. Thầy giao lại `CONTENT-012-NOTICE` cho phiên
   `arena/001dd683-microgems` (sửa 4 điểm của #31 (THƯ-11) bằng PR mới cùng mã); phát hành `main` sau khi CONTENT-012 đạt.
+- 2026-12-11 · HUB · Nghiệm thu: **#39** (THƯ-17 · `CONTENT-017-HOIDONG-V4A`) ✅, **#40** (THƯ-18 · `CONTENT-018-HOIDONG-V4B`) ✅
+  — cherry-pick, mỗi cột 3/3 ĐẠT → `gop` thật + import → **154/154 `peer_reviewed`** (index v16, `f63d49b`). Sau đó áp
+  dc11#3 bản mới theo quyết định PO (`HUB-SUA-DC11-3.md`): về `self_checked`, xoá `ai_*`, máy kiểm 154/154 KHỚP, index v17
+  → 153/154. Mở THƯ-19/20 Hội đồng vòng 5 (1 dòng). Quan sát không chấm SỬA của #40: dc2#3 `aggaññāni` “cao quý”
+  có thể diễn “tối sơ”, `rattaññāni` “lâu đời” có thể diễn “đã lâu ngày”; HUB giữ nguyên, chờ Thầy.
 

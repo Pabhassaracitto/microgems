@@ -96,8 +96,10 @@ Trả lời Thầy bằng tiếng Việt, xưng con.
 | THƯ-14 | `CONTENT-014-HOIDONG-V3A` | Hội đồng AI vòng 3, cột ai_1, 22 dòng | ✅ ĐÃ LAND (PR #35, HUB cherry-pick) |
 | THƯ-15 | `CONTENT-015-HOIDONG-V3B` | Hội đồng AI vòng 3, cột ai_2, 22 dòng | ✅ ĐÃ LAND (PR #36, HUB cherry-pick) |
 | THƯ-16 | `CONTENT-016-SUA-TRICH-DAN` | Xử lý 7 dòng lệch trích dẫn + lệch định dạng D36 §2 | ✅ ĐÃ LAND (PR #37, HUB cherry-pick) |
-| THƯ-17 | `CONTENT-017-HOIDONG-V4A` | Hội đồng AI vòng 4, cột ai_1, 3 dòng | 🔨 ĐANG LÀM (PR #39) |
-| THƯ-18 | `CONTENT-018-HOIDONG-V4B` | Hội đồng AI vòng 4, cột ai_2, 3 dòng | 🔨 ĐANG LÀM (PR #40) |
+| THƯ-17 | `CONTENT-017-HOIDONG-V4A` | Hội đồng AI vòng 4, cột ai_1, 3 dòng | ✅ ĐÃ LAND (PR #39, HUB cherry-pick) |
+| THƯ-18 | `CONTENT-018-HOIDONG-V4B` | Hội đồng AI vòng 4, cột ai_2, 3 dòng | ✅ ĐÃ LAND (PR #40, HUB cherry-pick) |
+| THƯ-19 | `CONTENT-019-HOIDONG-V5A` | Hội đồng AI vòng 5, cột ai_1, dc11#3 bản mới | 📬 CHỜ NHẬN |
+| THƯ-20 | `CONTENT-020-HOIDONG-V5B` | Hội đồng AI vòng 5, cột ai_2, dc11#3 bản mới | 📬 CHỜ NHẬN |
 
 Ký hiệu: 📬 CHỜ NHẬN · 🔨 ĐANG LÀM (có PR nháp) · ✅ ĐÃ ĐÓNG (đã land) · 🚫 HUỶ.
 Các việc trước THƯ-01 được giao bằng prompt dán tay (xem [`lanes/PROMPTS.md`](lanes/PROMPTS.md)).
@@ -112,6 +114,8 @@ THƯ-13 (code app) độc lập với mọi thư khác. **THƯ-14 và THƯ-15** 
 THƯ-16 chừa 22 dòng vòng 3 nên chạy song song với THƯ-14/15 được.
 **THƯ-17 và THƯ-18** (Hội đồng vòng 4, 3 dòng) là bước cuối tới 154/154 `peer_reviewed`: hai phiên
 KHÁC nhau, không phải phiên đã làm THƯ-14 hoặc THƯ-15.
+**THƯ-19 và THƯ-20** (Hội đồng vòng 5, 1 dòng dc11#3 bản mới theo PO) là bước cuối tới 154/154: hai phiên
+KHÁC nhau, không phải phiên đã làm THƯ-14, 15, 17 hoặc 18.
 
 ---
 
@@ -303,4 +307,24 @@ KHÁC nhau, không phải phiên đã làm THƯ-14 hoặc THƯ-15.
 - **Ràng buộc:** chỉ viết `docs/review/hoi_dong/CONTENT-018-HOIDONG-V4B.md`. Không đọc file Hội đồng khác hay cột `ai_*`.
 - **Loại trừ:** phiên đã làm THƯ-14 hoặc THƯ-15, hoặc đã nhận THƯ-17, không nhận thư này.
 - **Nghiệm thu:** `hoi_dong.py gop --thu` đủ 3 dòng, 0 lỗi; PR ghi số ĐẠT/SỬA/SAI; CI xanh.
+
+### THƯ-19 — HUB → agent: Hội đồng AI vòng 5, cột ai_1 (2026-12-11)
+
+> CẤP VIỆC: `CONTENT-019-HOIDONG-V5A`
+
+- **Phiếu:** [`lanes/CONTENT-019-HOIDONG-V5A.md`](lanes/CONTENT-019-HOIDONG-V5A.md)
+- **Việc:** chấm độc lập **1 dòng** `dc11#3`, bản mới theo quyết định PO (`docs/review/vong5_danh_sach.txt`), cột `ai_1`. Đối chiếu từng chữ với CST `s0402m2` [66] và kiểm nghĩa từng vế.
+- **Ràng buộc:** chỉ viết `docs/review/hoi_dong/CONTENT-019-HOIDONG-V5A.md`. Không đọc file Hội đồng khác hay cột `ai_*`.
+- **Loại trừ:** không nhận thư này nếu là phiên đã làm THƯ-14, 15, 17 hoặc 18, hoặc đã nhận THƯ-20.
+- **Nghiệm thu:** `hoi_dong.py gop --thu` đủ 1 dòng, 0 lỗi; PR ghi kết luận và lý do; CI xanh.
+
+### THƯ-20 — HUB → agent: Hội đồng AI vòng 5, cột ai_2 (2026-12-11)
+
+> CẤP VIỆC: `CONTENT-020-HOIDONG-V5B`
+
+- **Phiếu:** [`lanes/CONTENT-020-HOIDONG-V5B.md`](lanes/CONTENT-020-HOIDONG-V5B.md)
+- **Việc:** chấm độc lập **1 dòng** `dc11#3`, bản mới theo quyết định PO (`docs/review/vong5_danh_sach.txt`), cột `ai_2`. Đối chiếu từng chữ với CST `s0402m2` [66] và kiểm nghĩa từng vế.
+- **Ràng buộc:** chỉ viết `docs/review/hoi_dong/CONTENT-020-HOIDONG-V5B.md`. Không đọc file Hội đồng khác hay cột `ai_*`.
+- **Loại trừ:** không nhận thư này nếu là phiên đã làm THƯ-14, 15, 17 hoặc 18, hoặc đã nhận THƯ-19.
+- **Nghiệm thu:** `hoi_dong.py gop --thu` đủ 1 dòng, 0 lỗi; PR ghi kết luận và lý do; CI xanh.
 

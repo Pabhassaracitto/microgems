@@ -34,12 +34,11 @@
     },
     {
       "level": 3,
-      "fact_vi": "Người ấy đạt được bốn điều an ủi ngay trong đời này. Điều thứ nhất: nếu có đời sau và có quả của nghiệp thiện ác, sau khi thân hoại mạng chung, người ấy sinh về cõi lành, cõi trời. Điều thứ hai: nếu không có đời sau, không có quả của nghiệp, thì ngay trong đời này người ấy sống an vui, không oán, không khổ.",
-      "fact_pali": "Tassa diṭṭheva dhamme cattāro assāsā adhigatā honti. … Sace kho pana atthi paro loko, atthi sukatadukkaṭānaṃ kammānaṃ phalaṃ vipāko, athāhaṃ kāyassa bhedā paraṃ maraṇā sugatiṃ saggaṃ lokaṃ upapajjissāmī’ti, ayamassa paṭhamo assāso adhigato hoti. … Sace kho pana natthi paro loko, natthi sukatadukkaṭānaṃ kammānaṃ phalaṃ vipāko, athāhaṃ diṭṭheva dhamme averaṃ abyāpajjhaṃ anīghaṃ sukhiṃ attānaṃ pariharāmī’ti, ayamassa dutiyo assāso adhigato hoti.",
+      "fact_vi": "Vị Thánh đệ tử có tâm không oán, không sân hại, không nhiễm ô, thanh tịnh như vậy, ngay trong đời này đạt được bốn điều an ủi. Thứ nhất: “Nếu có đời sau, nếu các nghiệp thiện ác có quả dị thục, thì khi thân hoại mạng chung, ta sẽ sinh về cõi lành, cõi trời.” Thứ hai: “Nếu không có đời sau, các nghiệp thiện ác không có quả dị thục, thì ngay trong đời này ta vẫn giữ mình không oán, không sân hại, không phiền não, an vui.” Thứ ba: “Nếu kẻ làm ác phải chịu điều ác, mà ta không nghĩ điều ác đối với ai, thì khổ đau đâu chạm đến ta, người không làm ác?” Thứ tư: “Nếu kẻ làm ác không phải chịu điều ác, thì ta vẫn thấy mình thanh tịnh về cả hai mặt.”",
+      "fact_pali": "Sa kho so, kālāmā, ariyasāvako evaṃ averacitto evaṃ abyāpajjhacitto evaṃ asaṃkiliṭṭhacitto evaṃ visuddhacitto. Tassa diṭṭheva dhamme cattāro assāsā adhigatā honti. ‘Sace kho pana atthi paro loko, atthi sukatadukkaṭānaṃ kammānaṃ phalaṃ vipāko, athāhaṃ kāyassa bhedā paraṃ maraṇā sugatiṃ saggaṃ lokaṃ upapajjissāmī’ti, ayamassa paṭhamo assāso adhigato hoti. ‘Sace kho pana natthi paro loko, natthi sukatadukkaṭānaṃ kammānaṃ phalaṃ vipāko, athāhaṃ diṭṭheva dhamme averaṃ abyāpajjhaṃ anīghaṃ sukhiṃ attānaṃ pariharāmī’ti, ayamassa dutiyo assāso adhigato hoti. ‘Sace kho pana karoto karīyati pāpaṃ, na kho panāhaṃ kassaci pāpaṃ cetemi. Akarontaṃ kho pana maṃ pāpakammaṃ kuto dukkhaṃ phusissatī’ti, ayamassa tatiyo assāso adhigato hoti. ‘Sace kho pana karoto na karīyati pāpaṃ, athāhaṃ ubhayeneva visuddhaṃ attānaṃ samanupassāmī’ti, ayamassa catuttho assāso adhigato hoti.",
       "citation": "AN 3.65",
       "citation_full": "Aṅguttara Nikāya 3.65 · Kesamuttisutta",
-      "qa_status": "peer_reviewed",
-      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+      "qa_status": "self_checked"
     }
   ]
 }

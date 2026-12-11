@@ -1,0 +1,2 @@
+# Hội đồng AI vòng 5 — dc11#3 bản mới theo quyết định PO (index v17). Một dòng một khoá bit#level, kèm nhóm.
+dc11#3	D
