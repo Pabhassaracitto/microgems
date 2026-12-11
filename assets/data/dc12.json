@@ -16,11 +16,13 @@
   "intelligence_programs": [
     {
       "level": 1,
-      "fact_vi": "Bà-la-môn Saṅgārava hỏi vì sao có lúc bài thuộc lâu cũng không nhớ ra. Đức Phật đáp: khi tâm bị một triền cái vây phủ — tham dục, sân hận, hôn trầm thụy miên, trạo hối hay hoài nghi — mà không biết cách thoát ra, người ta không thấy rõ điều lợi cho mình, cho người, cho cả hai.",
+      "fact_vi": "Khi tâm bị tham dục lấn át mà không biết như thật lối thoát khỏi tham dục, người ta không thấy rõ điều lợi cho mình, cho người hay cho cả hai; ngay cả bài tụng đã học thuộc từ lâu cũng không hiện ra.",
       "fact_pali": "Yasmiṃ kho, brāhmaṇa, samaye kāmarāgapariyuṭṭhitena cetasā viharati kāmarāgaparetena, uppannassa ca kāmarāgassa nissaraṇaṃ yathābhūtaṃ nappajānāti, attatthampi tasmiṃ samaye yathābhūtaṃ na jānāti na passati, paratthampi tasmiṃ samaye yathābhūtaṃ na jānāti na passati, ubhayatthampi tasmiṃ samaye yathābhūtaṃ na jānāti na passati; dīgharattaṃ sajjhāyakatāpi mantā nappaṭibhanti, pageva asajjhāyakatā. …pe…",
       "citation": "SN 46.55",
       "citation_full": "Saṃyutta Nikāya 46.55 · Saṅgāravasutta",
-      "qa_status": "self_checked"
+      "qa_status": "self_checked",
+      "chu_giai_vi": "Trong cùng bài kinh, khuôn này được lặp cho bốn triền cái còn lại: sân, hôn trầm-thụy miên, trạo hối và nghi.",
+      "chu_giai_nguon": "Saṃyutta Nikāya 46.55 · Saṅgāravasutta (CST; phần lược bằng …pe…)."
     },
     {
       "level": 2,
