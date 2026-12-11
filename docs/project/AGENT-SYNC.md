@@ -248,4 +248,9 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
   đổi gói nội dung (vẫn v18). Không dòng nào `disputed`. Không áp đề xuất câu của ai_1 (chính ai_1 ghi chưa xác nhận theo
   bản Ngài). Bước tiếp chờ Thầy: đối chiếu bản Minh Châu (Tăng Chi Bộ, AN 8.39 và AN 3.65) rồi PO quyết, hoặc giao `ai_3`
   cho phiên mở được opentipitaka.org. Không agent nào trong sandbox mở được nguồn này.
+- 2026-12-11 · HUB · Thầy quyết sau vòng 5: (1) theo bản dịch, (2) duyệt, (3) giữ “tỳ-khưu”. HUB dò được nguyên văn bản
+  HT. Thích Minh Châu qua GitHub API (`suttacentral/sc-data`, `html_text/vi/…`) → dc2#3, dc11#3 = nguyên văn (Tỷ-kheo → tỳ-khưu,
+  Kālāma), chú giải ghi công; **`approved`** (PO duyệt thẳng), index **v19**: 152 `peer_reviewed` + 2 `approved`, 154/154 KHỚP.
+  Ghi công trong `NOTICE`, màn hình Nguồn và giấy phép, thư xin phép bản dịch và thư VRI (`HUB-SUA-VONG5.md`, D39 bổ sung).
+  Audio dc2#3, dc11#3 cần thu lại (đợt thu lại sau vòng 5).
 

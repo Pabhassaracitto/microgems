@@ -116,7 +116,7 @@ THƯ-16 chừa 22 dòng vòng 3 nên chạy song song với THƯ-14/15 được.
 KHÁC nhau, không phải phiên đã làm THƯ-14 hoặc THƯ-15.
 **THƯ-19 và THƯ-20** (Hội đồng vòng 5, 2 dòng dc2#3 + dc11#3 theo PO, D39) là bước cuối tới 154/154: hai phiên
 KHÁC nhau, không phải phiên đã làm THƯ-14, 15, 17 hoặc 18. Đã land: ai_1 2 SỬA (chỉ vì chưa mở được bản Minh Châu),
-ai_2 2 ĐẠT → hai dòng vẫn `self_checked`, chờ đối chiếu bản dịch HT. Thích Minh Châu (xem AGENT-SYNC).
+ai_2 2 ĐẠT → Thầy duyệt thẳng bản theo nguyên văn bản dịch HT. Thích Minh Châu (v19, `approved`; D39).
 
 ---
 

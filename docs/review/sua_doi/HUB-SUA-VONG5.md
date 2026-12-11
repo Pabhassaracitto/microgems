@@ -45,3 +45,32 @@ Pali giữ nguyên bản đã soạn ở `HUB-SUA-DC11-3.md`. `fact_vi` chỉnh 
 
 - Cách gọi “tỳ-khưu” (28 dòng trong bộ dữ liệu) so với “Tỷ-kheo” của Ngài: chưa đổi.
 - Rà thuật ngữ Minh Châu cho cả 154 dòng: chưa giao thư.
+
+---
+
+## v19 — theo nguyên văn bản dịch, Thầy duyệt (2026-12-11, sau vòng 5)
+
+**Nguồn đã dò được:** `suttacentral/sc-data` (GitHub), `html_text/vi/pli/sutta/an/an8/an8.39.html` và
+`html_text/vi/pli/sutta/an/an3/an3.65.html`, tác giả ghi “Thích Minh Châu” (ghi chú cuối trang: dịch 1976–1977, Viện Phật
+Học Vạn Hạnh ấn hành 1980–1981, Đại Tạng Kinh Việt Nam tái bản 1996; dùng trên SuttaCentral với sự cho phép của budsas.net).
+Đoạn dùng: AN 8.39 đoạn 5 (năm đại bố thí); AN 3.65 đoạn 16 (bốn an ổn).
+
+**Vòng 5:** #43 (THƯ-19) SỬA cả hai dòng (chỉ vì chưa mở được bản Ngài), #44 (THƯ-20) ĐẠT cả hai → chưa đủ 2 ĐẠT.
+**Thầy quyết:** (1) theo bản dịch; (2) duyệt; (3) giữ “tỳ-khưu”. → hai dòng `approved`, `reviewed_by` ghi PO. Gói v19.
+
+Chỉ đổi so với nguyên văn: “Tỷ-kheo” → “tỳ-khưu”; “Sa-môn/Bà-la-môn” viết thường; “Kàlàmà” → “Kālāma”; bỏ số La Mã i)–iv);
+“cõi Trời” giữ chữ thường như bản đoạn 16.
+
+- dc2#3 v19: Này các tỳ-khưu, có năm bố thí này, là đại bố thí, được biết là tối sơ, được biết là lâu ngày, được biết là truyền thống cổ xưa, trước không tạp loạn, hiện tại không tạp loạn, tương lai không tạp loạn, không bị những sa-môn, những bà-la-môn có trí khinh thường.
+- dc11#3 v19: Thánh đệ tử ấy, này các Kālāma, với tâm không oán như vậy, không sân như vậy, không uế nhiễm như vậy, thanh tịnh như vậy, ngay trong hiện tại, người ấy đạt được bốn sự an ổn: “Nếu có đời sau, nếu có kết quả dị thục các nghiệp thiện ác, sau khi thân hoại mạng chung, ta sẽ sanh lên cõi thiện, cõi trời, cõi đời này”; đây là an ổn thứ nhất vị ấy có được. “Nếu không có đời sau, nếu không có kết quả dị thục các nghiệp thiện ác, thời ở đây, trong hiện tại, ta tự sống với tâm không oán, không sân, không phiền não, được an lạc”; đây là an ổn thứ hai vị ấy có được. “Nếu việc ác có làm, nhưng ta không có tâm ác đối với ai cả, và nếu ta không làm điều ác, sao ta có thể cảm thọ khổ đau được”; đây là an ổn thứ ba vị ấy có được. “Nếu việc ác không có làm, như vậy, cả hai phương diện (do ta làm vô ý hay cố ý), ta quán thấy ta hoàn toàn thanh tịnh”; đây là an ổn thứ tư vị ấy có được.
+
+So với bản v18: dc2 bản Ngài dùng “truyền thống cổ xưa” (một cụm) và **ba** vế “trước / hiện tại / tương lai không tạp loạn”
+cho bốn từ Pali `asaṃkiṇṇāni asaṃkiṇṇapubbāni, na saṃkiyanti na saṃkiyissanti`; theo lệnh Thầy giữ đúng bản dịch.
+dc11: `assāsa` là “an ổn” (không phải “an ủi” như HUB nhớ nhầm ở v18), `sugati` là “cõi thiện”.
+
+Chú giải: dc2 đổi sang chữ của Ngài (sát sanh, tà hạnh trong các dục, nói láo, đắm say rượu men, rượu nấu) và thêm
+dòng ghi công; dc11 thêm chú giải ghi công (tên kinh Việt “Các Vị Ở Kesaputta”, ngoặc đơn là lời dịch giả).
+
+**Bản Thầy dán (nhớ theo trí nhớ) lệch nguyên văn ở:** “nhiễm ô” (nguyên văn: “tạp loạn”), “tương lai sẽ không” (không có
+“sẽ”), “thời sự kiện này có xảy ra” (không có trong đoạn 16), “sao khổ đau lại có thể đến với ta được” (nguyên văn: “sao ta
+có thể cảm thọ khổ đau được”). Các thuật ngữ còn lại khớp.

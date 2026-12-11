@@ -261,12 +261,25 @@ Thầy (PO), 2026-12-11: *“nên ưu tiên như ngài HT. Thích Minh Châu. Ho
 - Khi diễn ý `fact_vi`, **thuật ngữ và cách hiểu** ưu tiên theo bản dịch HT. Thích Minh Châu.
   Đây là bổ sung cho D29 (D29 vốn đã chọn bản này làm chuẩn tiếng Việt). Đối chiếu tại opentipitaka.org
   hoặc bản in Đại Tạng Kinh Việt Nam.
-  - Ví dụ: `aggañña` → “được biết là tối sơ”, `assāsa` → “sự an ủi”, `sugati` → “thiện thú”.
+  - Ví dụ (đã dò nguyên văn): `aggañña` → “được biết là tối sơ”, `assāsa` → “an ổn”, `sugati` → “cõi thiện”.
 - Vẫn **diễn ý + trích ngắn** theo D29: dùng thuật ngữ và cấu trúc câu của Ngài, không chép nguyên văn
   đoạn dài cho tới khi có văn bản cho phép (thư xin phép đã soạn ở `CONTENT-013`).
 - Hội đồng AI chấm thêm điểm này. Chỗ nào lệch thuật ngữ Minh Châu mà không có lý do thì chấm **SỬA**,
   kèm câu thay thế.
-- Riêng cách gọi chung (“tỳ-khưu” của bộ dữ liệu, “Tỷ-kheo” của Ngài) để Thầy quyết, chưa đổi.
+- **Nguồn dò nguyên văn:** kho `suttacentral/sc-data`, thư mục `html_text/vi/pli/sutta/<an|dn|mn|sn|kn>/…`
+  (tác giả ghi “Thích Minh Châu”), đọc qua GitHub API:
+  `gh api repos/suttacentral/sc-data/contents/html_text/vi/pli/sutta/an/an8/an8.39.html -H "Accept: application/vnd.github.raw"`.
+  Trang web tương ứng: `suttacentral.net/<số kinh>/vi/minh_chau`.
+
+**Bổ sung 2026-12-11 (Thầy quyết sau vòng 5):**
+- **Cách gọi:** giữ “tỳ-khưu” (*“nghe có vẻ Nguyên Thủy hơn”*). Khi trích bản Ngài, đổi “Tỷ-kheo” → “tỳ-khưu”;
+  tên riêng ghi theo Pali có dấu (“Kālāma”, không dùng “Kàlàmà”); “sa-môn, bà-la-môn” viết thường như cả bộ dữ liệu.
+- **“Theo bản dịch”:** dc2#3 (AN 8.39) và dc11#3 (AN 3.65) dùng **nguyên văn** bản dịch của Ngài cho đúng đoạn Pali,
+  ghi công trong chú giải của thẻ, trong `NOTICE` và màn hình “Nguồn và giấy phép”. Đây là ngoại lệ có ghi nguồn của
+  D29 (diễn ý); thư xin phép bản dịch (`docs/legal/thu_xin_phep/BAN_DICH_MINH_CHAU_vi.md`) đã ghi rõ phạm vi trích này.
+  Nếu không được phép thì quay về diễn ý.
+- **Thầy duyệt thẳng** hai dòng này (`approved`, `reviewed_by` ghi tên PO), không cần thêm vòng Hội đồng: vòng 5
+  (#43 THƯ-19, #44 THƯ-20) chỉ vướng việc chưa dò được bản Ngài, nay đã dò được.
 
 ## 2. Launch Criteria v2.1 (thay Phần 5 của Spec v2.0 — vẫn áp dụng D19: thiếu 1 = không launch)
 
