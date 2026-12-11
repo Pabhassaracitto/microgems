@@ -102,5 +102,8 @@ số run) · PR theo mẫu · ghi rõ phần chưa kiểm máy thật.
 | `CONTENT-012-NOTICE` | [CONTENT-012-NOTICE.md](CONTENT-012-NOTICE.md) | Kiểm kê giấy phép package gián tiếp + bản nháp NOTICE |
 | `CONTENT-013-THU-XIN-PHEP` | [CONTENT-013-THU-XIN-PHEP.md](CONTENT-013-THU-XIN-PHEP.md) | Bản nháp thư xin phép VRI và đơn vị giữ bản dịch HT. Minh Châu |
 | `APP-004-NGUON-GIAY-PHEP` | [APP-004-NGUON-GIAY-PHEP.md](APP-004-NGUON-GIAY-PHEP.md) | Mục "Nguồn & giấy phép" trong app (D37) |
+| `CONTENT-014-HOIDONG-V3A` | [CONTENT-014-HOIDONG-V3A.md](CONTENT-014-HOIDONG-V3A.md) | Hội đồng vòng 3, cột ai_1, 22 dòng |
+| `CONTENT-015-HOIDONG-V3B` | [CONTENT-015-HOIDONG-V3B.md](CONTENT-015-HOIDONG-V3B.md) | Hội đồng vòng 3, cột ai_2, 22 dòng |
+| `CONTENT-016-SUA-TRICH-DAN` | [CONTENT-016-SUA-TRICH-DAN.md](CONTENT-016-SUA-TRICH-DAN.md) | Xử lý 7 dòng lệch trích dẫn + lệch định dạng D36 §2 |
 
 Prompt giao việc (có mã việc và Bước 0 xưng danh): [PROMPTS.md](PROMPTS.md).
