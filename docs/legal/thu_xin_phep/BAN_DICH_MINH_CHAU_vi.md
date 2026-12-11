@@ -3,7 +3,7 @@
 > **Bản nháp cho Thầy sửa và gửi.** Không gửi từ agent (lane `CONTENT-013-THU-XIN-PHEP`).
 > **Cần xác minh đơn vị giữ quyền** trước khi gửi: hiện chưa có văn bản nào xác nhận chủ thể
 > quản quyền bản dịch (Viện NCPH VN / NXB Tôn Giáo / GHPGVN) — xem
-> [`README.md`](README.md).
+> [`README.md`](README.md). Phần này (trên đường kẻ) là ghi chú nội bộ, **không** chép vào thư.
 
 - **Gửi (đầu mối công khai, cần xác minh người có thẩm quyền):** Viện Nghiên cứu Phật học
   Việt Nam — Số 750 Nguyễn Kiệm, P. 4, Q. Phú Nhuận, TP. Hồ Chí Minh · `vncphvn@gmail.com`
@@ -15,20 +15,15 @@
 
 ---
 
-Kính gửi Viện Nghiên cứu Phật học Việt Nam
-(/**cần xác minh đơn vị giữ quyền bản dịch**: Viện NCPH VN · NXB Tôn Giáo · GHPGVN —
-bản in 1991 của NXB Tôn Giáo, tái bản 2012 của Viện NCPH VN, xem
-[`KIEM_TRA_GIAY_PHEP_v1.md`](../KIEM_TRA_GIAY_PHEP_v1.md)),
+Kính gửi Viện Nghiên cứu Phật học Việt Nam,
 
 Dự án **MicroGems** (https://github.com/Pabhassaracitto/microgems) là ứng dụng miễn phí,
 **phi thương mại**, chạy ngoại tuyến, dạy Tam Tạng Theravāda bằng thẻ ngắn cho cư sĩ, người
 tu và trẻ em. Dự án kính ngưỡng công trình dịch thuật của Cố Trưởng lão Hòa thượng
 Thích Minh Châu (Đại Tạng Kinh Việt Nam) và xin phép dùng những điểm sau:
 
-1. **Tên kinh tiếng Việt theo bản dịch của HT. Thích Minh Châu** cho **49 tên kinh**
-   (tên "Bit") trong ứng dụng; tên được đối chiếu theo bản dịch của Ngài tại
-   [`CONTENT-009-TEN-VIET-49.md`](../../review/ten_viet/CONTENT-009-TEN-VIET-49.md)
-   (30 tên giữ nguyên, 18 đề xuất đổi theo đầu đề của Ngài, 1 tên chưa tìm được nguồn).
+1. **Tên kinh tiếng Việt:** một số tên kinh tiếng Việt trong ứng dụng trùng hoặc dựa theo
+   đầu đề trong bản dịch của Ngài (danh sách đính kèm); mỗi tên đều ghi nguồn.
 2. **Trích ngắn có ghi công:** hiện ứng dụng chỉ dùng **tên kinh** và phần **diễn ý** của
    dự án — không chép nguyên văn bản dịch. Nếu trong tương lai có trích câu ngắn từ bản
    dịch, chúng tôi sẽ ghi rõ "theo bản dịch HT. Thích Minh Châu (Đại Tạng Kinh Việt Nam)"

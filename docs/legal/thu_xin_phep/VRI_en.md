@@ -16,27 +16,27 @@ Dear Vipassana Research Institute,
 
 I am writing on behalf of **MicroGems** (https://github.com/Pabhassaracitto/microgems), a
 free, **non-commercial**, offline app that teaches the Theravāda Tipiṭaka as short "Dhamma
-cards" for lay practitioners, monastics and children. Each card (called a "Bit") quotes **one
-short Pali sentence** from the Chaṭṭha Saṅgāyana (CST) together with its reference (for
-example "Sn 2.4"). The Vietnamese text in the app is our own paraphrase; it never copies a
+cards" for lay practitioners, monastics and children. Each card (called a "Bit") quotes **a short
+Pali excerpt** from the Chaṭṭha Saṅgāyana (CST) together with its reference (for example
+"Sn 2.4"). The Vietnamese text in the app is our own paraphrase; it never copies a
 published translation.
 
 **We request your written permission** to quote the CST in the app on the following terms:
 
 1. **Scope of quotation** (counted from our data files: 49 sutta files, 154 levels):
-   - **154 short Pali excerpts** — one single sentence per learning level;
+   - **154 short Pali excerpts** — usually one to a few sentences or verse lines per level,
+     with omissions marked "…", each with its CST reference;
    - **49 Pali sutta titles**;
    - no other CST content.
 2. **No redistribution of raw files:** the app does **not** distribute, bundle or re-host the
    tipitaka-xml files; only the short excerpts above appear inside the app package.
-3. **Attribution:** we display the following notice, verbatim, in our `NOTICE` file and in the
-   app's "Sources & Licenses" settings section:
+3. **Attribution:** the app's "Sources & Licenses" settings section and our `NOTICE` file
+   credit VRI. We propose the following credit line:
 
-   > Pali text (`fact_pali`, `name_pali`): Chaṭṭha Saṅgāyana Tipiṭaka (CST),
-   > © Vipassana Research Institute (VRI), https://tipitaka.org — used for
-   > non-commercial study with attribution to VRI, per
-   > https://github.com/VipassanaTech/tipitaka-xml (README). Written
-   > permission requested (docs/legal/thu_xin_phep/).
+   > Pali text: Chaṭṭha Saṅgāyana Tipiṭaka (CST), © Vipassana Research Institute (VRI),
+   > https://tipitaka.org — quoted for non-commercial study with attribution to VRI.
+
+   We will update this credit line (in the app and in `NOTICE`) to any wording VRI prefers.
 
 4. **Non-commercial:** MicroGems source code is licensed under PolyForm Noncommercial 1.0.0
    and project content under CC BY-NC-SA 4.0. **The CST text is not re-licensed under these
