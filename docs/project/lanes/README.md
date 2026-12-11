@@ -105,5 +105,7 @@ số run) · PR theo mẫu · ghi rõ phần chưa kiểm máy thật.
 | `CONTENT-014-HOIDONG-V3A` | [CONTENT-014-HOIDONG-V3A.md](CONTENT-014-HOIDONG-V3A.md) | Hội đồng vòng 3, cột ai_1, 22 dòng |
 | `CONTENT-015-HOIDONG-V3B` | [CONTENT-015-HOIDONG-V3B.md](CONTENT-015-HOIDONG-V3B.md) | Hội đồng vòng 3, cột ai_2, 22 dòng |
 | `CONTENT-016-SUA-TRICH-DAN` | [CONTENT-016-SUA-TRICH-DAN.md](CONTENT-016-SUA-TRICH-DAN.md) | Xử lý 7 dòng lệch trích dẫn + lệch định dạng D36 §2 |
+| `CONTENT-017-HOIDONG-V4A` | [CONTENT-017-HOIDONG-V4A.md](CONTENT-017-HOIDONG-V4A.md) | Hội đồng vòng 4, cột ai_1, 3 dòng |
+| `CONTENT-018-HOIDONG-V4B` | [CONTENT-018-HOIDONG-V4B.md](CONTENT-018-HOIDONG-V4B.md) | Hội đồng vòng 4, cột ai_2, 3 dòng |
 
 Prompt giao việc (có mã việc và Bước 0 xưng danh): [PROMPTS.md](PROMPTS.md).
