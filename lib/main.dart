@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart' show LicenseEntry, LicenseRegistry;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/theme/app_theme.dart';
 import 'data/datasources/local/hive_init.dart';
@@ -10,6 +12,15 @@ import 'presentation/widgets/preview_banner.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // APP-004-NGUON-GIAY-PHEP — ghi công phông Noto Sans (OFL 1.1) vào
+  // LicenseRegistry để màn "Giấy phép phần mềm" (LicensePage) liệt kê đủ.
+  // Callback chạy lười khi người dùng mở trang; văn bản OFL đóng gói sẵn
+  // trong assets/fonts/ (flutter.assets).
+  LicenseRegistry.addLicense(() async* {
+    final ofl = await rootBundle.loadString('assets/fonts/NotoSans-OFL.txt');
+    yield LicenseEntry(const ['SIL Open Font License 1.1', 'Noto Sans'], ofl);
+  });
 
   // 1. Khởi tạo Local DB (Hive) — AC-02
   await HiveInit.initialize();
