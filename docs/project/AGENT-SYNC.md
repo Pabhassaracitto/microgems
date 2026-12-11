@@ -257,4 +257,7 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
   Gồm D39 (`bb14271`), #43 (THƯ-19, `8f71190`), #44 (THƯ-20, `015f398`), nghiệm thu vòng 5 (`73d7153`), gói nội dung v19 với
   **154/154 đã duyệt** (`f9b91a3`). HUB đồng bộ theo `main` (§6b), các SHA trong sổ đã đổi sang SHA trên `main`. Việc tiếp:
   thu lại 47 câu audio tiếng Việt đã cũ.
+- 2026-12-11 · HUB · Thu lại audio sau vòng 5 (lệnh Thầy, giọng `voice-01` như 203 câu cũ): lô 1–9 (26 câu, gồm dc2#3 và
+  dc11#3) xong, cắt câu bằng `audio_kit.py split`, sai số căn ≤ 0,17. Còn **21 câu cũ** (lô 10–17), làm ở lượt sau
+  (giới hạn 10 lần thu mỗi lượt).
 
