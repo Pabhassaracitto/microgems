@@ -260,4 +260,6 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
 - 2026-12-11 · HUB · Thu lại audio sau vòng 5 (lệnh Thầy, giọng `voice-01` như 203 câu cũ): lô 1–9 (26 câu, gồm dc2#3 và
   dc11#3) xong, cắt câu bằng `audio_kit.py split`, sai số căn ≤ 0,17. Còn **21 câu cũ** (lô 10–17), làm ở lượt sau
   (giới hạn 10 lần thu mỗi lượt).
+- 2026-12-11 · HUB · Thu lại audio xong: lô 10–17 (21 câu), giọng `voice-01`, sai số căn ≤ 0,16. `audio_kit.py status`:
+  **203/203 câu tiếng Việt khớp chữ hiện tại** (49 tên + 154 sự thật), 0 câu cũ. Phần Pali giọng người (98 clip) vẫn chờ (D25).
 
