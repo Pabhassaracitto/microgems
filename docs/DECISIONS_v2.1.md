@@ -240,6 +240,20 @@ Căn cứ bản kiểm tra `docs/legal/KIEM_TRA_GIAY_PHEP_v1.md` (CONTENT-010).
   đóng góp theo hai giấy phép này (ghi ở `AGENTS.md`). Đây là bản ghi kỹ thuật, không phải ý
   kiến pháp lý.
 
+### D38 — Sửa cơ học cho khớp CST không làm mất kết quả Hội đồng 🧱 (2026-12-11)
+
+Máy kiểm trích dẫn (`CONTENT-008`) tìm ra lỗi chép Pali một chữ và lệch định dạng `citation_full`
+ở cả những dòng đã `peer_reviewed`. Bắt chấm lại cả vòng cho lỗi chính tả là phí và không thêm
+an toàn.
+
+- **Sửa cơ học** = (a) sửa `fact_pali` cho trùng **nguyên văn CST** mà không đổi phạm vi đoạn trích,
+  (b) thêm nhãn `(CST)` / số kệ vào `citation_full` theo D36 §2. Sửa cơ học **giữ** `qa_status`
+  và cột `ai_*`, nhưng phải có nhật ký từng dòng (cũ → mới, đoạn CST), và máy kiểm
+  `tool/kiem_trich_dan.py` phải báo KHỚP sau khi sửa. HUB đối chiếu lại khi nghiệm thu.
+- Sửa **đổi ý** (đổi phạm vi đoạn Pali, đổi `fact_vi`, đổi chú giải) vẫn theo D32: về
+  `self_checked` và chấm lại.
+- Dòng đang được Hội đồng chấm thì không sửa giữa chừng; đề xuất chờ hết vòng.
+
 ## 2. Launch Criteria v2.1 (thay Phần 5 của Spec v2.0 — vẫn áp dụng D19: thiếu 1 = không launch)
 
 | # | Tiêu chí | Thay đổi so với v2.0 |

@@ -76,23 +76,26 @@
 
 Trả lời Thầy bằng tiếng Việt, xưng con.
 
-## Bảng thư — cập nhật 2026-12-10
+## Bảng thư — cập nhật 2026-12-11
 
 | Thư | Mã việc | Việc | Trạng thái |
 |---|---|---|---|
 | THƯ-01 | `CONTENT-006-HOIDONG-V2A` | Hội đồng AI vòng 2, cột ai_1, 69 dòng | ✅ ĐÃ LAND (PR #20, `a933d0e`) |
 | THƯ-02 | `CONTENT-007-HOIDONG-V2B` | Hội đồng AI vòng 2, cột ai_2, 69 dòng | ✅ ĐÃ LAND (PR #22, `83e9879`) |
 | THƯ-03 | `IMG-003-VE-LAI-DC11` | Vẽ lại ảnh dc11 | ✅ ĐÃ LAND (PR #21, `f163be6`) |
-| THƯ-04 | `CONTENT-008-KIEM-TRICH-DAN` | Máy kiểm trích dẫn Pali 154 sự thật (Verified_Citations_v1) | 🔨 ĐANG LÀM (PR #23) |
+| THƯ-04 | `CONTENT-008-KIEM-TRICH-DAN` | Máy kiểm trích dẫn Pali 154 sự thật (Verified_Citations_v1) | ✅ ĐÃ LAND (PR #23, HUB cherry-pick) |
 | THƯ-05 | `CONTENT-009-TEN-VIET-49` | Đề xuất chuẩn hoá tên Việt 49 Bit theo HT. Thích Minh Châu | ✅ ĐÃ LAND (PR #24, `3513328`) |
 | THƯ-06 | `CONTENT-010-GIAY-PHEP` | Bản kiểm tra giấy phép v1 (Plan 0.3) | ✅ ĐÃ LAND (PR #25, `8270028`) |
 | THƯ-07 | `TEST-002-HIEU-NANG` | Công cụ đo hiệu năng D27 + 60 FPS | 🔨 ĐANG LÀM (PR #26) |
-| THƯ-08 | `WEB-004-WEBKIT-FIREFOX` | Kiểm offline trên WebKit (gần Safari) và Firefox | 🔨 ĐANG LÀM (PR #27) |
+| THƯ-08 | `WEB-004-WEBKIT-FIREFOX` | Kiểm offline trên WebKit (gần Safari) và Firefox | ✅ ĐÃ LAND (PR #27, HUB cherry-pick) |
 | THƯ-09 | `APP-003-VONG-DOI-D28` | Đối chiếu Lifecycle + Dashboard với MicroView PRD v4.0 | ✅ ĐÃ LAND (PR #28, `d30af85`) |
-| THƯ-10 | `CONTENT-011-SUA-VONG2` | Sửa 22 dòng Hội đồng vòng 2 còn SỬA | 🔨 ĐANG LÀM (PR #30) |
+| THƯ-10 | `CONTENT-011-SUA-VONG2` | Sửa 22 dòng Hội đồng vòng 2 còn SỬA | ✅ ĐÃ LAND (PR #30, `4bff618`) |
 | THƯ-11 | `CONTENT-012-NOTICE` | Kiểm kê giấy phép package gián tiếp + bản nháp NOTICE | 🔨 ĐANG LÀM (PR #31) |
-| THƯ-12 | `CONTENT-013-THU-XIN-PHEP` | Bản nháp thư xin phép VRI và đơn vị giữ bản dịch HT. Thích Minh Châu | 📬 CHỜ NHẬN |
+| THƯ-12 | `CONTENT-013-THU-XIN-PHEP` | Bản nháp thư xin phép VRI và đơn vị giữ bản dịch HT. Thích Minh Châu | 🔨 ĐANG LÀM (PR #33, đang sửa theo nghiệm thu) |
 | THƯ-13 | `APP-004-NGUON-GIAY-PHEP` | Mục "Nguồn & giấy phép" trong app (D37) | 📬 CHỜ NHẬN |
+| THƯ-14 | `CONTENT-014-HOIDONG-V3A` | Hội đồng AI vòng 3, cột ai_1, 22 dòng | 📬 CHỜ NHẬN |
+| THƯ-15 | `CONTENT-015-HOIDONG-V3B` | Hội đồng AI vòng 3, cột ai_2, 22 dòng | 📬 CHỜ NHẬN |
+| THƯ-16 | `CONTENT-016-SUA-TRICH-DAN` | Xử lý 7 dòng lệch trích dẫn + lệch định dạng D36 §2 | 📬 CHỜ NHẬN |
 
 Ký hiệu: 📬 CHỜ NHẬN · 🔨 ĐANG LÀM (có PR nháp) · ✅ ĐÃ ĐÓNG (đã land) · 🚫 HUỶ.
 Các việc trước THƯ-01 được giao bằng prompt dán tay (xem [`lanes/PROMPTS.md`](lanes/PROMPTS.md)).
@@ -102,7 +105,9 @@ Thứ tự nên nhận: THƯ-01 và THƯ-02 trước (đường găng tới laun
 được hết. Trong nhóm này, THƯ-04 (kiểm trích dẫn) và THƯ-07 (đo hiệu năng) phục vụ trực tiếp
 tiêu chí launch #5, #6, #7 nên ưu tiên hơn. THƯ-10 là đường găng của vòng 3; THƯ-11 và
 THƯ-12 độc lập (mỗi thư một vùng file riêng trong `docs/legal/`), nhận song song được.
-THƯ-13 (code app) độc lập với mọi thư khác.
+THƯ-13 (code app) độc lập với mọi thư khác. **THƯ-14 và THƯ-15** là đường găng tới launch
+(Hội đồng vòng 3, hai người chấm độc lập — mở hai phiên khác nhau, không phải phiên đã làm THƯ-10).
+THƯ-16 chừa 22 dòng vòng 3 nên chạy song song với THƯ-14/15 được.
 
 ---
 
@@ -245,4 +250,33 @@ THƯ-13 (code app) độc lập với mọi thư khác.
 - **Việc:** thêm mục "Nguồn & giấy phép" ở Cài đặt (cạnh công tắc "Hiện chú giải"), mở màn ghi công VRI, SuttaCentral, HT. Thích Minh Châu, Arena.ai, Noto và giấy phép MicroGems (khớp file `NOTICE`), kèm nút mở LicensePage của Flutter; có test widget.
 - **Ràng buộc:** chỉ chạm `lib/presentation/screens/about/**`, thêm ListTile trong `dashboard_screen.dart`, đăng ký LicenseRegistry trong `lib/main.dart`, và `test/**`. Không chạm `assets/**`, `pubspec.*`. Không thêm tính năng khác (D21).
 - **Nghiệm thu:** mục hiện ở cả hai chỗ Cài đặt, đủ 6 nhóm nguồn, test mới xanh, CI web + Android xanh.
+
+### THƯ-14 — HUB → agent: Hội đồng AI vòng 3, cột ai_1 (2026-12-11)
+
+> CẤP VIỆC: `CONTENT-014-HOIDONG-V3A`
+
+- **Phiếu:** [`lanes/CONTENT-014-HOIDONG-V3A.md`](lanes/CONTENT-014-HOIDONG-V3A.md)
+- **Việc:** chấm độc lập 22 dòng đã sửa ở CONTENT-011 (danh sách `docs/review/vong3_danh_sach.txt`), cột `ai_1`, theo 5 tiêu chí + D36.
+- **Ràng buộc:** chỉ viết `docs/review/hoi_dong/CONTENT-014-HOIDONG-V3A.md`. Không đọc file Hội đồng khác hay cột `ai_*`.
+- **Loại trừ:** phiên đã làm THƯ-10 (người sửa) hoặc đã nhận THƯ-15 không nhận thư này.
+- **Nghiệm thu:** `hoi_dong.py gop --thu` đủ 22 dòng, 0 lỗi; PR ghi số ĐẠT/SỬA/SAI; CI xanh.
+
+### THƯ-15 — HUB → agent: Hội đồng AI vòng 3, cột ai_2 (2026-12-11)
+
+> CẤP VIỆC: `CONTENT-015-HOIDONG-V3B`
+
+- **Phiếu:** [`lanes/CONTENT-015-HOIDONG-V3B.md`](lanes/CONTENT-015-HOIDONG-V3B.md)
+- **Việc:** chấm độc lập 22 dòng đã sửa ở CONTENT-011 (danh sách `docs/review/vong3_danh_sach.txt`), cột `ai_2`, theo 5 tiêu chí + D36.
+- **Ràng buộc:** chỉ viết `docs/review/hoi_dong/CONTENT-015-HOIDONG-V3B.md`. Không đọc file Hội đồng khác hay cột `ai_*`.
+- **Loại trừ:** phiên đã làm THƯ-10 (người sửa) hoặc đã nhận THƯ-14 không nhận thư này.
+- **Nghiệm thu:** `hoi_dong.py gop --thu` đủ 22 dòng, 0 lỗi; PR ghi số ĐẠT/SỬA/SAI; CI xanh.
+
+### THƯ-16 — HUB → agent: Xử lý 7 dòng lệch trích dẫn + lệch định dạng D36 §2 (2026-12-11)
+
+> CẤP VIỆC: `CONTENT-016-SUA-TRICH-DAN`
+
+- **Phiếu:** [`lanes/CONTENT-016-SUA-TRICH-DAN.md`](lanes/CONTENT-016-SUA-TRICH-DAN.md)
+- **Việc:** sửa máy kiểm nhận sandhi `’ti`/`’nti` (có test khoá), sửa `fact_pali` lỗi chép thật cho khớp nguyên văn CST, thêm `(CST)` + số kệ vào `citation_full` các dòng kệ; chạy lại báo cáo Verified_Citations.
+- **Ràng buộc:** sửa cơ học theo D38 (giữ `qa_status`, `ai_*`), có nhật ký. **Không** sửa 22 dòng trong `vong3_danh_sach.txt`, không đụng `fact_vi`, audio.
+- **Nghiệm thu:** báo cáo KHỚP ≥ 153/154, test máy kiểm xanh, `hoi_dong.py tinh-trang` vẫn 132 ĐẠT kép, CI xanh.
 

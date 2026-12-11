@@ -1,0 +1,23 @@
+# Hội đồng AI vòng 3 — 22 dòng cần chấm lại (sau CONTENT-011, index v12). Một dòng một khoá bit#level, kèm nhóm.
+snp2.4#10	A
+sn56.11#3	A
+sn35.28#1	A
+an3.65#2	A
+an10.60#3	A
+dn16#1	B
+dn22#3	B
+dn31#3	B
+mn2#3	C
+mn7#3	C
+mn21#3	C
+mn26#3	C
+mn86#2	C
+dc2#3	D
+dc3#1	D
+dc4#3	D
+dc6#2	D
+dc6#3	D
+dc11#3	D
+dc12#1	D
+dc13#2	D
+dc14#1	D
