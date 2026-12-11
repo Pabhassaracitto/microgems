@@ -2,7 +2,7 @@
 
 > **Bản máy kiểm, chưa có chữ ký học giả.**
 
-> Chạy ngày 2026-12-10: `python3 tool/kiem_trich_dan.py` · test: `python3 tool/test_kiem_trich_dan.py`
+> Chạy ngày 2026-12-11: `python3 tool/kiem_trich_dan.py` · test: `python3 tool/test_kiem_trich_dan.py`
 
 > Nguồn: `VipassanaTech/tipitaka-xml` — `romn/<mã>.mul.xml`, tải **từng file** qua `gh api` (không clone), cache ở `~/.cache/microgems_tipitaka/` (không commit XML).
 
@@ -13,8 +13,8 @@
 
 | Kết quả | Số dòng |
 |---|---|
-| KHỚP | 146 |
-| MỘT PHẦN | 4 |
+| KHỚP | 147 |
+| MỘT PHẦN | 3 |
 | KHÔNG KHỚP | 4 |
 | KHÔNG MỞ ĐƯỢC NGUỒN | 0 |
 | **Tổng** | **154** |
@@ -86,7 +86,7 @@ Kiểm thêm định dạng trích dẫn (D36 §2): **131** dòng đúng · **23
 | dn15#1 | DN 15 | s0102m · 1/1 đoạn | KHỚP |  |
 | dn15#2 | DN 15 | s0102m · 1/1 đoạn | KHỚP |  |
 | dn15#3 | DN 15 | s0102m · 1/1 đoạn | KHỚP |  |
-| dn16#1 | DN 16 | s0102m · 1/2 đoạn | MỘT PHẦN | thiếu đoạn: kathañcānanda bhikkhu attadīpo viharati attasaraṇo anaññasaraṇo dhamma…; lệch sau 145/199: fact '…ānupassī viharati ātāpī sampajāno satimā vineyya l' / file '…ānupassī viharati atāpī sampajāno satimā vineyya l' |
+| dn16#1 | DN 16 | s0102m · 2/2 đoạn | KHỚP |  |
 | dn16#2 | DN 16 | s0102m · 1/1 đoạn | KHỚP |  |
 | dn16#3 | DN 16 | s0102m · 1/1 đoạn | KHỚP |  |
 | dn2#1 | DN 2 | s0101m · 1/1 đoạn | KHỚP |  |
@@ -183,11 +183,10 @@ Kiểm thêm định dạng trích dẫn (D36 §2): **131** dòng đúng · **23
 
 ## Lệch kết quả — cần người mở lại nguồn
 
-8 dòng chưa phải KHỚP:
+7 dòng chưa phải KHỚP:
 
 - **dc5#3** (SN 45.8) → MỘT PHẦN — thiếu đoạn: catutthaṃ jhānaṃ upasampajja viharati ayaṃ vuccati bhikkhave sammāsamā…; lệch sau 72/73: fact '…kkhave sammāsamādhi' / file '…kkhave sammāsamādhī ti aṭṭhamaṃ 9 sūkasuttaṃ sāvat'
 - **dn13#2** (DN 13) → MỘT PHẦN — thiếu đoạn: brahmamavhayāmā ti; lệch sau 14/18: fact '…brahmamavhayāmā ti' / file '…brahmamavhayāma mahiddhimavhayāma yamamavhayām'
-- **dn16#1** (DN 16) → MỘT PHẦN — thiếu đoạn: kathañcānanda bhikkhu attadīpo viharati attasaraṇo anaññasaraṇo dhamma…; lệch sau 145/199: fact '…ānupassī viharati ātāpī sampajāno satimā vineyya l' / file '…ānupassī viharati atāpī sampajāno satimā vineyya l'
 - **mn131#3** (MN 131) → KHÔNG KHỚP — không tìm thấy đoạn nào — lệch sau 168/170: fact '…to ācikkhate muni ti' / file '…to ācikkhate muni kathañca bhikkhave atītaṃ anvāga'
 - **mn63#1** (MN 63) → MỘT PHẦN — thiếu đoạn: abyākatameva taṃ mālukyaputta tathāgatena assa atha so puggalo kālaṃ k…; lệch sau 67/76: fact '…ha so puggalo kālaṃ kareyya' / file '…ha so puggalo kālaṅkareyya sassato loko ti mālukya'
 - **mn86#3** (MN 86) → KHÔNG KHỚP — không tìm thấy đoạn nào — lệch sau 177/179: fact '…ā muttova candimā ti' / file '…ā muttova candimā yo have daharo bhikkhu yuñjati b'
