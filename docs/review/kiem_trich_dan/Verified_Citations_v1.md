@@ -40,7 +40,7 @@ Kiểm thêm định dạng trích dẫn (D36 §2): **154** dòng đúng · **0*
 | dc10#3 | DN 16 | s0102m · 1/1 đoạn | KHỚP |  |
 | dc11#1 | AN 3.65 | s0402m2 · 3/3 đoạn | KHỚP |  |
 | dc11#2 | AN 11.15 | s0404m4 · 1/1 đoạn | KHỚP |  |
-| dc11#3 | AN 3.65 | s0402m2 · 3/3 đoạn | KHỚP |  |
+| dc11#3 | AN 3.65 | s0402m2 · 1/1 đoạn | KHỚP |  |
 | dc12#1 | SN 46.55 | s0305m · 1/1 đoạn | KHỚP |  |
 | dc12#2 | SN 46.55 | s0305m · 2/2 đoạn | KHỚP |  |
 | dc12#3 | SN 46.55 | s0305m · 3/3 đoạn | KHỚP |  |

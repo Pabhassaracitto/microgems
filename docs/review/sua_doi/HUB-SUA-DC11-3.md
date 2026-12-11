@@ -1,8 +1,8 @@
 # HUB — dc11#3 theo quyết định PO (2026-12-11)
 
-**Trạng thái:** ĐÃ SOẠN, **CHƯA áp vào `assets/data/dc11.json`**. Vòng 4 (THƯ-17 #39, THƯ-18 #40) đang chấm
-bản cũ. Theo D38 thì không sửa giữa vòng. HUB sẽ áp bản này **sau khi `gop` vòng 4**. dc11#3 khi đó quay về
-`self_checked` (D32) và vào vòng 5 một mình.
+**Trạng thái:** **ĐÃ ÁP** vào `assets/data/dc11.json` (index v17). Vòng 4 đã gộp xong trước đó:
+#39 (THƯ-17) và #40 (THƯ-18) chấm bản cũ, đạt 154/154. dc11#3 quay về `self_checked` (D32) và sang
+**vòng 5** (THƯ-19/20, `vong5_danh_sach.txt`). Máy kiểm: 154/154 KHỚP.
 
 ## Quyết định PO
 
