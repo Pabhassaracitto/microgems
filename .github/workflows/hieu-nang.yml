@@ -93,7 +93,9 @@ jobs:
           # DUMP sau khi drive xong: logcat -d -t 3000 + crash buffer + dropbox.
           # "timeout 1200" để drive treo chỉ tốn 20 phút rồi fail — chừa chỗ
           # cho annotation + cache save thay vì ăn hết 45 phút của job.
-          script: echo "::notice::BAT DAU flutter drive"; timeout -k 30 1200 flutter drive --no-dds --dart-define=MICROGEMS_CONTENT_PREVIEW=true --driver=test_driver/hieu_nang_driver.dart --target=integration_test/hieu_nang_test.dart > hieu-nang.log 2>&1; s=$?; echo "::notice::DRIVE XONG exit=$s"; { echo "=== pidof com.example.microgems ==="; adb shell pidof com.example.microgems; echo "=== dumpsys — app dang o foreground ==="; adb shell dumpsys window 2>/dev/null | grep -i -E "mCurrentFocus|mFocusedApp"; adb shell dumpsys activity activities 2>/dev/null | grep -i -E "microgems|ResumedActivity" | head -n 8; } > app-song.txt 2>&1; adb logcat -d -v time -t 3000 > logcat-ung-bo.txt 2>&1; { echo "=== logcat -b crash (buffer rieng, khong bi troi) ==="; adb logcat -d -b crash -v time 2>/dev/null | tail -n 60; echo "=== dropbox data_app_crash ==="; adb shell dumpsys dropbox --print data_app_crash 2>/dev/null | tail -n 40; echo "=== dropbox data_app_native_crash ==="; adb shell dumpsys dropbox --print data_app_native_crash 2>/dev/null | tail -n 40; } > crash-va-dropbox.txt 2>&1; exit $s
+          # Logic nằm trong tool/chay_do_hieu_nang.sh (android-emulator-runner
+          # cắt script theo từng dòng nên không viết nhiều lệnh ở đây).
+          script: bash tool/chay_do_hieu_nang.sh
 
       # Annotation đọc build/hieu_nang/hieu_nang.json do driver ghi — có mặt
       # cả khi drive lỗi sớm (lúc đó báo warning "không có kết quả"). Kèm tail
