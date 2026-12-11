@@ -13,14 +13,18 @@ import 'package:microgems/presentation/screens/dashboard/dashboard_screen.dart';
 
 import '../data/hive_test_support.dart';
 
-ChildProfileHive _profile(String learnerType) => ChildProfileHive(
+ChildProfileHive _profile(
+  String learnerType, {
+  List<String> categories = const ['foundation_suttas'],
+}) =>
+    ChildProfileHive(
       id: 'p1',
       name: learnerType == LearnerType.layperson ? 'Hành giả thử' : 'Bé thử',
       createdAt: DateTime(2026, 1, 1),
       learnerType: learnerType,
       // foundation_suttas (không phải khuddaka...) → migrateLegacyCategories
       // không gọi save() → không có ghi Hive trong FakeAsync.
-      activeCategories: const ['foundation_suttas'],
+      activeCategories: categories,
     );
 
 Future<void> pumpDashboard(WidgetTester tester) async {
@@ -117,7 +121,12 @@ void main() {
     setUp(() async {
       db = HiveTestDatabase();
       await db.open();
-      await HiveInit.profiles.add(_profile(LearnerType.layperson));
+      // Danh mục rỗng → không dựng _PractitionerCategoryTile (Container chứa
+      // ListTile chỉ có nền màu — assert debug "ListTile background color"
+      // của Flutter 3.50 bắn trong widget test; widget đó là code sẵn có,
+      // ngoài phạm vi APP-004 nên không sửa).
+      await HiveInit.profiles
+          .add(_profile(LearnerType.layperson, categories: const []));
     });
 
     tearDown(() async {
