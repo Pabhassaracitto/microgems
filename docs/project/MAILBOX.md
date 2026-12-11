@@ -90,14 +90,14 @@ Trả lời Thầy bằng tiếng Việt, xưng con.
 | THƯ-08 | `WEB-004-WEBKIT-FIREFOX` | Kiểm offline trên WebKit (gần Safari) và Firefox | ✅ ĐÃ LAND (PR #27, HUB cherry-pick) |
 | THƯ-09 | `APP-003-VONG-DOI-D28` | Đối chiếu Lifecycle + Dashboard với MicroView PRD v4.0 | ✅ ĐÃ LAND (PR #28, `ae9b698`) |
 | THƯ-10 | `CONTENT-011-SUA-VONG2` | Sửa 22 dòng Hội đồng vòng 2 còn SỬA | ✅ ĐÃ LAND (PR #30, `c02b58c`) |
-| THƯ-11 | `CONTENT-012-NOTICE` | Kiểm kê giấy phép package gián tiếp + bản nháp NOTICE | 🔨 ĐANG LÀM (PR #31, đang sửa theo nghiệm thu) |
+| THƯ-11 | `CONTENT-012-NOTICE` | Kiểm kê giấy phép package gián tiếp + bản nháp NOTICE | 🔨 ĐANG LÀM (Thầy giao lại cho phiên `arena/001dd683-microgems`; #31 đóng khi PR mới đạt) |
 | THƯ-12 | `CONTENT-013-THU-XIN-PHEP` | Bản nháp thư xin phép VRI và đơn vị giữ bản dịch HT. Thích Minh Châu | ✅ ĐÃ LAND (PR #33, HUB cherry-pick + sửa 4 điểm) |
 | THƯ-13 | `APP-004-NGUON-GIAY-PHEP` | Mục "Nguồn & giấy phép" trong app (D37) | ✅ ĐÃ LAND (PR #34, `7e7226d`) |
 | THƯ-14 | `CONTENT-014-HOIDONG-V3A` | Hội đồng AI vòng 3, cột ai_1, 22 dòng | ✅ ĐÃ LAND (PR #35, HUB cherry-pick) |
 | THƯ-15 | `CONTENT-015-HOIDONG-V3B` | Hội đồng AI vòng 3, cột ai_2, 22 dòng | ✅ ĐÃ LAND (PR #36, HUB cherry-pick) |
 | THƯ-16 | `CONTENT-016-SUA-TRICH-DAN` | Xử lý 7 dòng lệch trích dẫn + lệch định dạng D36 §2 | ✅ ĐÃ LAND (PR #37, HUB cherry-pick) |
-| THƯ-17 | `CONTENT-017-HOIDONG-V4A` | Hội đồng AI vòng 4, cột ai_1, 3 dòng | 📬 CHỜ NHẬN |
-| THƯ-18 | `CONTENT-018-HOIDONG-V4B` | Hội đồng AI vòng 4, cột ai_2, 3 dòng | 📬 CHỜ NHẬN |
+| THƯ-17 | `CONTENT-017-HOIDONG-V4A` | Hội đồng AI vòng 4, cột ai_1, 3 dòng | 🔨 ĐANG LÀM (PR #39) |
+| THƯ-18 | `CONTENT-018-HOIDONG-V4B` | Hội đồng AI vòng 4, cột ai_2, 3 dòng | 🔨 ĐANG LÀM (PR #40) |
 
 Ký hiệu: 📬 CHỜ NHẬN · 🔨 ĐANG LÀM (có PR nháp) · ✅ ĐÃ ĐÓNG (đã land) · 🚫 HUỶ.
 Các việc trước THƯ-01 được giao bằng prompt dán tay (xem [`lanes/PROMPTS.md`](lanes/PROMPTS.md)).
