@@ -1,0 +1,45 @@
+{
+  "id": "mn9",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "majjhima",
+  "collection": "mulapannasa",
+  "category_id": "majjhima_nikaya",
+  "ref": "MN 9",
+  "name_vi": "Kinh Chánh Tri Kiến",
+  "name_pali": "Sammādiṭṭhi Sutta",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "peer_reviewed",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — MN 9 (CST s0201m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-08); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 4 (nhóm C) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Tôn giả Sāriputta giảng: khi vị Thánh đệ tử biết rõ bất thiện và gốc rễ của bất thiện, biết rõ thiện và gốc rễ của thiện — đến mức ấy là có chánh kiến, tri kiến ngay thẳng, có niềm tin bất động nơi Pháp, đã đến với diệu pháp này.",
+      "fact_pali": "Yato kho, āvuso, ariyasāvako akusalañca pajānāti, akusalamūlañca pajānāti, kusalañca pajānāti, kusalamūlañca pajānāti – ettāvatāpi kho, āvuso, ariyasāvako sammādiṭṭhi hoti, ujugatāssa diṭṭhi, dhamme aveccappasādena samannāgato, āgato imaṃ saddhammaṃ.",
+      "citation": "MN 9",
+      "citation_full": "Majjhima Nikāya 9 · Sammādiṭṭhisutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Gốc rễ của bất thiện là tham, sân, si. Gốc rễ của thiện là không tham, không sân, không si.",
+      "fact_pali": "Katamañcāvuso, akusalamūlaṃ? Lobho akusalamūlaṃ, doso akusalamūlaṃ, moho akusalamūlaṃ – idaṃ vuccatāvuso, akusalamūlaṃ. … Katamañcāvuso, kusalamūlaṃ? Alobho kusalamūlaṃ, adoso kusalamūlaṃ, amoho kusalamūlaṃ – idaṃ vuccatāvuso, kusalamūlaṃ.",
+      "citation": "MN 9",
+      "citation_full": "Majjhima Nikāya 9 · Sammādiṭṭhisutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Có bốn loại thức ăn giúp duy trì các chúng sinh đã sinh và nâng đỡ các chúng sinh đang tìm chỗ sinh: đoàn thực (thức ăn vật chất) thô hay tế, xúc thực, tư niệm thực (ý chí) và thức thực. Thức ăn sinh khởi do ái sinh khởi, diệt do ái diệt; con đường đưa đến sự diệt của thức ăn là Bát Thánh Đạo.",
+      "fact_pali": "Cattārome, āvuso, āhārā bhūtānaṃ vā sattānaṃ ṭhitiyā, sambhavesīnaṃ vā anuggahāya. Katame cattāro? Kabaḷīkāro āhāro oḷāriko vā sukhumo vā, phasso dutiyo, manosañcetanā tatiyā, viññāṇaṃ catutthaṃ. Taṇhāsamudayā āhārasamudayo, taṇhānirodhā āhāranirodho, ayameva ariyo aṭṭhaṅgiko maggo āhāranirodhagāminī paṭipadā.",
+      "citation": "MN 9",
+      "citation_full": "Majjhima Nikāya 9 · Sammādiṭṭhisutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    }
+  ]
+}

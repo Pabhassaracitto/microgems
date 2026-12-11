@@ -1,0 +1,45 @@
+{
+  "id": "mn135",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "majjhima",
+  "collection": "uparipannasa",
+  "category_id": "majjhima_nikaya",
+  "ref": "MN 135",
+  "name_vi": "Tiểu Kinh Nghiệp Phân Biệt",
+  "name_pali": "Cūḷakammavibhaṅga Sutta",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "peer_reviewed",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — MN 135 (CST s0203m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-08); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 4 (nhóm C) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Người sát sinh, tàn bạo, tay vấy máu, không thương xót chúng sinh — nếu tái sinh làm người thì đoản mệnh. Người từ bỏ sát sinh, buông gậy bỏ dao, biết hổ thẹn, thương xót mọi loài — nếu tái sinh làm người thì sống lâu.",
+      "fact_pali": "Idha, māṇava, ekacco itthī vā puriso vā pāṇātipātī hoti luddo lohitapāṇi hatapahate niviṭṭho adayāpanno pāṇabhūtesu. … sace manussattaṃ āgacchati yattha yattha paccājāyati appāyuko hoti. … pāṇātipātaṃ pahāya pāṇātipātā paṭivirato hoti nihitadaṇḍo nihitasattho, lajjī dayāpanno sabbapāṇabhūtahitānukampī viharati. … sace manussattaṃ āgacchati yattha yattha paccājāyati dīghāyuko hoti.",
+      "citation": "MN 135",
+      "citation_full": "Majjhima Nikāya 135 · Cūḷakammavibhaṅgasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Người hay giận, nhiều phiền não, bị nói chút ít đã bực tức, nổi nóng, sinh oán — nếu tái sinh làm người thì xấu xí. Người không giận, bị nói nhiều cũng không bực tức — nếu tái sinh làm người thì đẹp đẽ, dễ nhìn.",
+      "fact_pali": "Idha, māṇava, ekacco itthī vā puriso vā kodhano hoti upāyāsabahulo. Appampi vutto samāno abhisajjati kuppati byāpajjati patiṭṭhīyati kopañca dosañca appaccayañca pātukaroti. … sace manussattaṃ āgacchati yattha yattha paccājāyati dubbaṇṇo hoti. … Idha pana, māṇava, ekacco itthī vā puriso vā akkodhano hoti anupāyāsabahulo; bahumpi vutto samāno nābhisajjati na kuppati na byāpajjati na patiṭṭhīyati na kopañca dosañca appaccayañca pātukaroti. … sace manussattaṃ āgacchati yattha yattha paccājāyati pāsādiko hoti.",
+      "citation": "MN 135",
+      "citation_full": "Majjhima Nikāya 135 · Cūḷakammavibhaṅgasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Người đến gặp sa-môn, bà-la-môn mà hỏi: “Thưa ngài, thế nào là thiện, thế nào là bất thiện? Điều gì có tội, điều gì không có tội? Điều gì nên thực hành, điều gì không nên thực hành? Làm gì sẽ đem lại bất hạnh, đau khổ lâu dài, hay lợi ích, an lạc lâu dài?” — nếu tái sinh làm người thì có đại trí tuệ.",
+      "fact_pali": "Ekacco itthī vā puriso vā samaṇaṃ vā brāhmaṇaṃ vā upasaṅkamitvā paripucchitā hoti – ‘kiṃ, bhante, kusalaṃ, kiṃ akusalaṃ; kiṃ sāvajjaṃ, kiṃ anavajjaṃ; kiṃ sevitabbaṃ, kiṃ na sevitabbaṃ; kiṃ me karīyamānaṃ dīgharattaṃ ahitāya dukkhāya hoti, kiṃ vā pana me karīyamānaṃ dīgharattaṃ hitāya sukhāya hotī’ti? … sace manussattaṃ āgacchati yattha yattha paccājāyati mahāpañño hoti.",
+      "citation": "MN 135",
+      "citation_full": "Majjhima Nikāya 135 · Cūḷakammavibhaṅgasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+00:00 +0: loading /home/runner/work/microgems/microgems/test/intelligence_renderer_test.dart
+00:00 +0: /home/runner/work/microgems/microgems/test/reminder_schedule_test.dart: Lịch nhắc giờ học (AC-51) nhãn đúng 08:30 · 13:00 · 17:30
+00:00 +1: /home/runner/work/microgems/microgems/test/reminder_schedule_test.dart: Lịch nhắc giờ học (AC-51) bỏ mốc đã qua trong ngày, đủ 7 ngày × 3 mốc, tăng dần
+00:00 +2: /home/runner/work/microgems/microgems/test/reminder_schedule_test.dart: Lịch nhắc giờ học (AC-51) trước 08:30 thì mốc đầu là 08:30 cùng ngày
+00:00 +3: /home/runner/work/microgems/microgems/test/intelligence_renderer_test.dart: Vòng đời 30 lượt / giai đoạn 0–29 lượt: thẻ tên; 30 → Level 1; 60 → Level 2; 90 → Level 3
+00:00 +4: /home/runner/work/microgems/microgems/test/intelligence_renderer_test.dart: Vòng đời 30 lượt / giai đoạn hoàn thành sau 30 × (số level + 1) lượt
+00:00 +5: /home/runner/work/microgems/microgems/test/intelligence_renderer_test.dart: Vòng đời 30 lượt / giai đoạn mốc mở level mới
+00:00 +6: /home/runner/work/microgems/microgems/test/intelligence_renderer_test.dart: Vòng đời 30 lượt / giai đoạn level phải liên tục từ 1: thiếu Level 2 → dừng ở Level 1
+00:00 +7: /home/runner/work/microgems/microgems/test/intelligence_renderer_test.dart: Vòng đời 30 lượt / giai đoạn chưa có level nào được duyệt → chỉ có thẻ tên, xong ở 30 lượt
+00:00 +8: /home/runner/work/microgems/microgems/test/intelligence_renderer_test.dart: Vòng đời 30 lượt / giai đoạn cardFor trả về đúng sự thật của level
+00:00 +9: /home/runner/work/microgems/microgems/test/intelligence_renderer_test.dart: Thời gian hiển thị & audio thẻ tên giữ đúng tốc độ hồ sơ (Doman 500–2000ms)
+00:00 +10: /home/runner/work/microgems/microgems/test/intelligence_renderer_test.dart: Thời gian hiển thị & audio thẻ sự thật: theo audio nếu có, không thì theo thời gian đọc to
+00:00 +11: /home/runner/work/microgems/microgems/test/intelligence_renderer_test.dart: Thời gian hiển thị & audio đường dẫn audio: quy ước phẳng D34, audio_vi trong JSON được ưu tiên
+00:00 +12: /home/runner/work/microgems/microgems/test/intelligence_renderer_test.dart: Nạp sẵn audio (AC-37) cửa sổ 5 clip từ thẻ hiện tại, bỏ clip chưa có, không trùng
+00:00 +13: /home/runner/work/microgems/microgems/test/intelligence_renderer_test.dart: Chọn thẻ cho buổi học bỏ thẻ đã cất, tối đa 5 thẻ sự thật, tối đa maxCards thẻ
+00:00 +14: /home/runner/work/microgems/microgems/test/intelligence_renderer_test.dart: ChildCardView thẻ tên chưa có ảnh → tên chữ lớn, không có chú thích
+00:00 +15: /home/runner/work/microgems/microgems/test/intelligence_renderer_test.dart: ChildCardView thẻ tên chưa có ảnh → tên chữ lớn, không có chú thích
+00:00 +16: /home/runner/work/microgems/microgems/test/intelligence_renderer_test.dart: ChildCardView thẻ tên chưa có ảnh → tên chữ lớn, không có chú thích
+00:00 +17: /home/runner/work/microgems/microgems/test/intelligence_renderer_test.dart: ChildCardView thẻ tên chưa có ảnh → tên chữ lớn, không có chú thích
+00:00 +18: /home/runner/work/microgems/microgems/test/intelligence_renderer_test.dart: ChildCardView thẻ tên chưa có ảnh → tên chữ lớn, không có chú thích
+00:00 +19: /home/runner/work/microgems/microgems/test/intelligence_renderer_test.dart: ChildCardView thẻ tên chưa có ảnh → tên chữ lớn, không có chú thích
+00:00 +20: /home/runner/work/microgems/microgems/test/intelligence_renderer_test.dart: ChildCardView thẻ sự thật chưa có audio → hiện chữ cho cha mẹ đọc to
+00:00 +21: /home/runner/work/microgems/microgems/test/intelligence_renderer_test.dart: ChildCardView thẻ sự thật có audio → không hiện chữ (bé nghe audio)
+00:00 +22: /home/runner/work/microgems/microgems/test/intelligence_renderer_test.dart: ChildCardView có ảnh → hiện ảnh toàn màn hình (lỗi ảnh → rơi về tên)
+00:01 +23: /home/runner/work/microgems/microgems/test/widget_test.dart: naturalIdCompare: dc2 trước dc10, an3.65 trước an10.60
+00:01 +24: /home/runner/work/microgems/microgems/test/web_offline_pack_service_test.dart: đọc tiến độ gói offline và định dạng dung lượng thập phân
+00:01 +25: /home/runner/work/microgems/microgems/test/widget_test.dart: SeededShuffle (AC-10) cùng seed cho ra cùng thứ tự
+00:01 +26: /home/runner/work/microgems/microgems/test/web_offline_pack_service_test.dart: bản không phải web không gọi cầu nối JavaScript
+00:01 +27: /home/runner/work/microgems/microgems/test/widget_test.dart: SeededShuffle (AC-10) seed khác nhau cho ra thứ tự khác (với danh sách đủ lớn)
+00:01 +28: /home/runner/work/microgems/microgems/test/widget_test.dart: SeededShuffle (AC-10) không làm mất phần tử nào
+00:01 +29: /home/runner/work/microgems/microgems/test/widget_test.dart: AppConstants (PRD v4.0) hằng số Doman đúng spec
+00:01 +30: /home/runner/work/microgems/microgems/test/widget_test.dart: BitCardWidget hiển thị tên Việt và Pali của thẻ
+00:02 +31: /home/runner/work/microgems/microgems/test/domain/start_session_usecase_test.dart: enforces the three-sessions-per-day limit
+00:02 +32: /home/runner/work/microgems/microgems/test/domain/start_session_usecase_test.dart: enforces the three-sessions-per-day limit
+00:02 +33: /home/runner/work/microgems/microgems/test/domain/start_session_usecase_test.dart: enforces the three-sessions-per-day limit
+00:02 +34: /home/runner/work/microgems/microgems/test/domain/start_session_usecase_test.dart: enforces the three-sessions-per-day limit
+00:02 +35: /home/runner/work/microgems/microgems/test/domain/start_session_usecase_test.dart: enforces the three-sessions-per-day limit
+00:02 +36: /home/runner/work/microgems/microgems/test/domain/start_session_usecase_test.dart: enforces the three-sessions-per-day limit
+00:02 +37: /home/runner/work/microgems/microgems/test/domain/start_session_usecase_test.dart: enforces the three-sessions-per-day limit
+00:02 +38: /home/runner/work/microgems/microgems/test/domain/start_session_usecase_test.dart: enforces the three-sessions-per-day limit
+00:02 +39: /home/runner/work/microgems/microgems/test/widget_test.dart: QA Gate — Spec v2.0 §1.4 (chỉ approved) disputed / draft → bị chặn
+00:02 +40: /home/runner/work/microgems/microgems/test/domain/start_session_usecase_test.dart: returns no-bits result when the category has no approved content
+00:02 +41: /home/runner/work/microgems/microgems/test/domain/start_session_usecase_test.dart: returns no-bits result when the category has no approved content
+00:02 +42: /home/runner/work/microgems/microgems/test/domain/start_session_usecase_test.dart: returns no-bits result when the category has no approved content
+00:02 +43: /home/runner/work/microgems/microgems/test/domain/start_session_usecase_test.dart: returns no-bits result when the category has no approved content
+00:02 +44: /home/runner/work/microgems/microgems/test/domain/start_session_usecase_test.dart: returns no-bits result when the category has no approved content
+00:02 +45: /home/runner/work/microgems/microgems/test/domain/start_session_usecase_test.dart: returns no-bits result when the category has no approved content
+00:02 +46: /home/runner/work/microgems/microgems/test/domain/start_session_usecase_test.dart: returns no-bits result when the category has no approved content
+00:02 +47: /home/runner/work/microgems/microgems/test/domain/start_session_usecase_test.dart: returns no-bits result when the category has no approved content
+00:02 +48: /home/runner/work/microgems/microgems/test/domain/start_session_usecase_test.dart: returns no-bits result when the category has no approved content
+00:02 +49: /home/runner/work/microgems/microgems/test/domain/start_session_usecase_test.dart: returns no-bits result when the category has no approved content
+00:02 +50: /home/runner/work/microgems/microgems/test/domain/start_session_usecase_test.dart: returns no-bits result when the category has no approved content
+00:02 +51: /home/runner/work/microgems/microgems/test/domain/start_session_usecase_test.dart: returns no-bits result when the category has no approved content
+00:02 +52: /home/runner/work/microgems/microgems/test/widget_test.dart: Hồ sơ Hành giả (D22) đổi id mục học cũ khuddaka_sutta_nipata → foundation_suttas
+00:02 +53: /home/runner/work/microgems/microgems/test/domain/start_session_usecase_test.dart: shuffles the queue, caps it at 30 cards, and omits retired Bits
+00:02 +54: /home/runner/work/microgems/microgems/test/domain/start_session_usecase_test.dart: shuffles the queue, caps it at 30 cards, and omits retired Bits
+00:02 +55: /home/runner/work/microgems/microgems/test/domain/start_session_usecase_test.dart: shuffles the queue, caps it at 30 cards, and omits retired Bits
+00:02 +56: /home/runner/work/microgems/microgems/test/domain/start_session_usecase_test.dart: shuffles the queue, caps it at 30 cards, and omits retired Bits
+00:02 +57: /home/runner/work/microgems/microgems/test/domain/start_session_usecase_test.dart: returns all-bits-retired when every approved Bit is retired
+00:02 +58: /home/runner/work/microgems/microgems/test/domain/start_session_usecase_test.dart: uses only approved levels in a non-preview session
+00:02 +59: /home/runner/work/microgems/microgems/test/domain/srs_scheduler_test.dart: SrsScheduler (D22) good reviews schedule one day, then three days from midnight
+00:03 +60: /home/runner/work/microgems/microgems/test/domain/srs_scheduler_test.dart: SrsScheduler (D22) again resets the repetition streak and schedules ten minutes later
+00:03 +61: /home/runner/work/microgems/microgems/test/domain/srs_scheduler_test.dart: SrsScheduler (D22) easy starts at four days and raises ease
+00:03 +62: /home/runner/work/microgems/microgems/test/domain/srs_scheduler_test.dart: SrsScheduler (D22) hard preserves a growing interval and clamps minimum ease
+00:03 +63: /home/runner/work/microgems/microgems/test/domain/srs_scheduler_test.dart: SrsScheduler (D22) mastery threshold is 21 days
+00:03 +64: /home/runner/work/microgems/microgems/test/domain/progress_entity_test.dart: ProgressEntity.lifecycle (MicroView PRD §4.2, adapted by D32) uses the PRD phase bands within each 30-view Doman stage
+00:03 +65: /home/runner/work/microgems/microgems/test/domain/progress_entity_test.dart: ProgressEntity.lifecycle (MicroView PRD §4.2, adapted by D32) later Intelligence stages are not incorrectly shown as archived
+00:03 +66: /home/runner/work/microgems/microgems/test/domain/progress_entity_test.dart: ProgressEntity.lifecycle (MicroView PRD §4.2, adapted by D32) only explicit parent retirement archives a Bit
+00:03 +67: /home/runner/work/microgems/microgems/test/domain/progress_entity_test.dart: ProgressEntity.canReintroduce a retired Bit is eligible after 30 days, but not before
+00:03 +68: /home/runner/work/microgems/microgems/test/domain/progress_entity_test.dart: ProgressEntity.canReintroduce an active Bit or missing retirement date is never eligible
+00:03 +69: /home/runner/work/microgems/microgems/test/data/chu_giai_model_test.dart: IntelligenceUnitHive.fromJson có trường chu_giai_vi / chu_giai_nguon thì đọc được
+00:03 +70: /home/runner/work/microgems/microgems/test/data/chu_giai_model_test.dart: IntelligenceUnitHive.fromJson không có2 trường (gói nội dung cũ) → đọc ra ""
+00:03 +71: /home/runner/work/microgems/microgems/test/data/chu_giai_model_test.dart: Adapter Hive — dữ liệu cũ không vỡ frame cũ8 field (trước D36) đọc ra ""
+00:03 +72: /home/runner/work/microgems/microgems/test/data/chu_giai_model_test.dart: Adapter Hive — dữ liệu cũ không vỡ ghi qua Hive box rồi đọc lại giữ nguyên chú giải
+00:03 +73: /home/runner/work/microgems/microgems/test/data/chu_giai_model_test.dart: Công tắc "Hiện chú giải" (meta_box) mặc định tắt; bật thì lưu bền (đọc lại được)
+00:03 +74: /home/runner/work/microgems/microgems/test/data/repositories/bit_repository_impl_test.dart: BitRepositoryImpl records views and reads progress for the matching child and Bit
+00:03 +75: /home/runner/work/microgems/microgems/test/data/repositories/bit_repository_impl_test.dart: BitRepositoryImpl retires an existing Bit without losing its view history
+00:03 +76: /home/runner/work/microgems/microgems/test/data/repositories/bit_repository_impl_test.dart: BitRepositoryImpl does not create progress when retiring an unseen Bit
+00:03 +77: /home/runner/work/microgems/microgems/test/data/repositories/bit_repository_impl_test.dart: BitRepositoryImpl reintroduces an archived Bit and advances its Intelligence level
+00:03 +78: /home/runner/work/microgems/microgems/test/data/repositories/bit_repository_impl_test.dart: BitRepositoryImpl releases only approved Bits and levels in the default non-preview mode
+00:04 +79: /home/runner/work/microgems/microgems/test/data/repositories/session_repository_impl_test.dart: persists sessions and counts only the child’s sessions today
+00:04 +80: /home/runner/work/microgems/microgems/test/data/repositories/review_repository_test.dart: persists an SM-2 due date and learner progress in Hive
+00:04 +81: /home/runner/work/microgems/microgems/test/data/repositories/review_repository_test.dart: counts cards introduced on a day and deletes only that learner’s cards
+00:04 +82: /home/runner/work/microgems/microgems/test/bit_image_test.dart: IntelligenceRenderer.imagePathFor JSON có image thì dùng đường dẫn đó
+00:04 +83: /home/runner/work/microgems/microgems/test/bit_image_test.dart: IntelligenceRenderer.imagePathFor JSON để rỗng thì theo quy ước assets/bits/<id>.webp
+00:04 +84: /home/runner/work/microgems/microgems/test/bit_image_test.dart: IntelligenceRenderer.imagePathFor thẻ sự thật dùng cùng ảnh với thẻ tên của Bit đó
+00:04 +85: /home/runner/work/microgems/microgems/test/bit_image_test.dart: IntelligenceRenderer.imagePathFor có ảnh thì ChildCardView dựng ảnh, không rơi về chữ
+00:05 +86: /home/runner/work/microgems/microgems/test/bit_image_test.dart: IntelligenceRenderer.imagePathFor có ảnh thì ChildCardView dựng ảnh, không rơi về chữ
+00:05 +87: /home/runner/work/microgems/microgems/test/bit_image_test.dart: IntelligenceRenderer.imagePathFor có ảnh thì ChildCardView dựng ảnh, không rơi về chữ
+00:05 +88: /home/runner/work/microgems/microgems/test/bit_image_test.dart: IntelligenceRenderer.imagePathFor có ảnh thì ChildCardView dựng ảnh, không rơi về chữ
+00:05 +89: /home/runner/work/microgems/microgems/test/bit_image_test.dart: IntelligenceRenderer.imagePathFor có ảnh thì ChildCardView dựng ảnh, không rơi về chữ
+00:05 +90: /home/runner/work/microgems/microgems/test/bit_image_test.dart: IntelligenceRenderer.imagePathFor có ảnh thì ChildCardView dựng ảnh, không rơi về chữ
+00:05 +91: /home/runner/work/microgems/microgems/test/bit_image_test.dart: IntelligenceRenderer.imagePathFor có ảnh thì ChildCardView dựng ảnh, không rơi về chữ
+00:05 +92: /home/runner/work/microgems/microgems/test/bit_image_test.dart: IntelligenceRenderer.imagePathFor có ảnh thì ChildCardView dựng ảnh, không rơi về chữ
+00:05 +93: /home/runner/work/microgems/microgems/test/bit_image_test.dart: IntelligenceRenderer.imagePathFor có ảnh thì ChildCardView dựng ảnh, không rơi về chữ
+00:05 +94: /home/runner/work/microgems/microgems/test/bit_image_test.dart: IntelligenceRenderer.imagePathFor có ảnh thì ChildCardView dựng ảnh, không rơi về chữ
+00:05 +95: /home/runner/work/microgems/microgems/test/bit_image_test.dart: IntelligenceRenderer.imagePathFor có ảnh thì ChildCardView dựng ảnh, không rơi về chữ
+00:05 +96: /home/runner/work/microgems/microgems/test/bit_image_test.dart: IntelligenceRenderer.imagePathFor có ảnh thì ChildCardView dựng ảnh, không rơi về chữ
+00:05 +97: /home/runner/work/microgems/microgems/test/bit_image_test.dart: IntelligenceRenderer.imagePathFor có ảnh thì ChildCardView dựng ảnh, không rơi về chữ
+00:05 +98: /home/runner/work/microgems/microgems/test/bit_image_test.dart: IntelligenceRenderer.imagePathFor có ảnh thì ChildCardView dựng ảnh, không rơi về chữ
+00:05 +99: /home/runner/work/microgems/microgems/test/bit_image_test.dart: IntelligenceRenderer.imagePathFor có ảnh thì ChildCardView dựng ảnh, không rơi về chữ
+00:05 +100: /home/runner/work/microgems/microgems/test/bit_image_test.dart: IntelligenceRenderer.imagePathFor có ảnh thì ChildCardView dựng ảnh, không rơi về chữ
+00:05 +101: /home/runner/work/microgems/microgems/test/bit_image_test.dart: IntelligenceRenderer.imagePathFor có ảnh thì ChildCardView dựng ảnh, không rơi về chữ
+00:05 +102: /home/runner/work/microgems/microgems/test/bit_image_test.dart: IntelligenceRenderer.imagePathFor có ảnh thì ChildCardView dựng ảnh, không rơi về chữ
+00:05 +103: /home/runner/work/microgems/microgems/test/bit_image_test.dart: IntelligenceRenderer.imagePathFor có ảnh thì ChildCardView dựng ảnh, không rơi về chữ
+00:05 +104: /home/runner/work/microgems/microgems/test/bit_image_test.dart: Gói ảnh assets/bits không có ảnh mồ côi (mỗi file khớp một Bit có thật)
+00:05 +105: /home/runner/work/microgems/microgems/test/bit_image_test.dart: Gói ảnh assets/bits không còn file giữ chỗ trong assets/bits
+00:05 +106: /home/runner/work/microgems/microgems/test/bit_image_test.dart: Gói ảnh assets/bits mỗi ảnh là WebP vuông 1024×1024, ≤ 200 KB
+00:05 +107: /home/runner/work/microgems/microgems/test/bit_image_test.dart: Gói ảnh assets/bits tổng dung lượng assets/bits ≤ 10 MB
+00:06 +108: /home/runner/work/microgems/microgems/test/presentation/nguon_giay_phep_test.dart: Cài đặt chế độ Bé (thân Dashboard) mục "Nguồn & giấy phép" hiện ở Cài đặt
+00:06 +109: /home/runner/work/microgems/microgems/test/presentation/nguon_giay_phep_test.dart: Cài đặt chế độ Bé (thân Dashboard) mục "Nguồn & giấy phép" hiện ở Cài đặt
+00:06 +110: /home/runner/work/microgems/microgems/test/presentation/nguon_giay_phep_test.dart: Cài đặt chế độ Bé (thân Dashboard) mục "Nguồn & giấy phép" hiện ở Cài đặt
+00:06 +111: /home/runner/work/microgems/microgems/test/presentation/nguon_giay_phep_test.dart: Cài đặt chế độ Bé (thân Dashboard) mục "Nguồn & giấy phép" hiện ở Cài đặt
+00:06 +112: /home/runner/work/microgems/microgems/test/presentation/nguon_giay_phep_test.dart: Cài đặt chế độ Bé (thân Dashboard) mục "Nguồn & giấy phép" hiện ở Cài đặt
+00:07 +113: /home/runner/work/microgems/microgems/test/presentation/nguon_giay_phep_test.dart: Cài đặt chế độ Bé (thân Dashboard) mục "Nguồn & giấy phép" hiện ở Cài đặt
+00:07 +114: /home/runner/work/microgems/microgems/test/presentation/nguon_giay_phep_test.dart: Cài đặt chế độ Bé (thân Dashboard) bấm vào → màn đủ 6 nhóm nguồn theo NOTICE
+00:08 +115: /home/runner/work/microgems/microgems/test/presentation/nguon_giay_phep_test.dart: Cài đặt chế độ Bé (thân Dashboard) nút "Giấy phép phần mềm" mở LicensePage
+00:08 +116: /home/runner/work/microgems/microgems/test/presentation/chu_giai_toggle_test.dart: Công tắc "Hiện chú giải" (ChuGiaiSwitch) mặc định tắt; bật thì lưu bền qua store
+00:08 +117: /home/runner/work/microgems/microgems/test/presentation/chu_giai_toggle_test.dart: Công tắc "Hiện chú giải" (ChuGiaiSwitch) mặc định tắt; bật thì lưu bền qua store
+00:09 +118: /home/runner/work/microgems/microgems/test/presentation/chu_giai_toggle_test.dart: Panel cha mẹ (màn "Nguồn & trích dẫn") công tắc TẮT → không thấy chú giải
+00:09 +119: /home/runner/work/microgems/microgems/test/presentation/chu_giai_toggle_test.dart: Panel cha mẹ (màn "Nguồn & trích dẫn") công tắc BẬT → thấy chú giải dưới câu học
+00:09 +120: /home/runner/work/microgems/microgems/test/presentation/chu_giai_toggle_test.dart: Màn "Nguồn & trích dẫn" (intelligence_program_screen) công tắc TẮT → không thấy chú giải
+00:09 +121: /home/runner/work/microgems/microgems/test/presentation/reintroducible_bits_test.dart: shows eligible retired Bits and reintroduces them from Dashboard
+00:09 +122: /home/runner/work/microgems/microgems/test/presentation/reintroducible_bits_test.dart: shows eligible retired Bits and reintroduces them from Dashboard
+00:09 +123: /home/runner/work/microgems/microgems/test/presentation/reintroducible_bits_test.dart: shows eligible retired Bits and reintroduces them from Dashboard
+00:09 +124: /home/runner/work/microgems/microgems/test/presentation/reintroducible_bits_test.dart: shows eligible retired Bits and reintroduces them from Dashboard
+00:09 +125: /home/runner/work/microgems/microgems/test/presentation/reintroducible_bits_test.dart: shows eligible retired Bits and reintroduces them from Dashboard
+00:09 +126: /home/runner/work/microgems/microgems/test/presentation/reintroducible_bits_test.dart: shows eligible retired Bits and reintroduces them from Dashboard
+00:10 +127: /home/runner/work/microgems/microgems/test/presentation/reintroducible_bits_test.dart: shows eligible retired Bits and reintroduces them from Dashboard
+00:10 +128: loading /home/runner/work/microgems/microgems/test/presentation/reviewer/review_row_test.dart
+00:10 +128: /home/runner/work/microgems/microgems/test/presentation/reviewer/review_row_test.dart: ReviewRow.fromBits mỗi Bit × level là một dòng, xếp thứ tự tự nhiên rồi theo level
+00:10 +129: /home/runner/work/microgems/microgems/test/presentation/reviewer/review_row_test.dart: ReviewRow.fromBits giữ cả draft/disputed — màn duyệt không đi qua canRelease (D26)
+00:10 +130: /home/runner/work/microgems/microgems/test/presentation/reviewer/review_row_test.dart: ReviewRow.fromBits giữ reviewed_by, dispute_note và trích dẫn để xem chi tiết
+00:10 +131: /home/runner/work/microgems/microgems/test/presentation/reviewer/review_row_test.dart: Số đếm theo 5 trạng thái đủ 5 khoá, kể cả trạng thái chưa có dòng nào
+00:10 +132: /home/runner/work/microgems/microgems/test/presentation/reviewer/review_row_test.dart: ReviewFilter lọc theo trạng thái
+00:10 +133: /home/runner/work/microgems/microgems/test/presentation/reviewer/review_row_test.dart: ReviewFilter lọc theo nhóm
+00:10 +134: /home/runner/work/microgems/microgems/test/presentation/reviewer/review_row_test.dart: ReviewFilter tìm theo bit_id (không phân biệt hoa thường)
+00:10 +135: /home/runner/work/microgems/microgems/test/presentation/reviewer/review_row_test.dart: ReviewFilter tìm theo tên Việt có dấu và Pali có dấu (bỏ dấu khi tìm)
+00:10 +136: /home/runner/work/microgems/microgems/test/presentation/reviewer/review_row_test.dart: ReviewFilter kết hợp trạng thái + nhóm + tìm kiếm
+00:10 +137: /home/runner/work/microgems/microgems/test/presentation/reviewer/review_row_test.dart: ReviewFilter xem chi tiết một dòng cụ thể: fact/trích dẫn đúng
+00:10 +138: /home/runner/work/microgems/microgems/test/presentation/reviewer/review_row_test.dart: Văn bản sao chép cho HUB (đầu vào của hoi_dong.py po) đúng dạng tiêu đề + dòng, thứ tự ổn định
+00:10 +139: /home/runner/work/microgems/microgems/test/presentation/reviewer/review_row_test.dart: Văn bản sao chép cho HUB (đầu vào của hoi_dong.py po) khử trùng lặp và không phụ thuộc thứ tự đầu vào
+00:10 +140: /home/runner/work/microgems/microgems/test/presentation/reviewer/review_row_test.dart: Văn bản sao chép cho HUB (đầu vào của hoi_dong.py po) chưa xác nhận dòng nào → chỉ còn dòng tiêu đề
+00:10 +141: /home/runner/work/microgems/microgems/test/presentation/reviewer/review_row_test.dart: Văn bản sao chép cho HUB (đầu vào của hoi_dong.py po) nhãn trạng thái và nhóm đúng chính tả dùng trong app
+00:10 +142: /home/runner/work/microgems/microgems/test/presentation/reviewer/review_row_test.dart: Dữ liệu mẫu dùng chung với test Hive makeBitHiveModel cho phép đặt trạng thái từng level
+00:10 +143: /home/runner/work/microgems/microgems/test/presentation/reviewer/reviewer_panel_screen_test.dart: Bản release không có Bảng duyệt (D26) enabled=false → không dựng danh sách duyệt nào
+00:11 +144: /home/runner/work/microgems/microgems/test/presentation/reviewer/reviewer_panel_screen_test.dart: Bản release không có Bảng duyệt (D26) enabled=false → không dựng danh sách duyệt nào
+00:11 +145: /home/runner/work/microgems/microgems/test/presentation/reviewer/reviewer_panel_screen_test.dart: Bản release không có Bảng duyệt (D26) enabled=false → không dựng danh sách duyệt nào
+00:11 +146: /home/runner/work/microgems/microgems/test/presentation/reviewer/reviewer_panel_screen_test.dart: Bản release không có Bảng duyệt (D26) enabled=false → không dựng danh sách duyệt nào
+00:11 +147: /home/runner/work/microgems/microgems/test/presentation/reviewer/reviewer_panel_screen_test.dart: Bản release không có Bảng duyệt (D26) enabled=false → không dựng danh sách duyệt nào
+00:11 +148: /home/runner/work/microgems/microgems/test/presentation/reviewer/reviewer_panel_screen_test.dart: Số đếm và danh sách đếm đúng 5 trạng thái trên dữ liệu giả
+00:12 +149: /home/runner/work/microgems/microgems/test/presentation/reviewer/reviewer_panel_screen_test.dart: Số đếm và danh sách lọc theo trạng thái thu hẹp danh sách, và "Tất cả" trả lại
+00:12 +150: /home/runner/work/microgems/microgems/test/presentation/reviewer/reviewer_panel_screen_test.dart: Số đếm và danh sách ô tìm kiếm lọc theo bit_id
+00:12 +151: /home/runner/work/microgems/microgems/test/presentation/reviewer/reviewer_panel_screen_test.dart: Ô "PO xác nhận" chỉ có ở dòng peer_reviewed
+00:12 +152: /home/runner/work/microgems/microgems/test/presentation/reviewer/reviewer_panel_screen_test.dart: Ô "PO xác nhận" tích ô → ghi vào store và chép danh sách đúng định dạng
+00:12 +153: /home/runner/work/microgems/microgems/test/presentation/reviewer/reviewer_panel_screen_test.dart: Ô "PO xác nhận" bỏ tích → xoá khỏi store
+00:13 +154: /home/runner/work/microgems/microgems/test/presentation/reviewer/reviewer_panel_screen_test.dart: Xem chi tiết chạm dòng hiện fact_vi, fact_pali, citation, dispute_note
+00:13 +155: All tests passed!

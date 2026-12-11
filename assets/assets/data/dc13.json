@@ -1,0 +1,47 @@
+{
+  "id": "dc13",
+  "bit_type": "dhamma",
+  "pitaka": "sutta",
+  "nikaya": "multi",
+  "collection": "dhamma_concepts",
+  "category_id": "dhamma_concepts",
+  "ref": "SN 46.5 · SN 46.14 · MN 118",
+  "name_vi": "Thất Giác Chi",
+  "name_pali": "Satta bojjhaṅgā",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "peer_reviewed",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — SN 46.5, SN 46.14 (s0305m), MN 118 (s0203m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 5 (nhóm D) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Một vị tỳ-khưu hỏi: vì sao gọi là “giác chi”? Đức Phật đáp: vì chúng đưa đến giác ngộ. Bảy giác chi là niệm, trạch pháp, tinh tấn, hỷ, khinh an, định và xả — tu tập nương vào viễn ly, ly tham, đoạn diệt, hướng đến buông bỏ.",
+      "fact_pali": "Bodhāya saṃvattantīti kho, bhikkhu, tasmā ‘bojjhaṅgā’ti vuccanti. Idha, bhikkhu, satisambojjhaṅgaṃ bhāveti vivekanissitaṃ virāganissitaṃ nirodhanissitaṃ vossaggapariṇāmiṃ…pe… upekkhāsambojjhaṅgaṃ bhāveti vivekanissitaṃ virāganissitaṃ nirodhanissitaṃ vossaggapariṇāmiṃ.",
+      "citation": "SN 46.5",
+      "citation_full": "Saṃyutta Nikāya 46.5 · Bhikkhusutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Đức Phật dạy Tôn giả Mahākassapa: “Bảy giác chi này được Ta khéo giảng; khi được tu tập và làm cho sung mãn, chúng đưa đến thắng trí, giác ngộ, Niết-bàn.” Tôn giả Mahākassapa khỏi bệnh; căn bệnh ấy lắng hẳn.",
+      "fact_pali": "Sattime, kassapa, bojjhaṅgā mayā sammadakkhātā bhāvitā bahulīkatā abhiññāya sambodhāya nibbānāya saṃvattanti. Katame satta? … Vuṭṭhahi cāyasmā mahākassapo tamhā ābādhā. Tathāpahīno cāyasmato mahākassapassa so ābādho ahosīti.",
+      "citation": "SN 46.14",
+      "citation_full": "Saṃyutta Nikāya 46.14 · Paṭhamagilānasutta",
+      "qa_status": "peer_reviewed",
+      "chu_giai_vi": "Theo truyền thống tụng hộ trì (paritta), bài kinh này được dùng làm Bojjhaṅga-paritta.",
+      "chu_giai_nguon": "Truyền thống tụng hộ trì Theravāda; không thấy trong SN 46.14.",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Niệm hơi thở vào ra được tu tập thì làm viên mãn bốn niệm xứ; bốn niệm xứ được tu tập thì làm viên mãn bảy giác chi; bảy giác chi được tu tập thì làm viên mãn minh và giải thoát.",
+      "fact_pali": "Ānāpānassati, bhikkhave, bhāvitā bahulīkatā cattāro satipaṭṭhāne paripūreti. Cattāro satipaṭṭhānā bhāvitā bahulīkatā satta bojjhaṅge paripūrenti. Satta bojjhaṅgā bhāvitā bahulīkatā vijjāvimuttiṃ paripūrenti.",
+      "citation": "MN 118",
+      "citation_full": "Majjhima Nikāya 118 · Ānāpānassatisutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "dn31",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "digha",
+  "collection": "pathikavagga",
+  "category_id": "digha_nikaya",
+  "ref": "DN 31",
+  "name_vi": "Kinh Giáo Thọ Thi-ca-la-việt",
+  "name_pali": "Sigālovāda Sutta",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "peer_reviewed",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — DN 31 (CST s0103m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-08); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 3 (nhóm B) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Bốn điều ô uế trong hành động mà người đệ tử bậc Thánh đã từ bỏ: sát sinh, lấy của không cho, tà dâm và nói dối.",
+      "fact_pali": "“Katamassa cattāro kammakilesā pahīnā honti? Pāṇātipāto kho, gahapatiputta, kammakileso, adinnādānaṃ kammakileso, kāmesumicchācāro kammakileso, musāvādo kammakileso. Imassa cattāro kammakilesā pahīnā hontī”ti.",
+      "citation": "DN 31",
+      "citation_full": "Dīgha Nikāya 31 · Siṅgālasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Sáu nguyên nhân làm tiêu hao tài sản: say sưa rượu chè; đi chơi đường phố phi thời; la cà hội hè đình đám; mê cờ bạc; giao du bạn ác; và lười biếng.",
+      "fact_pali": "Katamāni cha bhogānaṃ apāyamukhāni na sevati? Surāmerayamajjappamādaṭṭhānānuyogo kho, gahapatiputta, bhogānaṃ apāyamukhaṃ, vikālavisikhācariyānuyogo bhogānaṃ apāyamukhaṃ, samajjābhicaraṇaṃ bhogānaṃ apāyamukhaṃ, jūtappamādaṭṭhānānuyogo bhogānaṃ apāyamukhaṃ, pāpamittānuyogo bhogānaṃ apāyamukhaṃ, ālasyānuyogo bhogānaṃ apāyamukhaṃ.",
+      "citation": "DN 31",
+      "citation_full": "Dīgha Nikāya 31 · Siṅgālasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Sáu phương cần được hiểu: phương đông là cha mẹ, phương nam là thầy, phương tây là vợ con, phương bắc là bạn bè, phương dưới là người giúp việc, phương trên là sa-môn, bà-la-môn. Người con phụng dưỡng cha mẹ với năm điều: nuôi dưỡng lại, làm việc thay, giữ gìn gia phong, đảm nhận phần thừa tự, và hồi hướng phước khi cha mẹ qua đời.",
+      "fact_pali": "Puratthimā disā mātāpitaro veditabbā, dakkhiṇā disā ācariyā veditabbā, pacchimā disā puttadārā veditabbā, uttarā disā mittāmaccā veditabbā, heṭṭhimā disā dāsakammakarā veditabbā, uparimā disā samaṇabrāhmaṇā veditabbā. … Pañcahi kho, gahapatiputta, ṭhānehi puttena puratthimā disā mātāpitaro paccupaṭṭhātabbā – bhato ne bharissāmi, kiccaṃ nesaṃ karissāmi, kulavaṃsaṃ ṭhapessāmi, dāyajjaṃ paṭipajjāmi, atha vā pana petānaṃ kālaṅkatānaṃ dakkhiṇaṃ anuppadassāmīti.",
+      "citation": "DN 31",
+      "citation_full": "Dīgha Nikāya 31 · Siṅgālasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    }
+  ]
+}

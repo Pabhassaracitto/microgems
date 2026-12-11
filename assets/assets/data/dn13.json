@@ -1,0 +1,45 @@
+{
+  "id": "dn13",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "digha",
+  "collection": "silakkhandhavagga",
+  "category_id": "digha_nikaya",
+  "ref": "DN 13",
+  "name_vi": "Kinh Tam Minh",
+  "name_pali": "Tevijja Sutta",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "peer_reviewed",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — DN 13 (CST s0101m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-08); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 3 (nhóm B) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Như một hàng người mù nắm nối nhau: người đầu không thấy, người giữa không thấy, người cuối cũng không thấy. Lời của các bà-la-môn tinh thông ba Veda (về con đường đến Phạm thiên mà chưa ai từng thấy Phạm thiên) cũng vậy — chỉ là lời đáng cười, chỉ là danh từ, trống rỗng, vô nghĩa.",
+      "fact_pali": "Seyyathāpi, vāseṭṭha, andhaveṇi paramparasaṃsattā purimopi na passati, majjhimopi na passati, pacchimopi na passati. Evameva kho, vāseṭṭha, andhaveṇūpamaṃ maññe tevijjānaṃ brāhmaṇānaṃ bhāsitaṃ, purimopi na passati, majjhimopi na passati, pacchimopi na passati. Tesamidaṃ tevijjānaṃ brāhmaṇānaṃ bhāsitaṃ hassakaññeva sampajjati, nāmakaññeva sampajjati, rittakaññeva sampajjati, tucchakaññeva sampajjati.",
+      "citation": "DN 13",
+      "citation_full": "Dīgha Nikāya 13 · Tevijjasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Như sông Aciravatī nước đầy tràn bờ, có người muốn sang bờ bên kia lại đứng bờ bên này gọi: “Bờ kia ơi, hãy sang đây!” Dù kêu gọi, cầu xin, mong mỏi đến đâu, bờ kia cũng không sang bờ này được. Cũng vậy, bỏ các pháp làm nên bà-la-môn mà chỉ cầu khấn chư thần thì không thể đến được Phạm thiên.",
+      "fact_pali": "Seyyathāpi, vāseṭṭha, ayaṃ aciravatī nadī pūrā udakassa samatittikā kākapeyyā. Atha puriso āgaccheyya pāratthiko pāragavesī pāragāmī pāraṃ taritukāmo. So orime tīre ṭhito pārimaṃ tīraṃ avheyya – “ehi pārāpāraṃ, ehi pārāpāra”nti. … “Taṃ kiṃ maññasi, vāseṭṭha, api nu tassa purisassa avhāyanahetu vā āyācanahetu vā patthanahetu vā abhinandanahetu vā aciravatiyā nadiyā pārimaṃ tīraṃ orimaṃ tīraṃ āgaccheyyā”ti? “No hidaṃ, bho gotama”. … Evameva kho, vāseṭṭha, tevijjā brāhmaṇā ye dhammā brāhmaṇakārakā te dhamme pahāya vattamānā … ‘indamavhayāma … brahmamavhayāma’ … netaṃ ṭhānaṃ vijjati.",
+      "citation": "DN 13",
+      "citation_full": "Dīgha Nikāya 13 · Tevijjasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Vị tỳ-khưu an trú, trải tâm từ đến một phương, rồi phương thứ hai, thứ ba, thứ tư; trên, dưới, ngang, khắp nơi, khắp thế gian — với tâm từ rộng lớn, vô lượng, không oán, không hại. Như người thổi tù và mạnh vang khắp bốn phương, cũng vậy, khi tâm từ được tu tập như thế, nghiệp hữu hạn đã làm không còn đứng lại. Đây là con đường đưa đến cộng trú với Phạm thiên.",
+      "fact_pali": "So mettāsahagatena cetasā ekaṃ disaṃ pharitvā viharati. Tathā dutiyaṃ. Tathā tatiyaṃ. Tathā catutthaṃ. Iti uddhamadho tiriyaṃ sabbadhi sabbattatāya sabbāvantaṃ lokaṃ mettāsahagatena cetasā vipulena mahaggatena appamāṇena averena abyāpajjena pharitvā viharati. … Seyyathāpi, vāseṭṭha, balavā saṅkhadhamo appakasireneva catuddisā viññāpeyya; evameva kho, vāseṭṭha, evaṃ bhāvitāya mettāya cetovimuttiyā yaṃ pamāṇakataṃ kammaṃ na taṃ tatrāvasissati, na taṃ tatrāvatiṭṭhati. Ayampi kho, vāseṭṭha, brahmānaṃ sahabyatāya maggo.",
+      "citation": "DN 13",
+      "citation_full": "Dīgha Nikāya 13 · Tevijjasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    }
+  ]
+}

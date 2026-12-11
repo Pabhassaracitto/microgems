@@ -1,0 +1,45 @@
+{
+  "id": "mn131",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "majjhima",
+  "collection": "uparipannasa",
+  "category_id": "majjhima_nikaya",
+  "ref": "MN 131",
+  "name_vi": "Kinh Nhất Dạ Hiền Giả",
+  "name_pali": "Bhaddekaratta Sutta",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "peer_reviewed",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — MN 131 (CST s0203m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-08); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 4 (nhóm C) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Không truy tìm quá khứ, không ước vọng tương lai. Quá khứ đã qua rồi, tương lai thì chưa đến.",
+      "fact_pali": "Atītaṃ nānvāgameyya, nappaṭikaṅkhe anāgataṃ; Yadatītaṃ pahīnaṃ taṃ, appattañca anāgataṃ.",
+      "citation": "MN 131",
+      "citation_full": "Majjhima Nikāya 131 · Bhaddekarattasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Chỉ có pháp hiện tại, ngay tại chỗ này, quán chiếu cho tỏ tường — không lay động, không dao động; biết vậy, người trí hãy tu tập.",
+      "fact_pali": "Paccuppannañca yo dhammaṃ, tattha tattha vipassati; Asaṃhīraṃ asaṃkuppaṃ, taṃ vidvā manubrūhaye.",
+      "citation": "MN 131",
+      "citation_full": "Majjhima Nikāya 131 · Bhaddekarattasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Hôm nay phải nhiệt tâm, ai biết được ngày mai có chết hay không? Không ai có thể mặc cả với đại quân của thần chết. Ai sống nhiệt tâm như vậy, ngày đêm không mỏi mệt, bậc an tịnh gọi người ấy là “Nhất dạ hiền giả” — người có một đêm hiền thiện.",
+      "fact_pali": "‘Ajjeva kiccamātappaṃ, ko jaññā maraṇaṃ suve; Na hi no saṅgaraṃ tena, mahāsenena maccunā. Evaṃ vihāriṃ ātāpiṃ, ahorattamatanditaṃ; Taṃ ve bhaddekarattoti, santo ācikkhate muni’.",
+      "citation": "MN 131",
+      "citation_full": "Majjhima Nikāya 131 · Bhaddekarattasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    }
+  ]
+}

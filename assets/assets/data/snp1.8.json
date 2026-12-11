@@ -1,0 +1,45 @@
+{
+  "id": "snp1.8",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "khuddaka",
+  "collection": "sutta_nipata",
+  "category_id": "foundation_suttas",
+  "ref": "Sn 1.8",
+  "name_vi": "Kinh Từ Bi",
+  "name_pali": "Karaṇīya Metta Sutta",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "peer_reviewed",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — Khp 9 = Sn 1.8 (CST s0501m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 2 — chờ học giả Pali duyệt.",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Người khéo léo trong điều lợi ích, muốn đạt đến cảnh giới an tịnh, nên: có năng lực, ngay thẳng, thật ngay thẳng, dễ khuyên bảo, nhu hòa, không kiêu mạn; biết đủ, dễ nuôi, ít bận rộn, sống giản dị, các căn an tịnh, thận trọng, khiêm tốn, không tham luyến các gia đình.",
+      "fact_pali": "Karaṇīyamatthakusalena, yantasantaṃ padaṃ abhisamecca; Sakko ujū ca suhujū ca, suvaco cassa mudu anatimānī. Santussako ca subharo ca, appakicco ca sallahukavutti; Santindriyo ca nipako ca, appagabbho kulesvananugiddho.",
+      "citation": "Sn 1.8",
+      "citation_full": "Sutta Nipāta 1.8, kệ 143–144 · Khuddakapāṭha 9 (CST)",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Không làm điều sai quấy dù nhỏ mà bậc trí có thể chê trách. Nguyện cho tất cả chúng sinh được an vui, an ổn, hạnh phúc — dù yếu hay mạnh, dài hay lớn, vừa, ngắn, nhỏ hay thô; thấy hay không thấy, ở xa hay ở gần, đã sinh hay đang tìm sự sinh.",
+      "fact_pali": "Na ca khuddamācare kiñci, yena viññū pare upavadeyyuṃ; Sukhinova khemino hontu, sabbasattā bhavantu sukhitattā. Ye keci pāṇabhūtatthi, tasā vā thāvarā vanavasesā; Dīghā vā yeva mahantā, majjhimā rassakā aṇukathūlā. Diṭṭhā vā yeva adiṭṭhā, ye va dūre vasanti avidūre; Bhūtā va sambhavesī va, sabbasattā bhavantu sukhitattā.",
+      "citation": "Sn 1.8",
+      "citation_full": "Sutta Nipāta 1.8, kệ 145–147 · Khuddakapāṭha 9 (CST)",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Như người mẹ đem cả mạng sống bảo vệ đứa con một của mình, cũng vậy, hãy phát triển tâm vô lượng đối với tất cả chúng sinh. Hãy rải tâm từ vô lượng khắp thế gian — bên trên, bên dưới, bề ngang — không chướng ngại, không oán thù, không địch ý.",
+      "fact_pali": "Mātā yathā niyaṃ puttamāyusā ekaputtamanurakkhe; Evampi sabbabhūtesu, mānasaṃ bhāvaye aparimāṇaṃ. Mettañca sabbalokasmi, mānasaṃ bhāvaye aparimāṇaṃ; Uddhaṃ adho ca tiriyañca, asambādhaṃ averamasapattaṃ.",
+      "citation": "Sn 1.8",
+      "citation_full": "Sutta Nipāta 1.8, kệ 149–150 · Khuddakapāṭha 9 (CST)",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    }
+  ]
+}

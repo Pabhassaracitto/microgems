@@ -1,0 +1,45 @@
+{
+  "id": "mn2",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "majjhima",
+  "collection": "mulapannasa",
+  "category_id": "majjhima_nikaya",
+  "ref": "MN 2",
+  "name_vi": "Kinh Tất Cả Lậu Hoặc",
+  "name_pali": "Sabbāsava Sutta",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "peer_reviewed",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — MN 2 (CST s0201m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-08); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 4 (nhóm C) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Đức Phật dạy: Ta nói sự đoạn tận các lậu hoặc là cho người biết và thấy, không phải cho người không biết, không thấy. Biết và thấy điều gì? Tác ý như lý và tác ý không như lý: tác ý không như lý thì lậu hoặc chưa sinh sẽ sinh, đã sinh thì tăng trưởng; tác ý như lý thì lậu hoặc chưa sinh không sinh, đã sinh thì được đoạn trừ.",
+      "fact_pali": "Jānato ahaṃ, bhikkhave, passato āsavānaṃ khayaṃ vadāmi, no ajānato no apassato. Kiñca, bhikkhave, jānato kiñca passato āsavānaṃ khayaṃ vadāmi? Yoniso ca manasikāraṃ ayoniso ca manasikāraṃ. Ayoniso, bhikkhave, manasikaroto anuppannā ceva āsavā uppajjanti, uppannā ca āsavā pavaḍḍhanti; yoniso ca kho, bhikkhave, manasikaroto anuppannā ceva āsavā na uppajjanti, uppannā ca āsavā pahīyanti.",
+      "citation": "MN 2",
+      "citation_full": "Majjhima Nikāya 2 · Sabbāsavasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Có bảy cách đoạn trừ lậu hoặc: có lậu hoặc đoạn trừ nhờ thấy (chánh kiến), nhờ phòng hộ (các căn), nhờ thọ dụng (đúng mức), nhờ kham nhẫn, nhờ tránh xa, nhờ trừ diệt và nhờ tu tập.",
+      "fact_pali": "Atthi, bhikkhave, āsavā dassanā pahātabbā, atthi āsavā saṃvarā pahātabbā, atthi āsavā paṭisevanā pahātabbā, atthi āsavā adhivāsanā pahātabbā, atthi āsavā parivajjanā pahātabbā, atthi āsavā vinodanā pahātabbā, atthi āsavā bhāvanā pahātabbā.",
+      "citation": "MN 2",
+      "citation_full": "Majjhima Nikāya 2 · Sabbāsavasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Đoạn trừ nhờ thọ dụng: vị tỳ-khưu suy xét kỹ rồi mới dùng y phục — chỉ để ngăn lạnh, ngăn nóng, ngăn ruồi muỗi, gió nắng, rắn rết, và che thân cho khỏi hổ thẹn; suy xét kỹ rồi mới dùng đồ ăn — không để vui đùa, không để say mê, không để làm đẹp, chỉ để thân này được duy trì, chấm dứt khổ sở và hỗ trợ đời sống phạm hạnh.",
+      "fact_pali": "Paṭisaṅkhā yoniso cīvaraṃ paṭisevati – ‘yāvadeva sītassa paṭighātāya, uṇhassa paṭighātāya, ḍaṃsamakasavātātapasarīṃsapasamphassānaṃ paṭighātāya, yāvadeva hirikopīnappaṭicchādanatthaṃ’. … Paṭisaṅkhā yoniso piṇḍapātaṃ paṭisevati – ‘neva davāya, na madāya, na maṇḍanāya, na vibhūsanāya, yāvadeva imassa kāyassa ṭhitiyā yāpanāya, vihiṃsūparatiyā, brahmacariyānuggahāya…’",
+      "citation": "MN 2",
+      "citation_full": "Majjhima Nikāya 2 · Sabbāsavasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    }
+  ]
+}

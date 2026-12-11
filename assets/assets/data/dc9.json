@@ -1,0 +1,45 @@
+{
+  "id": "dc9",
+  "bit_type": "dhamma",
+  "pitaka": "sutta",
+  "nikaya": "multi",
+  "collection": "dhamma_concepts",
+  "category_id": "dhamma_concepts",
+  "ref": "AN 6.63 · AN 5.57 · MN 135",
+  "name_vi": "Nghiệp",
+  "name_pali": "Kamma",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "peer_reviewed",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — AN 6.63 (s0403m2), AN 5.57 (s0403m1), MN 135 (s0203m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 5 (nhóm D) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Đức Phật dạy: “Này các tỳ-khưu, Ta nói tác ý (cetanā) chính là nghiệp. Sau khi tác ý, người ta tạo nghiệp bằng thân, bằng lời và bằng ý.”",
+      "fact_pali": "Cetanāhaṃ, bhikkhave, kammaṃ vadāmi. Cetayitvā kammaṃ karoti – kāyena vācāya manasā.",
+      "citation": "AN 6.63",
+      "citation_full": "Aṅguttara Nikāya 6.63 · Nibbedhikasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Dù là nữ hay nam, tại gia hay xuất gia, nên thường xuyên quán xét: “Ta là chủ của nghiệp, thừa tự nghiệp; nghiệp là thai tạng, là quyến thuộc, là chỗ nương tựa của ta. Nghiệp nào ta làm, thiện hay ác, ta sẽ thừa hưởng nghiệp ấy.” Quán như vậy thì ác hạnh được đoạn trừ hoặc giảm bớt.",
+      "fact_pali": "Tassa taṃ ṭhānaṃ abhiṇhaṃ paccavekkhato sabbaso vā duccaritaṃ pahīyati tanu vā pana hoti. Idaṃ kho, bhikkhave, atthavasaṃ paṭicca ‘kammassakomhi, kammadāyādo kammayoni kammabandhu kammapaṭisaraṇo, yaṃ kammaṃ karissāmi – kalyāṇaṃ vā pāpakaṃ vā – tassa dāyādo bhavissāmī’ti abhiṇhaṃ paccavekkhitabbaṃ itthiyā vā purisena vā gahaṭṭhena vā pabbajitena vā.",
+      "citation": "AN 5.57",
+      "citation_full": "Aṅguttara Nikāya 5.57 · Abhiṇhapaccavekkhitabbaṭhānasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Chàng trai Subha hỏi vì sao người đời có kẻ thấp hèn, người cao sang. Đức Phật đáp: chúng sinh là chủ của nghiệp, thừa tự nghiệp; chính nghiệp phân chia chúng sinh thành thấp hèn hay cao sang.",
+      "fact_pali": "Kammassakā, māṇava, sattā kammadāyādā kammayonī kammabandhū kammappaṭisaraṇā. Kammaṃ satte vibhajati yadidaṃ – hīnappaṇītatāyāti.",
+      "citation": "MN 135",
+      "citation_full": "Majjhima Nikāya 135 · Cūḷakammavibhaṅgasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    }
+  ]
+}

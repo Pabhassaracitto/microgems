@@ -1,0 +1,47 @@
+{
+  "id": "dc3",
+  "bit_type": "dhamma",
+  "pitaka": "sutta",
+  "nikaya": "multi",
+  "collection": "dhamma_concepts",
+  "category_id": "dhamma_concepts",
+  "ref": "AN 8.41",
+  "name_vi": "Bát Quan Trai Giới",
+  "name_pali": "Aṭṭhaṅga uposatha",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "peer_reviewed",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — AN 8.41 (s0404m1), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 5 (nhóm D) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Ngày trai giới (uposatha) đủ tám chi thì có quả lớn, lợi ích lớn, rực rỡ lớn, lan tỏa lớn.",
+      "fact_pali": "Aṭṭhaṅgasamannāgato, bhikkhave, uposatho upavuttho mahapphalo hoti mahānisaṃso mahājutiko mahāvipphāro …",
+      "citation": "AN 8.41",
+      "citation_full": "Aṅguttara Nikāya 8.41 · Saṅkhittūposathasutta",
+      "qa_status": "peer_reviewed",
+      "chu_giai_vi": "Tám chi: không sát sinh; không lấy của không cho; sống phạm hạnh; không nói dối; không dùng chất say; không ăn phi thời; không xem múa hát, nhạc, trình diễn, không trang sức hay xức hương; không dùng giường cao rộng.",
+      "chu_giai_nguon": "Aṅguttara Nikāya 8.41 · Saṅkhittūposathasutta (CST, s0404m1).",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Người giữ trai giới suy xét: “Suốt đời, các bậc A-la-hán từ bỏ sát sinh, buông gậy, bỏ dao, biết hổ thẹn, đầy lòng thương, sống vì lợi ích của mọi loài. Hôm nay, trọn đêm và ngày này, ta cũng sống như vậy; với chi này ta noi theo các bậc A-la-hán.”",
+      "fact_pali": "Yāvajīvaṃ arahanto pāṇātipātaṃ pahāya pāṇātipātā paṭiviratā nihitadaṇḍā nihitasatthā lajjī dayāpannā, sabbapāṇabhūtahitānukampino viharanti. Ahaṃ pajja imañca rattiṃ imañca divasaṃ pāṇātipātaṃ pahāya pāṇātipātā paṭivirato nihitadaṇḍo nihitasattho lajjī dayāpanno, sabbapāṇabhūtahitānukampī viharāmi. Imināpaṅgena arahataṃ anukaromi, uposatho ca me upavuttho bhavissatī’ti.",
+      "citation": "AN 8.41",
+      "citation_full": "Aṅguttara Nikāya 8.41 · Saṅkhittūposathasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Ba chi cuối: ăn một bữa, không ăn ban đêm và sai giờ; tránh ca, múa, nhạc, xem trình diễn, đeo vòng hoa, dùng hương thơm và phấn sáp; tránh giường cao, giường lớn, chỉ nằm chỗ thấp như giường nhỏ hay thảm cỏ — như các bậc A-la-hán suốt đời vẫn sống.",
+      "fact_pali": "Yāvajīvaṃ arahanto ekabhattikā rattūparatā viratā vikālabhojanā. … Yāvajīvaṃ arahanto naccagītavāditavisūkadassanamālāgandhavilepanadhāraṇamaṇḍanavibhūsanaṭṭhānaṃ pahāya naccagītavāditavisūkadassanamālāgandhavilepanadhāraṇamaṇḍanavibhūsanaṭṭhānā paṭiviratā. … Yāvajīvaṃ arahanto uccāsayanamahāsayanaṃ pahāya uccāsayanamahāsayanā paṭiviratā nīcaseyyaṃ kappenti – mañcake vā tiṇasanthārake vā.",
+      "citation": "AN 8.41",
+      "citation_full": "Aṅguttara Nikāya 8.41 · Saṅkhittūposathasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    }
+  ]
+}

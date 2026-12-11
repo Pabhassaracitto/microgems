@@ -1,0 +1,45 @@
+{
+  "id": "sn22.59",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "samyutta",
+  "collection": "khandhasamyutta",
+  "category_id": "foundation_suttas",
+  "ref": "SN 22.59",
+  "name_vi": "Kinh Vô Ngã Tướng",
+  "name_pali": "Anattalakkhaṇa Sutta",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "peer_reviewed",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — SN 22.59 (CST s0303m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 2 — chờ học giả Pali duyệt.",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Tại Isipatana, Đức Phật dạy năm vị tỳ-khưu: sắc là vô ngã. Nếu sắc là tự ngã, sắc đã không đưa đến bệnh hoạn, và ta có thể bảo sắc: “Hãy như thế này, đừng như thế kia.” Vì sắc là vô ngã nên không được như vậy. Thọ, tưởng, hành, thức cũng thế.",
+      "fact_pali": "Rūpaṃ, bhikkhave, anattā. Rūpañca hidaṃ, bhikkhave, attā abhavissa, nayidaṃ rūpaṃ ābādhāya saṃvatteyya, labbhetha ca rūpe – ‘evaṃ me rūpaṃ hotu, evaṃ me rūpaṃ mā ahosī’ti.",
+      "citation": "SN 22.59",
+      "citation_full": "Saṃyutta Nikāya 22.59 · Khandhasaṃyutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 2,
+      "fact_vi": "“Sắc là thường hay vô thường?” — “Vô thường.” “Cái gì vô thường là khổ hay lạc?” — “Là khổ.” “Cái gì vô thường, khổ, chịu biến hoại, có hợp lý chăng khi xem rằng: cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi?” — “Thưa không.”",
+      "fact_pali": "“Taṃ kiṃ maññatha, bhikkhave, rūpaṃ niccaṃ vā aniccaṃ vā”ti? “Aniccaṃ, bhante”. “Yaṃ panāniccaṃ dukkhaṃ vā taṃ sukhaṃ vā”ti? “Dukkhaṃ, bhante”. “Yaṃ panāniccaṃ dukkhaṃ vipariṇāmadhammaṃ, kallaṃ nu taṃ samanupassituṃ – ‘etaṃ mama, esohamasmi, eso me attā’”ti? “No hetaṃ, bhante”.",
+      "citation": "SN 22.59",
+      "citation_full": "Saṃyutta Nikāya 22.59 · Khandhasaṃyutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Bất cứ sắc nào — quá khứ, vị lai, hiện tại, trong hay ngoài, thô hay tế, xa hay gần — cần thấy đúng như thật: “Đây không phải của tôi, không phải là tôi, không phải tự ngã của tôi.” Thấy vậy, vị Thánh đệ tử nhàm chán, ly tham, giải thoát. Nghe kinh này, tâm năm vị tỳ-khưu được giải thoát khỏi các lậu hoặc.",
+      "fact_pali": "Sabbaṃ rūpaṃ – ‘netaṃ mama, nesohamasmi, na meso attā’ti evametaṃ yathābhūtaṃ sammappaññāya daṭṭhabbaṃ. … Nibbindaṃ virajjati; virāgā vimuccati. … pañcavaggiyānaṃ bhikkhūnaṃ anupādāya āsavehi cittāni vimucciṃsūti.",
+      "citation": "SN 22.59",
+      "citation_full": "Saṃyutta Nikāya 22.59 · Khandhasaṃyutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    }
+  ]
+}

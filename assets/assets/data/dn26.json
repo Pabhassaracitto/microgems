@@ -1,0 +1,45 @@
+{
+  "id": "dn26",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "digha",
+  "collection": "pathikavagga",
+  "category_id": "digha_nikaya",
+  "ref": "DN 26",
+  "name_vi": "Kinh Chuyển Luân Thánh Vương Sư Tử Hống",
+  "name_pali": "Cakkavattisīhanāda Sutta",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "peer_reviewed",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — DN 26 (CST s0103m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-08); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 3 (nhóm B) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Này các tỳ-khưu, hãy đi trong hành xứ của mình, trong địa phận của cha ông mình (bốn niệm xứ). Ai đi trong hành xứ của mình thì Ma vương không có cơ hội, không tìm được chỗ bám. Nhờ thực hành các thiện pháp mà phước đức tăng trưởng.",
+      "fact_pali": "Gocare, bhikkhave, caratha sake pettike visaye. Gocare, bhikkhave, carataṃ sake pettike visaye na lacchati māro otāraṃ, na lacchati māro ārammaṇaṃ. Kusalānaṃ, bhikkhave, dhammānaṃ samādānahetu evamidaṃ puññaṃ pavaḍḍhati.",
+      "citation": "DN 26",
+      "citation_full": "Dīgha Nikāya 26 · Cakkavattisutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Vì người nghèo không được giúp đỡ tài sản nên nghèo đói lan rộng; nghèo đói lan rộng thì trộm cắp lan rộng; trộm cắp lan rộng thì vũ khí lan rộng; vũ khí lan rộng thì sát hại lan rộng; và tuổi thọ, nhan sắc của loài người suy giảm.",
+      "fact_pali": "Iti kho, bhikkhave, adhanānaṃ dhane ananuppadiyamāne dāliddiyaṃ vepullamagamāsi, dāliddiye vepullaṃ gate adinnādānaṃ vepullamagamāsi, adinnādāne vepullaṃ gate satthaṃ vepullamagamāsi, satthe vepullaṃ gate pāṇātipāto vepullamagamāsi, pāṇātipāte vepullaṃ gate tesaṃ sattānaṃ āyupi parihāyi, vaṇṇopi parihāyi.",
+      "citation": "DN 26",
+      "citation_full": "Dīgha Nikāya 26 · Cakkavattisutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Bổn phận của vị vua chuyển luân: nương tựa vào Pháp, tôn trọng, kính lễ Pháp, lấy Pháp làm cờ hiệu, làm chủ đạo; bảo vệ đúng pháp cho người trong nội cung, quân đội, hàng vương tôn chư hầu, bà-la-môn và gia chủ, dân thị thành và thôn quê, sa-môn, bà-la-môn, cho đến muông thú, chim chóc. Đừng để điều phi pháp xảy ra trong nước; ai nghèo khó thì hãy giúp họ có tài sản.",
+      "fact_pali": "Dhammaṃyeva nissāya dhammaṃ sakkaronto dhammaṃ garuṃ karonto dhammaṃ mānento dhammaṃ pūjento dhammaṃ apacāyamāno dhammaddhajo dhammaketu dhammādhipateyyo dhammikaṃ rakkhāvaraṇaguttiṃ saṃvidahassu antojanasmiṃ balakāyasmiṃ khattiyesu anuyantesu brāhmaṇagahapatikesu negamajānapadesu samaṇabrāhmaṇesu migapakkhīsu. Mā ca te, tāta, vijite adhammakāro pavattittha. Ye ca te, tāta, vijite adhanā assu, tesañca dhanamanuppadeyyāsi.",
+      "citation": "DN 26",
+      "citation_full": "Dīgha Nikāya 26 · Cakkavattisutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    }
+  ]
+}

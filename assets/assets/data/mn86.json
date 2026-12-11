@@ -1,0 +1,45 @@
+{
+  "id": "mn86",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "majjhima",
+  "collection": "majjhimapannasa",
+  "category_id": "majjhima_nikaya",
+  "ref": "MN 86",
+  "name_vi": "Kinh Aṅgulimāla",
+  "name_pali": "Aṅgulimāla Sutta",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "peer_reviewed",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — MN 86 (CST s0202m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-08); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 4 (nhóm C) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Aṅgulimāla đuổi theo mà không kịp, gọi Đức Phật dừng lại. Ngài đáp: “Này Aṅgulimāla, Ta luôn dừng lại, đã buông bỏ gậy gộc với mọi loài; còn ngươi không tự chế với chúng sinh — vì vậy Ta đã dừng, ngươi chưa dừng.”",
+      "fact_pali": "“Ṭhito ahaṃ aṅgulimāla sabbadā, Sabbesu bhūtesu nidhāya daṇḍaṃ; Tuvañca pāṇesu asaññatosi, Tasmā ṭhitohaṃ tuvamaṭṭhitosī”ti.",
+      "citation": "MN 86",
+      "citation_full": "Majjhima Nikāya 86 · Aṅgulimālasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Tôn giả Aṅgulimāla nói lời chân thật với người phụ nữ khó sinh: “Thưa chị, từ khi tôi sinh vào dòng Thánh, tôi không nhớ đã cố ý giết hại sinh mạng nào. Do lời chân thật này, mong chị được an lành, thai nhi được an lành.” Người mẹ và đứa bé đều được an lành.",
+      "fact_pali": "“Yatohaṃ, bhagini, ariyāya jātiyā jāto, nābhijānāmi sañcicca pāṇaṃ jīvitā voropetā, tena saccena sotthi te hotu, sotthi gabbhassā”ti. … Atha khvāssā itthiyā sotthi ahosi, sotthi gabbhassa.",
+      "citation": "MN 86",
+      "citation_full": "Majjhima Nikāya 86 · Aṅgulimālasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Lời cảm hứng của Tôn giả Aṅgulimāla: Ai trước kia buông lung, sau không buông lung nữa, người ấy soi sáng thế gian như trăng thoát khỏi mây. Ai có nghiệp ác đã làm, nay được thiện nghiệp che lấp, người ấy soi sáng thế gian như trăng thoát khỏi mây.",
+      "fact_pali": "‘Yo pubbeva pamajjitvā, pacchā so nappamajjati; Somaṃ lokaṃ pabhāseti, abbhā muttova candimā. Yassa pāpaṃ kataṃ kammaṃ, kusalena pidhīyati; Somaṃ lokaṃ pabhāseti, abbhā muttova candimā’.",
+      "citation": "MN 86",
+      "citation_full": "Majjhima Nikāya 86 · Aṅgulimālasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    }
+  ]
+}

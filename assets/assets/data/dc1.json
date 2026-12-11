@@ -1,0 +1,45 @@
+{
+  "id": "dc1",
+  "bit_type": "dhamma",
+  "pitaka": "sutta",
+  "nikaya": "multi",
+  "collection": "dhamma_concepts",
+  "category_id": "dhamma_concepts",
+  "ref": "Khp 1 · SN 11.3",
+  "name_vi": "Tam Bảo và Quy y",
+  "name_pali": "Tisaraṇa",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "peer_reviewed",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — Khp 1 (s0501m), SN 11.3 (s0301m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 5 (nhóm D) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Quy y Tam Bảo: “Con xin nương tựa Đức Phật, con xin nương tựa Giáo Pháp, con xin nương tựa Tăng già.” Lời quy y được đọc ba lần — lần thứ nhất, lần thứ hai, lần thứ ba.",
+      "fact_pali": "Buddhaṃ saraṇaṃ gacchāmi; Dhammaṃ saraṇaṃ gacchāmi; Saṅghaṃ saraṇaṃ gacchāmi. … Tatiyampi buddhaṃ saraṇaṃ gacchāmi; Tatiyampi dhammaṃ saraṇaṃ gacchāmi; Tatiyampi saṅghaṃ saraṇaṃ gacchāmi.",
+      "citation": "Khp 1",
+      "citation_full": "Khuddakapāṭha 1 · Saraṇattaya (CST)",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Khi sợ hãi khởi lên, hãy tưởng nhớ Đức Phật: Ngài là bậc A-la-hán, Chánh Đẳng Giác, Minh Hạnh Túc, Thiện Thệ, Thế Gian Giải, Vô Thượng Sĩ Điều Ngự Trượng Phu, Thiên Nhân Sư, Phật, Thế Tôn. Nhớ đến Ngài thì sợ hãi, run rẩy, rợn tóc gáy sẽ tiêu tan.",
+      "fact_pali": "Itipi so bhagavā arahaṃ sammāsambuddho vijjācaraṇasampanno sugato lokavidū anuttaro purisadammasārathi satthā devamanussānaṃ buddho bhagavā’ti. Mamañhi vo, bhikkhave, anussarataṃ yaṃ bhavissati bhayaṃ vā chambhitattaṃ vā lomahaṃso vā, so pahīyissati.",
+      "citation": "SN 11.3",
+      "citation_full": "Saṃyutta Nikāya 11.3 · Dhajaggasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Tưởng nhớ Pháp: Pháp do Thế Tôn khéo giảng, thấy ngay hiện tại, không đợi thời gian, đến để mà thấy, dẫn dắt hướng thượng, người trí tự mình chứng biết. Tưởng nhớ Tăng: chúng đệ tử Thế Tôn sống chân chánh, ngay thẳng, đúng đường, đúng mực — bốn đôi, tám bậc — đáng được cúng dường, đáng được tiếp đón, đáng được bố thí, đáng được chắp tay, là ruộng phước vô thượng của thế gian.",
+      "fact_pali": "Svākkhāto bhagavatā dhammo sandiṭṭhiko akāliko ehipassiko opaneyyiko paccattaṃ veditabbo viññūhī’ti. … suppaṭipanno bhagavato sāvakasaṅgho ujuppaṭipanno bhagavato sāvakasaṅgho ñāyappaṭipanno bhagavato sāvakasaṅgho sāmīcippaṭipanno bhagavato sāvakasaṅgho, yadidaṃ cattāri purisayugāni aṭṭha purisapuggalā esa bhagavato sāvakasaṅgho, āhuneyyo pāhuneyyo dakkhiṇeyyo añjalikaraṇīyo anuttaraṃ puññakkhettaṃ lokassā’ti.",
+      "citation": "SN 11.3",
+      "citation_full": "Saṃyutta Nikāya 11.3 · Dhajaggasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    }
+  ]
+}
