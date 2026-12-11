@@ -1,0 +1,14 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The INTERNET permission is required for development. Specifically,
+         the Flutter tool needs it to communicate with the running application
+         to allow setting breakpoints, to provide hot reload, etc.
+
+         Thiếu file này thì bản DEBUG không có INTERNET → app bị EPERM khi
+         bind 127.0.0.1 cho Dart VM service → "The Dart VM service is
+         listening on" không bao giờ xuất hiện → flutter drive treo
+         (lỗi "log reader stopped unexpectedly" / chờ VM Service vô hạn).
+         File profile vẫn có sẵn permission này; debug bị mất trong lúc
+         tay sửa thư mục android/ (xem build.gradle.kts).
+    -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+</manifest>
