@@ -51,8 +51,8 @@ cập nhật thì HUB thu hồi, người khác nhận lại được)
 | `CONTENT-016-SUA-TRICH-DAN` | Xử lý 7 dòng lệch trích dẫn + lệch định dạng D36 §2 ([phiếu](lanes/CONTENT-016-SUA-TRICH-DAN.md)) | `arena/3873cc65-microgems` | [#37](https://github.com/Pabhassaracitto/microgems/pull/37) | ✅ đã land (HUB cherry-pick): máy kiểm nhận sandhi `’nti`/`ī’ti` (+6 test, 32/32); 5 `fact_pali` sửa theo CST; `(CST)` + số kệ cho 22 `citation_full`; **154/154 KHỚP**; 22 dòng vòng 3 không bị đụng (HUB kiểm) | `34ef857` | 🟢 web | HUB tự đếm lại số kệ snp: đúng; snp2.4#10 HUB ghi 270–272 |
 | `CONTENT-017-HOIDONG-V4A` | Hội đồng vòng 4, cột ai_1, 3 dòng ([phiếu](lanes/CONTENT-017-HOIDONG-V4A.md)) | `arena/9090caa2-microgems` | [#39](https://github.com/Pabhassaracitto/microgems/pull/39) | ✅ đã land (HUB cherry-pick): 3 ĐẠT · 0 SỬA · 0 SAI | `598ed25` | 🟢 web | — |
 | `CONTENT-018-HOIDONG-V4B` | Hội đồng vòng 4, cột ai_2, 3 dòng ([phiếu](lanes/CONTENT-018-HOIDONG-V4B.md)) | `arena/50221169-microgems` | [#40](https://github.com/Pabhassaracitto/microgems/pull/40) | ✅ đã land (HUB cherry-pick): 3 ĐẠT · 0 SỬA · 0 SAI. Gộp với #39 → **154/154 `peer_reviewed`** (index v16) | `ece60ba` | 🟢 web | dc11#3 bản mới theo PO → vòng 5 |
-| `CONTENT-019-HOIDONG-V5A` | Hội đồng vòng 5, cột ai_1, dc2#3 + dc11#3 ([phiếu](lanes/CONTENT-019-HOIDONG-V5A.md)) | — | — | ⬜ chưa giao | — | — | — |
-| `CONTENT-020-HOIDONG-V5B` | Hội đồng vòng 5, cột ai_2, dc2#3 + dc11#3 ([phiếu](lanes/CONTENT-020-HOIDONG-V5B.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `CONTENT-019-HOIDONG-V5A` | Hội đồng vòng 5, cột ai_1, dc2#3 + dc11#3 ([phiếu](lanes/CONTENT-019-HOIDONG-V5A.md)) | `arena/13e57b0c-microgems` | [#43](https://github.com/Pabhassaracitto/microgems/pull/43) | ✅ đã land (HUB cherry-pick): 0 ĐẠT · 2 SỬA · 0 SAI — cả hai SỬA vì chưa mở được bản Minh Châu (D39), Pali khớp CST | `2f21709` | 🟢 web | đối chiếu bản Minh Châu |
+| `CONTENT-020-HOIDONG-V5B` | Hội đồng vòng 5, cột ai_2, dc2#3 + dc11#3 ([phiếu](lanes/CONTENT-020-HOIDONG-V5B.md)) | `arena/d8fd26a5-microgems` | [#44](https://github.com/Pabhassaracitto/microgems/pull/44) | ✅ đã land (HUB cherry-pick): 2 ĐẠT · 0 SỬA · 0 SAI. Gộp với #43 → 1 ĐẠT + 1 SỬA mỗi dòng → **vẫn 152/154** | `50663a7` | 🟢 web | đối chiếu bản Minh Châu |
 
 ## Thứ tự land dự kiến
 
@@ -241,4 +241,11 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
   Sửa dc2#3 (`aggaññāni` “được biết là tối sơ”, `rattaññāni` “được biết là lâu ngày”, đủ 4 vế `asaṃkiṇṇa…`) → `self_checked`;
   chỉnh thuật ngữ dc11#3; index v18, 152/154, 154/154 KHỚP (`HUB-SUA-VONG5.md`). THƯ-19/20 (chưa ai nhận) nay chấm
   2 dòng. HUB không mở được opentipitaka.org trong sandbox → vòng 5 phải đối chiếu thuật ngữ.
+- 2026-12-11 · HUB · Nghiệm thu: **#43** (THƯ-19 · `CONTENT-019-HOIDONG-V5A`) ✅, **#44** (THƯ-20 · `CONTENT-020-HOIDONG-V5B`) ✅
+  — cả hai dựa trên `f40e343`, mỗi PR đúng 1 file, `gop --thu` 2 dòng 0 lỗi, CI xanh → cherry-pick (bỏ commit đăng ký) +
+  `gop` thật. Kết quả: ai_1 **SỬA** cả dc2#3 và dc11#3, lý do duy nhất là chưa mở được bản dịch HT. Thích Minh Châu (không chỉ
+  ra lỗi nghĩa; Pali khớp CST); ai_2 **ĐẠT** cả hai. Theo D32 chưa đủ 2 ĐẠT → hai dòng vẫn `self_checked`, **152/154**, không
+  đổi gói nội dung (vẫn v18). Không dòng nào `disputed`. Không áp đề xuất câu của ai_1 (chính ai_1 ghi chưa xác nhận theo
+  bản Ngài). Bước tiếp chờ Thầy: đối chiếu bản Minh Châu (Tăng Chi Bộ, AN 8.39 và AN 3.65) rồi PO quyết, hoặc giao `ai_3`
+  cho phiên mở được opentipitaka.org. Không agent nào trong sandbox mở được nguồn này.
 
