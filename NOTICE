@@ -32,9 +32,12 @@ LICENSING MAP (Decision D37, docs/DECISIONS_v2.1.md)
 3. NOT covered by the licenses above (third-party sources keep their own terms):
    - Pali text (`fact_pali`, `name_pali`): Chaṭṭha Saṅgāyana Tipiṭaka (CST),
      © Vipassana Research Institute (VRI), https://tipitaka.org — used for
-     non-commercial study with attribution to VRI, per
-     https://github.com/VipassanaTech/tipitaka-xml (README). Written
-     permission requested (docs/legal/thu_xin_phep/).
+     non-commercial study with attribution to VRI, following the
+     condition stated in the README of
+     https://github.com/VipassanaTech/tipitaka-xml (that repository has
+     no LICENSE file; see docs/legal/KIEM_TRA_GIAY_PHEP_v1.md). A written
+     permission request to VRI (help@tipitaka.org) is being drafted;
+     until approval is received, VRI's terms prevail over this file.
    - Sutta numbering: SuttaCentral (https://suttacentral.net), CC0 1.0.
    - Vietnamese sutta titles follow the translation of the Most Venerable
      Thích Minh Châu (Đại Tạng Kinh Việt Nam); titles are cited with credit,
