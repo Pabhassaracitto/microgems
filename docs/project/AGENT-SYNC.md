@@ -46,9 +46,11 @@ cập nhật thì HUB thu hồi, người khác nhận lại được)
 | `CONTENT-012-NOTICE` | Kiểm kê giấy phép package gián tiếp + bản nháp NOTICE ([phiếu](lanes/CONTENT-012-NOTICE.md)) | `arena/1e5c324d-microgems` | [#31](https://github.com/Pabhassaracitto/microgems/pull/31) | 🟡 nghiệm thu lần 1 chưa đạt: kiểm kê 137/137 tốt (1 MPL-2.0 `dbus`, chỉ bản Linux) nhưng làm trên `f3fc011` trước D37 — thiếu câu trỏ `NOTICE`, thiếu kiểm tương thích PolyForm NC, còn câu "chưa có LICENSE"; về nháp | — | 🟢 | — |
 | `CONTENT-013-THU-XIN-PHEP` | Bản nháp thư xin phép VRI và đơn vị giữ bản dịch HT. Minh Châu ([phiếu](lanes/CONTENT-013-THU-XIN-PHEP.md)) | `arena/a4287fcc-microgems` | [#33](https://github.com/Pabhassaracitto/microgems/pull/33) | ✅ đã land (HUB cherry-pick; phiên không sửa sau nghiệm thu lần 1 nên HUB tự sửa 4 điểm): [thư VRI en/vi + thư Minh Châu + README](../legal/thu_xin_phep/README.md) | `861b778` `4374b82` | 🟢 | **Thầy điền tên/ngày và gửi**; xác minh đơn vị giữ quyền bản dịch trước khi gửi thư Minh Châu |
 | `APP-004-NGUON-GIAY-PHEP` | Mục "Nguồn & giấy phép" trong app, D37 ([phiếu](lanes/APP-004-NGUON-GIAY-PHEP.md)) | `arena/001dd683-microgems` | [#34](https://github.com/Pabhassaracitto/microgems/pull/34) | ✅ đã land: màn 6 nhóm nguồn khớp `NOTICE`, mục ở cả 2 chỗ Cài đặt (Bé + Hành giả), nút LicensePage, Noto OFL vào LicenseRegistry; 4 widget test | `7e7226d` `fea3513` `c30fdc5` | 🟢 web · Android (`2dbc02f`) · offline E2E | Chưa mở trên máy thật |
-| `CONTENT-014-HOIDONG-V3A` | Hội đồng vòng 3, cột ai_1, 22 dòng ([phiếu](lanes/CONTENT-014-HOIDONG-V3A.md)) | — | — | ⬜ chưa giao | — | — | — |
-| `CONTENT-015-HOIDONG-V3B` | Hội đồng vòng 3, cột ai_2, 22 dòng ([phiếu](lanes/CONTENT-015-HOIDONG-V3B.md)) | — | — | ⬜ chưa giao | — | — | — |
-| `CONTENT-016-SUA-TRICH-DAN` | Xử lý 7 dòng lệch trích dẫn + lệch định dạng D36 §2 ([phiếu](lanes/CONTENT-016-SUA-TRICH-DAN.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `CONTENT-014-HOIDONG-V3A` | Hội đồng vòng 3, cột ai_1, 22 dòng ([phiếu](lanes/CONTENT-014-HOIDONG-V3A.md)) | `arena/5d7fd250-microgems` | [#35](https://github.com/Pabhassaracitto/microgems/pull/35) | ✅ đã land (HUB cherry-pick): 21 ĐẠT · 1 SỬA (mn21#3) · 0 SAI; Pali khớp CST 22/22 | `40ba018` | 🟢 web | — |
+| `CONTENT-015-HOIDONG-V3B` | Hội đồng vòng 3, cột ai_2, 22 dòng ([phiếu](lanes/CONTENT-015-HOIDONG-V3B.md)) | `arena/47f6ac45-microgems` | [#36](https://github.com/Pabhassaracitto/microgems/pull/36) | ✅ đã land (HUB cherry-pick): 20 ĐẠT · 2 SỬA (dc2#3, dc11#3) · 0 SAI. Gộp với #35 → **151/154 `peer_reviewed`** | `7a7de26` | 🟢 web | 3 dòng → vòng 4 (CONTENT-017/018) |
+| `CONTENT-016-SUA-TRICH-DAN` | Xử lý 7 dòng lệch trích dẫn + lệch định dạng D36 §2 ([phiếu](lanes/CONTENT-016-SUA-TRICH-DAN.md)) | `arena/3873cc65-microgems` | [#37](https://github.com/Pabhassaracitto/microgems/pull/37) | ✅ đã land (HUB cherry-pick): máy kiểm nhận sandhi `’nti`/`ī’ti` (+6 test, 32/32); 5 `fact_pali` sửa theo CST; `(CST)` + số kệ cho 22 `citation_full`; **154/154 KHỚP**; 22 dòng vòng 3 không bị đụng (HUB kiểm) | `c774f18` | 🟢 web | HUB tự đếm lại số kệ snp: đúng; snp2.4#10 HUB ghi 270–272 |
+| `CONTENT-017-HOIDONG-V4A` | Hội đồng vòng 4, cột ai_1, 3 dòng ([phiếu](lanes/CONTENT-017-HOIDONG-V4A.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `CONTENT-018-HOIDONG-V4B` | Hội đồng vòng 4, cột ai_2, 3 dòng ([phiếu](lanes/CONTENT-018-HOIDONG-V4B.md)) | — | — | ⬜ chưa giao | — | — | — |
 
 ## Thứ tự land dự kiến
 
@@ -211,4 +213,10 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
   #23 (THƯ-04) · #24 (THƯ-05) · #25 (THƯ-06) · #26 (THƯ-07) · #27 (THƯ-08) · #28 (THƯ-09) · #30 (THƯ-10) · #33 (THƯ-12) · #34 (THƯ-13).
   Rebase-merge viết lại SHA → HUB đồng bộ theo `main` (§6b), SHA trong bảng đã đổi sang SHA trên `main`.
   Mời PR đang mở rebase lên HUB: #31 (THƯ-11), #35 (THƯ-14), #36 (THƯ-15), #37 (THƯ-16).
+- 2026-12-11 · HUB · Nghiệm thu: **#37** (THƯ-16 · `CONTENT-016-SUA-TRICH-DAN`) ✅, **#35** (THƯ-14 · `CONTENT-014-HOIDONG-V3A`) ✅,
+  **#36** (THƯ-15 · `CONTENT-015-HOIDONG-V3B`) ✅ — cherry-pick (phiên chưa rebase sau phát hành). HUB kiểm #37: chỉ đổi
+  `fact_pali`/`citation_full`, 0/22 dòng vòng 3 bị đụng, 154/154 KHỚP, số kệ snp đúng `paranum` CST. Hai file Hội đồng
+  phủ đúng 22 khoá `vong3_danh_sach.txt` → `gop` thật + import → **151/154 `peer_reviewed`**, index v14.
+  HUB sửa 3 dòng SỬA theo đề xuất (D32 → `self_checked`, xoá `ai_*`) + `snp2.4#10` "kệ 270–272 (CST)" (D38), index v15,
+  nhật ký `docs/review/sua_doi/HUB-SUA-VONG3.md`. Mở THƯ-17/18 Hội đồng vòng 4 (3 dòng, `vong4_danh_sach.txt`).
 

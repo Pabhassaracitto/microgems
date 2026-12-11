@@ -19,7 +19,7 @@
 | KHÔNG MỞ ĐƯỢC NGUỒN | 0 |
 | **Tổng** | **154** |
 
-Kiểm thêm định dạng trích dẫn (D36 §2): **153** dòng đúng · **1** dòng lệch (xem mục đề xuất HUB).
+Kiểm thêm định dạng trích dẫn (D36 §2): **154** dòng đúng · **0** dòng lệch (xem mục đề xuất HUB).
 
 
 ## Bảng chi tiết
@@ -179,7 +179,7 @@ Kiểm thêm định dạng trích dẫn (D36 §2): **153** dòng đúng · **1*
 | snp2.4#7 | Sn 2.4 | s0501m · 1/1 đoạn | KHỚP | mã CST suy ra (source_note không nêu mã) |
 | snp2.4#8 | Sn 2.4 | s0501m · 1/1 đoạn | KHỚP | mã CST suy ra (source_note không nêu mã) |
 | snp2.4#9 | Sn 2.4 | s0501m · 1/1 đoạn | KHỚP | mã CST suy ra (source_note không nêu mã) |
-| snp2.4#10 | Sn 2.4 | s0501m · 1/1 đoạn | KHỚP | mã CST suy ra (source_note không nêu mã); kệ thiếu nhãn `(CST)` trong citation_full (D36 §2); citation_full thiếu số kệ theo CST (D36 §2) |
+| snp2.4#10 | Sn 2.4 | s0501m · 1/1 đoạn | KHỚP | mã CST suy ra (source_note không nêu mã) |
 
 ## Lệch kết quả — cần người mở lại nguồn
 
@@ -187,11 +187,7 @@ Không có: cả 154 dòng đều KHỚP.
 
 ## Lệch định dạng — đề xuất HUB sửa (con không sửa `assets/data/**`)
 
-1 dòng lệch D36 §2:
-
-- **snp2.4#10** (Sn 2.4): kệ thiếu nhãn `(CST)` trong citation_full (D36 §2); citation_full thiếu số kệ theo CST (D36 §2)
-
-Đề xuất: bổ sung nhãn `(CST)` và số kệ vào `citation_full` các dòng kệ (Sn/Bv/Khp…), giữ nguyên `citation`/`ref`.
+Không có.
 
 ## Cách chạy lại
 

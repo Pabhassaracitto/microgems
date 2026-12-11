@@ -93,9 +93,11 @@ Trả lời Thầy bằng tiếng Việt, xưng con.
 | THƯ-11 | `CONTENT-012-NOTICE` | Kiểm kê giấy phép package gián tiếp + bản nháp NOTICE | 🔨 ĐANG LÀM (PR #31, đang sửa theo nghiệm thu) |
 | THƯ-12 | `CONTENT-013-THU-XIN-PHEP` | Bản nháp thư xin phép VRI và đơn vị giữ bản dịch HT. Thích Minh Châu | ✅ ĐÃ LAND (PR #33, HUB cherry-pick + sửa 4 điểm) |
 | THƯ-13 | `APP-004-NGUON-GIAY-PHEP` | Mục "Nguồn & giấy phép" trong app (D37) | ✅ ĐÃ LAND (PR #34, `7e7226d`) |
-| THƯ-14 | `CONTENT-014-HOIDONG-V3A` | Hội đồng AI vòng 3, cột ai_1, 22 dòng | 📬 CHỜ NHẬN |
-| THƯ-15 | `CONTENT-015-HOIDONG-V3B` | Hội đồng AI vòng 3, cột ai_2, 22 dòng | 📬 CHỜ NHẬN |
-| THƯ-16 | `CONTENT-016-SUA-TRICH-DAN` | Xử lý 7 dòng lệch trích dẫn + lệch định dạng D36 §2 | 📬 CHỜ NHẬN |
+| THƯ-14 | `CONTENT-014-HOIDONG-V3A` | Hội đồng AI vòng 3, cột ai_1, 22 dòng | ✅ ĐÃ LAND (PR #35, HUB cherry-pick) |
+| THƯ-15 | `CONTENT-015-HOIDONG-V3B` | Hội đồng AI vòng 3, cột ai_2, 22 dòng | ✅ ĐÃ LAND (PR #36, HUB cherry-pick) |
+| THƯ-16 | `CONTENT-016-SUA-TRICH-DAN` | Xử lý 7 dòng lệch trích dẫn + lệch định dạng D36 §2 | ✅ ĐÃ LAND (PR #37, HUB cherry-pick) |
+| THƯ-17 | `CONTENT-017-HOIDONG-V4A` | Hội đồng AI vòng 4, cột ai_1, 3 dòng | 📬 CHỜ NHẬN |
+| THƯ-18 | `CONTENT-018-HOIDONG-V4B` | Hội đồng AI vòng 4, cột ai_2, 3 dòng | 📬 CHỜ NHẬN |
 
 Ký hiệu: 📬 CHỜ NHẬN · 🔨 ĐANG LÀM (có PR nháp) · ✅ ĐÃ ĐÓNG (đã land) · 🚫 HUỶ.
 Các việc trước THƯ-01 được giao bằng prompt dán tay (xem [`lanes/PROMPTS.md`](lanes/PROMPTS.md)).
@@ -108,6 +110,8 @@ THƯ-12 độc lập (mỗi thư một vùng file riêng trong `docs/legal/`), n
 THƯ-13 (code app) độc lập với mọi thư khác. **THƯ-14 và THƯ-15** là đường găng tới launch
 (Hội đồng vòng 3, hai người chấm độc lập — mở hai phiên khác nhau, không phải phiên đã làm THƯ-10).
 THƯ-16 chừa 22 dòng vòng 3 nên chạy song song với THƯ-14/15 được.
+**THƯ-17 và THƯ-18** (Hội đồng vòng 4, 3 dòng) là bước cuối tới 154/154 `peer_reviewed`: hai phiên
+KHÁC nhau, không phải phiên đã làm THƯ-14 hoặc THƯ-15.
 
 ---
 
@@ -279,4 +283,24 @@ THƯ-16 chừa 22 dòng vòng 3 nên chạy song song với THƯ-14/15 được.
 - **Việc:** sửa máy kiểm nhận sandhi `’ti`/`’nti` (có test khoá), sửa `fact_pali` lỗi chép thật cho khớp nguyên văn CST, thêm `(CST)` + số kệ vào `citation_full` các dòng kệ; chạy lại báo cáo Verified_Citations.
 - **Ràng buộc:** sửa cơ học theo D38 (giữ `qa_status`, `ai_*`), có nhật ký. **Không** sửa 22 dòng trong `vong3_danh_sach.txt`, không đụng `fact_vi`, audio.
 - **Nghiệm thu:** báo cáo KHỚP ≥ 153/154, test máy kiểm xanh, `hoi_dong.py tinh-trang` vẫn 132 ĐẠT kép, CI xanh.
+
+### THƯ-17 — HUB → agent: Hội đồng AI vòng 4, cột ai_1 (2026-12-11)
+
+> CẤP VIỆC: `CONTENT-017-HOIDONG-V4A`
+
+- **Phiếu:** [`lanes/CONTENT-017-HOIDONG-V4A.md`](lanes/CONTENT-017-HOIDONG-V4A.md)
+- **Việc:** chấm độc lập 3 dòng HUB đã sửa sau vòng 3 (`docs/review/vong4_danh_sach.txt`: mn21#3, dc2#3, dc11#3), cột `ai_1`, theo 5 tiêu chí + D36.
+- **Ràng buộc:** chỉ viết `docs/review/hoi_dong/CONTENT-017-HOIDONG-V4A.md`. Không đọc file Hội đồng khác hay cột `ai_*`.
+- **Loại trừ:** phiên đã làm THƯ-14 hoặc THƯ-15, hoặc đã nhận THƯ-18, không nhận thư này.
+- **Nghiệm thu:** `hoi_dong.py gop --thu` đủ 3 dòng, 0 lỗi; PR ghi số ĐẠT/SỬA/SAI; CI xanh.
+
+### THƯ-18 — HUB → agent: Hội đồng AI vòng 4, cột ai_2 (2026-12-11)
+
+> CẤP VIỆC: `CONTENT-018-HOIDONG-V4B`
+
+- **Phiếu:** [`lanes/CONTENT-018-HOIDONG-V4B.md`](lanes/CONTENT-018-HOIDONG-V4B.md)
+- **Việc:** chấm độc lập 3 dòng HUB đã sửa sau vòng 3 (`docs/review/vong4_danh_sach.txt`: mn21#3, dc2#3, dc11#3), cột `ai_2`, theo 5 tiêu chí + D36.
+- **Ràng buộc:** chỉ viết `docs/review/hoi_dong/CONTENT-018-HOIDONG-V4B.md`. Không đọc file Hội đồng khác hay cột `ai_*`.
+- **Loại trừ:** phiên đã làm THƯ-14 hoặc THƯ-15, hoặc đã nhận THƯ-17, không nhận thư này.
+- **Nghiệm thu:** `hoi_dong.py gop --thu` đủ 3 dòng, 0 lỗi; PR ghi số ĐẠT/SỬA/SAI; CI xanh.
 

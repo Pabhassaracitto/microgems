@@ -1,0 +1,4 @@
+# Hội đồng AI vòng 4 — 3 dòng cần chấm lại (sau HUB sửa theo vòng 3, index v15). Một dòng một khoá bit#level, kèm nhóm.
+mn21#3	C
+dc2#3	D
+dc11#3	D
