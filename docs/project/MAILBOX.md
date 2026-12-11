@@ -98,8 +98,8 @@ Trả lời Thầy bằng tiếng Việt, xưng con.
 | THƯ-16 | `CONTENT-016-SUA-TRICH-DAN` | Xử lý 7 dòng lệch trích dẫn + lệch định dạng D36 §2 | ✅ ĐÃ LAND (PR #37, HUB cherry-pick) |
 | THƯ-17 | `CONTENT-017-HOIDONG-V4A` | Hội đồng AI vòng 4, cột ai_1, 3 dòng | ✅ ĐÃ LAND (PR #39, HUB cherry-pick) |
 | THƯ-18 | `CONTENT-018-HOIDONG-V4B` | Hội đồng AI vòng 4, cột ai_2, 3 dòng | ✅ ĐÃ LAND (PR #40, HUB cherry-pick) |
-| THƯ-19 | `CONTENT-019-HOIDONG-V5A` | Hội đồng AI vòng 5, cột ai_1, dc2#3 + dc11#3 | 📬 CHỜ NHẬN |
-| THƯ-20 | `CONTENT-020-HOIDONG-V5B` | Hội đồng AI vòng 5, cột ai_2, dc2#3 + dc11#3 | 📬 CHỜ NHẬN |
+| THƯ-19 | `CONTENT-019-HOIDONG-V5A` | Hội đồng AI vòng 5, cột ai_1, dc2#3 + dc11#3 | ✅ ĐÃ LAND (PR #43, HUB cherry-pick) |
+| THƯ-20 | `CONTENT-020-HOIDONG-V5B` | Hội đồng AI vòng 5, cột ai_2, dc2#3 + dc11#3 | ✅ ĐÃ LAND (PR #44, HUB cherry-pick) |
 
 Ký hiệu: 📬 CHỜ NHẬN · 🔨 ĐANG LÀM (có PR nháp) · ✅ ĐÃ ĐÓNG (đã land) · 🚫 HUỶ.
 Các việc trước THƯ-01 được giao bằng prompt dán tay (xem [`lanes/PROMPTS.md`](lanes/PROMPTS.md)).
@@ -115,7 +115,8 @@ THƯ-16 chừa 22 dòng vòng 3 nên chạy song song với THƯ-14/15 được.
 **THƯ-17 và THƯ-18** (Hội đồng vòng 4, 3 dòng) là bước cuối tới 154/154 `peer_reviewed`: hai phiên
 KHÁC nhau, không phải phiên đã làm THƯ-14 hoặc THƯ-15.
 **THƯ-19 và THƯ-20** (Hội đồng vòng 5, 2 dòng dc2#3 + dc11#3 theo PO, D39) là bước cuối tới 154/154: hai phiên
-KHÁC nhau, không phải phiên đã làm THƯ-14, 15, 17 hoặc 18.
+KHÁC nhau, không phải phiên đã làm THƯ-14, 15, 17 hoặc 18. Đã land: ai_1 2 SỬA (chỉ vì chưa mở được bản Minh Châu),
+ai_2 2 ĐẠT → hai dòng vẫn `self_checked`, chờ đối chiếu bản dịch HT. Thích Minh Châu (xem AGENT-SYNC).
 
 ---
 
