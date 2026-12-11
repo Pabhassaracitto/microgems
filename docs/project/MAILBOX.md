@@ -84,15 +84,15 @@ Trả lời Thầy bằng tiếng Việt, xưng con.
 | THƯ-02 | `CONTENT-007-HOIDONG-V2B` | Hội đồng AI vòng 2, cột ai_2, 69 dòng | ✅ ĐÃ LAND (PR #22, `83e9879`) |
 | THƯ-03 | `IMG-003-VE-LAI-DC11` | Vẽ lại ảnh dc11 | ✅ ĐÃ LAND (PR #21, `f163be6`) |
 | THƯ-04 | `CONTENT-008-KIEM-TRICH-DAN` | Máy kiểm trích dẫn Pali 154 sự thật (Verified_Citations_v1) | ✅ ĐÃ LAND (PR #23, HUB cherry-pick) |
-| THƯ-05 | `CONTENT-009-TEN-VIET-49` | Đề xuất chuẩn hoá tên Việt 49 Bit theo HT. Thích Minh Châu | ✅ ĐÃ LAND (PR #24, `3513328`) |
-| THƯ-06 | `CONTENT-010-GIAY-PHEP` | Bản kiểm tra giấy phép v1 (Plan 0.3) | ✅ ĐÃ LAND (PR #25, `8270028`) |
-| THƯ-07 | `TEST-002-HIEU-NANG` | Công cụ đo hiệu năng D27 + 60 FPS | ✅ ĐÃ LAND (PR #26, HUB squash `3a168cc`) |
+| THƯ-05 | `CONTENT-009-TEN-VIET-49` | Đề xuất chuẩn hoá tên Việt 49 Bit theo HT. Thích Minh Châu | ✅ ĐÃ LAND (PR #24, `8bea3b7`) |
+| THƯ-06 | `CONTENT-010-GIAY-PHEP` | Bản kiểm tra giấy phép v1 (Plan 0.3) | ✅ ĐÃ LAND (PR #25, `45b3ea9`) |
+| THƯ-07 | `TEST-002-HIEU-NANG` | Công cụ đo hiệu năng D27 + 60 FPS | ✅ ĐÃ LAND (PR #26, HUB squash `a083c10`) |
 | THƯ-08 | `WEB-004-WEBKIT-FIREFOX` | Kiểm offline trên WebKit (gần Safari) và Firefox | ✅ ĐÃ LAND (PR #27, HUB cherry-pick) |
-| THƯ-09 | `APP-003-VONG-DOI-D28` | Đối chiếu Lifecycle + Dashboard với MicroView PRD v4.0 | ✅ ĐÃ LAND (PR #28, `d30af85`) |
-| THƯ-10 | `CONTENT-011-SUA-VONG2` | Sửa 22 dòng Hội đồng vòng 2 còn SỬA | ✅ ĐÃ LAND (PR #30, `4bff618`) |
+| THƯ-09 | `APP-003-VONG-DOI-D28` | Đối chiếu Lifecycle + Dashboard với MicroView PRD v4.0 | ✅ ĐÃ LAND (PR #28, `ae9b698`) |
+| THƯ-10 | `CONTENT-011-SUA-VONG2` | Sửa 22 dòng Hội đồng vòng 2 còn SỬA | ✅ ĐÃ LAND (PR #30, `c02b58c`) |
 | THƯ-11 | `CONTENT-012-NOTICE` | Kiểm kê giấy phép package gián tiếp + bản nháp NOTICE | 🔨 ĐANG LÀM (PR #31, đang sửa theo nghiệm thu) |
 | THƯ-12 | `CONTENT-013-THU-XIN-PHEP` | Bản nháp thư xin phép VRI và đơn vị giữ bản dịch HT. Thích Minh Châu | ✅ ĐÃ LAND (PR #33, HUB cherry-pick + sửa 4 điểm) |
-| THƯ-13 | `APP-004-NGUON-GIAY-PHEP` | Mục "Nguồn & giấy phép" trong app (D37) | ✅ ĐÃ LAND (PR #34, `29cf3e6`) |
+| THƯ-13 | `APP-004-NGUON-GIAY-PHEP` | Mục "Nguồn & giấy phép" trong app (D37) | ✅ ĐÃ LAND (PR #34, `7e7226d`) |
 | THƯ-14 | `CONTENT-014-HOIDONG-V3A` | Hội đồng AI vòng 3, cột ai_1, 22 dòng | 📬 CHỜ NHẬN |
 | THƯ-15 | `CONTENT-015-HOIDONG-V3B` | Hội đồng AI vòng 3, cột ai_2, 22 dòng | 📬 CHỜ NHẬN |
 | THƯ-16 | `CONTENT-016-SUA-TRICH-DAN` | Xử lý 7 dòng lệch trích dẫn + lệch định dạng D36 §2 | 📬 CHỜ NHẬN |
