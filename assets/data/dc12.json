@@ -11,7 +11,7 @@
   "image": "",
   "audio_vi": "",
   "audio_pali": "",
-  "qa_status": "self_checked",
+  "qa_status": "peer_reviewed",
   "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — SN 46.55 (s0305m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 5 (nhóm D) — chờ Hội đồng AI duyệt (D32).",
   "intelligence_programs": [
     {
@@ -20,9 +20,10 @@
       "fact_pali": "Yasmiṃ kho, brāhmaṇa, samaye kāmarāgapariyuṭṭhitena cetasā viharati kāmarāgaparetena, uppannassa ca kāmarāgassa nissaraṇaṃ yathābhūtaṃ nappajānāti, attatthampi tasmiṃ samaye yathābhūtaṃ na jānāti na passati, paratthampi tasmiṃ samaye yathābhūtaṃ na jānāti na passati, ubhayatthampi tasmiṃ samaye yathābhūtaṃ na jānāti na passati; dīgharattaṃ sajjhāyakatāpi mantā nappaṭibhanti, pageva asajjhāyakatā. …pe…",
       "citation": "SN 46.55",
       "citation_full": "Saṃyutta Nikāya 46.55 · Saṅgāravasutta",
-      "qa_status": "self_checked",
+      "qa_status": "peer_reviewed",
       "chu_giai_vi": "Trong cùng bài kinh, khuôn này được lặp cho bốn triền cái còn lại: sân, hôn trầm-thụy miên, trạo hối và nghi.",
-      "chu_giai_nguon": "Saṃyutta Nikāya 46.55 · Saṅgāravasutta (CST; phần lược bằng …pe…)."
+      "chu_giai_nguon": "Saṃyutta Nikāya 46.55 · Saṅgāravasutta (CST; phần lược bằng …pe…).",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
     },
     {
       "level": 2,
