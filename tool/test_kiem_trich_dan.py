@@ -85,6 +85,46 @@ class DoiChieu(unittest.TestCase):
         self.assertEqual(r["ket_qua"], "KHỚP")
 
 
+class Sandhi(unittest.TestCase):
+    def check(self, source, fact, expected="KHỚP"):
+        self.assertEqual(ktd.doi_chieu(ktd.chuan_hoa(source), fact)["ket_qua"], expected)
+
+    def test_nti_hai_chieu(self):
+        for quote in ["’", "’’", "”", '"', "'"]:
+            a = "taṃ tesaṃ maṅgalamuttama" + quote + "nti."
+            b = "taṃ tesaṃ maṅgalamuttamaṃ”ti."
+            with self.subTest(quote=quote):
+                self.check(a, b)
+                self.check(b, a)
+
+    def test_i_ti_hai_chieu(self):
+        self.check("sammāsamādhī’’ti.", "sammāsamādhi”ti.")
+        self.check("sammāsamādhi”ti.", "sammāsamādhī’ti.")
+
+    def test_doan_dung_truoc_ti(self):
+        self.check("ayaṃ vuccati sammāsamādhī’’ti.", "ayaṃ vuccati sammāsamādhi.")
+        # Không làm hỏng đoạn vốn khớp và kết thúc bằng ī trước ti.
+        self.check("evamakkhāyī’’ti.", "evamakkhāyī.")
+
+    def test_khong_che_loi_dau_dai(self):
+        for a, b in [("suvaco", "sūvaco"), ("muni", "munī"),
+                     ("sammāsamādhi", "sammāsamādhī"),
+                     ("kālaṅkareyya", "kālaṃ kareyya")]:
+            self.check(a, b, "KHÔNG KHỚP")
+            self.check(b, a, "KHÔNG KHỚP")
+
+    def test_khong_tu_bo_ti(self):
+        self.check("santo ācikkhate muni.", "santo ācikkhate muni’ti.", "KHÔNG KHỚP")
+        self.check("abbhā muttova candimā.", "abbhā muttova candimā’ti.", "KHÔNG KHỚP")
+        self.check("maṅgalamuttamanti.", "maṅgalamuttamaṃ”ti.", "KHÔNG KHỚP")
+
+    def test_sandhi_van_giu_thu_tu(self):
+        self.check("sammāsamādhī’’ti. paṭhamaṃ.",
+                   "paṭhamaṃ … sammāsamādhi”ti.", "MỘT PHẦN")
+        self.check("sammāsamādhī’’ti.",
+                   "sammāsamādhi”ti … sammāsamādhi”ti", "MỘT PHẦN")
+
+
 class DocFile(unittest.TestCase):
     def test_note_bi_loai(self):
         # Câu chứa đúng ranh giới quanh <note>: nếu giữ chú thích sẽ KHÔNG KHỚP.
