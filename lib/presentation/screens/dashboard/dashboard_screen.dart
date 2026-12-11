@@ -964,7 +964,12 @@ class _PractitionerCategoryTile extends ConsumerWidget {
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: Colors.grey.shade100),
         ),
-        child: ListTile(
+        // Material trong suốt: Flutter test bắt lỗi "ListTile background
+        // color or ink splashes may be invisible" khi ListTile nằm trong
+        // DecoratedBox có nền → làm test D27 đỏ.
+        child: Material(
+          color: Colors.transparent,
+          child: ListTile(
           leading: Text(data.emoji, style: const TextStyle(fontSize: 26)),
           title: Text(
             data.displayName,
@@ -1001,6 +1006,7 @@ class _PractitionerCategoryTile extends ConsumerWidget {
             context,
             profile: profile,
             categoryId: categoryId,
+          ),
           ),
         ),
       ),
@@ -1779,7 +1785,11 @@ class _CategoryPickerSheet extends ConsumerWidget {
                             : Colors.grey.shade100,
                       ),
                     ),
-                    child: ListTile(
+                    // Material trong suốt — tránh lỗi test "ListTile
+                    // background color or ink splashes may be invisible".
+                    child: Material(
+                      color: Colors.transparent,
+                      child: ListTile(
                       leading: Text(
                         cat.emoji,
                         style: const TextStyle(fontSize: 24),
@@ -1829,8 +1839,9 @@ class _CategoryPickerSheet extends ConsumerWidget {
                                     profileId: profile.id,
                                     categoryId: cat.id,
                                   );
-                              Navigator.pop(context);
+                                  Navigator.pop(context);
                             },
+                    ),
                     ),
                   );
                 },

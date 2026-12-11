@@ -128,6 +128,20 @@ jobs:
                   joined = ' | '.join(b[:300] for b in crash)
                   print(f'::error title=flutter drive::{esc(joined)}')
                   lines.append(f'- ❌ log: {joined[:500]}')
+              # Bằng chứng lỗi TEST — quét TOÀN file (tail 25 không tới đoạn
+              # exception ở giữa log); không thấy thì annotation vô dụng).
+              try:
+                  full = open('build/hieu_nang/hieu-nang.log', encoding='utf-8', errors='replace').read().splitlines()
+                  exc = [r for r in full if re.search(
+                      r'EXCEPTION CAUGHT|Test failed|TestFailure|Expected:|Actual:|'
+                      r'error-causing widget|overflowed by|Multiple exceptions|'
+                      r'ListTile background|was thrown', r)][:40]
+                  if exc:
+                      j2 = ' | '.join(b[:300] for b in exc)
+                      print(f'::error title=Exception (test)::{esc(j2)}')
+                      lines.append(f'- ❌ exception: {j2[:500]}')
+              except FileNotFoundError:
+                  pass
           else:
               print('::warning title=Đo hiệu năng::Không có hieu-nang.log — script trong emulator-runner chưa chạy được.')
               lines.append('- Không có hieu-nang.log.')
