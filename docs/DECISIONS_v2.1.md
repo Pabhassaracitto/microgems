@@ -211,6 +211,35 @@ thêm: câu chú giải **mặc định ẩn, bật lên được khi cần**.
   làm. Hai việc chạy song song được: tên trường đã chốt ở đây, và app hiện tại bỏ qua
   trường lạ trong JSON.
 
+### D37 — Giấy phép: phi thương mại, bắt buộc ghi nguồn 🧱 (2026-12-11)
+
+Thầy chỉ thị: *"Chọn bản nào mà phi thương mại đó. Nên ghi nguồn để đảm bảo gốc gác."*
+Căn cứ bản kiểm tra `docs/legal/KIEM_TRA_GIAY_PHEP_v1.md` (CONTENT-010).
+
+- **Mã nguồn:** [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)
+  (file `LICENSE`). Lý do chọn thay cho CC BY-NC: đây là giấy phép viết riêng cho phần mềm
+  (có cấp quyền sáng chế, điều khoản rõ cho bản sửa đổi), cho phép rõ ràng việc học cá nhân,
+  **tu tập tôn giáo** (religious observance) và tổ chức từ thiện, giáo dục, tôn giáo; cấm dùng
+  thương mại. Điều khoản *Notices* buộc mọi bản sao giữ các dòng `Required Notice:` → ghi nguồn
+  bắt buộc.
+- **Nội dung dự án tự làm** (diễn ý tiếng Việt, cấu trúc thẻ, ảnh Bit, audio tiếng Việt, tài
+  liệu): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (file
+  `LICENSE-CONTENT`). **BY** = phải ghi nguồn; **NC** = phi thương mại; **SA** = bản phái sinh
+  phải giữ cùng giấy phép, nên không ai đóng gói lại thành sản phẩm bán được. Cùng giấy phép với
+  opentipitaka.org.
+- **Không thuộc hai giấy phép trên:** văn bản Pali CST (giữ điều kiện của VRI: phi thương mại,
+  ghi công VRI; đang xin phép bằng văn bản), số hiệu SuttaCentral (CC0), tên kinh theo bản dịch
+  HT. Thích Minh Châu (ghi công, chỉ diễn ý), font Noto (OFL), package (giấy phép riêng). Bản đồ
+  đầy đủ ở file `NOTICE`.
+- **Ghi nguồn trong app:** mục "Nguồn & giấy phép" ở Cài đặt, ghi công VRI, SuttaCentral,
+  HT. Thích Minh Châu, Noto, Arena.ai, và giấy phép của MicroGems (việc `APP-004-NGUON-GIAY-PHEP`).
+  Đây là nghĩa vụ ghi công của nguồn đang dùng, không phải tính năng mới, nên không trái D21.
+- **Hệ quả:** hai giấy phép này **không** phải "mã nguồn mở" theo định nghĩa OSI (vì cấm thương
+  mại); đổi lại khớp tinh thần pháp thí và điều kiện phi thương mại của VRI. Chủ bản quyền ghi
+  trong `NOTICE` là "Pabhassaracitto and the MicroGems contributors". Mọi PR từ nay mặc nhiên
+  đóng góp theo hai giấy phép này (ghi ở `AGENTS.md`). Đây là bản ghi kỹ thuật, không phải ý
+  kiến pháp lý.
+
 ## 2. Launch Criteria v2.1 (thay Phần 5 của Spec v2.0 — vẫn áp dụng D19: thiếu 1 = không launch)
 
 | # | Tiêu chí | Thay đổi so với v2.0 |

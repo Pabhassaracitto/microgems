@@ -51,6 +51,15 @@
 
    Câu đó cũng là câu đầu tiên trong báo cáo đầu tiên gửi Thầy. Hai PR cùng mã: HUB
    giữ PR **tạo sớm hơn**, đóng PR sau; người mất việc nhận thư khác.
+
+   **3b. KIỂM LẠI NGAY sau khi mở PR** (hai phiên có thể nhận cùng lúc, cách nhau vài giây):
+   ```bash
+   gh pr list -R Pabhassaracitto/microgems --state open --search '<MÃ> in:title' \
+     --json number,createdAt,headRefName
+   ```
+   Có PR cùng mã **tạo sớm hơn** PR của con ⇒ con đóng PR của mình
+   (`gh pr close <số> --comment "nhường PR #<số sớm hơn>"`), quay lại bước 1 và nhận thư 📬
+   kế tiếp **khác mã đó**. Không chờ HUB.
 4. **LÀM ĐÚNG PHIẾU** mà thư trỏ tới (`docs/project/lanes/<MÃ>.md`). Đọc
    [`AGENTS.md`](../../AGENTS.md); không sửa file chỉ HUB được sửa (AGENTS.md §4), trừ
    quyền phiếu ghi rõ.
@@ -80,9 +89,10 @@ Trả lời Thầy bằng tiếng Việt, xưng con.
 | THƯ-07 | `TEST-002-HIEU-NANG` | Công cụ đo hiệu năng D27 + 60 FPS | 🔨 ĐANG LÀM (PR #26) |
 | THƯ-08 | `WEB-004-WEBKIT-FIREFOX` | Kiểm offline trên WebKit (gần Safari) và Firefox | 🔨 ĐANG LÀM (PR #27) |
 | THƯ-09 | `APP-003-VONG-DOI-D28` | Đối chiếu Lifecycle + Dashboard với MicroView PRD v4.0 | ✅ ĐÃ LAND (PR #28, `d30af85`) |
-| THƯ-10 | `CONTENT-011-SUA-VONG2` | Sửa 22 dòng Hội đồng vòng 2 còn SỬA | 📬 CHỜ NHẬN |
-| THƯ-11 | `CONTENT-012-NOTICE` | Kiểm kê giấy phép package gián tiếp + bản nháp NOTICE | 📬 CHỜ NHẬN |
+| THƯ-10 | `CONTENT-011-SUA-VONG2` | Sửa 22 dòng Hội đồng vòng 2 còn SỬA | 🔨 ĐANG LÀM (PR #30) |
+| THƯ-11 | `CONTENT-012-NOTICE` | Kiểm kê giấy phép package gián tiếp + bản nháp NOTICE | 🔨 ĐANG LÀM (PR #31) |
 | THƯ-12 | `CONTENT-013-THU-XIN-PHEP` | Bản nháp thư xin phép VRI và đơn vị giữ bản dịch HT. Thích Minh Châu | 📬 CHỜ NHẬN |
+| THƯ-13 | `APP-004-NGUON-GIAY-PHEP` | Mục "Nguồn & giấy phép" trong app (D37) | 📬 CHỜ NHẬN |
 
 Ký hiệu: 📬 CHỜ NHẬN · 🔨 ĐANG LÀM (có PR nháp) · ✅ ĐÃ ĐÓNG (đã land) · 🚫 HUỶ.
 Các việc trước THƯ-01 được giao bằng prompt dán tay (xem [`lanes/PROMPTS.md`](lanes/PROMPTS.md)).
@@ -92,6 +102,7 @@ Thứ tự nên nhận: THƯ-01 và THƯ-02 trước (đường găng tới laun
 được hết. Trong nhóm này, THƯ-04 (kiểm trích dẫn) và THƯ-07 (đo hiệu năng) phục vụ trực tiếp
 tiêu chí launch #5, #6, #7 nên ưu tiên hơn. THƯ-10 là đường găng của vòng 3; THƯ-11 và
 THƯ-12 độc lập (mỗi thư một vùng file riêng trong `docs/legal/`), nhận song song được.
+THƯ-13 (code app) độc lập với mọi thư khác.
 
 ---
 
@@ -225,3 +236,13 @@ THƯ-12 độc lập (mỗi thư một vùng file riêng trong `docs/legal/`), n
 - **Việc:** soạn thư tiếng Anh gửi VRI (kèm bản Việt) và thư tiếng Việt gửi đơn vị giữ quyền bản dịch HT. Thích Minh Châu, cùng README hướng dẫn gửi, trong `docs/legal/thu_xin_phep/`.
 - **Ràng buộc:** chỉ chạm `docs/legal/thu_xin_phep/**`. Không gửi thư. Số đoạn trích phải đếm từ `assets/data/*.json`; địa chỉ liên lạc phải có link nguồn.
 - **Nghiệm thu:** đủ 4 file, giọng lễ độ, dưới 1 trang mỗi thư; CI xanh.
+
+### THƯ-13 — HUB → agent: Mục "Nguồn & giấy phép" trong app (D37) (2026-12-11)
+
+> CẤP VIỆC: `APP-004-NGUON-GIAY-PHEP`
+
+- **Phiếu:** [`lanes/APP-004-NGUON-GIAY-PHEP.md`](lanes/APP-004-NGUON-GIAY-PHEP.md)
+- **Việc:** thêm mục "Nguồn & giấy phép" ở Cài đặt (cạnh công tắc "Hiện chú giải"), mở màn ghi công VRI, SuttaCentral, HT. Thích Minh Châu, Arena.ai, Noto và giấy phép MicroGems (khớp file `NOTICE`), kèm nút mở LicensePage của Flutter; có test widget.
+- **Ràng buộc:** chỉ chạm `lib/presentation/screens/about/**`, thêm ListTile trong `dashboard_screen.dart`, đăng ký LicenseRegistry trong `lib/main.dart`, và `test/**`. Không chạm `assets/**`, `pubspec.*`. Không thêm tính năng khác (D21).
+- **Nghiệm thu:** mục hiện ở cả hai chỗ Cài đặt, đủ 6 nhóm nguồn, test mới xanh, CI web + Android xanh.
+
