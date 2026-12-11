@@ -97,6 +97,9 @@ def chuan_hoa(s: str) -> str:
     "sarīṃsapa- <note>…</note> samphassānaṃ" → "sarīṃsapasamphassānaṃ".
     """
     s = unicodedata.normalize("NFC", s).lower()
+    # Chỉ tại ranh giới ngoặc + ti/nti: không bỏ ti hay dấu dài nói chung.
+    # a’nti = aṃ”ti; ī’ti = i”ti (sandhi iti).
+    s = re.sub(r"a[’”\"']+nti\b", "aṃ ti", s)
     s = re.sub(r"-\s+", "", s)
     s = "".join(ch if ch.isalnum() or ch.isspace() else " " for ch in s)
     return " ".join(s.split())
@@ -286,11 +289,29 @@ def doi_chieu(van_ban: str, fact: str) -> dict:
     tim = 0
     for d in doan:
         i = van_ban.find(d, pos)
+        end = i + len(d)
+        if i < 0:
+            # i + iti có thể thành ī’ti. Chỉ cho phép ngay trước ti;
+            # đoạn trích kết thúc trước ti cũng hợp lệ (dc5#3).
+            words = d.split()
+            parts = []
+            for j, word in enumerate(words):
+                part = re.escape(word)
+                if word != "ti" and word.endswith(("i", "ī")):
+                    if j + 1 < len(words) and words[j + 1] == "ti":
+                        part = part[:-1] + "[iī]"
+                    elif j == len(words) - 1:
+                        part = part[:-1] + r"[iī](?= ti\b)"
+                parts.append(part)
+            pattern = " ".join(parts)
+            match = re.search(pattern, van_ban[pos:])
+            if match:
+                i, end = pos + match.start(), pos + match.end()
         if i < 0:
             thieu.append(d)
             chi_tiet.append(chi_tiet_lech(van_ban, d, pos))
         else:
-            pos = i + len(d)
+            pos = end
             tim += 1
     if tim == len(doan):
         ket = "KHỚP"
@@ -429,7 +450,7 @@ def bao_cao(rows: list[dict], ngay: str) -> str:
                "qua `gh api` (không clone), cache ở "
                "`~/.cache/microgems_tipitaka/` (không commit XML).\n")
     out.append("> Quy cách: `fact_pali` tách đoạn tại `…` và `…pe…`; chuẩn hoá "
-               "NFC + chữ thường + bỏ dấu câu/ngoặc + gộp khoảng trắng; mỗi đoạn "
+               "NFC + chữ thường + chuẩn hoá sandhi a’nti/aṃ”ti, ī’ti/i”ti tại ranh giới ngoặc + bỏ dấu câu/ngoặc + gộp khoảng trắng; mỗi đoạn "
                "phải tìm thấy **đúng thứ tự** trong file CST. Loại khỏi văn bản "
                "đối chiếu: chú thích `<note>` và thiết bị đánh số CST "
                "(`<p rend=\"hangnum\">`, `<hi rend=\"paranum\">`) — fact trích "
