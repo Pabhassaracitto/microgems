@@ -195,12 +195,16 @@ class _DashboardHeader extends ConsumerWidget {
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              const Spacer(),
               if (profile != null)
-                // Flexible + ellipsis: tên profile dài (vd "Hành giả Đo Hiệu
-                // Năng") từng làm Row tràn 102px trên máy 411dp → test đỏ.
-                Flexible(
-                  child: GestureDetector(
+                // Expanded + Align (KHÔNG dùng Spacer + Flexible cùng flex:1
+                // — hai flex con chia đôi không gian, pill bị bóp còn ~69px
+                // → RenderFlex overflow → test D27 đỏ). Align nhận loose
+                // constraints: pill = min(cần intrinsic, không gian còn lại),
+                // bám mép phải, tên dài thì ellipsis.
+                Expanded(
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: GestureDetector(
                     onTap: () => _showProfileSwitcher(context, ref),
                     child: Container(
                       padding: const EdgeInsets.symmetric(
@@ -240,6 +244,7 @@ class _DashboardHeader extends ConsumerWidget {
                         ],
                       ),
                     ),
+                  ),
                   ),
                 ),
             ],
