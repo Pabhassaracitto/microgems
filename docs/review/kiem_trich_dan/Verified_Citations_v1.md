@@ -6,20 +6,20 @@
 
 > Nguồn: `VipassanaTech/tipitaka-xml` — `romn/<mã>.mul.xml`, tải **từng file** qua `gh api` (không clone), cache ở `~/.cache/microgems_tipitaka/` (không commit XML).
 
-> Quy cách: `fact_pali` tách đoạn tại `…` và `…pe…`; chuẩn hoá NFC + chữ thường + bỏ dấu câu/ngoặc + gộp khoảng trắng; mỗi đoạn phải tìm thấy **đúng thứ tự** trong file CST. Loại khỏi văn bản đối chiếu: chú thích `<note>` và thiết bị đánh số CST (`<p rend="hangnum">`, `<hi rend="paranum">`) — fact trích văn chính, không trích chú thích và số tham khảo; dấu ngắt `- ` bị bỏ kèm khoảng trắng (ngắt bản in).
+> Quy cách: `fact_pali` tách đoạn tại `…` và `…pe…`; chuẩn hoá NFC + chữ thường + chuẩn hoá sandhi a’nti/aṃ”ti, ī’ti/i”ti tại ranh giới ngoặc + bỏ dấu câu/ngoặc + gộp khoảng trắng; mỗi đoạn phải tìm thấy **đúng thứ tự** trong file CST. Loại khỏi văn bản đối chiếu: chú thích `<note>` và thiết bị đánh số CST (`<p rend="hangnum">`, `<hi rend="paranum">`) — fact trích văn chính, không trích chú thích và số tham khảo; dấu ngắt `- ` bị bỏ kèm khoảng trắng (ngắt bản in).
 
 
 ## Tóm tắt
 
 | Kết quả | Số dòng |
 |---|---|
-| KHỚP | 147 |
-| MỘT PHẦN | 3 |
-| KHÔNG KHỚP | 4 |
+| KHỚP | 154 |
+| MỘT PHẦN | 0 |
+| KHÔNG KHỚP | 0 |
 | KHÔNG MỞ ĐƯỢC NGUỒN | 0 |
 | **Tổng** | **154** |
 
-Kiểm thêm định dạng trích dẫn (D36 §2): **131** dòng đúng · **23** dòng lệch (xem mục đề xuất HUB).
+Kiểm thêm định dạng trích dẫn (D36 §2): **153** dòng đúng · **1** dòng lệch (xem mục đề xuất HUB).
 
 
 ## Bảng chi tiết
@@ -32,7 +32,7 @@ Kiểm thêm định dạng trích dẫn (D36 §2): **131** dòng đúng · **23
 | an3.65#1 | AN 3.65 | s0402m2 · 1/1 đoạn | KHỚP |  |
 | an3.65#2 | AN 3.65 | s0402m2 · 1/1 đoạn | KHỚP |  |
 | an3.65#3 | AN 3.65 | s0402m2 · 2/2 đoạn | KHỚP |  |
-| dc1#1 | Khp 1 | s0501m · 2/2 đoạn | KHỚP | kệ thiếu nhãn `(CST)` trong citation_full (D36 §2) |
+| dc1#1 | Khp 1 | s0501m · 2/2 đoạn | KHỚP |  |
 | dc1#2 | SN 11.3 | s0301m · 1/1 đoạn | KHỚP |  |
 | dc1#3 | SN 11.3 | s0301m · 2/2 đoạn | KHỚP |  |
 | dc10#1 | AN 3.89 | s0402m2 · 1/1 đoạn | KHỚP |  |
@@ -61,7 +61,7 @@ Kiểm thêm định dạng trích dẫn (D36 §2): **131** dòng đúng · **23
 | dc4#3 | SN 56.31 | s0305m · 2/2 đoạn | KHỚP |  |
 | dc5#1 | SN 45.8 | s0305m · 2/2 đoạn | KHỚP |  |
 | dc5#2 | SN 45.8 | s0305m · 3/3 đoạn | KHỚP |  |
-| dc5#3 | SN 45.8 | s0305m · 3/4 đoạn | MỘT PHẦN | thiếu đoạn: catutthaṃ jhānaṃ upasampajja viharati ayaṃ vuccati bhikkhave sammāsamā…; lệch sau 72/73: fact '…kkhave sammāsamādhi' / file '…kkhave sammāsamādhī ti aṭṭhamaṃ 9 sūkasuttaṃ sāvat' |
+| dc5#3 | SN 45.8 | s0305m · 4/4 đoạn | KHỚP |  |
 | dc6#1 | AN 3.136 | s0402m2 · 1/1 đoạn | KHỚP |  |
 | dc6#2 | AN 3.136 | s0402m2 · 1/1 đoạn | KHỚP |  |
 | dc6#3 | AN 3.136 | s0402m2 · 1/1 đoạn | KHỚP |  |
@@ -81,7 +81,7 @@ Kiểm thêm định dạng trích dẫn (D36 §2): **131** dòng đúng · **23
 | dn11#2 | DN 11 | s0101m · 2/2 đoạn | KHỚP |  |
 | dn11#3 | DN 11 | s0101m · 1/1 đoạn | KHỚP |  |
 | dn13#1 | DN 13 | s0101m · 1/1 đoạn | KHỚP |  |
-| dn13#2 | DN 13 | s0101m · 5/6 đoạn | MỘT PHẦN | thiếu đoạn: brahmamavhayāmā ti; lệch sau 14/18: fact '…brahmamavhayāmā ti' / file '…brahmamavhayāma mahiddhimavhayāma yamamavhayām' |
+| dn13#2 | DN 13 | s0101m · 6/6 đoạn | KHỚP |  |
 | dn13#3 | DN 13 | s0101m · 2/2 đoạn | KHỚP |  |
 | dn15#1 | DN 15 | s0102m · 1/1 đoạn | KHỚP |  |
 | dn15#2 | DN 15 | s0102m · 1/1 đoạn | KHỚP |  |
@@ -112,7 +112,7 @@ Kiểm thêm định dạng trích dẫn (D36 §2): **131** dòng đúng · **23
 | mn118#3 | MN 118 | s0203m · 1/1 đoạn | KHỚP |  |
 | mn131#1 | MN 131 | s0203m · 1/1 đoạn | KHỚP |  |
 | mn131#2 | MN 131 | s0203m · 1/1 đoạn | KHỚP |  |
-| mn131#3 | MN 131 | s0203m · 0/1 đoạn | KHÔNG KHỚP | không tìm thấy đoạn nào — lệch sau 168/170: fact '…to ācikkhate muni ti' / file '…to ācikkhate muni kathañca bhikkhave atītaṃ anvāga' |
+| mn131#3 | MN 131 | s0203m · 1/1 đoạn | KHỚP |  |
 | mn135#1 | MN 135 | s0203m · 4/4 đoạn | KHỚP |  |
 | mn135#2 | MN 135 | s0203m · 4/4 đoạn | KHỚP |  |
 | mn135#3 | MN 135 | s0203m · 2/2 đoạn | KHỚP |  |
@@ -137,7 +137,7 @@ Kiểm thêm định dạng trích dẫn (D36 §2): **131** dòng đúng · **23
 | mn61#1 | MN 61 | s0202m · 2/2 đoạn | KHỚP |  |
 | mn61#2 | MN 61 | s0202m · 1/1 đoạn | KHỚP |  |
 | mn61#3 | MN 61 | s0202m · 2/2 đoạn | KHỚP |  |
-| mn63#1 | MN 63 | s0202m · 1/2 đoạn | MỘT PHẦN | thiếu đoạn: abyākatameva taṃ mālukyaputta tathāgatena assa atha so puggalo kālaṃ k…; lệch sau 67/76: fact '…ha so puggalo kālaṃ kareyya' / file '…ha so puggalo kālaṅkareyya sassato loko ti mālukya' |
+| mn63#1 | MN 63 | s0202m · 2/2 đoạn | KHỚP |  |
 | mn63#2 | MN 63 | s0202m · 1/1 đoạn | KHỚP |  |
 | mn63#3 | MN 63 | s0202m · 2/2 đoạn | KHỚP |  |
 | mn7#1 | MN 7 | s0201m · 2/2 đoạn | KHỚP |  |
@@ -145,7 +145,7 @@ Kiểm thêm định dạng trích dẫn (D36 §2): **131** dòng đúng · **23
 | mn7#3 | MN 7 | s0201m · 1/1 đoạn | KHỚP |  |
 | mn86#1 | MN 86 | s0202m · 1/1 đoạn | KHỚP |  |
 | mn86#2 | MN 86 | s0202m · 2/2 đoạn | KHỚP |  |
-| mn86#3 | MN 86 | s0202m · 0/1 đoạn | KHÔNG KHỚP | không tìm thấy đoạn nào — lệch sau 177/179: fact '…ā muttova candimā ti' / file '…ā muttova candimā yo have daharo bhikkhu yuñjati b' |
+| mn86#3 | MN 86 | s0202m · 1/1 đoạn | KHỚP |  |
 | mn9#1 | MN 9 | s0201m · 1/1 đoạn | KHỚP |  |
 | mn9#2 | MN 9 | s0201m · 2/2 đoạn | KHỚP |  |
 | mn9#3 | MN 9 | s0201m · 1/1 đoạn | KHỚP |  |
@@ -158,67 +158,37 @@ Kiểm thêm định dạng trích dẫn (D36 §2): **131** dòng đúng · **23
 | sn56.11#1 | SN 56.11 | s0305m · 2/2 đoạn | KHỚP |  |
 | sn56.11#2 | SN 56.11 | s0305m · 1/1 đoạn | KHỚP |  |
 | sn56.11#3 | SN 56.11 | s0305m · 4/4 đoạn | KHỚP |  |
-| snp1.1#1 | Sn 1.1 | s0505m · 1/1 đoạn | KHỚP | kệ thiếu nhãn `(CST)` trong citation_full (D36 §2) |
-| snp1.1#2 | Sn 1.1 | s0505m · 2/2 đoạn | KHỚP | kệ thiếu nhãn `(CST)` trong citation_full (D36 §2) |
-| snp1.1#3 | Sn 1.1 | s0505m · 1/1 đoạn | KHỚP | kệ thiếu nhãn `(CST)` trong citation_full (D36 §2) |
-| snp1.6#1 | Sn 1.6 | s0505m · 1/1 đoạn | KHỚP | kệ thiếu nhãn `(CST)` trong citation_full (D36 §2) |
-| snp1.6#2 | Sn 1.6 | s0505m · 2/2 đoạn | KHỚP | kệ thiếu nhãn `(CST)` trong citation_full (D36 §2) |
-| snp1.6#3 | Sn 1.6 | s0505m · 2/2 đoạn | KHỚP | kệ thiếu nhãn `(CST)` trong citation_full (D36 §2) |
-| snp1.8#1 | Sn 1.8 | s0501m · 0/1 đoạn | KHÔNG KHỚP | không tìm thấy đoạn nào — lệch sau 77/210: fact '…ujū ca suhujū ca sūvaco cassa mudu anatimānī santu' / file '…ujū ca suhujū ca suvaco cassa mudu anatimānī santu'; kệ thiếu nhãn `(CST)` trong citation_full (D36 §2) |
-| snp1.8#2 | Sn 1.8 | s0501m · 1/1 đoạn | KHỚP | kệ thiếu nhãn `(CST)` trong citation_full (D36 §2) |
-| snp1.8#3 | Sn 1.8 | s0501m · 1/1 đoạn | KHỚP | kệ thiếu nhãn `(CST)` trong citation_full (D36 §2) |
-| snp2.1#1 | Sn 2.1 | s0501m · 1/1 đoạn | KHỚP | kệ thiếu nhãn `(CST)` trong citation_full (D36 §2) |
-| snp2.1#2 | Sn 2.1 | s0501m · 1/1 đoạn | KHỚP | kệ thiếu nhãn `(CST)` trong citation_full (D36 §2) |
-| snp2.1#3 | Sn 2.1 | s0501m · 1/1 đoạn | KHỚP | kệ thiếu nhãn `(CST)` trong citation_full (D36 §2) |
-| snp2.4#1 | Sn 2.4 | s0501m · 1/1 đoạn | KHỚP | mã CST suy ra (source_note không nêu mã); kệ thiếu nhãn `(CST)` trong citation_full (D36 §2); citation_full thiếu số kệ theo CST (D36 §2) |
-| snp2.4#2 | Sn 2.4 | s0501m · 1/1 đoạn | KHỚP | mã CST suy ra (source_note không nêu mã); kệ thiếu nhãn `(CST)` trong citation_full (D36 §2); citation_full thiếu số kệ theo CST (D36 §2) |
-| snp2.4#3 | Sn 2.4 | s0501m · 1/1 đoạn | KHỚP | mã CST suy ra (source_note không nêu mã); kệ thiếu nhãn `(CST)` trong citation_full (D36 §2); citation_full thiếu số kệ theo CST (D36 §2) |
-| snp2.4#4 | Sn 2.4 | s0501m · 1/1 đoạn | KHỚP | mã CST suy ra (source_note không nêu mã); kệ thiếu nhãn `(CST)` trong citation_full (D36 §2); citation_full thiếu số kệ theo CST (D36 §2) |
-| snp2.4#5 | Sn 2.4 | s0501m · 1/1 đoạn | KHỚP | mã CST suy ra (source_note không nêu mã); kệ thiếu nhãn `(CST)` trong citation_full (D36 §2); citation_full thiếu số kệ theo CST (D36 §2) |
-| snp2.4#6 | Sn 2.4 | s0501m · 1/1 đoạn | KHỚP | mã CST suy ra (source_note không nêu mã); kệ thiếu nhãn `(CST)` trong citation_full (D36 §2); citation_full thiếu số kệ theo CST (D36 §2) |
-| snp2.4#7 | Sn 2.4 | s0501m · 1/1 đoạn | KHỚP | mã CST suy ra (source_note không nêu mã); kệ thiếu nhãn `(CST)` trong citation_full (D36 §2); citation_full thiếu số kệ theo CST (D36 §2) |
-| snp2.4#8 | Sn 2.4 | s0501m · 1/1 đoạn | KHỚP | mã CST suy ra (source_note không nêu mã); kệ thiếu nhãn `(CST)` trong citation_full (D36 §2); citation_full thiếu số kệ theo CST (D36 §2) |
-| snp2.4#9 | Sn 2.4 | s0501m · 1/1 đoạn | KHỚP | mã CST suy ra (source_note không nêu mã); kệ thiếu nhãn `(CST)` trong citation_full (D36 §2); citation_full thiếu số kệ theo CST (D36 §2) |
-| snp2.4#10 | Sn 2.4 | s0501m · 0/1 đoạn | KHÔNG KHỚP | mã CST suy ra (source_note không nêu mã); không tìm thấy đoạn nào — lệch sau 271/272: fact '…saṃ maṅgalamuttamaṃ' / file '…saṃ maṅgalamuttama nti maṅgalasuttaṃ niṭṭhitaṃ 6 r'; kệ thiếu nhãn `(CST)` trong citation_full (D36 §2); citation_full thiếu số kệ theo CST (D36 §2) |
+| snp1.1#1 | Sn 1.1 | s0505m · 1/1 đoạn | KHỚP |  |
+| snp1.1#2 | Sn 1.1 | s0505m · 2/2 đoạn | KHỚP |  |
+| snp1.1#3 | Sn 1.1 | s0505m · 1/1 đoạn | KHỚP |  |
+| snp1.6#1 | Sn 1.6 | s0505m · 1/1 đoạn | KHỚP |  |
+| snp1.6#2 | Sn 1.6 | s0505m · 2/2 đoạn | KHỚP |  |
+| snp1.6#3 | Sn 1.6 | s0505m · 2/2 đoạn | KHỚP |  |
+| snp1.8#1 | Sn 1.8 | s0501m · 1/1 đoạn | KHỚP |  |
+| snp1.8#2 | Sn 1.8 | s0501m · 1/1 đoạn | KHỚP |  |
+| snp1.8#3 | Sn 1.8 | s0501m · 1/1 đoạn | KHỚP |  |
+| snp2.1#1 | Sn 2.1 | s0501m · 1/1 đoạn | KHỚP |  |
+| snp2.1#2 | Sn 2.1 | s0501m · 1/1 đoạn | KHỚP |  |
+| snp2.1#3 | Sn 2.1 | s0501m · 1/1 đoạn | KHỚP |  |
+| snp2.4#1 | Sn 2.4 | s0501m · 1/1 đoạn | KHỚP | mã CST suy ra (source_note không nêu mã) |
+| snp2.4#2 | Sn 2.4 | s0501m · 1/1 đoạn | KHỚP | mã CST suy ra (source_note không nêu mã) |
+| snp2.4#3 | Sn 2.4 | s0501m · 1/1 đoạn | KHỚP | mã CST suy ra (source_note không nêu mã) |
+| snp2.4#4 | Sn 2.4 | s0501m · 1/1 đoạn | KHỚP | mã CST suy ra (source_note không nêu mã) |
+| snp2.4#5 | Sn 2.4 | s0501m · 1/1 đoạn | KHỚP | mã CST suy ra (source_note không nêu mã) |
+| snp2.4#6 | Sn 2.4 | s0501m · 1/1 đoạn | KHỚP | mã CST suy ra (source_note không nêu mã) |
+| snp2.4#7 | Sn 2.4 | s0501m · 1/1 đoạn | KHỚP | mã CST suy ra (source_note không nêu mã) |
+| snp2.4#8 | Sn 2.4 | s0501m · 1/1 đoạn | KHỚP | mã CST suy ra (source_note không nêu mã) |
+| snp2.4#9 | Sn 2.4 | s0501m · 1/1 đoạn | KHỚP | mã CST suy ra (source_note không nêu mã) |
+| snp2.4#10 | Sn 2.4 | s0501m · 1/1 đoạn | KHỚP | mã CST suy ra (source_note không nêu mã); kệ thiếu nhãn `(CST)` trong citation_full (D36 §2); citation_full thiếu số kệ theo CST (D36 §2) |
 
 ## Lệch kết quả — cần người mở lại nguồn
 
-7 dòng chưa phải KHỚP:
-
-- **dc5#3** (SN 45.8) → MỘT PHẦN — thiếu đoạn: catutthaṃ jhānaṃ upasampajja viharati ayaṃ vuccati bhikkhave sammāsamā…; lệch sau 72/73: fact '…kkhave sammāsamādhi' / file '…kkhave sammāsamādhī ti aṭṭhamaṃ 9 sūkasuttaṃ sāvat'
-- **dn13#2** (DN 13) → MỘT PHẦN — thiếu đoạn: brahmamavhayāmā ti; lệch sau 14/18: fact '…brahmamavhayāmā ti' / file '…brahmamavhayāma mahiddhimavhayāma yamamavhayām'
-- **mn131#3** (MN 131) → KHÔNG KHỚP — không tìm thấy đoạn nào — lệch sau 168/170: fact '…to ācikkhate muni ti' / file '…to ācikkhate muni kathañca bhikkhave atītaṃ anvāga'
-- **mn63#1** (MN 63) → MỘT PHẦN — thiếu đoạn: abyākatameva taṃ mālukyaputta tathāgatena assa atha so puggalo kālaṃ k…; lệch sau 67/76: fact '…ha so puggalo kālaṃ kareyya' / file '…ha so puggalo kālaṅkareyya sassato loko ti mālukya'
-- **mn86#3** (MN 86) → KHÔNG KHỚP — không tìm thấy đoạn nào — lệch sau 177/179: fact '…ā muttova candimā ti' / file '…ā muttova candimā yo have daharo bhikkhu yuñjati b'
-- **snp1.8#1** (Sn 1.8) → KHÔNG KHỚP — không tìm thấy đoạn nào — lệch sau 77/210: fact '…ujū ca suhujū ca sūvaco cassa mudu anatimānī santu' / file '…ujū ca suhujū ca suvaco cassa mudu anatimānī santu'; kệ thiếu nhãn `(CST)` trong citation_full (D36 §2)
-- **snp2.4#10** (Sn 2.4) → KHÔNG KHỚP — mã CST suy ra (source_note không nêu mã); không tìm thấy đoạn nào — lệch sau 271/272: fact '…saṃ maṅgalamuttamaṃ' / file '…saṃ maṅgalamuttama nti maṅgalasuttaṃ niṭṭhitaṃ 6 r'; kệ thiếu nhãn `(CST)` trong citation_full (D36 §2); citation_full thiếu số kệ theo CST (D36 §2)
+Không có: cả 154 dòng đều KHỚP.
 
 ## Lệch định dạng — đề xuất HUB sửa (con không sửa `assets/data/**`)
 
-23 dòng lệch D36 §2:
+1 dòng lệch D36 §2:
 
-- **dc1#1** (Khp 1): kệ thiếu nhãn `(CST)` trong citation_full (D36 §2)
-- **snp1.1#1** (Sn 1.1): kệ thiếu nhãn `(CST)` trong citation_full (D36 §2)
-- **snp1.1#2** (Sn 1.1): kệ thiếu nhãn `(CST)` trong citation_full (D36 §2)
-- **snp1.1#3** (Sn 1.1): kệ thiếu nhãn `(CST)` trong citation_full (D36 §2)
-- **snp1.6#1** (Sn 1.6): kệ thiếu nhãn `(CST)` trong citation_full (D36 §2)
-- **snp1.6#2** (Sn 1.6): kệ thiếu nhãn `(CST)` trong citation_full (D36 §2)
-- **snp1.6#3** (Sn 1.6): kệ thiếu nhãn `(CST)` trong citation_full (D36 §2)
-- **snp1.8#1** (Sn 1.8): kệ thiếu nhãn `(CST)` trong citation_full (D36 §2)
-- **snp1.8#2** (Sn 1.8): kệ thiếu nhãn `(CST)` trong citation_full (D36 §2)
-- **snp1.8#3** (Sn 1.8): kệ thiếu nhãn `(CST)` trong citation_full (D36 §2)
-- **snp2.1#1** (Sn 2.1): kệ thiếu nhãn `(CST)` trong citation_full (D36 §2)
-- **snp2.1#2** (Sn 2.1): kệ thiếu nhãn `(CST)` trong citation_full (D36 §2)
-- **snp2.1#3** (Sn 2.1): kệ thiếu nhãn `(CST)` trong citation_full (D36 §2)
-- **snp2.4#1** (Sn 2.4): kệ thiếu nhãn `(CST)` trong citation_full (D36 §2); citation_full thiếu số kệ theo CST (D36 §2)
-- **snp2.4#2** (Sn 2.4): kệ thiếu nhãn `(CST)` trong citation_full (D36 §2); citation_full thiếu số kệ theo CST (D36 §2)
-- **snp2.4#3** (Sn 2.4): kệ thiếu nhãn `(CST)` trong citation_full (D36 §2); citation_full thiếu số kệ theo CST (D36 §2)
-- **snp2.4#4** (Sn 2.4): kệ thiếu nhãn `(CST)` trong citation_full (D36 §2); citation_full thiếu số kệ theo CST (D36 §2)
-- **snp2.4#5** (Sn 2.4): kệ thiếu nhãn `(CST)` trong citation_full (D36 §2); citation_full thiếu số kệ theo CST (D36 §2)
-- **snp2.4#6** (Sn 2.4): kệ thiếu nhãn `(CST)` trong citation_full (D36 §2); citation_full thiếu số kệ theo CST (D36 §2)
-- **snp2.4#7** (Sn 2.4): kệ thiếu nhãn `(CST)` trong citation_full (D36 §2); citation_full thiếu số kệ theo CST (D36 §2)
-- **snp2.4#8** (Sn 2.4): kệ thiếu nhãn `(CST)` trong citation_full (D36 §2); citation_full thiếu số kệ theo CST (D36 §2)
-- **snp2.4#9** (Sn 2.4): kệ thiếu nhãn `(CST)` trong citation_full (D36 §2); citation_full thiếu số kệ theo CST (D36 §2)
 - **snp2.4#10** (Sn 2.4): kệ thiếu nhãn `(CST)` trong citation_full (D36 §2); citation_full thiếu số kệ theo CST (D36 §2)
 
 Đề xuất: bổ sung nhãn `(CST)` và số kệ vào `citation_full` các dòng kệ (Sn/Bv/Khp…), giữ nguyên `citation`/`ref`.
