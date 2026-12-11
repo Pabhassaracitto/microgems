@@ -42,9 +42,10 @@ cập nhật thì HUB thu hồi, người khác nhận lại được)
 | `TEST-002-HIEU-NANG` | Công cụ đo hiệu năng D27 + 60 FPS ([phiếu](lanes/TEST-002-HIEU-NANG.md)) | `arena/29875fb1-microgems` | [#26](https://github.com/Pabhassaracitto/microgems/pull/26) | 🟡 đã nhận qua hòm thư (PR nháp) | — | — | — |
 | `WEB-004-WEBKIT-FIREFOX` | Kiểm offline trên WebKit (gần Safari) và Firefox ([phiếu](lanes/WEB-004-WEBKIT-FIREFOX.md)) | `arena/cb48324c-microgems` | [#27](https://github.com/Pabhassaracitto/microgems/pull/27) | ⏳ đang làm: đã có commit ma trận 3 engine (PR nháp) | — | — | — |
 | `APP-003-VONG-DOI-D28` | Đối chiếu Lifecycle + Dashboard với MicroView PRD v4.0 ([phiếu](lanes/APP-003-VONG-DOI-D28.md)) | `arena/3c5cb54f-microgems` | [#28](https://github.com/Pabhassaracitto/microgems/pull/28) | ✅ đã land: bảng [D28-VONG-DOI](../qa/D28-VONG-DOI.md) 14 điều — 7 khớp · 3 lệch đã sửa (phase lặp theo stage 30 lượt D32; chỉ báo Level TB theo category; thẻ mở lại Bit đủ 30 ngày) · 4 không áp dụng (D21/D24/D26/D32); +5 file test | `d30af85` | 🟢 web · android · chromium-offline | xác nhận trên máy thật cùng TEST-002 |
-| `CONTENT-011-SUA-VONG2` | Sửa 22 dòng Hội đồng vòng 2 còn SỬA ([phiếu](lanes/CONTENT-011-SUA-VONG2.md)) | — | — | ⬜ chưa giao | — | — | — |
-| `CONTENT-012-NOTICE` | Kiểm kê giấy phép package gián tiếp + bản nháp NOTICE ([phiếu](lanes/CONTENT-012-NOTICE.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `CONTENT-011-SUA-VONG2` | Sửa 22 dòng Hội đồng vòng 2 còn SỬA ([phiếu](lanes/CONTENT-011-SUA-VONG2.md)) | `arena/6cdcc97c-microgems` | [#30](https://github.com/Pabhassaracitto/microgems/pull/30) | 🟡 đã nhận qua hòm thư (PR nháp) | — | — | — |
+| `CONTENT-012-NOTICE` | Kiểm kê giấy phép package gián tiếp + bản nháp NOTICE ([phiếu](lanes/CONTENT-012-NOTICE.md)) | `arena/1e5c324d-microgems` | [#31](https://github.com/Pabhassaracitto/microgems/pull/31) | 🟡 đã nhận qua hòm thư (PR nháp; #32 nhận trùng 2 giây sau → đóng) | — | — | — |
 | `CONTENT-013-THU-XIN-PHEP` | Bản nháp thư xin phép VRI và đơn vị giữ bản dịch HT. Minh Châu ([phiếu](lanes/CONTENT-013-THU-XIN-PHEP.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `APP-004-NGUON-GIAY-PHEP` | Mục "Nguồn & giấy phép" trong app, D37 ([phiếu](lanes/APP-004-NGUON-GIAY-PHEP.md)) | — | — | ⬜ chưa giao | — | — | — |
 
 ## Thứ tự land dự kiến
 
@@ -182,3 +183,10 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
   đổi có URL (HUB chưa mở được link vì sandbox không ra mạng ngoài; Thầy kiểm ngẫu nhiên vài link).
   Tên Việt **chưa áp dụng**: chờ CONTENT-011 land để tránh hai việc cùng sửa `assets/data`.
   Mở THƯ-11 `CONTENT-012-NOTICE` và THƯ-12 `CONTENT-013-THU-XIN-PHEP` (từ mục 4 bản kiểm tra).
+- 2026-12-11 · HUB · **D37 giấy phép** (Thầy: "phi thương mại, nên ghi nguồn"): mã nguồn PolyForm
+  Noncommercial 1.0.0 (`LICENSE`), nội dung dự án CC BY-NC-SA 4.0 (`LICENSE-CONTENT`), bản đồ
+  giấy phép + dòng `Required Notice:` ở `NOTICE`; nguyên văn lấy từ repo chính thức
+  `polyformproject/polyform-licenses` và `creativecommons/cc-legal-tools-data`. README +
+  AGENTS.md (quy tắc 7, bảng §4) cập nhật. Bổ sung phiếu CONTENT-012/013 theo D37; mở THƯ-13
+  `APP-004-NGUON-GIAY-PHEP`. Ghi nhận #30 nhận THƯ-10, #31 nhận THƯ-11; #32 nhận trùng THƯ-11
+  2 giây sau → đóng, mời nhận THƯ-12. Vá quy trình: bước 3b tự kiểm trùng sau khi mở PR.

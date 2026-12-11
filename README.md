@@ -85,3 +85,17 @@ lib/services    # audio, notification, QA gate
 assets/data     # JSON thẻ học (seed vào Hive lần đầu)
 web_preview/    # Bản preview web (HTML/CSS/JS) của Dashboard + Session
 ```
+
+## Giấy phép (D37) — phi thương mại, bắt buộc ghi nguồn
+
+- **Mã nguồn:** [PolyForm Noncommercial 1.0.0](LICENSE). Được dùng cho mọi mục đích phi
+  thương mại (học cá nhân, tu tập, chùa, trường, tổ chức từ thiện); **không** được dùng
+  thương mại. Mọi bản sao phải giữ các dòng `Required Notice:` trong [NOTICE](NOTICE).
+- **Nội dung dự án tự làm** (diễn ý tiếng Việt, ảnh Bit, audio, tài liệu):
+  [CC BY-NC-SA 4.0](LICENSE-CONTENT): ghi nguồn, phi thương mại, chia sẻ cùng giấy phép.
+  Cách ghi nguồn: *"MicroGems — Pabhassaracitto & contributors,
+  https://github.com/Pabhassaracitto/microgems, CC BY-NC-SA 4.0"*.
+- **Nguồn bên thứ ba giữ điều kiện riêng:** văn bản Pali CST © Vipassana Research Institute
+  (tipitaka.org), số hiệu kinh SuttaCentral (CC0), tên kinh theo bản dịch HT. Thích Minh Châu,
+  font Noto Sans (OFL). Bản đồ đầy đủ: [NOTICE](NOTICE).
+

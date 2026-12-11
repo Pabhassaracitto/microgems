@@ -62,6 +62,10 @@ nhánh agent (arena/<id>-microgems) ──PR──▶ HUB arena/fbcf9af0-microge
    (`.github/workflows/web-preview.yml`). Log thì đọc qua annotations:
    `gh api repos/Pabhassaracitto/microgems/check-runs/<job_id>/annotations`.
    Không dùng được `gh run view --log` (bị EOF).
+7. **D37: giấy phép.** Mọi đóng góp vào repo mặc nhiên theo `LICENSE` (mã, PolyForm
+   Noncommercial 1.0.0) và `LICENSE-CONTENT` (nội dung, CC BY-NC-SA 4.0). Không chép mã hay
+   nội dung có giấy phép không tương thích; thêm nguồn bên thứ ba thì ghi nguồn và giấy phép
+   vào PR để HUB cập nhật `NOTICE`.
 
 ## 4. File chỉ HUB được sửa (đây là những file dễ gây xung đột)
 
@@ -72,6 +76,7 @@ nhánh agent (arena/<id>-microgems) ──PR──▶ HUB arena/fbcf9af0-microge
 | `assets/data/**`, `docs/review/**` | Nội dung Pháp và hồ sơ Hội đồng (D29/D32) |
 | `assets/audio/**`, `docs/audio/**`, `tool/audio_kit.py` | Giọng `voice-01` chỉ có trong phiên HUB, nên agent khác không đọc cùng giọng được (D34) |
 | `pubspec.yaml`, `pubspec.lock` | Cần thêm package thì ghi vào PR, HUB thêm |
+| `LICENSE`, `LICENSE-CONTENT`, `NOTICE` | Giấy phép dự án (D37) |
 | `.github/workflows/web-preview.yml` | CI chính |
 
 Cần đổi một file trong bảng trên thì ghi yêu cầu cụ thể vào PR, HUB sẽ làm.

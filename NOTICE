@@ -1,0 +1,49 @@
+MicroGems — Dhamma learning cards (Pali Canon) for lay practitioners, monastics and children
+https://github.com/Pabhassaracitto/microgems
+
+Required Notice: Copyright (c) 2026 Pabhassaracitto and the MicroGems contributors (https://github.com/Pabhassaracitto/microgems)
+Required Notice: MicroGems is non-commercial. Source: https://github.com/Pabhassaracitto/microgems — keep this notice and credit the original project in every copy or derivative.
+
+=======================================================================
+LICENSING MAP (Decision D37, docs/DECISIONS_v2.1.md)
+=======================================================================
+
+1. Software (lib/, tool/, web/, test/, test_e2e/, android/, ios/, linux/,
+   macos/, windows/, CI workflows, build scripts):
+   PolyForm Noncommercial License 1.0.0 — see LICENSE
+   https://polyformproject.org/licenses/noncommercial/1.0.0
+   Any non-commercial purpose is permitted, including personal study,
+   religious observance, and use by charitable, educational, religious or
+   public-interest organisations. Commercial use is NOT licensed.
+   You must pass on the license (or its URL) and every "Required Notice:"
+   line above.
+
+2. Content created by the MicroGems project (Vietnamese paraphrases
+   `fact_vi`, `name_vi`, `chu_giai_vi`, card layout and data structure in
+   assets/data/, Bit images in assets/bits/, Vietnamese audio in
+   assets/audio/, and documentation in docs/):
+   Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+   (CC BY-NC-SA 4.0) — see LICENSE-CONTENT
+   https://creativecommons.org/licenses/by-nc-sa/4.0/
+   Suggested attribution:
+     "MicroGems — Pabhassaracitto & contributors,
+      https://github.com/Pabhassaracitto/microgems, CC BY-NC-SA 4.0"
+
+3. NOT covered by the licenses above (third-party sources keep their own terms):
+   - Pali text (`fact_pali`, `name_pali`): Chaṭṭha Saṅgāyana Tipiṭaka (CST),
+     © Vipassana Research Institute (VRI), https://tipitaka.org — used for
+     non-commercial study with attribution to VRI, per
+     https://github.com/VipassanaTech/tipitaka-xml (README). Written
+     permission requested (docs/legal/thu_xin_phep/).
+   - Sutta numbering: SuttaCentral (https://suttacentral.net), CC0 1.0.
+   - Vietnamese sutta titles follow the translation of the Most Venerable
+     Thích Minh Châu (Đại Tạng Kinh Việt Nam); titles are cited with credit,
+     sutta text is paraphrased, never copied (D29).
+   - Font Noto Sans: SIL Open Font License 1.1 (assets/fonts/NotoSans-OFL.txt).
+   - Dart/Flutter packages: their own permissive licenses
+     (docs/legal/KIEM_TRA_GIAY_PHEP_v1.md; full list:
+     docs/legal/THIRD_PARTY_NOTICES.md once published).
+   - Images and Vietnamese audio were generated with AI tools on Arena.ai
+     (assets/bits/CREDITS.md, docs/audio/audio_manifest.json).
+
+This file is a technical licensing notice, not legal advice.

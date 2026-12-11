@@ -26,6 +26,13 @@ việc 1–2 là PO gửi thư xin phép. HUB chuẩn bị sẵn bản nháp đ�
 5. `docs/legal/thu_xin_phep/README.md`: gửi cho ai, kênh nào (email hoặc địa chỉ có nguồn
    link), cần đính kèm gì, và lưu thư trả lời ở đâu trong repo.
 
+## Bổ sung sau D37 (2026-12-11)
+
+Thư phải nói rõ: MicroGems **phi thương mại** theo giấy phép PolyForm Noncommercial 1.0.0 (mã)
+và CC BY-NC-SA 4.0 (nội dung dự án), văn bản Pali CST **không** bị cấp lại theo hai giấy phép
+đó mà giữ điều kiện của VRI, và cách ghi công VRI đã có trong `NOTICE` và mục "Nguồn & giấy
+phép" của app (`APP-004-NGUON-GIAY-PHEP`). Trích nguyên câu ghi công trong `NOTICE` vào thư.
+
 ## File được chạm
 
 **Chỉ** `docs/legal/thu_xin_phep/**`. Không gửi thư (Thầy gửi), không sửa file pháp lý khác.

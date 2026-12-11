@@ -21,6 +21,15 @@ mà Thầy sẽ chọn sau.
 4. Viết `docs/legal/KIEM_KE_PACKAGE_v1.md`: bảng `package | bản | trực tiếp/gián tiếp |
    giấy phép | link | ghi chú`, và tóm tắt số lượng theo từng loại giấy phép.
 
+## Bổ sung sau D37 (2026-12-11)
+
+Thầy đã chọn giấy phép (D37): mã nguồn **PolyForm Noncommercial 1.0.0** (`LICENSE`), nội dung
+**CC BY-NC-SA 4.0** (`LICENSE-CONTENT`). HUB đã viết `NOTICE` ở gốc repo (bản đồ giấy phép +
+dòng `Required Notice:`). `THIRD_PARTY_NOTICES.md` là phần **bổ sung** cho `NOTICE`: chỉ liệt kê
+bên thứ ba, không lặp lại giấy phép của MicroGems, và mở đầu bằng câu trỏ về `NOTICE`. Ở bước 2,
+kiểm thêm: mỗi package có tương thích với việc phân phối app theo PolyForm Noncommercial không
+(giấy phép copyleft như GPL có thể xung đột, phải đánh dấu).
+
 ## File được chạm
 
 **Chỉ** `docs/legal/THIRD_PARTY_NOTICES.md` và `docs/legal/KIEM_KE_PACKAGE_v1.md`. Không sửa

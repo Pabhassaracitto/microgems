@@ -101,5 +101,6 @@ số run) · PR theo mẫu · ghi rõ phần chưa kiểm máy thật.
 | `CONTENT-011-SUA-VONG2` | [CONTENT-011-SUA-VONG2.md](CONTENT-011-SUA-VONG2.md) | Sửa 22 dòng Hội đồng vòng 2 còn SỬA |
 | `CONTENT-012-NOTICE` | [CONTENT-012-NOTICE.md](CONTENT-012-NOTICE.md) | Kiểm kê giấy phép package gián tiếp + bản nháp NOTICE |
 | `CONTENT-013-THU-XIN-PHEP` | [CONTENT-013-THU-XIN-PHEP.md](CONTENT-013-THU-XIN-PHEP.md) | Bản nháp thư xin phép VRI và đơn vị giữ bản dịch HT. Minh Châu |
+| `APP-004-NGUON-GIAY-PHEP` | [APP-004-NGUON-GIAY-PHEP.md](APP-004-NGUON-GIAY-PHEP.md) | Mục "Nguồn & giấy phép" trong app (D37) |
 
 Prompt giao việc (có mã việc và Bước 0 xưng danh): [PROMPTS.md](PROMPTS.md).
