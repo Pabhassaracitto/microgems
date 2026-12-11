@@ -34,14 +34,13 @@
     },
     {
       "level": 3,
-      "fact_vi": "Này các tỳ-khưu, có năm “đại thí”: cao quý, lâu đời, đã thành truyền thống từ xưa, vốn không bị pha tạp và sẽ không bị pha tạp; không bị các sa-môn, bà-la-môn có trí quở trách.",
+      "fact_vi": "Này các tỳ-khưu, có năm bố thí này là đại bố thí, được biết là tối sơ, được biết là lâu ngày, được biết là truyền thống, thuộc về cổ xưa; không bị tạp loạn, từ trước không bị tạp loạn, nay không bị tạp loạn, về sau sẽ không bị tạp loạn; không bị các sa-môn, bà-la-môn có trí khinh thường.",
       "fact_pali": "Pañcimāni, bhikkhave, dānāni mahādānāni aggaññāni rattaññāni vaṃsaññāni porāṇāni asaṃkiṇṇāni asaṃkiṇṇapubbāni, na saṃkiyanti na saṃkiyissanti, appaṭikuṭṭhāni samaṇehi brāhmaṇehi viññūhi.",
       "citation": "AN 8.39",
       "citation_full": "Aṅguttara Nikāya 8.39 · Abhisandasutta",
-      "qa_status": "peer_reviewed",
-      "chu_giai_vi": "Năm đại thí ấy là năm giới của người đệ tử: từ bỏ sát sinh, từ bỏ lấy của không cho, từ bỏ tà dâm, từ bỏ nói dối, từ bỏ rượu và các chất say.",
-      "chu_giai_nguon": "Aṅguttara Nikāya 8.39 · Abhisandasutta (CST, s0404m1), phần “katamāni pañca” ngay sau đoạn trích.",
-      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+      "qa_status": "self_checked",
+      "chu_giai_vi": "Năm đại bố thí ấy là năm giới của người đệ tử: từ bỏ sát sinh, từ bỏ lấy của không cho, từ bỏ tà dâm, từ bỏ nói dối, từ bỏ rượu và các chất say.",
+      "chu_giai_nguon": "Aṅguttara Nikāya 8.39 · Abhisandasutta (CST, s0404m1), phần “katamāni pañca” ngay sau đoạn trích."
     }
   ]
 }

@@ -107,7 +107,7 @@ số run) · PR theo mẫu · ghi rõ phần chưa kiểm máy thật.
 | `CONTENT-016-SUA-TRICH-DAN` | [CONTENT-016-SUA-TRICH-DAN.md](CONTENT-016-SUA-TRICH-DAN.md) | Xử lý 7 dòng lệch trích dẫn + lệch định dạng D36 §2 |
 | `CONTENT-017-HOIDONG-V4A` | [CONTENT-017-HOIDONG-V4A.md](CONTENT-017-HOIDONG-V4A.md) | Hội đồng vòng 4, cột ai_1, 3 dòng |
 | `CONTENT-018-HOIDONG-V4B` | [CONTENT-018-HOIDONG-V4B.md](CONTENT-018-HOIDONG-V4B.md) | Hội đồng vòng 4, cột ai_2, 3 dòng |
-| `CONTENT-019-HOIDONG-V5A` | [CONTENT-019-HOIDONG-V5A.md](CONTENT-019-HOIDONG-V5A.md) | Hội đồng vòng 5, cột ai_1, dc11#3 |
-| `CONTENT-020-HOIDONG-V5B` | [CONTENT-020-HOIDONG-V5B.md](CONTENT-020-HOIDONG-V5B.md) | Hội đồng vòng 5, cột ai_2, dc11#3 |
+| `CONTENT-019-HOIDONG-V5A` | [CONTENT-019-HOIDONG-V5A.md](CONTENT-019-HOIDONG-V5A.md) | Hội đồng vòng 5, cột ai_1, dc2#3 + dc11#3 |
+| `CONTENT-020-HOIDONG-V5B` | [CONTENT-020-HOIDONG-V5B.md](CONTENT-020-HOIDONG-V5B.md) | Hội đồng vòng 5, cột ai_2, dc2#3 + dc11#3 |
 
 Prompt giao việc (có mã việc và Bước 0 xưng danh): [PROMPTS.md](PROMPTS.md).
