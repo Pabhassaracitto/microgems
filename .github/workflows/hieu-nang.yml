@@ -21,6 +21,7 @@ on:
       - 'integration_test/**'
       - 'test_driver/**'
       - 'tool/chay_do_hieu_nang.sh'
+      - 'android/**'
       - 'pubspec.yaml'
       - 'pubspec.lock'
       - '.github/workflows/hieu-nang.yml'
