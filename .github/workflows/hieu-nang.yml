@@ -84,14 +84,16 @@ jobs:
         with:
           api-level: 34
           arch: x86_64
-          target: google_apis
+          # Ảnh AOSP (không Google Play/GMS): nhẹ hơn, ít logcat rác,
+          # giảm nguy cơ OOM杀 app lúc khởi động — app không cần GMS.
+          target: default
           disable-animations: true
           # Bắt logcat THIẾT BI song song (crash/ANR là nghi vấn treo sau install)
           # và "timeout 1200" để treo ở drive chỉ tốn 20 phút rồi fail — chừa
           # chỗ cho annotation + cache save, thay vì ăn hết 45 phút của job.
           # 3 file RIÊNG: hieu-nang.log (drive), logcat-ung-bo.txt (thiết bị),
           # app-song.txt (pidof/dumpsys) — annotation đọc từng cái.
-          script: echo "::notice::BAT DAU flutter drive"; adb logcat -c 2>/dev/null; adb logcat -v time > logcat-ung-bo.txt 2>/dev/null & LP=$!; timeout -k 30 1200 flutter drive --no-dds --dart-define=MICROGEMS_CONTENT_PREVIEW=true --driver=test_driver/hieu_nang_driver.dart --target=integration_test/hieu_nang_test.dart > hieu-nang.log 2>&1; s=$?; kill $LP 2>/dev/null; echo "::notice::DRIVE XONG exit=$s"; { echo "=== pidof com.example.microgems ==="; adb shell pidof com.example.microgems; echo "=== dumpsys — app dang o foreground ==="; adb shell dumpsys window 2>/dev/null | grep -i -E "mCurrentFocus|mFocusedApp"; adb shell dumpsys activity activities 2>/dev/null | grep -i -E "microgems|ResumedActivity" | head -n 8; } > app-song.txt 2>&1; exit $s
+          script: echo "::notice::BAT DAU flutter drive"; adb logcat -c 2>/dev/null; adb logcat -v time > logcat-ung-bo.txt 2>/dev/null & LP=$!; timeout -k 30 1200 flutter drive --no-dds --dart-define=MICROGEMS_CONTENT_PREVIEW=true --driver=test_driver/hieu_nang_driver.dart --target=integration_test/hieu_nang_test.dart > hieu-nang.log 2>&1; s=$?; kill $LP 2>/dev/null; echo "::notice::DRIVE XONG exit=$s"; { echo "=== pidof com.example.microgems ==="; adb shell pidof com.example.microgems; echo "=== dumpsys — app dang o foreground ==="; adb shell dumpsys window 2>/dev/null | grep -i -E "mCurrentFocus|mFocusedApp"; adb shell dumpsys activity activities 2>/dev/null | grep -i -E "microgems|ResumedActivity" | head -n 8; } > app-song.txt 2>&1; { echo "=== logcat -b crash (buffer riêng, không bị trôi) ==="; adb logcat -d -b crash -v time 2>/dev/null | tail -n 60; echo "=== dropbox data_app_crash ==="; adb shell dumpsys dropbox --print data_app_crash 2>/dev/null | tail -n 40; echo "=== dropbox data_app_native_crash ==="; adb shell dumpsys dropbox --print data_app_native_crash 2>/dev/null | tail -n 40; } > crash-va-dropbox.txt 2>&1; exit $s
 
       # Annotation đọc build/hieu_nang/hieu_nang.json do driver ghi — có mặt
       # cả khi drive lỗi sớm (lúc đó báo warning "không có kết quả"). Kèm tail
@@ -132,21 +134,40 @@ jobs:
               lines.append(f'- App trên emulator: `{txt[:300] or "không có pid"}`')
 
           # Logcat: app có được nhắc tới / có crash không?
+          # Lấy CẢ ĐẦU (lúc install/start) lẫn CUỐI (crash xảy ra SAU) —
+          # cap 12 dòng đầu như trước đã giấu mất crash.
           lc = pathlib.Path('logcat-ung-bo.txt')
           if lc.exists():
               lrows = lc.read_text(errors='replace').splitlines()
-              men = [r for r in lrows if 'microgems' in r.lower()][:12]
+              men = [r for r in lrows if 'microgems' in r.lower()]
               if men:
-                  print(f'::notice title=logcat nhắc microgems::{esc(" | ".join(m[:240] for m in men))}')
+                  pick = men[:6] + men[-14:] if len(men) > 20 else men
+                  print(f'::notice title=logcat nhắc microgems ({len(men)} dòng)::{esc(" | ".join(m[:240] for m in pick))}')
+                  lines.append(f'- logcat nhắc microgems {len(men)} dòng (đầu+cuối trong annotation).')
               else:
                   print('::warning title=logcat::KHÔNG dòng nào nhắc microgems — nhiều khả năng app CHƯA BAO GIỜ ĐƯỢC KHỞI CHẠY.')
               cr = [r for r in lrows
-                    if re.search(r'FATAL EXCEPTION|beginning of crash|ANR in|Force finishing|E/flutter|ActivityManager: Start', r, re.I)][:8]
+                    if re.search(r'FATAL EXCEPTION|Fatal signal|beginning of crash|ANR in|Force finishing|E/flutter|Killing\\s+\\d+:\\s*\\S*microgems', r, re.I)][:8]
               if cr:
                   print(f'::error title=logcat (thiết bị)::{esc(" | ".join(c[:300] for c in cr))}')
                   lines.append(f'- ❌ logcat: {cr[0][:300]}')
+              tail15 = ' | '.join(r[:160] for r in lrows[-15:])
+              if tail15:
+                  print(f'::notice title=15 dòng cuối logcat::{esc(tail15)}')
           else:
               print('::warning title=logcat::Không bắt được logcat-ung-bo.txt.')
+
+          # Crash buffer + dropbox (không bị trôi như main buffer)
+          cd = pathlib.Path('crash-va-dropbox.txt')
+          if cd.exists():
+              ctxt = cd.read_text(errors='replace').strip()
+              if ctxt and ('FATAL' in ctxt or 'signal' in ctxt or 'Exception' in ctxt or 'microgems' in ctxt or 'beginning of crash' in ctxt):
+                  print(f'::error title=Crash buffer/dropbox::{esc(ctxt[:4000])}')
+                  lines.append('- ❌ Có crash trong buffer/dropbox (xem annotation).')
+              else:
+                  print(f'::notice title=Crash buffer/dropbox::{esc(ctxt[:600] or "(trống — không có crash)")}')
+          else:
+              print('::warning title=Crash buffer::Không bắt được crash-va-dropbox.txt.')
 
           out = pathlib.Path('build/hieu_nang/hieu_nang.json')
           if not out.exists():
@@ -196,5 +217,6 @@ jobs:
             hieu-nang.log
             logcat-ung-bo.txt
             app-song.txt
+            crash-va-dropbox.txt
           if-no-files-found: warn
           retention-days: 14
