@@ -9,7 +9,7 @@
   Việt Nam — Số 750 Nguyễn Kiệm, P. 4, Q. Phú Nhuận, TP. Hồ Chí Minh · `vncphvn@gmail.com`
   (nguồn: [vncphathoc.com](https://vncphathoc.com/co-cau-to-chuc/trung-tam/trung-tam-nghien-cuu-pg-viet-nam/),
   [thuvienphatgiao.com — Liên hệ](https://thuvienphatgiao.com/contact/lien-he.html))
-- **Từ:** [TÊN NGƯỜI GỬI], dự án MicroGems — https://github.com/Pabhassaracitto/microgems
+- **Từ:** Pabhassara Citto (tên đời: Phan Đình Thái), tu học tại Thiền viện Na Uyana, Sri Lanka, dự án MicroGems — https://github.com/Pabhassaracitto/microgems
 - **Ngày:** [NGÀY]
 - **Trả lời về:** [ĐỊA CHỈ LIÊN LẠC]
 
@@ -38,6 +38,6 @@ tin (danh sách 49 tên, ảnh chụp màn hình, mô tả ứng dụng), xin b�
 
 Kính trọng,
 
-**[TÊN NGƯỜI GỬI]**
+**Pabhassara Citto (tên đời: Phan Đình Thái), tu học tại Thiền viện Na Uyana, Sri Lanka**
 [ĐỊA CHỈ LIÊN LẠC]
 Dự án MicroGems — https://github.com/Pabhassaracitto/microgems

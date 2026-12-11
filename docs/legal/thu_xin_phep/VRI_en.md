@@ -6,7 +6,7 @@
 - **To:** Vipassana Research Institute — `help@tipitaka.org`
   (source: [tipitaka-xml README](https://github.com/VipassanaTech/tipitaka-xml#readme),
   [issue #2152](https://github.com/VipassanaTech/tipitaka-xml/issues/2152))
-- **From:** [TÊN NGƯỜI GỬI], MicroGems project — https://github.com/Pabhassaracitto/microgems
+- **From:** Pabhassara Citto (lay name: Phan Đình Thái), Na Uyana Forest Monastery, Sri Lanka, MicroGems project — https://github.com/Pabhassaracitto/microgems
 - **Date:** [NGÀY]
 - **Reply to:** [ĐỊA CHỈ LIÊN LẠC]
 
@@ -48,6 +48,6 @@ different contact or process, we would be grateful for your guidance.
 
 With respect and gratitude for your work in making the Tipiṭaka available,
 
-**[TÊN NGƯỜI GỬI]**
+**Pabhassara Citto (lay name: Phan Đình Thái), Na Uyana Forest Monastery, Sri Lanka**
 [ĐỊA CHỈ LIÊN LẠC]
 MicroGems project — https://github.com/Pabhassaracitto/microgems
