@@ -8,7 +8,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:microgems/data/datasources/local/hive_init.dart';
 import 'package:microgems/data/models/bit_hive_model.dart';
-import 'package:microgems/presentation/providers/profile_provider.dart';
 import 'package:microgems/presentation/screens/about/nguon_giay_phep_screen.dart';
 import 'package:microgems/presentation/screens/dashboard/dashboard_screen.dart';
 
@@ -128,8 +127,17 @@ void main() {
     testWidgets('mục "Nguồn & giấy phép" hiện ở Cài đặt', (tester) async {
       await pumpDashboard(tester);
 
-      expect(find.byKey(const Key('nguon-giay-phep-tile')), findsOneWidget);
-      expect(find.text('Nguồn & giấy phép'), findsOneWidget);
+      // Diagnostic: gộp exception (nếu có) + số widget tìm thấy vào reason
+      // để annotation "First test error" của CI hiển thị chi tiết.
+      final exception = tester.takeException();
+      final tiles =
+          find.byKey(const Key('nguon-giay-phep-tile')).evaluate().length;
+      final titles = find.text('Nguồn & giấy phép').evaluate().length;
+      expect(
+        exception == null && tiles == 1 && titles == 1,
+        isTrue,
+        reason: 'Error: exception=$exception | tiles=$tiles | titles=$titles',
+      );
     });
   });
 }
