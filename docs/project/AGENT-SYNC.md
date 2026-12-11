@@ -268,4 +268,7 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
   (`CONTENT-022-THUAT-NGU-CD`, 85 dòng): rà thuật ngữ theo nguyên văn bản HT. Thích Minh Châu (`suttacentral/sc-data`), chỉ đề
   xuất; công cụ kiểm `tool/kiem_thuat_ngu.py`. Điền người gửi vào 3 thư xin phép: Pabhassara Citto (tên đời Phan Đình Thái),
   Thiền viện Na Uyana, Sri Lanka; còn thiếu email liên lạc và ngày gửi.
+- 2026-12-11 · HUB · **Phát hành** PR #46 (HUB → `main`, rebase-merge): `main` = `d49a112`. Gồm audio thu lại lô 1–9
+  (`2f4ce0c`) và lô 10–17 (`ef68337`) → 203/203 câu tiếng Việt khớp chữ v19; mở THƯ-21/22 + điền người gửi thư xin phép
+  (`d49a112`); sổ phát hành #45 (`fcd9f77`). HUB đồng bộ theo `main` (§6b).
 
