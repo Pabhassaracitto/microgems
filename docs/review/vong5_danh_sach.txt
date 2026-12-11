@@ -1,2 +1,3 @@
-# Hội đồng AI vòng 5 — dc11#3 bản mới theo quyết định PO (index v17). Một dòng một khoá bit#level, kèm nhóm.
+# Hội đồng AI vòng 5 — dc11#3 (bản mới theo PO) và dc2#3 (thuật ngữ theo HT. Thích Minh Châu, D39); index v18. Một dòng một khoá bit#level, kèm nhóm.
+dc2#3	D
 dc11#3	D

@@ -254,6 +254,20 @@ an toàn.
   `self_checked` và chấm lại.
 - Dòng đang được Hội đồng chấm thì không sửa giữa chừng; đề xuất chờ hết vòng.
 
+### D39 — Tiếng Việt ưu tiên theo HT. Thích Minh Châu 🧱 (2026-12-11)
+
+Thầy (PO), 2026-12-11: *“nên ưu tiên như ngài HT. Thích Minh Châu. Hoặc tham khảo opentipitaka.org.”*
+
+- Khi diễn ý `fact_vi`, **thuật ngữ và cách hiểu** ưu tiên theo bản dịch HT. Thích Minh Châu.
+  Đây là bổ sung cho D29 (D29 vốn đã chọn bản này làm chuẩn tiếng Việt). Đối chiếu tại opentipitaka.org
+  hoặc bản in Đại Tạng Kinh Việt Nam.
+  - Ví dụ: `aggañña` → “được biết là tối sơ”, `assāsa` → “sự an ủi”, `sugati` → “thiện thú”.
+- Vẫn **diễn ý + trích ngắn** theo D29: dùng thuật ngữ và cấu trúc câu của Ngài, không chép nguyên văn
+  đoạn dài cho tới khi có văn bản cho phép (thư xin phép đã soạn ở `CONTENT-013`).
+- Hội đồng AI chấm thêm điểm này. Chỗ nào lệch thuật ngữ Minh Châu mà không có lý do thì chấm **SỬA**,
+  kèm câu thay thế.
+- Riêng cách gọi chung (“tỳ-khưu” của bộ dữ liệu, “Tỷ-kheo” của Ngài) để Thầy quyết, chưa đổi.
+
 ## 2. Launch Criteria v2.1 (thay Phần 5 của Spec v2.0 — vẫn áp dụng D19: thiếu 1 = không launch)
 
 | # | Tiêu chí | Thay đổi so với v2.0 |

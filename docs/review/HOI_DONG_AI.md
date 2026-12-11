@@ -107,7 +107,7 @@ tiêu chí launch #5 (sign-off người) vẫn giữ nguyên (D32).
 
 - Mô hình đã soạn bản nháp (tác tử phát triển) **không** được điền cột `ai_*`.
 - Mỗi cột `ai_*` phải là một mô hình **khác nhau**; nên ghi tên mô hình vào `reviewer_comment` nếu Arena hiển thị.
-- Bản Pali gốc để đối chiếu: tipitaka.org (VRI) hoặc opentipitaka.org. Bản dịch HT. Thích Minh Châu dùng để tham khảo khi diễn ý (D29), không sao chép.
+- Bản Pali gốc để đối chiếu: tipitaka.org (VRI) hoặc opentipitaka.org. Tiếng Việt **ưu tiên thuật ngữ và cách hiểu của HT. Thích Minh Châu** (D39, bổ sung D29); vẫn diễn ý và trích ngắn, không chép nguyên văn đoạn dài. Lệch thuật ngữ của Ngài mà không có lý do thì chấm SỬA.
 - Khi phát hiện dị bản (ví dụ AN 10.60: *anicchāsaññā* / *aniccasaññā*), ghi vào `reviewer_comment` để PO chọn.
 
 ## Tình trạng các bảng
