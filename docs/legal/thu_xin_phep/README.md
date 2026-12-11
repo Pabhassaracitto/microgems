@@ -1,6 +1,9 @@
 # thu_xin_phep — Thư xin phép bản quyền (CONTENT-013-THU-XIN-PHEP, THƯ-12)
 
 Bản nháp thư xin phép cho **Thầy đọc, sửa và gửi**. Agent không gửi thư.
+
+> **Trạng thái (2026-12-11):** 3 thư đã điền đủ người gửi (Pabhassara Citto — tên đời Phan Đình Thái, Thiền viện Na Uyana, Sri Lanka), ngày 11/12/2026 và địa chỉ trả lời `Pabhassaracitto@gmail.com` — Thầy xác nhận. Sẵn sàng để Thầy gửi; riêng thư Minh Châu vẫn cần xác minh đơn vị giữ quyền trước khi gửi.
+
 Căn cứ: [`../KIEM_TRA_GIAY_PHEP_v1.md`](../KIEM_TRA_GIAY_PHEP_v1.md) mục 4 (việc 1–2),
 D37 ([`../../DECISIONS_v2.1.md`](../../DECISIONS_v2.1.md)).
 

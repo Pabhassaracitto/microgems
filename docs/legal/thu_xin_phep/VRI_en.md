@@ -7,8 +7,8 @@
   (source: [tipitaka-xml README](https://github.com/VipassanaTech/tipitaka-xml#readme),
   [issue #2152](https://github.com/VipassanaTech/tipitaka-xml/issues/2152))
 - **From:** Pabhassara Citto (lay name: Phan Đình Thái), Na Uyana Forest Monastery, Sri Lanka, MicroGems project — https://github.com/Pabhassaracitto/microgems
-- **Date:** [NGÀY]
-- **Reply to:** [ĐỊA CHỈ LIÊN LẠC]
+- **Date:** 11 December 2026
+- **Reply to:** Pabhassaracitto@gmail.com
 
 ---
 
@@ -49,5 +49,5 @@ different contact or process, we would be grateful for your guidance.
 With respect and gratitude for your work in making the Tipiṭaka available,
 
 **Pabhassara Citto (lay name: Phan Đình Thái), Na Uyana Forest Monastery, Sri Lanka**
-[ĐỊA CHỈ LIÊN LẠC]
+Pabhassaracitto@gmail.com
 MicroGems project — https://github.com/Pabhassaracitto/microgems

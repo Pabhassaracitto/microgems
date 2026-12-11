@@ -10,8 +10,8 @@
   (nguồn: [vncphathoc.com](https://vncphathoc.com/co-cau-to-chuc/trung-tam/trung-tam-nghien-cuu-pg-viet-nam/),
   [thuvienphatgiao.com — Liên hệ](https://thuvienphatgiao.com/contact/lien-he.html))
 - **Từ:** Pabhassara Citto (tên đời: Phan Đình Thái), tu học tại Thiền viện Na Uyana, Sri Lanka, dự án MicroGems — https://github.com/Pabhassaracitto/microgems
-- **Ngày:** [NGÀY]
-- **Trả lời về:** [ĐỊA CHỈ LIÊN LẠC]
+- **Ngày:** 11 tháng 12 năm 2026
+- **Trả lời về:** Pabhassaracitto@gmail.com
 
 ---
 
@@ -39,5 +39,5 @@ tin (danh sách 49 tên, ảnh chụp màn hình, mô tả ứng dụng), xin b�
 Kính trọng,
 
 **Pabhassara Citto (tên đời: Phan Đình Thái), tu học tại Thiền viện Na Uyana, Sri Lanka**
-[ĐỊA CHỈ LIÊN LẠC]
+Pabhassaracitto@gmail.com
 Dự án MicroGems — https://github.com/Pabhassaracitto/microgems
