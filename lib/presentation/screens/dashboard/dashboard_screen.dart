@@ -8,6 +8,7 @@ import '../../providers/profile_provider.dart';
 import '../../providers/bit_provider.dart';
 import '../session/session_screen.dart';
 import '../intelligence/intelligence_program_screen.dart';
+import '../about/nguon_giay_phep_screen.dart';
 import '../review/review_screen.dart';
 import '../reviewer/reviewer_panel_screen.dart';
 import '../../../services/qa_gate_service.dart';
@@ -477,6 +478,24 @@ class _DashboardBody extends ConsumerWidget {
           const SizedBox(height: 12),
           const ChuGiaiSwitch(),
 
+          // APP-004-NGUON-GIAY-PHEP — ghi nguồn bắt buộc theo D37.
+          const SizedBox(height: 4),
+          ListTile(
+            key: const Key('nguon-giay-phep-tile'),
+            contentPadding: EdgeInsets.zero,
+            leading:
+                const Icon(Icons.policy_outlined, color: AppTheme.primary),
+            title: const Text('Nguồn & giấy phép'),
+            subtitle: const Text('Ghi công nguồn & giấy phép (D37)'),
+            trailing:
+                const Icon(Icons.chevron_right, color: AppTheme.textSub),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const NguonGiayPhepScreen(),
+              ),
+            ),
+          ),
+
           // Doman lifecycle (D22/D32): chỉ mở lại thẻ sau cooldown 30 ngày.
           if (categories.isNotEmpty) ...[
             const SizedBox(height: 12),
@@ -832,6 +851,24 @@ class _PractitionerBody extends ConsumerWidget {
           // Hiện chú giải (D36 §3) — cũng cần cho màn Hành giả (mặt sau thẻ).
           const SizedBox(height: 8),
           const ChuGiaiSwitch(),
+
+          // APP-004-NGUON-GIAY-PHEP — ghi nguồn bắt buộc theo D37.
+          const SizedBox(height: 4),
+          ListTile(
+            key: const Key('nguon-giay-phep-tile'),
+            contentPadding: EdgeInsets.zero,
+            leading:
+                const Icon(Icons.policy_outlined, color: AppTheme.primary),
+            title: const Text('Nguồn & giấy phép'),
+            subtitle: const Text('Ghi công nguồn & giấy phép (D37)'),
+            trailing:
+                const Icon(Icons.chevron_right, color: AppTheme.textSub),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const NguonGiayPhepScreen(),
+              ),
+            ),
+          ),
         ],
       ),
     );
