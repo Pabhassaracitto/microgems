@@ -53,6 +53,8 @@ cập nhật thì HUB thu hồi, người khác nhận lại được)
 | `CONTENT-018-HOIDONG-V4B` | Hội đồng vòng 4, cột ai_2, 3 dòng ([phiếu](lanes/CONTENT-018-HOIDONG-V4B.md)) | `arena/50221169-microgems` | [#40](https://github.com/Pabhassaracitto/microgems/pull/40) | ✅ đã land (HUB cherry-pick): 3 ĐẠT · 0 SỬA · 0 SAI. Gộp với #39 → **154/154 `peer_reviewed`** (index v16) | `ece60ba` | 🟢 web | dc11#3 bản mới theo PO → vòng 5 |
 | `CONTENT-019-HOIDONG-V5A` | Hội đồng vòng 5, cột ai_1, dc2#3 + dc11#3 ([phiếu](lanes/CONTENT-019-HOIDONG-V5A.md)) | `arena/13e57b0c-microgems` | [#43](https://github.com/Pabhassaracitto/microgems/pull/43) | ✅ đã land (HUB cherry-pick): 0 ĐẠT · 2 SỬA · 0 SAI — cả hai SỬA vì chưa mở được bản Minh Châu (D39), Pali khớp CST | `8f71190` | 🟢 web | đối chiếu bản Minh Châu |
 | `CONTENT-020-HOIDONG-V5B` | Hội đồng vòng 5, cột ai_2, dc2#3 + dc11#3 ([phiếu](lanes/CONTENT-020-HOIDONG-V5B.md)) | `arena/d8fd26a5-microgems` | [#44](https://github.com/Pabhassaracitto/microgems/pull/44) | ✅ đã land (HUB cherry-pick): 2 ĐẠT · 0 SỬA · 0 SAI. Gộp với #43 → 1 ĐẠT + 1 SỬA mỗi dòng → **vẫn 152/154** | `015f398` | 🟢 web | đối chiếu bản Minh Châu |
+| `CONTENT-021-THUAT-NGU-AB` | Rà thuật ngữ theo HT. Thích Minh Châu, nhóm A + B, 67 dòng ([phiếu](lanes/CONTENT-021-THUAT-NGU-AB.md)) | — | — | ⬜ chưa giao | — | — | chỉ đề xuất (D39) |
+| `CONTENT-022-THUAT-NGU-CD` | Rà thuật ngữ theo HT. Thích Minh Châu, nhóm C + D, 85 dòng ([phiếu](lanes/CONTENT-022-THUAT-NGU-CD.md)) | — | — | ⬜ chưa giao | — | — | chỉ đề xuất (D39) |
 
 ## Thứ tự land dự kiến
 
@@ -262,4 +264,8 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
   (giới hạn 10 lần thu mỗi lượt).
 - 2026-12-11 · HUB · Thu lại audio xong: lô 10–17 (21 câu), giọng `voice-01`, sai số căn ≤ 0,16. `audio_kit.py status`:
   **203/203 câu tiếng Việt khớp chữ hiện tại** (49 tên + 154 sự thật), 0 câu cũ. Phần Pali giọng người (98 clip) vẫn chờ (D25).
+- 2026-12-11 · HUB · Thầy: “Được hãy làm như khuyến nghị”. Mở **THƯ-21** (`CONTENT-021-THUAT-NGU-AB`, 67 dòng) và **THƯ-22**
+  (`CONTENT-022-THUAT-NGU-CD`, 85 dòng): rà thuật ngữ theo nguyên văn bản HT. Thích Minh Châu (`suttacentral/sc-data`), chỉ đề
+  xuất; công cụ kiểm `tool/kiem_thuat_ngu.py`. Điền người gửi vào 3 thư xin phép: Pabhassara Citto (tên đời Phan Đình Thái),
+  Thiền viện Na Uyana, Sri Lanka; còn thiếu email liên lạc và ngày gửi.
 

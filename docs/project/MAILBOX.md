@@ -100,6 +100,8 @@ Trả lời Thầy bằng tiếng Việt, xưng con.
 | THƯ-18 | `CONTENT-018-HOIDONG-V4B` | Hội đồng AI vòng 4, cột ai_2, 3 dòng | ✅ ĐÃ LAND (PR #40, HUB cherry-pick) |
 | THƯ-19 | `CONTENT-019-HOIDONG-V5A` | Hội đồng AI vòng 5, cột ai_1, dc2#3 + dc11#3 | ✅ ĐÃ LAND (PR #43, HUB cherry-pick) |
 | THƯ-20 | `CONTENT-020-HOIDONG-V5B` | Hội đồng AI vòng 5, cột ai_2, dc2#3 + dc11#3 | ✅ ĐÃ LAND (PR #44, HUB cherry-pick) |
+| THƯ-21 | `CONTENT-021-THUAT-NGU-AB` | Rà thuật ngữ theo HT. Thích Minh Châu, nhóm A + B (67 dòng) | 📬 CHỜ NHẬN |
+| THƯ-22 | `CONTENT-022-THUAT-NGU-CD` | Rà thuật ngữ theo HT. Thích Minh Châu, nhóm C + D (85 dòng) | 📬 CHỜ NHẬN |
 
 Ký hiệu: 📬 CHỜ NHẬN · 🔨 ĐANG LÀM (có PR nháp) · ✅ ĐÃ ĐÓNG (đã land) · 🚫 HUỶ.
 Các việc trước THƯ-01 được giao bằng prompt dán tay (xem [`lanes/PROMPTS.md`](lanes/PROMPTS.md)).
@@ -117,6 +119,7 @@ KHÁC nhau, không phải phiên đã làm THƯ-14 hoặc THƯ-15.
 **THƯ-19 và THƯ-20** (Hội đồng vòng 5, 2 dòng dc2#3 + dc11#3 theo PO, D39) là bước cuối tới 154/154: hai phiên
 KHÁC nhau, không phải phiên đã làm THƯ-14, 15, 17 hoặc 18. Đã land: ai_1 2 SỬA (chỉ vì chưa mở được bản Minh Châu),
 ai_2 2 ĐẠT → Thầy duyệt thẳng bản theo nguyên văn bản dịch HT. Thích Minh Châu (v19, `approved`; D39).
+**THƯ-21 và THƯ-22** (rà thuật ngữ theo D39) độc lập, nhận song song được; chỉ đề xuất, không sửa dữ liệu.
 
 ---
 
@@ -329,3 +332,20 @@ ai_2 2 ĐẠT → Thầy duyệt thẳng bản theo nguyên văn bản dịch HT
 - **Ràng buộc:** chỉ viết `docs/review/hoi_dong/CONTENT-020-HOIDONG-V5B.md`. Không đọc file Hội đồng khác hay cột `ai_*`.
 - **Loại trừ:** không nhận thư này nếu là phiên đã làm THƯ-14, 15, 17 hoặc 18, hoặc đã nhận THƯ-19.
 
+### THƯ-21 — HUB → agent: Rà thuật ngữ theo HT. Thích Minh Châu, nhóm A + B (2026-12-11)
+
+> CẤP VIỆC: `CONTENT-021-THUAT-NGU-AB`
+
+- **Phiếu:** [`lanes/CONTENT-021-THUAT-NGU-AB.md`](lanes/CONTENT-021-THUAT-NGU-AB.md)
+- **Việc:** so thuật ngữ `fact_vi` của 67 dòng nhóm A + B (`docs/review/thuat_ngu/danh_sach_AB.txt`) với nguyên văn bản dịch của Ngài trong `suttacentral/sc-data` (`html_text/vi/…`); mỗi dòng GIỮ / ĐỔI / KHÔNG CÓ BẢN MC (D39).
+- **Nghiệm thu:** `python3 tool/kiem_thuat_ngu.py …` đủ 67/67 dòng, 0 lỗi; PR ghi số GIỮ/ĐỔI; CI xanh.
+- **Ràng buộc:** chỉ viết `docs/review/thuat_ngu/CONTENT-021-THUAT-NGU-AB.md`. Không sửa dữ liệu, CSV hay Pali.
+
+### THƯ-22 — HUB → agent: Rà thuật ngữ theo HT. Thích Minh Châu, nhóm C + D (2026-12-11)
+
+> CẤP VIỆC: `CONTENT-022-THUAT-NGU-CD`
+
+- **Phiếu:** [`lanes/CONTENT-022-THUAT-NGU-CD.md`](lanes/CONTENT-022-THUAT-NGU-CD.md)
+- **Việc:** so thuật ngữ `fact_vi` của 85 dòng nhóm C + D (`docs/review/thuat_ngu/danh_sach_CD.txt`) với nguyên văn bản dịch của Ngài trong `suttacentral/sc-data` (`html_text/vi/…`); mỗi dòng GIỮ / ĐỔI / KHÔNG CÓ BẢN MC (D39).
+- **Nghiệm thu:** `python3 tool/kiem_thuat_ngu.py …` đủ 85/85 dòng, 0 lỗi; PR ghi số GIỮ/ĐỔI; CI xanh.
+- **Ràng buộc:** chỉ viết `docs/review/thuat_ngu/CONTENT-022-THUAT-NGU-CD.md`. Không sửa dữ liệu, CSV hay Pali.

@@ -109,5 +109,7 @@ số run) · PR theo mẫu · ghi rõ phần chưa kiểm máy thật.
 | `CONTENT-018-HOIDONG-V4B` | [CONTENT-018-HOIDONG-V4B.md](CONTENT-018-HOIDONG-V4B.md) | Hội đồng vòng 4, cột ai_2, 3 dòng |
 | `CONTENT-019-HOIDONG-V5A` | [CONTENT-019-HOIDONG-V5A.md](CONTENT-019-HOIDONG-V5A.md) | Hội đồng vòng 5, cột ai_1, dc2#3 + dc11#3 |
 | `CONTENT-020-HOIDONG-V5B` | [CONTENT-020-HOIDONG-V5B.md](CONTENT-020-HOIDONG-V5B.md) | Hội đồng vòng 5, cột ai_2, dc2#3 + dc11#3 |
+| `CONTENT-021-THUAT-NGU-AB` | [CONTENT-021-THUAT-NGU-AB.md](CONTENT-021-THUAT-NGU-AB.md) | Rà thuật ngữ theo HT. Thích Minh Châu, nhóm A + B |
+| `CONTENT-022-THUAT-NGU-CD` | [CONTENT-022-THUAT-NGU-CD.md](CONTENT-022-THUAT-NGU-CD.md) | Rà thuật ngữ theo HT. Thích Minh Châu, nhóm C + D |
 
 Prompt giao việc (có mã việc và Bước 0 xưng danh): [PROMPTS.md](PROMPTS.md).
