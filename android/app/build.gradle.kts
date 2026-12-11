@@ -1,4 +1,3 @@
-import com.android.build.api.dsl.ApplicationExtension
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -9,7 +8,10 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-extensions.configure<ApplicationExtension> {
+// PHẢI là `android {` (không phải extensions.configure): Flutter tool đọc
+// namespace bằng regex cần chuỗi "android {" — thiếu nó thì flutter drive
+// báo "package identifier or launch activity not found" và không mở được app.
+android {
     namespace = "com.example.microgems"
     // Sử dụng thuộc tính từ extension flutter
     compileSdk = flutter.compileSdkVersion

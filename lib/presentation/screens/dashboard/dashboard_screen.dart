@@ -196,42 +196,56 @@ class _DashboardHeader extends ConsumerWidget {
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              const Spacer(),
               if (profile != null)
-                GestureDetector(
-                  onTap: () => _showProfileSwitcher(context, ref),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 6,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.2),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Row(
-                      children: [
-                        Text(
-                          profile!.avatarEmoji,
-                          style: const TextStyle(fontSize: 18),
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          profile!.name,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
+                // Expanded + Align (KHÔNG dùng Spacer + Flexible cùng flex:1
+                // — hai flex con chia đôi không gian, pill bị bóp còn ~69px
+                // → RenderFlex overflow → test D27 đỏ). Align nhận loose
+                // constraints: pill = min(cần intrinsic, không gian còn lại),
+                // bám mép phải, tên dài thì ellipsis.
+                Expanded(
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: GestureDetector(
+                    onTap: () => _showProfileSwitcher(context, ref),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.2),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            profile!.avatarEmoji,
+                            style: const TextStyle(fontSize: 18),
                           ),
-                        ),
-                        const SizedBox(width: 4),
-                        const Icon(
-                          Icons.expand_more,
-                          color: Colors.white,
-                          size: 18,
-                        ),
-                      ],
+                          const SizedBox(width: 6),
+                          Flexible(
+                            child: Text(
+                              profile!.name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 4),
+                          const Icon(
+                            Icons.expand_more,
+                            color: Colors.white,
+                            size: 18,
+                          ),
+                        ],
+                      ),
                     ),
+                  ),
                   ),
                 ),
             ],
@@ -322,7 +336,10 @@ class _TodaySessionBadge extends ConsumerWidget {
     final sessionCount = ref.watch(todaySessionCountProvider(childId));
 
     return sessionCount.when(
-      data: (count) => Row(
+      // Wrap thay Row: 4 badge "Buổi N" cố định từng tràn width khi tên
+      // dài/màn hẹp — để badge tự xuống dòng thay vì vỡ layout.
+      data: (count) => Wrap(
+        runSpacing: 8,
         children: List.generate(
           AppConstants.sessionsPerDay,
           (i) => Padding(
@@ -989,7 +1006,12 @@ class _PractitionerCategoryTile extends ConsumerWidget {
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: Colors.grey.shade100),
         ),
-        child: ListTile(
+        // Material trong suốt: Flutter test bắt lỗi "ListTile background
+        // color or ink splashes may be invisible" khi ListTile nằm trong
+        // DecoratedBox có nền → làm test D27 đỏ.
+        child: Material(
+          color: Colors.transparent,
+          child: ListTile(
           leading: Text(data.emoji, style: const TextStyle(fontSize: 26)),
           title: Text(
             data.displayName,
@@ -1026,6 +1048,7 @@ class _PractitionerCategoryTile extends ConsumerWidget {
             context,
             profile: profile,
             categoryId: categoryId,
+          ),
           ),
         ),
       ),
@@ -1804,7 +1827,11 @@ class _CategoryPickerSheet extends ConsumerWidget {
                             : Colors.grey.shade100,
                       ),
                     ),
-                    child: ListTile(
+                    // Material trong suốt — tránh lỗi test "ListTile
+                    // background color or ink splashes may be invisible".
+                    child: Material(
+                      color: Colors.transparent,
+                      child: ListTile(
                       leading: Text(
                         cat.emoji,
                         style: const TextStyle(fontSize: 24),
@@ -1854,8 +1881,9 @@ class _CategoryPickerSheet extends ConsumerWidget {
                                     profileId: profile.id,
                                     categoryId: cat.id,
                                   );
-                              Navigator.pop(context);
+                                  Navigator.pop(context);
                             },
+                    ),
                     ),
                   );
                 },

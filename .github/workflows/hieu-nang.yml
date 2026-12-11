@@ -1,0 +1,242 @@
+# TEST-002-HIEU-NANG — Đo hiệu năng D27 + 60 FPS trên Android emulator.
+#
+# MỤC ĐÍCH: giữ CÔNG CỤ đo chạy tốt theo thời gian — KHÔNG đặt ngưỡng đạt/
+# bất đạt. Số trên emulator + chế độ debug chậm hơn nhiều so với máy thật +
+# profile nên chỉ dùng để theo dõi xu hướng; annotation ghi rõ điều này.
+# Số CHÍNH THỨC: Thầy tự chạy `flutter drive --profile` trên máy thật theo
+# docs/qa/DO_HIEU_NANG.md.
+#
+# Chạy khi đổi lib/**, integration_test/**, test_driver/**, tool script đo,
+# pubspec hoặc bấm workflow_dispatch. Kết quả: annotation tóm tắt khung hình
+# + artifact build/hieu_nang/*.json.
+name: Đo hiệu năng (D27)
+
+on:
+  push:
+    branches:
+      - 'arena/**'
+      - main
+    paths:
+      - 'lib/**'
+      - 'integration_test/**'
+      - 'test_driver/**'
+      - 'tool/chay_do_hieu_nang.sh'
+      - 'android/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - '.github/workflows/hieu-nang.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: hieu-nang-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  hieu-nang:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Cache Gradle + NDK/CMake
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            /usr/local/lib/android/sdk/ndk
+            /usr/local/lib/android/sdk/cmake
+          key: gradle-android-${{ runner.os }}-${{ hashFiles('android/**/*.gradle*', 'android/gradle-wrapper.properties', 'pubspec.lock') }}
+          restore-keys: |
+            gradle-android-${{ runner.os }}-
+
+      # GitHub-hosted Ubuntu cần bật KVM để chạy emulator có tăng tốc
+      # (README của reactivecircus/android-emulator-runner).
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      # Chế độ DEBUG (không có --profile): chậm hơn thật — số chỉ để theo dõi
+      # xu hướng, KHÔNG chấm điểm. --no-dds để traceAction nối được VM service
+      # ghi timeline. --dart-define preview: gói nội dung chưa có Bit approved.
+      #
+      # LƯU Ý: action này cắt script theo TỪNG DÒNG rồi chạy từng dòng một bằng
+      # `sh -c` (dash) → KHÔNG được dùng `set -o pipefail` hay nối dòng bằng `\`.
+      # Ghi log bằng `> file` rồi `exit $s` để không nuốt mã lỗi của flutter drive.
+      - name: Chạy integration test trên emulator (debug)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          # Ảnh AOSP (không Google Play/GMS): nhẹ hơn, ít logcat rác,
+          # giảm nguy cơ OOM杀 app lúc khởi động — app không cần GMS.
+          target: default
+          disable-animations: true
+          # KHÔNG bắt logcat song song nữa — nghi ngờ chính làm adb log reader
+          # của flutter chết ngay ("log reader stopped unexpectedly"). Giờ chỉ
+          # DUMP sau khi drive xong: logcat -d -t 3000 + crash buffer + dropbox.
+          # "timeout 1200" để drive treo chỉ tốn 20 phút rồi fail — chừa chỗ
+          # cho annotation + cache save thay vì ăn hết 45 phút của job.
+          # Logic nằm trong tool/chay_do_hieu_nang.sh (android-emulator-runner
+          # cắt script theo từng dòng nên không viết nhiều lệnh ở đây).
+          script: bash tool/chay_do_hieu_nang.sh
+
+      # Annotation đọc build/hieu_nang/hieu_nang.json do driver ghi — có mặt
+      # cả khi drive lỗi sớm (lúc đó báo warning "không có kết quả"). Kèm tail
+      # + dòng lỗi của hieu-nang.log dạng annotation để chẩn đoán không cần
+      # tải log.
+      - name: Annotation tóm tắt khung hình
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, re
+
+          def esc(s):
+              return s.replace('%', '%25').replace('\r', '%0D')
+
+          lines = []
+
+          log = pathlib.Path('hieu-nang.log')
+          if log.exists():
+              rows = log.read_text(errors='replace').splitlines()
+              tail = ' | '.join(r[:180] for r in rows[-25:])
+              if tail:
+                  print(f'::notice title=Tail hieu-nang.log (host — flutter drive)::{esc(tail)}')
+              crash = [r for r in rows
+                       if re.search(r'FATAL EXCEPTION|AndroidRuntime|beginning of crash|ANR in|Force finishing|E/flutter|error|failed', r, re.I)][:8]
+              if crash:
+                  joined = ' | '.join(b[:300] for b in crash)
+                  print(f'::error title=flutter drive::{esc(joined)}')
+                  lines.append(f'- ❌ log: {joined[:500]}')
+              # Bằng chứng lỗi TEST — quét TOÀN file (tail 25 không tới đoạn
+              # exception ở giữa log); không thấy thì annotation vô dụng).
+              try:
+                  full = open('build/hieu_nang/hieu-nang.log', encoding='utf-8', errors='replace').read().splitlines()
+                  exc = [r for r in full if re.search(
+                      r'EXCEPTION CAUGHT|Test failed|TestFailure|Expected:|Actual:|'
+                      r'error-causing widget|overflowed by|Multiple exceptions|'
+                      r'ListTile background|was thrown', r)][:40]
+                  if exc:
+                      j2 = ' | '.join(b[:300] for b in exc)
+                      print(f'::error title=Exception (test)::{esc(j2)}')
+                      lines.append(f'- ❌ exception: {j2[:500]}')
+              except FileNotFoundError:
+                  pass
+          else:
+              print('::warning title=Đo hiệu năng::Không có hieu-nang.log — script trong emulator-runner chưa chạy được.')
+              lines.append('- Không có hieu-nang.log.')
+
+          # App trên emulator: pidof/dumpsys do script ghi sau khi drive xong
+          ap = pathlib.Path('app-song.txt')
+          if ap.exists():
+              txt = ap.read_text(errors='replace').strip()
+              print(f'::notice title=App tren emulator::{esc(txt[:700] or "(trống — không có pid)")}')
+              lines.append(f'- App trên emulator: `{txt[:300] or "không có pid"}`')
+
+          # Logcat: app có được nhắc tới / có crash không?
+          # Lấy CẢ ĐẦU (lúc install/start) lẫn CUỐI (crash xảy ra SAU) —
+          # cap 12 dòng đầu như trước đã giấu mất crash.
+          lc = pathlib.Path('logcat-ung-bo.txt')
+          if lc.exists():
+              lrows = lc.read_text(errors='replace').splitlines()
+              men = [r for r in lrows if 'microgems' in r.lower()]
+              if men:
+                  pick = men[:6] + men[-14:] if len(men) > 20 else men
+                  print(f'::notice title=logcat nhắc microgems ({len(men)} dòng)::{esc(" | ".join(m[:240] for m in pick))}')
+                  lines.append(f'- logcat nhắc microgems {len(men)} dòng (đầu+cuối trong annotation).')
+              else:
+                  print('::warning title=logcat::KHÔNG dòng nào nhắc microgems — nhiều khả năng app CHƯA BAO GIỜ ĐƯỢC KHỞI CHẠY.')
+              cr = [r for r in lrows
+                    if re.search(r'FATAL EXCEPTION|Fatal signal|beginning of crash|ANR in|Force finishing|E/flutter|Killing\\s+\\d+:\\s*\\S*microgems', r, re.I)][:8]
+              if cr:
+                  print(f'::error title=logcat (thiết bị)::{esc(" | ".join(c[:300] for c in cr))}')
+                  lines.append(f'- ❌ logcat: {cr[0][:300]}')
+              tail15 = ' | '.join(r[:160] for r in lrows[-15:])
+              if tail15:
+                  print(f'::notice title=15 dòng cuối logcat::{esc(tail15)}')
+          else:
+              print('::warning title=logcat::Không bắt được logcat-ung-bo.txt.')
+
+          # Crash buffer + dropbox (không bị trôi như main buffer)
+          cd = pathlib.Path('crash-va-dropbox.txt')
+          if cd.exists():
+              ctxt = cd.read_text(errors='replace').strip()
+              if ctxt and ('FATAL' in ctxt or 'signal' in ctxt or 'Exception' in ctxt or 'microgems' in ctxt or 'beginning of crash' in ctxt):
+                  print(f'::error title=Crash buffer/dropbox::{esc(ctxt[:4000])}')
+                  lines.append('- ❌ Có crash trong buffer/dropbox (xem annotation).')
+              else:
+                  print(f'::notice title=Crash buffer/dropbox::{esc(ctxt[:600] or "(trống — không có crash)")}')
+          else:
+              print('::warning title=Crash buffer::Không bắt được crash-va-dropbox.txt.')
+
+          out = pathlib.Path('build/hieu_nang/hieu_nang.json')
+          if not out.exists():
+              print('::warning title=Đo hiệu năng::Không có build/hieu_nang/hieu_nang.json — flutter drive chưa ghi được kết quả (xem log).')
+              lines.append('- Không tìm thấy kết quả — xem log run.')
+          else:
+              d = json.loads(out.read_text(encoding='utf-8'))
+              tom = d.get('tom_tat_khung_hinh') or {}
+              for ten, s in tom.items():
+                  msg = (
+                      f"{ten}: {s.get('so_khung')} khung · "
+                      f"build TB {s.get('build_tb_ms')} ms (p90 {s.get('build_p90_ms')} · p99 {s.get('build_p99_ms')}) · "
+                      f"raster TB {s.get('raster_tb_ms')} ms (p90 {s.get('raster_p90_ms')} · p99 {s.get('raster_p99_ms')}) · "
+                      f"khung >16 ms: build {s.get('khung_build_gt_16ms')} / raster {s.get('khung_raster_gt_16ms')} / gộp {s.get('khung_gt_16ms')}"
+                  )
+                  print(f'::notice title=Tóm tắt khung hình ({ten})::{msg}')
+                  lines.append(f'- **{ten}** — {msg}')
+              audio = (d.get('du_lieu') or {}).get('audio_lag')
+              if isinstance(audio, dict):
+                  msg = (
+                      f"{audio.get('clip')} · {audio.get('trang_thai')} · "
+                      f"gọi phát → đang phát = {audio.get('goi_phat_toi_dang_phat_ms')} ms · "
+                      f"nạp {audio.get('thoi_gian_nap_ms')} ms"
+                  )
+                  print(f'::notice title=Độ trễ audio::{msg}')
+                  lines.append(f'- **audio** — {msg}')
+              for k, v in (d.get('du_lieu') or {}).items():
+                  if k.endswith('_loi'):
+                      print(f'::warning title=Công cụ đo::{k}: {v}')
+                      lines.append(f'- ⚠️ `{k}`: {v}')
+          print('::notice title=Chế độ đo::Emulator + debug — CHỈ để theo dõi xu hướng, KHÔNG đặt ngưỡng. Số chính thức đo `flutter drive --profile` trên máy thật (docs/qa/DO_HIEU_NANG.md).')
+          lines.append('- Chế độ: **debug trên emulator — không đặt ngưỡng**; số chính thức xem `docs/qa/DO_HIEU_NANG.md`.')
+          summary = os.environ.get('GITHUB_STEP_SUMMARY')
+          if summary:
+              with open(summary, 'a', encoding='utf-8') as f:
+                  f.write('## Đo hiệu năng D27 (emulator · debug — không chấm điểm)\n\n')
+                  f.write('\n'.join(lines) + '\n')
+          PY
+
+      - name: Upload kết quả JSON + log
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: hieu-nang
+          path: |
+            build/hieu_nang/*.json
+            hieu-nang.log
+            logcat-ung-bo.txt
+            app-song.txt
+            crash-va-dropbox.txt
+          if-no-files-found: warn
+          retention-days: 14
