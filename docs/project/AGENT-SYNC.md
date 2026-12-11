@@ -53,8 +53,8 @@ cập nhật thì HUB thu hồi, người khác nhận lại được)
 | `CONTENT-018-HOIDONG-V4B` | Hội đồng vòng 4, cột ai_2, 3 dòng ([phiếu](lanes/CONTENT-018-HOIDONG-V4B.md)) | `arena/50221169-microgems` | [#40](https://github.com/Pabhassaracitto/microgems/pull/40) | ✅ đã land (HUB cherry-pick): 3 ĐẠT · 0 SỬA · 0 SAI. Gộp với #39 → **154/154 `peer_reviewed`** (index v16) | `ece60ba` | 🟢 web | dc11#3 bản mới theo PO → vòng 5 |
 | `CONTENT-019-HOIDONG-V5A` | Hội đồng vòng 5, cột ai_1, dc2#3 + dc11#3 ([phiếu](lanes/CONTENT-019-HOIDONG-V5A.md)) | `arena/13e57b0c-microgems` | [#43](https://github.com/Pabhassaracitto/microgems/pull/43) | ✅ đã land (HUB cherry-pick): 0 ĐẠT · 2 SỬA · 0 SAI — cả hai SỬA vì chưa mở được bản Minh Châu (D39), Pali khớp CST | `8f71190` | 🟢 web | đối chiếu bản Minh Châu |
 | `CONTENT-020-HOIDONG-V5B` | Hội đồng vòng 5, cột ai_2, dc2#3 + dc11#3 ([phiếu](lanes/CONTENT-020-HOIDONG-V5B.md)) | `arena/d8fd26a5-microgems` | [#44](https://github.com/Pabhassaracitto/microgems/pull/44) | ✅ đã land (HUB cherry-pick): 2 ĐẠT · 0 SỬA · 0 SAI. Gộp với #43 → 1 ĐẠT + 1 SỬA mỗi dòng → **vẫn 152/154** | `015f398` | 🟢 web | đối chiếu bản Minh Châu |
-| `CONTENT-021-THUAT-NGU-AB` | Rà thuật ngữ theo HT. Thích Minh Châu, nhóm A + B, 67 dòng ([phiếu](lanes/CONTENT-021-THUAT-NGU-AB.md)) | — | — | ⬜ chưa giao | — | — | chỉ đề xuất (D39) |
-| `CONTENT-022-THUAT-NGU-CD` | Rà thuật ngữ theo HT. Thích Minh Châu, nhóm C + D, 85 dòng ([phiếu](lanes/CONTENT-022-THUAT-NGU-CD.md)) | — | — | ⬜ chưa giao | — | — | chỉ đề xuất (D39) |
+| `CONTENT-021-THUAT-NGU-AB` | Rà thuật ngữ theo HT. Thích Minh Châu, nhóm A + B, 67 dòng ([phiếu](lanes/CONTENT-021-THUAT-NGU-AB.md)) | `arena/c973c7f1-microgems` | [#48](https://github.com/Pabhassaracitto/microgems/pull/48) | ✅ đã land (HUB rebase-merge): 67/67 · GIỮ 52 · ĐỔI 9 · KHÔNG CÓ BẢN MC 6 | `8d0d4e0` | 🟢 web | HUB tổng hợp, chờ Thầy duyệt |
+| `CONTENT-022-THUAT-NGU-CD` | Rà thuật ngữ theo HT. Thích Minh Châu, nhóm C + D, 85 dòng ([phiếu](lanes/CONTENT-022-THUAT-NGU-CD.md)) | `arena/4857d906-microgems` | [#49](https://github.com/Pabhassaracitto/microgems/pull/49) | ✅ đã land (HUB rebase-merge): 85/85 · GIỮ 77 · ĐỔI 5 · KHÔNG CÓ BẢN MC 3 | `bae1e03` | 🟢 web | HUB tổng hợp, chờ Thầy duyệt |
 
 ## Thứ tự land dự kiến
 
@@ -278,3 +278,8 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
 - 2026-12-11 · HUB · **Phát hành** PR #47 (HUB → `main`, rebase-merge) theo lệnh Thầy: `main` = `5bf53cc`. Gồm sổ phát
   hành #46 (`90bb5f6`) và 3 thư xin phép đã điền đủ (`5bf53cc`). HUB đồng bộ theo `main` (§6b). Việc tiếp: Thầy gửi thư
   VRI (`VRI_en.md` → `help@tipitaka.org`); giao THƯ-21/22 cho 2 phiên.
+- 2026-12-11 · HUB · Thầy: “Nghiệm thu”. Land #48 (THƯ-21, `CONTENT-021-THUAT-NGU-AB`, `8d0d4e0`) và #49 (THƯ-22,
+  `CONTENT-022-THUAT-NGU-CD`, `bae1e03`) bằng rebase-merge vào HUB. `kiem_thuat_ngu.py`: 67/67 và 85/85, 0 lỗi; CI xanh.
+  HUB kiểm lại 14 đề xuất ĐỔI (bản Minh Châu, `fact_vi` v19, Pali và chú giải CST): 9 nên duyệt; 3 Thầy chọn (snp2.4#10,
+  dn16#1, dn31#3: chú giải CST ủng hộ chữ đang dùng); 1 không nên duyệt (an3.65#1: CST ghi “kesamuttaṃ”, D36); 1 loại
+  (mn118#3: cụm không có trong thẻ). Tổng hợp: `docs/review/thuat_ngu/HUB-TONG-HOP-THUAT-NGU.md`. Chưa sửa dữ liệu.
