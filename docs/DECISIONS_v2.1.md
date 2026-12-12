@@ -254,7 +254,7 @@ an toàn.
   `self_checked` và chấm lại.
 - Dòng đang được Hội đồng chấm thì không sửa giữa chừng; đề xuất chờ hết vòng.
 
-### D39 — Tiếng Việt ưu tiên theo HT. Thích Minh Châu 🧱 (2026-12-11)
+### D39 — Tiếng Việt ưu tiên theo HT. Thích Minh Châu 🧱 (2026-12-11) — *phần “ưu tiên” đã được D40 thay*
 
 Thầy (PO), 2026-12-11: *“nên ưu tiên như ngài HT. Thích Minh Châu. Hoặc tham khảo opentipitaka.org.”*
 
@@ -280,6 +280,34 @@ Thầy (PO), 2026-12-11: *“nên ưu tiên như ngài HT. Thích Minh Châu. Ho
   Nếu không được phép thì quay về diễn ý.
 - **Thầy duyệt thẳng** hai dòng này (`approved`, `reviewed_by` ghi tên PO), không cần thêm vòng Hội đồng: vòng 5
   (#43 THƯ-19, #44 THƯ-20) chỉ vướng việc chưa dò được bản Ngài, nay đã dò được.
+
+### D40 — Pali gốc là chuẩn; bản dịch chỉ để tham khảo nghĩa 🧱 (2026-12-11)
+
+Thầy (PO), 2026-12-11: *“Mình tin tưởng Pali gốc hơn là bản dịch, nên ưu tiên bản gốc và đảm bảo đúng nghĩa truyền đạt.
+Bạn có thể tham khảo các nội dung tương đồng được dịch ra Srilanka, Myanmar hay Thái để tham khảo nghĩa, nào sát Pali
+thì lấy nó cho VN.”*
+
+**Thay phần “ưu tiên Minh Châu” của D39.** Thứ tự căn cứ khi viết hoặc duyệt `fact_vi`:
+1. **Pali gốc CST/VRI** (`VipassanaTech/tipitaka-xml`, D36). Đây là chuẩn cuối cùng về chữ và nghĩa.
+2. **Chú giải (Aṭṭhakathā) trong CST** khi chữ Pali có nhiều nghĩa. Ví dụ *attadīpa* là “hòn đảo” (Sv: *mahāsamuddagatadīpaṃ viya*);
+   *ñāya* là Thánh đạo tám ngành (Ps).
+3. **Bản dịch để tham khảo nghĩa**, cùng một đoạn, đọc qua `suttacentral/sc-data` `html_text/<ngôn ngữ>/pli/sutta/…`:
+   - Myanmar `my` (Pitaka Myanmar Translation; theo bản CST);
+   - Thái `th` (Siam Rath);
+   - Sri Lanka `si` (A.P. de Zoysa);
+   - Việt `vi` (HT. Thích Minh Châu).
+   Chọn cách hiểu **sát Pali và chú giải nhất**, rồi viết tiếng Việt theo cách hiểu đó.
+4. Thuật ngữ tiếng Việt: dùng từ Hán-Việt hoặc thuần Việt **đúng với thuật ngữ Pali**. Ví dụ *cetanā* là “tư”, *manasikāra* là “tác ý”.
+   Thuật ngữ của HT. Thích Minh Châu vẫn là lựa chọn ưu tiên **khi nó sát Pali ngang các bản khác**.
+
+Giữ nguyên từ D39: “tỳ-khưu”; tên riêng theo Pali CST có dấu (ví dụ “Kesamutta”, không theo dị bản PTS “Kesaputta”);
+“sa-môn, bà-la-môn” viết thường; D29 diễn ý và trích ngắn.
+
+Hai dòng nguyên văn Minh Châu (dc2#3, dc11#3) **được xét lại theo Pali**. Chỗ nào bản dịch lệch nghĩa Pali thì đề xuất sửa,
+Thầy duyệt. Đã thấy ở dc11#3: “cõi đời này” cho *saggaṃ lokaṃ*; chú thêm “(do ta làm vô ý hay cố ý)” không có trong Pali hay
+chú giải. Xem `docs/review/thuat_ngu/HUB-TONG-HOP-THUAT-NGU.md`.
+
+Hội đồng AI chấm theo thứ tự căn cứ này. Lệch **nghĩa Pali** thì chấm SỬA; khác chữ Minh Châu mà vẫn sát Pali thì **không** chấm SỬA.
 
 ## 2. Launch Criteria v2.1 (thay Phần 5 của Spec v2.0 — vẫn áp dụng D19: thiếu 1 = không launch)
 
