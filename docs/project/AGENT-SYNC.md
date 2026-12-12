@@ -55,6 +55,8 @@ cập nhật thì HUB thu hồi, người khác nhận lại được)
 | `CONTENT-020-HOIDONG-V5B` | Hội đồng vòng 5, cột ai_2, dc2#3 + dc11#3 ([phiếu](lanes/CONTENT-020-HOIDONG-V5B.md)) | `arena/d8fd26a5-microgems` | [#44](https://github.com/Pabhassaracitto/microgems/pull/44) | ✅ đã land (HUB cherry-pick): 2 ĐẠT · 0 SỬA · 0 SAI. Gộp với #43 → 1 ĐẠT + 1 SỬA mỗi dòng → **vẫn 152/154** | `015f398` | 🟢 web | đối chiếu bản Minh Châu |
 | `CONTENT-021-THUAT-NGU-AB` | Rà thuật ngữ theo HT. Thích Minh Châu, nhóm A + B, 67 dòng ([phiếu](lanes/CONTENT-021-THUAT-NGU-AB.md)) | `arena/c973c7f1-microgems` | [#48](https://github.com/Pabhassaracitto/microgems/pull/48) | ✅ đã land (HUB rebase-merge): 67/67 · GIỮ 52 · ĐỔI 9 · KHÔNG CÓ BẢN MC 6 | `8d0d4e0` | 🟢 web | HUB tổng hợp, chờ Thầy duyệt |
 | `CONTENT-022-THUAT-NGU-CD` | Rà thuật ngữ theo HT. Thích Minh Châu, nhóm C + D, 85 dòng ([phiếu](lanes/CONTENT-022-THUAT-NGU-CD.md)) | `arena/4857d906-microgems` | [#49](https://github.com/Pabhassaracitto/microgems/pull/49) | ✅ đã land (HUB rebase-merge): 85/85 · GIỮ 77 · ĐỔI 5 · KHÔNG CÓ BẢN MC 3 | `bae1e03` | 🟢 web | HUB tổng hợp, chờ Thầy duyệt |
+| `CONTENT-023-HOIDONG-V6A` | Hội đồng vòng 6, cột ai_1, 6 dòng đổi theo D40 ([phiếu](lanes/CONTENT-023-HOIDONG-V6A.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `CONTENT-024-HOIDONG-V6B` | Hội đồng vòng 6, cột ai_2, 6 dòng đổi theo D40 ([phiếu](lanes/CONTENT-024-HOIDONG-V6B.md)) | — | — | ⬜ chưa giao | — | — | — |
 
 ## Thứ tự land dự kiến
 
@@ -288,3 +290,11 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
   của D39. Sửa tiêu chí Hội đồng (`HOI_DONG_AI.md`). Xét lại 14 đề xuất của #48 (THƯ-21) + #49 (THƯ-22) và dc2#3, dc11#3
   theo D40: **6 đề xuất đổi** (A1 dn16#3, A2 dn31#1, A3 mn7#1, A4 mn2#2, A5 dc9#1, A6 dc11#3); các đề xuất còn lại giữ
   chữ cũ vì sát Pali hơn. Chờ Thầy duyệt; chưa sửa dữ liệu.
+- 2026-12-12 · HUB · Thầy: “Hãy chỉnh lại theo khuyến nghị. nhưng nhớ có lưu vết …”. **Áp D40 A1–A6**: dn16#3 (“có tánh hoại
+  diệt; hãy thành tựu bằng sự không phóng dật”), dn31#1 (“nghiệp phiền não”), mn7#1 (“cõi ác … cõi thiện”), mn2#2 (bỏ
+  “(chánh kiến)”), dc9#1 (“tư”, “có chủ ý rồi”), dc11#3 (an ổn 1, 3, 4 theo Pali + Mp). Pali không đổi, máy kiểm 154/154 KHỚP.
+  6 dòng về `self_checked` (D38) → gói **v20**: 147 `peer_reviewed` + 1 `approved` + 6 `self_checked`. Thu lại 6 clip tiếng Việt
+  (voice-01) → 203/203 khớp chữ. dc11#3 đổi ghi công “dựa theo bản dịch HT. Thích Minh Châu, sửa theo Pali” (thẻ, `NOTICE`, màn
+  hình Nguồn, thư xin phép, `KIEM_TRA_GIAY_PHEP_v1.md`). **Vết sửa:** `docs/review/sua_doi/HUB-SUA-D40.md` (chữ cũ nguyên văn,
+  căn cứ, cách hoàn lại); commit trước khi sửa `cbe1c05`. Mở **THƯ-23** (`CONTENT-023-HOIDONG-V6A`) và **THƯ-24**
+  (`CONTENT-024-HOIDONG-V6B`): Hội đồng vòng 6 chấm 6 dòng (`docs/review/vong6_danh_sach.txt`).

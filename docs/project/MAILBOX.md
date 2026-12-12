@@ -102,6 +102,8 @@ Trả lời Thầy bằng tiếng Việt, xưng con.
 | THƯ-20 | `CONTENT-020-HOIDONG-V5B` | Hội đồng AI vòng 5, cột ai_2, dc2#3 + dc11#3 | ✅ ĐÃ LAND (PR #44, HUB cherry-pick) |
 | THƯ-21 | `CONTENT-021-THUAT-NGU-AB` | Rà thuật ngữ theo HT. Thích Minh Châu, nhóm A + B (67 dòng) | ✅ ĐÃ LAND (PR #48, HUB rebase-merge) |
 | THƯ-22 | `CONTENT-022-THUAT-NGU-CD` | Rà thuật ngữ theo HT. Thích Minh Châu, nhóm C + D (85 dòng) | ✅ ĐÃ LAND (PR #49, HUB rebase-merge) |
+| THƯ-23 | `CONTENT-023-HOIDONG-V6A` | Hội đồng AI vòng 6, cột ai_1, 6 dòng đổi theo D40 | 📬 CHỜ NHẬN |
+| THƯ-24 | `CONTENT-024-HOIDONG-V6B` | Hội đồng AI vòng 6, cột ai_2, 6 dòng đổi theo D40 | 📬 CHỜ NHẬN |
 
 Ký hiệu: 📬 CHỜ NHẬN · 🔨 ĐANG LÀM (có PR nháp) · ✅ ĐÃ ĐÓNG (đã land) · 🚫 HUỶ.
 Các việc trước THƯ-01 được giao bằng prompt dán tay (xem [`lanes/PROMPTS.md`](lanes/PROMPTS.md)).
@@ -120,7 +122,10 @@ KHÁC nhau, không phải phiên đã làm THƯ-14 hoặc THƯ-15.
 KHÁC nhau, không phải phiên đã làm THƯ-14, 15, 17 hoặc 18. Đã land: ai_1 2 SỬA (chỉ vì chưa mở được bản Minh Châu),
 ai_2 2 ĐẠT → Thầy duyệt thẳng bản theo nguyên văn bản dịch HT. Thích Minh Châu (v19, `approved`; D39).
 **THƯ-21 và THƯ-22** (rà thuật ngữ theo D39) độc lập, nhận song song được; chỉ đề xuất, không sửa dữ liệu. Đã land
-(#48, #49): 152/152 dòng, 14 đề xuất ĐỔI; HUB tổng hợp ở `docs/review/thuat_ngu/HUB-TONG-HOP-THUAT-NGU.md`, chờ Thầy duyệt từng dòng.
+(#48, #49): 152/152 dòng, 14 đề xuất ĐỔI; HUB tổng hợp ở `docs/review/thuat_ngu/HUB-TONG-HOP-THUAT-NGU.md`. Xét lại theo D40
+(Pali là chuẩn) còn 6 dòng đổi A1–A6; Thầy duyệt, HUB đã áp (v20, vết sửa `docs/review/sua_doi/HUB-SUA-D40.md`).
+**THƯ-23 và THƯ-24** (Hội đồng vòng 6, 6 dòng A1–A6 theo D40) đưa 6 dòng trở lại `peer_reviewed`: hai phiên KHÁC nhau,
+không phải phiên đã làm THƯ-01, 02, 14, 15, 21 hoặc 22. Nhận song song được.
 
 ---
 
@@ -350,3 +355,23 @@ ai_2 2 ĐẠT → Thầy duyệt thẳng bản theo nguyên văn bản dịch HT
 - **Việc:** so thuật ngữ `fact_vi` của 85 dòng nhóm C + D (`docs/review/thuat_ngu/danh_sach_CD.txt`) với nguyên văn bản dịch của Ngài trong `suttacentral/sc-data` (`html_text/vi/…`); mỗi dòng GIỮ / ĐỔI / KHÔNG CÓ BẢN MC (D39).
 - **Nghiệm thu:** `python3 tool/kiem_thuat_ngu.py …` đủ 85/85 dòng, 0 lỗi; PR ghi số GIỮ/ĐỔI; CI xanh.
 - **Ràng buộc:** chỉ viết `docs/review/thuat_ngu/CONTENT-022-THUAT-NGU-CD.md`. Không sửa dữ liệu, CSV hay Pali.
+
+### THƯ-23 — HUB → agent: Hội đồng AI vòng 6, cột ai_1 (2026-12-12)
+
+> CẤP VIỆC: `CONTENT-023-HOIDONG-V6A`
+
+- **Phiếu:** [`lanes/CONTENT-023-HOIDONG-V6A.md`](lanes/CONTENT-023-HOIDONG-V6A.md)
+- **Việc:** chấm độc lập **6 dòng** đổi theo D40 (`docs/review/vong6_danh_sach.txt`: dn16#3, dn31#1, mn2#2, mn7#1, dc9#1, dc11#3), cột `ai_1`. Đối chiếu Pali với CST, kiểm nghĩa từng chữ vừa đổi theo Pali và Chú giải CST (D40).
+- **Nghiệm thu:** `hoi_dong.py gop --thu` đủ 6 dòng, 0 lỗi; PR ghi số ĐẠT/SỬA/SAI và lý do; CI xanh.
+- **Ràng buộc:** chỉ viết `docs/review/hoi_dong/CONTENT-023-HOIDONG-V6A.md`. Không đọc file Hội đồng khác hay cột `ai_*`.
+- **Loại trừ:** không nhận thư này nếu là phiên đã làm THƯ-01, 02, 14, 15, 21 hoặc 22, hoặc đã nhận THƯ-24.
+
+### THƯ-24 — HUB → agent: Hội đồng AI vòng 6, cột ai_2 (2026-12-12)
+
+> CẤP VIỆC: `CONTENT-024-HOIDONG-V6B`
+
+- **Phiếu:** [`lanes/CONTENT-024-HOIDONG-V6B.md`](lanes/CONTENT-024-HOIDONG-V6B.md)
+- **Việc:** chấm độc lập **6 dòng** đổi theo D40 (`docs/review/vong6_danh_sach.txt`: dn16#3, dn31#1, mn2#2, mn7#1, dc9#1, dc11#3), cột `ai_2`. Đối chiếu Pali với CST, kiểm nghĩa từng chữ vừa đổi theo Pali và Chú giải CST (D40).
+- **Nghiệm thu:** `hoi_dong.py gop --thu` đủ 6 dòng, 0 lỗi; PR ghi số ĐẠT/SỬA/SAI và lý do; CI xanh.
+- **Ràng buộc:** chỉ viết `docs/review/hoi_dong/CONTENT-024-HOIDONG-V6B.md`. Không đọc file Hội đồng khác hay cột `ai_*`.
+- **Loại trừ:** không nhận thư này nếu là phiên đã làm THƯ-01, 02, 14, 15, 21 hoặc 22, hoặc đã nhận THƯ-23.

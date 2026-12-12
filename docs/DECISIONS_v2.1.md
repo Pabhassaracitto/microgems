@@ -309,6 +309,13 @@ chú giải. Xem `docs/review/thuat_ngu/HUB-TONG-HOP-THUAT-NGU.md`.
 
 Hội đồng AI chấm theo thứ tự căn cứ này. Lệch **nghĩa Pali** thì chấm SỬA; khác chữ Minh Châu mà vẫn sát Pali thì **không** chấm SỬA.
 
+**Đã áp (2026-12-12).** Thầy: *“Hãy chỉnh lại theo khuyến nghị. nhưng nhớ có lưu vết để khi cần truy cứu hay thay đổi lại.”*
+HUB áp 6 dòng A1–A6 (dn16#3, dn31#1, mn7#1, mn2#2, dc9#1, dc11#3), giữ mọi dòng khác; Pali không đổi; 6 dòng về `self_checked`
+(D38), gói v20, mở Hội đồng vòng 6 (THƯ-23/24). Từ đây dc11#3 **không còn nguyên văn** bản Minh Châu: ghi công đổi thành
+“dựa theo bản dịch HT. Thích Minh Châu, sửa theo Pali”; ngoại lệ trích nguyên văn của D39 chỉ còn dc2#3 (AN 8.39).
+**Vết sửa** (chữ cũ nguyên văn, căn cứ Pali/chú giải/bản dịch, cách hoàn lại từng dòng hoặc cả đợt):
+[`docs/review/sua_doi/HUB-SUA-D40.md`](review/sua_doi/HUB-SUA-D40.md).
+
 ## 2. Launch Criteria v2.1 (thay Phần 5 của Spec v2.0 — vẫn áp dụng D19: thiếu 1 = không launch)
 
 | # | Tiêu chí | Thay đổi so với v2.0 |

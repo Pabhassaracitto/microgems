@@ -11,17 +11,16 @@
   "image": "",
   "audio_vi": "",
   "audio_pali": "",
-  "qa_status": "peer_reviewed",
+  "qa_status": "self_checked",
   "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — AN 6.63 (s0403m2), AN 5.57 (s0403m1), MN 135 (s0203m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 5 (nhóm D) — chờ Hội đồng AI duyệt (D32).",
   "intelligence_programs": [
     {
       "level": 1,
-      "fact_vi": "Đức Phật dạy: “Này các tỳ-khưu, Ta nói tác ý (cetanā) chính là nghiệp. Sau khi tác ý, người ta tạo nghiệp bằng thân, bằng lời và bằng ý.”",
+      "fact_vi": "Đức Phật dạy: “Này các tỳ-khưu, Ta nói tư (cetanā) chính là nghiệp. Có chủ ý rồi, người ta mới tạo nghiệp bằng thân, bằng lời và bằng ý.”",
       "fact_pali": "Cetanāhaṃ, bhikkhave, kammaṃ vadāmi. Cetayitvā kammaṃ karoti – kāyena vācāya manasā.",
       "citation": "AN 6.63",
       "citation_full": "Aṅguttara Nikāya 6.63 · Nibbedhikasutta",
-      "qa_status": "peer_reviewed",
-      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+      "qa_status": "self_checked"
     },
     {
       "level": 2,

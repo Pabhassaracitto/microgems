@@ -25,11 +25,13 @@ Thích Minh Châu (Đại Tạng Kinh Việt Nam) và xin phép dùng những đ
 1. **Tên kinh tiếng Việt:** một số tên kinh tiếng Việt trong ứng dụng trùng hoặc dựa theo
    đầu đề trong bản dịch của Ngài (danh sách đính kèm); mỗi tên đều ghi nguồn.
 2. **Trích có ghi công:** phần lớn thẻ dùng **tên kinh** và phần **diễn ý** của dự án. Riêng
-   **hai đoạn** được trích nguyên văn bản dịch của Ngài: Tăng Chi Bộ 8.39 (đoạn năm đại bố thí,
-   khoảng 50 chữ) và Tăng Chi Bộ 3.65 (đoạn bốn an ổn, khoảng 180 chữ); chỉ đổi “Tỷ-kheo” thành
-   “tỳ-khưu”. Mỗi đoạn ghi rõ "theo bản dịch HT. Thích Minh Châu (Đại Tạng Kinh Việt Nam)" trên
-   thẻ, ở mục "Nguồn & giấy phép" của ứng dụng và trong file `NOTICE`. Nếu không được phép,
-   chúng tôi sẽ thay hai đoạn này bằng diễn ý.
+   **hai đoạn** dùng bản dịch của Ngài: Tăng Chi Bộ 8.39 (đoạn năm đại bố thí, khoảng 50 chữ)
+   trích nguyên văn, chỉ đổi “Tỷ-kheo” thành “tỳ-khưu”; Tăng Chi Bộ 3.65 (đoạn bốn an ổn,
+   khoảng 170 chữ) dựa theo bản dịch của Ngài, có sửa vài chỗ cho sát Pali và Chú giải. Đoạn thứ
+   nhất ghi "theo bản dịch HT. Thích Minh Châu (Đại Tạng Kinh Việt Nam)", đoạn thứ hai ghi "dựa
+   theo bản dịch HT. Thích Minh Châu, sửa theo Pali", trên thẻ, ở mục "Nguồn & giấy phép" của
+   ứng dụng và trong file `NOTICE`. Nếu không được phép, chúng tôi sẽ thay hai đoạn này bằng
+   diễn ý.
 3. **Phi thương mại:** mã nguồn theo PolyForm Noncommercial 1.0.0, nội dung dự án theo
    CC BY-NC-SA 4.0 — không dùng vào mục đích thương mại.
 

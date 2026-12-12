@@ -11,17 +11,16 @@
   "image": "",
   "audio_vi": "",
   "audio_pali": "",
-  "qa_status": "peer_reviewed",
+  "qa_status": "self_checked",
   "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — DN 31 (CST s0103m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-08); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 3 (nhóm B) — chờ Hội đồng AI duyệt (D32).",
   "intelligence_programs": [
     {
       "level": 1,
-      "fact_vi": "Bốn điều ô uế trong hành động mà người đệ tử bậc Thánh đã từ bỏ: sát sinh, lấy của không cho, tà dâm và nói dối.",
+      "fact_vi": "Bốn nghiệp phiền não mà người đệ tử bậc Thánh đã từ bỏ: sát sinh, lấy của không cho, tà dâm và nói dối.",
       "fact_pali": "“Katamassa cattāro kammakilesā pahīnā honti? Pāṇātipāto kho, gahapatiputta, kammakileso, adinnādānaṃ kammakileso, kāmesumicchācāro kammakileso, musāvādo kammakileso. Imassa cattāro kammakilesā pahīnā hontī”ti.",
       "citation": "DN 31",
       "citation_full": "Dīgha Nikāya 31 · Siṅgālasutta",
-      "qa_status": "peer_reviewed",
-      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+      "qa_status": "self_checked"
     },
     {
       "level": 2,
