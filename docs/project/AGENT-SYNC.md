@@ -296,5 +296,5 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
   6 dòng về `self_checked` (D38) → gói **v20**: 147 `peer_reviewed` + 1 `approved` + 6 `self_checked`. Thu lại 6 clip tiếng Việt
   (voice-01) → 203/203 khớp chữ. dc11#3 đổi ghi công “dựa theo bản dịch HT. Thích Minh Châu, sửa theo Pali” (thẻ, `NOTICE`, màn
   hình Nguồn, thư xin phép, `KIEM_TRA_GIAY_PHEP_v1.md`). **Vết sửa:** `docs/review/sua_doi/HUB-SUA-D40.md` (chữ cũ nguyên văn,
-  căn cứ, cách hoàn lại); commit trước khi sửa `cbe1c05`. Mở **THƯ-23** (`CONTENT-023-HOIDONG-V6A`) và **THƯ-24**
+  căn cứ, cách hoàn lại); commit trước khi sửa `cbe1c05`, commit áp `aebb7cf`. Mở **THƯ-23** (`CONTENT-023-HOIDONG-V6A`) và **THƯ-24**
   (`CONTENT-024-HOIDONG-V6B`): Hội đồng vòng 6 chấm 6 dòng (`docs/review/vong6_danh_sach.txt`).
