@@ -25,10 +25,10 @@
 
 ## Cách truy cứu và hoàn lại
 
-- **Commit trước khi sửa:** `cbe1c05` (gói v19). Commit áp D40: commit có tiêu đề `…(HUB-001-ORCHESTRATE): áp D40 A1–A6 …` ngay sau `cbe1c05`
-  (`git log --oneline -- docs/review/sua_doi/HUB-SUA-D40.md`).
-- **Xem toàn bộ thay đổi:** `git show <commit áp D40> --stat`, hoặc `git diff cbe1c05 <commit áp D40> -- assets/data/`.
-- **Hoàn lại cả 6 dòng:** `git revert <commit áp D40>` (trả lại chữ, trạng thái, audio, ghi công, v19 — nhớ tăng `index.json` lên v21 thay vì về v19 để app tải lại).
+- **Commit trước khi sửa:** `cbe1c05` (gói v19). **Commit áp D40: `aebb7cf`** (tiêu đề `…(HUB-001-ORCHESTRATE): áp D40 A1–A6 …`). Nếu HUB
+  được rebase lên `main` khi phát hành, mã có thể đổi — tìm lại bằng `git log --oneline -- docs/review/sua_doi/HUB-SUA-D40.md`.
+- **Xem toàn bộ thay đổi:** `git show aebb7cf --stat`, hoặc `git diff cbe1c05 aebb7cf -- assets/data/`.
+- **Hoàn lại cả 6 dòng:** `git revert aebb7cf` (trả lại chữ, trạng thái, audio, ghi công, v19 — nhớ tăng `index.json` lên v21 thay vì về v19 để app tải lại).
 - **Hoàn lại MỘT dòng:** chép “Cũ” bên dưới vào `fact_vi` của dòng đó trong CSV nhóm tương ứng, chạy
   `python3 tool/content_sheet.py import docs/review/review_nhom_<X>.csv`, tăng `index.json`, rồi `python3 tool/audio_kit.py status` để biết clip nào phải thu lại.
   Trạng thái cũ ghi ở cột “Trạng thái trước” — chỉ được trả về trạng thái đó nếu chữ trả về **đúng y** bản cũ (Hội đồng đã chấm đúng bản ấy).
