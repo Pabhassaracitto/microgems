@@ -283,3 +283,8 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
   HUB kiểm lại 14 đề xuất ĐỔI (bản Minh Châu, `fact_vi` v19, Pali và chú giải CST): 9 nên duyệt; 3 Thầy chọn (snp2.4#10,
   dn16#1, dn31#3: chú giải CST ủng hộ chữ đang dùng); 1 không nên duyệt (an3.65#1: CST ghi “kesamuttaṃ”, D36); 1 loại
   (mn118#3: cụm không có trong thẻ). Tổng hợp: `docs/review/thuat_ngu/HUB-TONG-HOP-THUAT-NGU.md`. Chưa sửa dữ liệu.
+- 2026-12-11 · HUB · Thầy: “Mình tin tưởng Pali gốc hơn là bản dịch …”. Ghi **D40**: Pali CST là chuẩn, chú giải CST khi
+  chữ nhiều nghĩa, các bản dịch my/th/si/vi (`suttacentral/sc-data`) chỉ để tham khảo nghĩa; thay phần “ưu tiên Minh Châu”
+  của D39. Sửa tiêu chí Hội đồng (`HOI_DONG_AI.md`). Xét lại 14 đề xuất của #48 (THƯ-21) + #49 (THƯ-22) và dc2#3, dc11#3
+  theo D40: **6 đề xuất đổi** (A1 dn16#3, A2 dn31#1, A3 mn7#1, A4 mn2#2, A5 dc9#1, A6 dc11#3); các đề xuất còn lại giữ
+  chữ cũ vì sát Pali hơn. Chờ Thầy duyệt; chưa sửa dữ liệu.

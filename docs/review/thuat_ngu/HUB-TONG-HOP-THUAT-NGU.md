@@ -19,51 +19,61 @@ HUB kiểm lại cả 14 đề xuất ĐỔI theo 3 cách:
 
 Chưa sửa dữ liệu. Thầy duyệt từng dòng; dòng nào đổi sẽ đi lại hội đồng (D32/D38).
 
-## 2. Bảng đề xuất ĐỔI — Thầy ghi `x` vào cột “Thầy duyệt”
+> **Xét lại theo D40 (Thầy, 2026-12-11):** Pali gốc là chuẩn; bản dịch Myanmar, Thái, Sri Lanka, Minh Châu chỉ để
+> tham khảo nghĩa, bản nào sát Pali thì lấy. Bảng ở mục 2 đã làm lại theo nguyên tắc này và **thay bảng cũ**
+> (bảng cũ theo D39, còn trong lịch sử Git ở commit `d422120`).
 
-Khuyến nghị: ✅ nên duyệt · ⚖️ Thầy chọn (bản Minh Châu khác chú giải) · ❌ không nên duyệt · 🚫 loại (đề xuất sai chỗ).
+## 2. Kết quả xét lại theo D40
 
-| # | Khoá | Cũ → Mới | Nguồn Minh Châu | HUB | Thầy duyệt |
-|---|---|---|---|---|---|
-| 1 | snp2.4#10 | “Nhiệt tâm” → “Khắc khổ” (*tapo*) | `kn/snp/chau/snp2.4.html`: “Khắc khổ và Phạm hạnh” | ⚖️ nghiêng GIỮ | |
-| 2 | snp2.1#1 | “mong được an lành” → “được sống chơn hạnh phúc” (*suvatthi hotu*) | `kn/kp/kp6.html`: “Mong với sự thật này, Được sống chơn hạnh phúc” | ✅ | |
-| 3 | snp2.1#2 | như #2 | như #2 | ✅ | |
-| 4 | snp2.1#3 | như #2 | như #2 | ✅ | |
-| 5 | an3.65#1 | “Kesamutta” → “Kesaputta” | `an/an3/an3.65.html` TTC 1: “Kesaputta” | ❌ GIỮ | |
-| 6 | dn16#1 | “hòn đảo” → “ngọn đèn” (2 chỗ; *attadīpa, dhammadīpa*) | `dn/dn16.html`: “tự mình là ngọn đèn … Dùng Chánh pháp làm ngọn đèn” | ⚖️ nghiêng GIỮ | |
-| 7 | dn16#3 | “chớ buông lung” → “chớ có phóng dật” | `dn/dn16.html`: “Các pháp hữu vi là vô thường, hãy tinh tấn, chớ có phóng dật” | ✅ | |
-| 8 | dn31#1 | “Bốn điều ô uế trong hành động” → “Bốn nghiệp phiền não” (*kammakilesā*) | `dn/dn31.html`: “bốn nghiệp phiền não được diệt trừ” | ✅ | |
-| 9 | dn31#3 | “hồi hướng phước khi cha mẹ qua đời” → “làm tang lễ khi cha mẹ qua đời” (*dakkhiṇaṃ anuppadassāmi*) | `dn/dn31.html`: “tôi sẽ làm tang lễ khi cha mẹ qua đời” | ⚖️ nghiêng GIỮ | |
-| 10 | mn2#2 | “nhờ thấy (chánh kiến)” → “nhờ tri kiến” (*dassanā*) | `mn/mn2.html`: “lậu hoặc phải do tri kiến được đoạn trừ” | ✅ | |
-| 11 | mn7#1 | “cõi khổ … cõi lành” → “cõi ác … cõi thiện” | `mn/mn7.html`: “cõi ác chờ đợi một tâm cấu uế” | ✅ | |
-| 12 | mn10#1 | “thành tựu chánh đạo” → “thành tựu chánh trí” (*ñāyassa adhigamāya*) | `mn/mn10.html`: “thành tựu chánh trí, chứng ngộ Niết-bàn” | ✅ | |
-| 13 | mn118#3 | “minh và giải thoát” → “minh giải thoát” | — | 🚫 loại: thẻ mn118#3 không có cụm này | — |
-| 14 | dc13#3 | “minh và giải thoát” → “minh giải thoát” (*vijjāvimutti*) | `mn/mn118.html`: “minh giải thoát (vijjavimutti)” | ✅ | |
+**Nguồn đối chiếu:**
+- Pali và chú giải: `VipassanaTech/tipitaka-xml` `romn/…` (CST).
+- Bản dịch: `suttacentral/sc-data` `html_text/<my|th|si|vi>/pli/sutta/…`:
+  - **my**: Pitaka Myanmar Translation;
+  - **th**: Siam Rath;
+  - **si**: A.P. de Zoysa;
+  - **vi**: HT. Thích Minh Châu.
+- Bản Thái không có kp6 và snp2.4.
 
-### Lý do các dòng ❌ và ⚖️ (trích CST)
+### 2a. Đề xuất ĐỔI theo D40 — Thầy ghi `x` vào cột “Thầy duyệt”
 
-- **#5 an3.65#1 — Kesamutta (❌):** CST (`romn/s0402m2.mul.xml`) ghi tên kinh **“Kesamuttisuttaṃ”** và tên làng **“kesamuttaṃ”** (4 lần). “kesaputtaṃ” chỉ là dị bản ghi trong chú thích. `citation_full` của thẻ cũng ghi “Kesamuttisutta”. Theo D36 (chính tả CST) và lệnh của Thầy (Pali khớp CST/VRI), “Kesamutta” **không sai**. Bản Minh Châu theo dị bản PTS “Kesaputta”. Nếu muốn ghi công Ngài, có thể thêm chú thích “(bản HT. Minh Châu: Kesaputta)”, nhưng HUB không khuyến nghị đổi chữ trong thẻ.
-- **#6 dn16#1 — hòn đảo / ngọn đèn (⚖️):** chú giải DN (`romn/s0102a.att.xml`) viết: “*Attadīpāti mahāsamuddagatadīpaṃ viya attānaṃ dīpaṃ patiṭṭhaṃ katvā viharatha*”, nghĩa là “như hòn đảo giữa biển lớn, lấy chính mình làm hòn đảo, làm chỗ đứng”. Chú giải hiểu là **hòn đảo**, khớp với thẻ hiện nay. “Ngọn đèn” là cách dịch truyền thống của HT. Minh Châu. Nếu Thầy chọn theo Ngài thì đổi cả hai chỗ (“tự mình là ngọn đèn … lấy Pháp làm ngọn đèn”).
-- **#9 dn31#3 — hồi hướng phước / làm tang lễ (⚖️):** chú giải DN (`romn/s0103a.att.xml`) viết: “*Dakkhiṇaṃ anuppadassāmīti tesaṃ pattidānaṃ katvā tatiyadivasato paṭṭhāya dānaṃ anuppadassāmi*”, nghĩa là “hồi hướng phần phước cho các vị, và từ ngày thứ ba trở đi sẽ bố thí”. Thẻ hiện nay (“hồi hướng phước”) sát nghĩa chú giải hơn “làm tang lễ”.
-- **#1 snp2.4#10 — Nhiệt tâm / Khắc khổ (⚖️):** chú giải Khp (`romn/s0501a.att.xml`) viết: “*tapo nāma … indriyasaṃvaro, kosajjassa vā tapanato vīriyaṃ, tehi samannāgato puggalo ātāpīti vuccati*”. Nghĩa là *tapo* ở đây là phòng hộ các căn hoặc tinh tấn; người có nó gọi là *ātāpī* (nhiệt tâm). “Khắc khổ” dễ bị hiểu thành khổ hạnh, nên HUB nghiêng giữ “Nhiệt tâm”.
+| # | Khoá | Cũ → Mới | Căn cứ (Pali · chú giải · bản dịch) | Thầy duyệt |
+|---|---|---|---|---|
+| A1 | dn16#3 | “các pháp hữu vi **đều hoại diệt**; **hãy tinh tấn, chớ buông lung**” → “các pháp hữu vi **có tánh hoại diệt**; **hãy thành tựu bằng sự không phóng dật**” | Pali *vayadhammā saṅkhārā, appamādena sampādetha*. Sv: *satiavippavāsena sabbakiccāni sampādeyyātha* (thành tựu mọi việc bằng chánh niệm không rời). th: “มีความเสื่อมเป็นธรรมดา … จงยังความไม่ประมาทให้ถึงพร้อม”. my (cùng công thức, đoạn 185): “ပျက်စီးခြင်း သဘောရှိကုန်၏၊ မမေ့သော သတိတရားဖြင့် ကိစ္စပြီးစီးအောင် အားထုတ်ကြကုန်လော့”. Pali không có chữ “tinh tấn”. | |
+| A2 | dn31#1 | “Bốn **điều ô uế trong hành động**” → “Bốn **nghiệp phiền não**” | Pali *cattāro kammakilesā*. th: “กรรมกิเลส”. vi: “bốn nghiệp phiền não”. | |
+| A3 | mn7#1 | “cõi **khổ** … cõi **lành**” → “cõi **ác** … cõi **thiện**” | Pali *duggati / sugati* (*du-* xấu, *su-* tốt). th: “ทุคติ”. vi: “cõi ác … cõi thiện”. | |
+| A4 | mn2#2 | “nhờ thấy **(chánh kiến)**” → “nhờ thấy” | Pali *dassanā pahātabbā*. Ps: *dassanena pahātabbā*. Chữ “chánh kiến” (*sammādiṭṭhi*) không có trong câu Pali; bỏ phần chú thêm. | |
+| A5 | dc9#1 | “Ta nói **tác ý** (cetanā) chính là nghiệp. **Sau khi tác ý**, người ta tạo nghiệp…” → “Ta nói **tư** (cetanā) chính là nghiệp. **Có chủ ý rồi**, người ta mới tạo nghiệp…” | Pali *cetanāhaṃ … kammaṃ vadāmi. cetayitvā kammaṃ karoti*. th: “เรากล่าวเจตนาว่าเป็นกรรม บุคคลคิดแล้วจึงกระทำกรรม”; my giữ “စေတနာ”. Trong thuật ngữ Việt, *cetanā* là “tư”, còn “tác ý” là *manasikāra*, một tâm sở khác. | |
+| A6 | dc11#3 | (a) “cõi thiện, cõi trời**, cõi đời này**” → “cõi thiện, cõi trời”. (b) An ổn 3 → “Nếu người làm ác phải gặp điều ác, mà ta không nghĩ điều ác cho ai cả, thì khổ đau từ đâu chạm đến ta, người không làm ác?”. (c) An ổn 4 → “Nếu người làm ác không phải gặp điều ác, thời ở cả hai phương diện, ta quán thấy ta thanh tịnh.” | (a) Pali *sugatiṃ saggaṃ lokaṃ*: *saggaṃ lokaṃ* là “cõi trời”. th: “สุคติโลกสวรรค์”; my: “ကောင်းသော လားရာဖြစ်သော နတ်ပြည်”. (b) Pali *sace kho pana karoto karīyati pāpaṃ, na kho panāhaṃ kassaci pāpaṃ cetemi; akarontaṃ … kuto dukkhaṃ phusissati*. (c) Pali *karoto na karīyati pāpaṃ … ubhayeneva visuddhaṃ*. Mp: *yañca pāpaṃ na karomi, yañca karotopi na karīyati* (ta không làm ác, và dù có làm ác cũng không đến). my cũng hiểu như vậy. Chú thêm “(do ta làm vô ý hay cố ý)” của bản vi không có trong Pali lẫn chú giải. | |
 
-Ghi chú cho dòng ✅ #14 dc13#3: chú giải MN (`romn/s0203a.att.xml`) gọi chung là “*vijjāvimuttiphalanibbānaṃ*”, coi đây là một pháp. Như vậy “minh giải thoát” không mâu thuẫn chú giải.
+Nếu A6 được duyệt, dc11#3 không còn là nguyên văn Minh Châu nữa. Khi đó cần sửa 3 chỗ: dòng ghi công trong thẻ, `NOTICE`, và thư xin phép bản dịch (đổi thành “dựa theo bản dịch, sửa theo Pali”). dc2#3 đối chiếu Pali **đủ nghĩa**, nên giữ.
 
-## 3. Dòng GIỮ mà agent ghi “cần Thầy xem” (không phải đề xuất đổi)
+### 2b. Đề xuất của agent (theo Minh Châu) mà HUB đề nghị GIỮ chữ cũ theo D40
 
-| Khoá | Vấn đề | Ý HUB |
+| Khoá | Đề xuất bản vi | Vì sao giữ (sát Pali hơn) |
 |---|---|---|
-| an10.60#2 | Bản Ngài ghi “vô thường trong tất cả hành”; thẻ ghi “không mong cầu mọi hành” cho *sabbasaṅkhāresu anicchāsaññā* | Giữ thẻ: *anicchā* là “không mong cầu”, không phải *anicca* |
-| an10.60#3 | Bản Ngài ghi “năm thú uẩn”; thẻ ghi “năm thủ uẩn” (*upādānakkhandha*) | Giữ thẻ (đúng Pali; chữ “thú” trong bản sc-data có lẽ do gõ sai) |
-| dn13#3 | Câu “nghiệp hữu hạn đã làm không còn đứng lại” có trong Pali nhưng bản Ngài không có | Giữ theo Pali |
-| mn7#2 | 3/16 từ khác bản Ngài: ganh đua↔não hại (*paḷāsa*), lừa gạt↔khi cuống (*sāṭheyya*), cạnh tranh↔cấp tháo (*sārambha*) | Thầy chọn; nếu theo D39 thì dùng 3 từ của Ngài |
-| mn26#3 | *pamuñcantu saddhaṃ*: thẻ ghi “hãy khởi lòng tin”; Ngài ghi “hãy từ bỏ tín tâm không chính xác của mình” | Câu này các nhà dịch hiểu khác nhau; Thầy chọn |
-| dc2#1 | Kinh gọi năm điều là “năm bố thí” (*dāna*); thẻ gọi “năm giới” | Giữ (thẻ học giới); Thầy xem |
-| dc9#1 | *cetanā*: thẻ ghi “tác ý”, Ngài ghi “suy tư” | Thầy xem: trong A-tì-đàm tiếng Việt, *cetanā* thường là “tư”, còn “tác ý” thường dùng cho *manasikāra*. Có thể đổi thành “tư (cetanā)” hoặc “suy tư” theo Ngài |
+| snp2.4#10 | “Nhiệt tâm” → “Khắc khổ” | Khp-a: *tapo* là phòng hộ các căn hoặc tinh tấn; người có nó gọi là *ātāpī* (nhiệt tâm). si: “ඉන්ද්‍රිය සංවරය හා වීර්යය” (phòng hộ căn và tinh tấn); my: “pháp hành thiêu đốt bất thiện”. Không bản nào hiểu là khổ hạnh. |
+| snp2.1#1–3 | “mong được an lành” → “được sống chơn hạnh phúc” | Pali *suvatthi hotu*. Khp-a: *sobhanānaṃ atthitā hotu, arogatā, nirupaddavatā* (mong được tốt lành, không bệnh, không tai nạn). si: “සෙත් වේවා”; my: “ချမ်းသာကြပါစေ”. Chữ “sống” và “chơn” không có trong Pali. |
+| an3.65#1 | “Kesamutta” → “Kesaputta” | CST ghi *kesamuttaṃ*, tên kinh *Kesamuttisuttaṃ*; my cũng ghi “ကေသမုတ္တိ”. th và si theo dị bản “Kesaputta”. Giữ theo CST (D36, D40). |
+| dn16#1 | “hòn đảo” → “ngọn đèn” | Sv: *mahāsamuddagatadīpaṃ viya* (như hòn đảo giữa biển). th: “จงมีตนเป็นเกาะ” (tự mình là hòn đảo); my: “မှီခိုရာ” (chỗ nương). |
+| dn31#3 | “hồi hướng phước” → “làm tang lễ” | Sv: *pattidānaṃ katvā … dānaṃ anuppadassāmi* (hồi hướng phước, bố thí). th: “ทักษิณา”; si: “දක්ෂිණාව දෙන්නෙමි (පින් අනුමෝදන්)”; my: “အလှူပေးအံ့” (sẽ bố thí). |
+| mn10#1 | “chánh đạo” → “chánh trí” | Ps: *ñāyo vuccati ariyo aṭṭhaṅgiko maggo* (*ñāya* là Thánh đạo tám ngành). my: “အရိယမဂ်”; si: “ඤාය නම් ලද ආර්ය මාර්ගය”. |
+| dc13#3 | “minh và giải thoát” → “minh giải thoát” | th: “วิชชาและวิมุตติ” (minh **và** giải thoát). my: *vijjāvimutti* là A-la-hán đạo và quả, tức hai pháp. Giữ “minh và giải thoát”. |
+| mn118#3 | “minh và giải thoát” → “minh giải thoát” | Loại: thẻ mn118#3 không có cụm này (agent nhầm dòng). |
 
-## 4. Bước sau khi Thầy duyệt
+### 2c. Dòng agent ghi “cần Thầy xem” — HUB đề nghị GIỮ
 
-1. HUB áp các dòng Thầy ghi `x` vào `assets/data/*.json`. Thay đúng cụm được duyệt, không đụng Pali. Bump index lên v20.
-2. Dòng đổi nghĩa chuyển về `self_checked` (D38), rồi mở **vòng 6 Hội đồng** cho các dòng đó (D32). Cần ≥2 ĐẠT thì về `peer_reviewed`. Thầy `x` thì `approved`.
+| Khoá | Ý HUB theo D40 |
+|---|---|
+| an10.60#2 | CST ghi *anicchāsaññā* (tưởng không mong cầu). si theo dị bản *aniccasaññā*. Giữ theo CST. |
+| an10.60#3 | “năm thủ uẩn” đúng *upādānakkhandha*. Chữ “thú uẩn” trong bản sc-data là lỗi gõ. |
+| dn13#3 | Câu “nghiệp hữu hạn đã làm không còn đứng lại” có trong Pali (*yaṃ pamāṇakataṃ kammaṃ na taṃ tatrāvasissati*). Giữ. |
+| mn7#2 | Ba từ của thẻ sát các bản th, si, my hơn bản vi: *paḷāsa* (th “ยกตนเทียบเท่า”, my “ဂုဏ်ပြိုင်ခြင်း”) là “ganh đua”; *sāṭheyya* (si “කෛරාටිකකම”, my “စဉ်းလဲခြင်း”) là “lừa gạt”; *sārambha* (th “แข่งดี”) là “cạnh tranh”. Giữ. |
+| mn26#3 | Ps: *pamuñcantu saddhaṃ = saddhaṃ vissajjentu* (hãy bày tỏ niềm tin); my: “သဒ္ဓါတရားကို စေလွှတ်ကြ”. “Hãy khởi lòng tin” đúng hướng. Bản vi “từ bỏ tín tâm” ngược chú giải. Giữ. |
+| dc2#1 | Câu Pali L1 chỉ liệt kê năm điều kiêng giữ. “Năm giới” là tên chuẩn. Giữ. |
+
+## 3. Bước sau khi Thầy duyệt
+
+1. HUB áp các dòng A1–A6 được ghi `x`: chỉ thay đúng cụm, không đụng Pali. Nâng gói nội dung lên v20.
+2. Dòng đổi nghĩa chuyển về `self_checked` (D38), rồi mở **vòng 6 Hội đồng** chấm theo D40 (D32).
 3. Thu lại audio tiếng Việt cho các câu đổi (giọng `voice-01`).
 4. Phát hành khi Thầy ra lệnh.
