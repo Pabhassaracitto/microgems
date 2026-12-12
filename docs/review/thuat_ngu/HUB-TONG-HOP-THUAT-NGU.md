@@ -19,6 +19,9 @@ HUB kiểm lại cả 14 đề xuất ĐỔI theo 3 cách:
 
 Chưa sửa dữ liệu. Thầy duyệt từng dòng; dòng nào đổi sẽ đi lại hội đồng (D32/D38).
 
+> **Đã áp (2026-12-12):** Thầy duyệt “chỉnh lại theo khuyến nghị” → A1–A6 đã áp, các dòng 2b/2c giữ nguyên. Gói v20.
+> Vết sửa (chữ cũ nguyên văn, căn cứ, cách hoàn lại): [`../sua_doi/HUB-SUA-D40.md`](../sua_doi/HUB-SUA-D40.md).
+
 > **Xét lại theo D40 (Thầy, 2026-12-11):** Pali gốc là chuẩn; bản dịch Myanmar, Thái, Sri Lanka, Minh Châu chỉ để
 > tham khảo nghĩa, bản nào sát Pali thì lấy. Bảng ở mục 2 đã làm lại theo nguyên tắc này và **thay bảng cũ**
 > (bảng cũ theo D39, còn trong lịch sử Git ở commit `d422120`).
@@ -38,12 +41,12 @@ Chưa sửa dữ liệu. Thầy duyệt từng dòng; dòng nào đổi sẽ đi
 
 | # | Khoá | Cũ → Mới | Căn cứ (Pali · chú giải · bản dịch) | Thầy duyệt |
 |---|---|---|---|---|
-| A1 | dn16#3 | “các pháp hữu vi **đều hoại diệt**; **hãy tinh tấn, chớ buông lung**” → “các pháp hữu vi **có tánh hoại diệt**; **hãy thành tựu bằng sự không phóng dật**” | Pali *vayadhammā saṅkhārā, appamādena sampādetha*. Sv: *satiavippavāsena sabbakiccāni sampādeyyātha* (thành tựu mọi việc bằng chánh niệm không rời). th: “มีความเสื่อมเป็นธรรมดา … จงยังความไม่ประมาทให้ถึงพร้อม”. my (cùng công thức, đoạn 185): “ပျက်စီးခြင်း သဘောရှိကုန်၏၊ မမေ့သော သတိတရားဖြင့် ကိစ္စပြီးစီးအောင် အားထုတ်ကြကုန်လော့”. Pali không có chữ “tinh tấn”. | |
-| A2 | dn31#1 | “Bốn **điều ô uế trong hành động**” → “Bốn **nghiệp phiền não**” | Pali *cattāro kammakilesā*. th: “กรรมกิเลส”. vi: “bốn nghiệp phiền não”. | |
-| A3 | mn7#1 | “cõi **khổ** … cõi **lành**” → “cõi **ác** … cõi **thiện**” | Pali *duggati / sugati* (*du-* xấu, *su-* tốt). th: “ทุคติ”. vi: “cõi ác … cõi thiện”. | |
-| A4 | mn2#2 | “nhờ thấy **(chánh kiến)**” → “nhờ thấy” | Pali *dassanā pahātabbā*. Ps: *dassanena pahātabbā*. Chữ “chánh kiến” (*sammādiṭṭhi*) không có trong câu Pali; bỏ phần chú thêm. | |
-| A5 | dc9#1 | “Ta nói **tác ý** (cetanā) chính là nghiệp. **Sau khi tác ý**, người ta tạo nghiệp…” → “Ta nói **tư** (cetanā) chính là nghiệp. **Có chủ ý rồi**, người ta mới tạo nghiệp…” | Pali *cetanāhaṃ … kammaṃ vadāmi. cetayitvā kammaṃ karoti*. th: “เรากล่าวเจตนาว่าเป็นกรรม บุคคลคิดแล้วจึงกระทำกรรม”; my giữ “စေတနာ”. Trong thuật ngữ Việt, *cetanā* là “tư”, còn “tác ý” là *manasikāra*, một tâm sở khác. | |
-| A6 | dc11#3 | (a) “cõi thiện, cõi trời**, cõi đời này**” → “cõi thiện, cõi trời”. (b) An ổn 3 → “Nếu người làm ác phải gặp điều ác, mà ta không nghĩ điều ác cho ai cả, thì khổ đau từ đâu chạm đến ta, người không làm ác?”. (c) An ổn 4 → “Nếu người làm ác không phải gặp điều ác, thời ở cả hai phương diện, ta quán thấy ta thanh tịnh.” | (a) Pali *sugatiṃ saggaṃ lokaṃ*: *saggaṃ lokaṃ* là “cõi trời”. th: “สุคติโลกสวรรค์”; my: “ကောင်းသော လားရာဖြစ်သော နတ်ပြည်”. (b) Pali *sace kho pana karoto karīyati pāpaṃ, na kho panāhaṃ kassaci pāpaṃ cetemi; akarontaṃ … kuto dukkhaṃ phusissati*. (c) Pali *karoto na karīyati pāpaṃ … ubhayeneva visuddhaṃ*. Mp: *yañca pāpaṃ na karomi, yañca karotopi na karīyati* (ta không làm ác, và dù có làm ác cũng không đến). my cũng hiểu như vậy. Chú thêm “(do ta làm vô ý hay cố ý)” của bản vi không có trong Pali lẫn chú giải. | |
+| A1 | dn16#3 | “các pháp hữu vi **đều hoại diệt**; **hãy tinh tấn, chớ buông lung**” → “các pháp hữu vi **có tánh hoại diệt**; **hãy thành tựu bằng sự không phóng dật**” | Pali *vayadhammā saṅkhārā, appamādena sampādetha*. Sv: *satiavippavāsena sabbakiccāni sampādeyyātha* (thành tựu mọi việc bằng chánh niệm không rời). th: “มีความเสื่อมเป็นธรรมดา … จงยังความไม่ประมาทให้ถึงพร้อม”. my (cùng công thức, đoạn 185): “ပျက်စီးခြင်း သဘောရှိကုန်၏၊ မမေ့သော သတိတရားဖြင့် ကိစ္စပြီးစီးအောင် အားထုတ်ကြကုန်လော့”. Pali không có chữ “tinh tấn”. | **x** (2026-12-12, đã áp — [`HUB-SUA-D40.md`](../sua_doi/HUB-SUA-D40.md)) |
+| A2 | dn31#1 | “Bốn **điều ô uế trong hành động**” → “Bốn **nghiệp phiền não**” | Pali *cattāro kammakilesā*. th: “กรรมกิเลส”. vi: “bốn nghiệp phiền não”. | **x** (2026-12-12, đã áp — [`HUB-SUA-D40.md`](../sua_doi/HUB-SUA-D40.md)) |
+| A3 | mn7#1 | “cõi **khổ** … cõi **lành**” → “cõi **ác** … cõi **thiện**” | Pali *duggati / sugati* (*du-* xấu, *su-* tốt). th: “ทุคติ”. vi: “cõi ác … cõi thiện”. | **x** (2026-12-12, đã áp — [`HUB-SUA-D40.md`](../sua_doi/HUB-SUA-D40.md)) |
+| A4 | mn2#2 | “nhờ thấy **(chánh kiến)**” → “nhờ thấy” | Pali *dassanā pahātabbā*. Ps: *dassanena pahātabbā*. Chữ “chánh kiến” (*sammādiṭṭhi*) không có trong câu Pali; bỏ phần chú thêm. | **x** (2026-12-12, đã áp — [`HUB-SUA-D40.md`](../sua_doi/HUB-SUA-D40.md)) |
+| A5 | dc9#1 | “Ta nói **tác ý** (cetanā) chính là nghiệp. **Sau khi tác ý**, người ta tạo nghiệp…” → “Ta nói **tư** (cetanā) chính là nghiệp. **Có chủ ý rồi**, người ta mới tạo nghiệp…” | Pali *cetanāhaṃ … kammaṃ vadāmi. cetayitvā kammaṃ karoti*. th: “เรากล่าวเจตนาว่าเป็นกรรม บุคคลคิดแล้วจึงกระทำกรรม”; my giữ “စေတနာ”. Trong thuật ngữ Việt, *cetanā* là “tư”, còn “tác ý” là *manasikāra*, một tâm sở khác. | **x** (2026-12-12, đã áp — [`HUB-SUA-D40.md`](../sua_doi/HUB-SUA-D40.md)) |
+| A6 | dc11#3 | (a) “cõi thiện, cõi trời**, cõi đời này**” → “cõi thiện, cõi trời”. (b) An ổn 3 → “Nếu người làm ác phải gặp điều ác, mà ta không nghĩ điều ác cho ai cả, thì khổ đau từ đâu chạm đến ta, người không làm ác?”. (c) An ổn 4 → “Nếu người làm ác không phải gặp điều ác, thời ở cả hai phương diện, ta quán thấy ta thanh tịnh.” | (a) Pali *sugatiṃ saggaṃ lokaṃ*: *saggaṃ lokaṃ* là “cõi trời”. th: “สุคติโลกสวรรค์”; my: “ကောင်းသော လားရာဖြစ်သော နတ်ပြည်”. (b) Pali *sace kho pana karoto karīyati pāpaṃ, na kho panāhaṃ kassaci pāpaṃ cetemi; akarontaṃ … kuto dukkhaṃ phusissati*. (c) Pali *karoto na karīyati pāpaṃ … ubhayeneva visuddhaṃ*. Mp: *yañca pāpaṃ na karomi, yañca karotopi na karīyati* (ta không làm ác, và dù có làm ác cũng không đến). my cũng hiểu như vậy. Chú thêm “(do ta làm vô ý hay cố ý)” của bản vi không có trong Pali lẫn chú giải. | **x** (2026-12-12, đã áp — [`HUB-SUA-D40.md`](../sua_doi/HUB-SUA-D40.md)) |
 
 Nếu A6 được duyệt, dc11#3 không còn là nguyên văn Minh Châu nữa. Khi đó cần sửa 3 chỗ: dòng ghi công trong thẻ, `NOTICE`, và thư xin phép bản dịch (đổi thành “dựa theo bản dịch, sửa theo Pali”). dc2#3 đối chiếu Pali **đủ nghĩa**, nên giữ.
 
@@ -73,7 +76,7 @@ Nếu A6 được duyệt, dc11#3 không còn là nguyên văn Minh Châu nữa.
 
 ## 3. Bước sau khi Thầy duyệt
 
-1. HUB áp các dòng A1–A6 được ghi `x`: chỉ thay đúng cụm, không đụng Pali. Nâng gói nội dung lên v20.
-2. Dòng đổi nghĩa chuyển về `self_checked` (D38), rồi mở **vòng 6 Hội đồng** chấm theo D40 (D32).
-3. Thu lại audio tiếng Việt cho các câu đổi (giọng `voice-01`).
-4. Phát hành khi Thầy ra lệnh.
+1. ✅ HUB áp các dòng A1–A6 được ghi `x`: chỉ thay đúng cụm, không đụng Pali. Nâng gói nội dung lên v20.
+2. ✅ Dòng đổi nghĩa chuyển về `self_checked` (D38); ✅ mở **vòng 6 Hội đồng** (THƯ-23/24, `docs/review/vong6_danh_sach.txt`) chấm theo D40 (D32).
+3. ✅ Thu lại audio tiếng Việt cho 6 câu đổi (giọng `voice-01`).
+4. ⬜ Phát hành khi Thầy ra lệnh.

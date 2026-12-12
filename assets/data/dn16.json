@@ -34,12 +34,11 @@
     },
     {
       "level": 3,
-      "fact_vi": "Lời cuối cùng của Như Lai: “Này các tỳ-khưu, giờ Ta khuyên các thầy: các pháp hữu vi đều hoại diệt; hãy tinh tấn, chớ buông lung.”",
+      "fact_vi": "Lời cuối cùng của Như Lai: “Này các tỳ-khưu, giờ Ta khuyên các thầy: các pháp hữu vi có tánh hoại diệt; hãy thành tựu bằng sự không phóng dật.”",
       "fact_pali": "“Handa dāni, bhikkhave, āmantayāmi vo, vayadhammā saṅkhārā appamādena sampādethā”ti. Ayaṃ tathāgatassa pacchimā vācā.",
       "citation": "DN 16",
       "citation_full": "Dīgha Nikāya 16 · Mahāparinibbānasutta",
-      "qa_status": "peer_reviewed",
-      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+      "qa_status": "self_checked"
     }
   ]
 }

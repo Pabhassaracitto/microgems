@@ -11,17 +11,16 @@
   "image": "",
   "audio_vi": "",
   "audio_pali": "",
-  "qa_status": "peer_reviewed",
+  "qa_status": "self_checked",
   "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — MN 7 (CST s0201m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-08); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 4 (nhóm C) — chờ Hội đồng AI duyệt (D32).",
   "intelligence_programs": [
     {
       "level": 1,
-      "fact_vi": "Tấm vải dơ bẩn, dù thợ nhuộm nhúng vào màu xanh, vàng, đỏ hay hồng, màu vẫn xấu, không trong — vì vải không sạch. Cũng vậy, khi tâm bị ô nhiễm, cõi khổ có thể chờ đợi. Tấm vải sạch thì nhuộm màu nào cũng đẹp, trong; khi tâm không ô nhiễm, cõi lành có thể chờ đợi.",
+      "fact_vi": "Tấm vải dơ bẩn, dù thợ nhuộm nhúng vào màu xanh, vàng, đỏ hay hồng, màu vẫn xấu, không trong — vì vải không sạch. Cũng vậy, khi tâm bị ô nhiễm, cõi ác có thể chờ đợi. Tấm vải sạch thì nhuộm màu nào cũng đẹp, trong; khi tâm không ô nhiễm, cõi thiện có thể chờ đợi.",
       "fact_pali": "Seyyathāpi, bhikkhave, vatthaṃ saṃkiliṭṭhaṃ malaggahitaṃ; tamenaṃ rajako yasmiṃ yasmiṃ raṅgajāte upasaṃhareyya – yadi nīlakāya yadi pītakāya yadi lohitakāya yadi mañjiṭṭhakāya durattavaṇṇamevassa aparisuddhavaṇṇamevassa. Taṃ kissa hetu? Aparisuddhattā, bhikkhave, vatthassa. Evameva kho, bhikkhave, citte saṃkiliṭṭhe, duggati pāṭikaṅkhā. … Evameva kho, bhikkhave, citte asaṃkiliṭṭhe, sugati pāṭikaṅkhā.",
       "citation": "MN 7",
       "citation_full": "Majjhima Nikāya 7 · Vatthasutta",
-      "qa_status": "peer_reviewed",
-      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+      "qa_status": "self_checked"
     },
     {
       "level": 2,

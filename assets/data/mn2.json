@@ -25,12 +25,11 @@
     },
     {
       "level": 2,
-      "fact_vi": "Có bảy cách đoạn trừ lậu hoặc: có lậu hoặc đoạn trừ nhờ thấy (chánh kiến), nhờ phòng hộ (các căn), nhờ thọ dụng (đúng mức), nhờ kham nhẫn, nhờ tránh xa, nhờ trừ diệt và nhờ tu tập.",
+      "fact_vi": "Có bảy cách đoạn trừ lậu hoặc: có lậu hoặc đoạn trừ nhờ thấy, nhờ phòng hộ (các căn), nhờ thọ dụng (đúng mức), nhờ kham nhẫn, nhờ tránh xa, nhờ trừ diệt và nhờ tu tập.",
       "fact_pali": "Atthi, bhikkhave, āsavā dassanā pahātabbā, atthi āsavā saṃvarā pahātabbā, atthi āsavā paṭisevanā pahātabbā, atthi āsavā adhivāsanā pahātabbā, atthi āsavā parivajjanā pahātabbā, atthi āsavā vinodanā pahātabbā, atthi āsavā bhāvanā pahātabbā.",
       "citation": "MN 2",
       "citation_full": "Majjhima Nikāya 2 · Sabbāsavasutta",
-      "qa_status": "peer_reviewed",
-      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+      "qa_status": "self_checked"
     },
     {
       "level": 3,
