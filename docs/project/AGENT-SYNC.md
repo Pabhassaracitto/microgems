@@ -336,3 +336,10 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
 - 2026-12-13 · HUB · Thầy: “Nghiệm thu” #58 (THƯ-32 · `APP-005-DON-ANALYZE`) → rebase-merge, `332e900` + `43e76e9`. HUB kiểm diff: 1 dòng import thừa
   + bỏ `--no-fatal-warnings`; bước “Fail if analyze or tests failed” sẵn có nên warning giờ chặn CI thật. CI PR `557572c`: mọi check pass (cả offline-webkit).
   Còn mở: #59 (THƯ-33, nháp), THƯ-26 chưa ai nhận.
+- 2026-12-13 · HUB · Thầy: “Nghiệm thu. Dù là nháp nhưng nếu phù hợp … thì nghiệm thu. Lấy ‘sanh’ nhé.”
+  • #59 (THƯ-33 · `WEB-005-WEBKIT-SW-FLAKE`) **chưa đạt, không land**. Probe của PR: trước 1/30 đỏ, sau (`6db5575`) 6/30 đỏ (tệ hơn).
+    E2E `e35f509` offline-webkit đỏ; probe-sau `30587ae` treo hơn 50 phút. Chẩn đoán: worker mới kẹt `installing` 90 s.
+    Nghi `install` trong `web/sw.js` fetch tuần tự không có thời hạn. HUB đã comment hướng sửa và điều kiện land lên PR. Vẫn nháp.
+  • THƯ-29 (#56): Thầy chọn **giữ “sanh”** ở sn35.28#2, sn56.11#3, không đổi dữ liệu. Lưu tại `docs/review/nhat_quan/QUYET-DINH-PO.md`.
+    Chờ Thầy: thống nhất toàn gói về “sanh” không (~72 chỗ), và mn28#2.
+
