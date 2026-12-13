@@ -111,7 +111,7 @@ Trả lời Thầy bằng tiếng Việt, xưng con.
 | THƯ-29 | `CONTENT-029-NHAT-QUAN-VI` | Rà nhất quán chữ Việt toàn gói (sinh/sanh, dấu “…”), chỉ đề xuất | ✅ ĐÃ LAND (PR #56, HUB rebase-merge) |
 | THƯ-30 | `CONTENT-030-GOI-DUYET-PO` | Gói duyệt cho Thầy: 150 dòng peer_reviewed → approved | ✅ ĐÃ LAND (PR #61, HUB rebase-merge) |
 | THƯ-31 | `TEST-003-CI-CONG-NOI-DUNG` | Đưa máy kiểm trích dẫn, thuật ngữ, audio cũ vào CI | ✅ ĐÃ LAND (PR #57, HUB rebase-merge) |
-| THƯ-32 | `APP-005-DON-ANALYZE` | Dọn cảnh báo flutter analyze về 0 warning | 🔨 ĐANG LÀM (PR nháp #58) |
+| THƯ-32 | `APP-005-DON-ANALYZE` | Dọn cảnh báo flutter analyze về 0 warning | ✅ ĐÃ LAND (PR #58, HUB rebase-merge) |
 | THƯ-33 | `WEB-005-WEBKIT-SW-FLAKE` | Sửa lỗi chập chờn E2E WebKit “SW build mới không kích hoạt” | 🔨 ĐANG LÀM (PR nháp #59) |
 | THƯ-34 | `TEST-004-CHECKLIST-THIET-BI` | Phiếu đo máy thật cho Thầy (D27, offline Plan 3.3/3.4) | ✅ ĐÃ LAND (PR #60, HUB rebase-merge) |
 
@@ -143,7 +143,7 @@ không phải phiên `arena/13e57b0c`, `arena/d8fd26a5` (đã chấm vòng 5, 6)
 THƯ-30 (gói duyệt PO, tiêu chí #2, #4) và THƯ-27 (Verified_Citations_v2, tiêu chí #5) vì nằm trên đường găng tới launch.
 THƯ-28, THƯ-29 chỉ đề xuất, không sửa dữ liệu; THƯ-34 là phiếu để Thầy tự đo trên máy thật.
 Đã land (2026-12-13): #53 (THƯ-25, 3 ĐẠT cột ai_1), #54 (THƯ-27), #55 (THƯ-28), #56 (THƯ-29), #57 (THƯ-31), #60 (THƯ-34),
-#61 (THƯ-30). THƯ-32 (#58) và THƯ-33 (#59) đang làm. **THƯ-26 vẫn trống** — cần một phiên KHÁC `arena/d27642ec` (đã làm THƯ-25).
+#61 (THƯ-30); sau đó #58 (THƯ-32, analyze 0 warning, warning nay làm đỏ CI). THƯ-33 (#59) đang làm. **THƯ-26 vẫn trống** — cần một phiên KHÁC `arena/d27642ec` (đã làm THƯ-25).
 
 ---
 
