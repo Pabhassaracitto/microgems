@@ -1,0 +1,45 @@
+{
+  "id": "an3.65",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "anguttara",
+  "collection": "tika_nipata",
+  "category_id": "foundation_suttas",
+  "ref": "AN 3.65",
+  "name_vi": "Kinh Kālāma",
+  "name_pali": "Kālāma Sutta (Kesamutti Sutta)",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "peer_reviewed",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — AN 3.65 (CST s0402m2), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-03); dấu “…” = lược bớt. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 2 — chờ học giả Pali duyệt.",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Người Kālāma ở Kesamutta bối rối: nhiều sa-môn, bà-la-môn đến đây, ai cũng đề cao thuyết của mình và chê bai thuyết người khác — vậy ai nói thật, ai nói dối? Đức Phật đáp: các vị nghi ngờ là phải, vì nghi ngờ đã khởi lên ở chỗ đáng nghi ngờ.",
+      "fact_pali": "“Alañhi vo, kālāmā, kaṅkhituṃ alaṃ vicikicchituṃ. Kaṅkhanīyeva pana vo ṭhāne vicikicchā uppannā”.",
+      "citation": "AN 3.65",
+      "citation_full": "Aṅguttara Nikāya 3.65 · Kesamuttisutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Đừng chỉ dựa vào lời truyền miệng, truyền thống, lời đồn, kinh điển, suy luận, lý lẽ, suy xét bề ngoài, chấp thuận một kiến giải sau khi nghiền ngẫm, người nói có vẻ đáng tin, hay nghĩ: “Vị sa-môn này là bậc thầy đáng kính của ta.” Khi tự biết: “Các pháp này bất thiện, đáng chê, bị người trí quở trách; nếu thực hành, sẽ đưa đến hại và khổ” — hãy từ bỏ.",
+      "fact_pali": "“Etha tumhe, kālāmā, mā anussavena, mā paramparāya, mā itikirāya, mā piṭakasampadānena, mā takkahetu, mā nayahetu, mā ākāraparivitakkena, mā diṭṭhinijjhānakkhantiyā, mā bhabbarūpatāya, mā samaṇo no garūti. Yadā tumhe, kālāmā, attanāva jāneyyātha – ‘ime dhammā akusalā, ime dhammā sāvajjā, ime dhammā viññugarahitā, ime dhammā samattā samādinnā ahitāya dukkhāya saṃvattantī’”ti, atha tumhe, kālāmā, pajaheyyātha.",
+      "citation": "AN 3.65",
+      "citation_full": "Aṅguttara Nikāya 3.65 · Kesamuttisutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Ngược lại, khi tự mình biết rõ: “Các pháp này là thiện, không đáng chê, được người trí tán thán; nếu thực hành sẽ đem lại lợi ích và an lạc” — thì hãy thực hành và an trú trong đó. Người không bị tham, sân, si chi phối thì không sát sinh, không lấy của không cho, không tà dâm, không nói dối.",
+      "fact_pali": "Yadā tumhe, kālāmā, attanāva jāneyyātha – ‘ime dhammā kusalā, ime dhammā anavajjā, ime dhammā viññuppasatthā, ime dhammā samattā samādinnā hitāya sukhāya saṃvattantī’ti, atha tumhe, kālāmā, upasampajja vihareyyātha. … neva pāṇaṃ hanati, na adinnaṃ ādiyati, na paradāraṃ gacchati, na musā bhaṇati.",
+      "citation": "AN 3.65",
+      "citation_full": "Aṅguttara Nikāya 3.65 · Kesamuttisutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    }
+  ]
+}

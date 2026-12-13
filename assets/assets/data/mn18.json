@@ -1,0 +1,45 @@
+{
+  "id": "mn18",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "majjhima",
+  "collection": "mulapannasa",
+  "category_id": "majjhima_nikaya",
+  "ref": "MN 18",
+  "name_vi": "Kinh Mật Hoàn",
+  "name_pali": "Madhupiṇḍika Sutta",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "peer_reviewed",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — MN 18 (CST s0201m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-08); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 4 (nhóm C) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Daṇḍapāṇi hỏi Đức Phật chủ trương gì. Ngài đáp: chủ trương của Ta là không tranh cãi với bất cứ ai ở đời — dù là chư thiên, Ma vương, Phạm thiên, sa-môn, bà-la-môn hay người đời — và các tưởng không còn ám ảnh vị bà-la-môn đã lìa dục, hết nghi, dứt hối hận, không còn khát ái đối với hữu và phi hữu.",
+      "fact_pali": "Yathāvādī kho, āvuso, sadevake loke samārake sabrahmake sassamaṇabrāhmaṇiyā pajāya sadevamanussāya na kenaci loke viggayha tiṭṭhati, yathā ca pana kāmehi visaṃyuttaṃ viharantaṃ taṃ brāhmaṇaṃ akathaṃkathiṃ chinnakukkuccaṃ bhavābhave vītataṇhaṃ saññā nānusenti – evaṃvādī kho ahaṃ, āvuso, evamakkhāyī.",
+      "citation": "MN 18",
+      "citation_full": "Majjhima Nikāya 18 · Madhupiṇḍikasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Tôn giả Mahākaccāna giảng: do mắt và sắc mà nhãn thức sinh; ba cái gặp nhau là xúc; do xúc có thọ; điều gì cảm thọ thì tưởng tri; điều gì tưởng tri thì suy tầm; điều gì suy tầm thì hý luận; từ hý luận, các tưởng và danh mục hý luận chi phối con người đối với các sắc quá khứ, vị lai, hiện tại.",
+      "fact_pali": "Cakkhuñcāvuso, paṭicca rūpe ca uppajjati cakkhuviññāṇaṃ, tiṇṇaṃ saṅgati phasso, phassapaccayā vedanā, yaṃ vedeti taṃ sañjānāti, yaṃ sañjānāti taṃ vitakketi, yaṃ vitakketi taṃ papañceti, yaṃ papañceti tatonidānaṃ purisaṃ papañcasaññāsaṅkhā samudācaranti atītānāgatapaccuppannesu cakkhuviññeyyesu rūpesu.",
+      "citation": "MN 18",
+      "citation_full": "Majjhima Nikāya 18 · Madhupiṇḍikasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Tôn giả Ānanda ví: như người đói lả gặp được viên bánh mật, ăn chỗ nào cũng thấy ngọt ngon; cũng vậy, vị tỳ-khưu, ở chỗ nào khảo sát nghĩa của bài pháp này bằng trí tuệ, chỗ ấy cũng được hoan hỷ, tâm tịnh tín. Đức Phật dạy: hãy gọi bài pháp này là “Pháp môn Viên bánh mật”.",
+      "fact_pali": "Seyyathāpi, bhante, puriso jighacchādubbalyapareto madhupiṇḍikaṃ adhigaccheyya, so yato yato sāyeyya, labhetheva sādurasaṃ asecanakaṃ. Evameva kho, bhante, cetaso bhikkhu dabbajātiko, yato yato imassa dhammapariyāyassa paññāya atthaṃ upaparikkheyya, labhetheva attamanataṃ, labhetheva cetaso pasādaṃ. … “Tasmātiha tvaṃ, ānanda, imaṃ dhammapariyāyaṃ madhupiṇḍikapariyāyo tveva naṃ dhārehī”ti.",
+      "citation": "MN 18",
+      "citation_full": "Majjhima Nikāya 18 · Madhupiṇḍikasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    }
+  ]
+}

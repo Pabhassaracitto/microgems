@@ -1,0 +1,108 @@
+{
+  "id": "snp2.4",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "khuddaka",
+  "collection": "sutta_nipata",
+  "category_id": "foundation_suttas",
+  "ref": "Sn 2.4",
+  "name_vi": "Kinh Hạnh Phúc",
+  "name_pali": "Maṅgala Sutta",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "peer_reviewed",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI), Khp 5, đối chiếu qua opentipitaka.org + VipassanaTech/tipitaka-xml (2026-12-03). Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Bit mẫu Batch 1 — chờ học giả Pali duyệt (task 0.1).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Kinh do Đức Phật thuyết tại Jetavana (Kỳ Viên), thành Sāvatthī, để trả lời một vị thiên: chư thiên và loài người mong cầu sự an lành, đã suy nghĩ nhiều về điềm lành — vậy đâu là điềm lành tối thượng?",
+      "fact_pali": "Bahū devā manussā ca, maṅgalāni acintayuṃ; Ākaṅkhamānā sotthānaṃ, brūhi maṅgalamuttamaṃ.",
+      "citation": "Sn 2.4",
+      "citation_full": "Sutta Nipāta 2.4, kệ 261 (CST) · Khuddakapāṭha 5",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Không gần gũi kẻ ngu, thân cận bậc trí, và tôn kính những vị đáng tôn kính — đó là điềm lành tối thượng.",
+      "fact_pali": "Asevanā ca bālānaṃ, paṇḍitānañca sevanā; Pūjā ca pūjaneyyānaṃ, etaṃ maṅgalamuttamaṃ.",
+      "citation": "Sn 2.4",
+      "citation_full": "Sutta Nipāta 2.4, kệ 262 (CST) · Khuddakapāṭha 5",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Sống ở nơi thích hợp, đã tạo phước từ trước, và tự hướng tâm mình một cách chân chánh — đó là điềm lành tối thượng.",
+      "fact_pali": "Patirūpadesavāso ca, pubbe ca katapuññatā; Attasammāpaṇidhi ca, etaṃ maṅgalamuttamaṃ.",
+      "citation": "Sn 2.4",
+      "citation_full": "Sutta Nipāta 2.4, kệ 263 (CST) · Khuddakapāṭha 5",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 4,
+      "fact_vi": "Học rộng, có nghề nghiệp, khéo rèn luyện kỷ luật, và nói lời tốt đẹp — đó là điềm lành tối thượng.",
+      "fact_pali": "Bāhusaccañca sippañca, vinayo ca susikkhito; Subhāsitā ca yā vācā, etaṃ maṅgalamuttamaṃ.",
+      "citation": "Sn 2.4",
+      "citation_full": "Sutta Nipāta 2.4, kệ 264 (CST) · Khuddakapāṭha 5",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 5,
+      "fact_vi": "Phụng dưỡng cha mẹ, chăm lo vợ con, và làm việc không rối ren — đó là điềm lành tối thượng.",
+      "fact_pali": "Mātāpitu upaṭṭhānaṃ, puttadārassa saṅgaho; Anākulā ca kammantā, etaṃ maṅgalamuttamaṃ.",
+      "citation": "Sn 2.4",
+      "citation_full": "Sutta Nipāta 2.4, kệ 265 (CST) · Khuddakapāṭha 5",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 6,
+      "fact_vi": "Bố thí, sống đúng theo Pháp, giúp đỡ thân quyến, và làm những việc không đáng chê trách — đó là điềm lành tối thượng.",
+      "fact_pali": "Dānañca dhammacariyā ca, ñātakānañca saṅgaho; Anavajjāni kammāni, etaṃ maṅgalamuttamaṃ.",
+      "citation": "Sn 2.4",
+      "citation_full": "Sutta Nipāta 2.4, kệ 266 (CST) · Khuddakapāṭha 5",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 7,
+      "fact_vi": "Xa lánh và từ bỏ điều ác, chế ngự việc uống rượu, và không phóng dật trong các pháp — đó là điềm lành tối thượng.",
+      "fact_pali": "Āratī viratī pāpā, majjapānā ca saṃyamo; Appamādo ca dhammesu, etaṃ maṅgalamuttamaṃ.",
+      "citation": "Sn 2.4",
+      "citation_full": "Sutta Nipāta 2.4, kệ 267 (CST) · Khuddakapāṭha 5",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 8,
+      "fact_vi": "Tôn kính, khiêm nhường, biết đủ, biết ơn, và nghe Pháp đúng thời — đó là điềm lành tối thượng.",
+      "fact_pali": "Gāravo ca nivāto ca, santuṭṭhi ca kataññutā; Kālena dhammassavanaṃ, etaṃ maṅgalamuttamaṃ.",
+      "citation": "Sn 2.4",
+      "citation_full": "Sutta Nipāta 2.4, kệ 268 (CST) · Khuddakapāṭha 5",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 9,
+      "fact_vi": "Nhẫn nại, dễ dạy, được gặp các bậc sa-môn, và đàm luận về Pháp đúng thời — đó là điềm lành tối thượng.",
+      "fact_pali": "Khantī ca sovacassatā, samaṇānañca dassanaṃ; Kālena dhammasākacchā, etaṃ maṅgalamuttamaṃ.",
+      "citation": "Sn 2.4",
+      "citation_full": "Sutta Nipāta 2.4, kệ 269 (CST) · Khuddakapāṭha 5",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 10,
+      "fact_vi": "Nhiệt tâm, sống phạm hạnh, thấy các Thánh đế, chứng ngộ Niết-bàn. Gặp các pháp thế gian mà tâm không dao động, không sầu, không nhiễm, an ổn. Làm được vậy thì đi đâu cũng không bị khuất phục, luôn an lành — đó là điềm lành tối thượng.",
+      "fact_pali": "Tapo ca brahmacariyañca, ariyasaccāna dassanaṃ; Nibbānasacchikiriyā ca, etaṃ maṅgalamuttamaṃ. Phuṭṭhassa lokadhammehi, cittaṃ yassa na kampati; Asokaṃ virajaṃ khemaṃ, etaṃ maṅgalamuttamaṃ. Etādisāni katvāna, sabbatthamaparājitā; Sabbattha sotthiṃ gacchanti, taṃ tesaṃ maṅgalamuttamaṃ.",
+      "citation": "Sn 2.4",
+      "citation_full": "Sutta Nipāta 2.4, kệ 270–272 (CST) · Khuddakapāṭha 5",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    }
+  ]
+}

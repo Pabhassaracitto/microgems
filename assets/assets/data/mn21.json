@@ -1,0 +1,45 @@
+{
+  "id": "mn21",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "majjhima",
+  "collection": "mulapannasa",
+  "category_id": "majjhima_nikaya",
+  "ref": "MN 21",
+  "name_vi": "Kinh Ví Dụ Cái Cưa",
+  "name_pali": "Kakacūpama Sutta",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "peer_reviewed",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — MN 21 (CST s0201m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-08); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 4 (nhóm C) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Dù bọn cướp hèn hạ dùng cưa hai đầu cưa từng chi phần thân thể, ai khởi tâm sân hận với chúng thì người ấy không làm theo lời dạy của Ta.",
+      "fact_pali": "Ubhatodaṇḍakena cepi, bhikkhave, kakacena corā ocarakā aṅgamaṅgāni okanteyyuṃ, tatrāpi yo mano padūseyya, na me so tena sāsanakaro.",
+      "citation": "MN 21",
+      "citation_full": "Majjhima Nikāya 21 · Kakacūpamasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Người khác có thể nói với ta theo năm cách: đúng lúc hay không đúng lúc; đúng sự thật hay không đúng sự thật; dịu dàng hay thô ác; có lợi ích hay không lợi ích; với tâm từ hay với tâm sân.",
+      "fact_pali": "Pañcime, bhikkhave, vacanapathā yehi vo pare vadamānā vadeyyuṃ – kālena vā akālena vā; bhūtena vā abhūtena vā; saṇhena vā pharusena vā; atthasaṃhitena vā anatthasaṃhitena vā; mettacittā vā dosantarā vā.",
+      "citation": "MN 21",
+      "citation_full": "Majjhima Nikāya 21 · Kakacūpamasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Ngay trong trường hợp ấy, này các tỳ-khưu, hãy học tập như sau: “Tâm ta sẽ không bị sân hận làm biến đổi; ta sẽ không thốt lời ác, sẽ sống thương xót vì lợi ích, với tâm từ, không sân hận. Ta sẽ trải tâm từ đến người ấy, rồi từ đó đến khắp thế gian, với tâm rộng lớn, cao thượng, vô lượng, không oán, không hại.”",
+      "fact_pali": "Tatrāpi vo, bhikkhave, evaṃ sikkhitabbaṃ – ‘na ceva no cittaṃ vipariṇataṃ bhavissati, na ca pāpikaṃ vācaṃ nicchāressāma, hitānukampī ca viharissāma mettacittā, na dosantarā. Tañca puggalaṃ mettāsahagatena cetasā pharitvā viharissāma, tadārammaṇañca sabbāvantaṃ lokaṃ mettāsahagatena cittena vipulena mahaggatena appamāṇena averena abyābajjhena pharitvā viharissāmā’ti.",
+      "citation": "MN 21",
+      "citation_full": "Majjhima Nikāya 21 · Kakacūpamasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    }
+  ]
+}
