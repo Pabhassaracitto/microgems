@@ -1,0 +1,189 @@
+# Gói duyệt PO — Nhóm B
+
+Dữ liệu: `docs/review/review_nhom_B.csv` + `assets/data/*.json` (gói v21).
+Chỉ gồm các dòng **đủ điều kiện**: ≥ 2 kết luận ĐẠT, không SỬA/SAI, chưa PO xác nhận (`po_xac_nhan` chưa có `x`).
+
+**Cách duyệt bằng một câu:** trả lời Thầy, ví dụ:
+
+- `duyệt hết B`
+- `duyệt hết B trừ dn1#1, dn1#2`
+- `duyệt hết A, B` (nhiều nhóm)
+
+Thầy không cần tick tay từng ô; câu trả lời được chuyển thành danh sách cho `python3 tool/hoi_dong.py po` (HUB chạy, agent không chạy).
+
+## 30 dòng
+
+- [ ] **dn1#1** — Kinh Phạm Võng · DN 1 · Level 1
+  - **Pali:** Mamaṃ vā, bhikkhave, pare avaṇṇaṃ bhāseyyuṃ, dhammassa vā avaṇṇaṃ bhāseyyuṃ, saṅghassa vā avaṇṇaṃ bhāseyyuṃ, tatra tumhehi na āghāto na appaccayo na cetaso anabhiraddhi karaṇīyā. … tatra tumhehi abhūtaṃ abhūtato nibbeṭhetabbaṃ – ‘itipetaṃ abhūtaṃ, itipetaṃ atacchaṃ, natthi cetaṃ amhesu, na ca panetaṃ amhesu saṃvijjatī’ti.
+  - **Việt:** Nếu người khác chê bai Ta, chê bai Pháp hay chê bai Tăng, các thầy chớ vì thế mà oán hận, bất mãn hay phiền lòng. Hãy bình tĩnh nói rõ điều gì không đúng sự thật là không đúng: “Điều này không thật, không đúng, không có nơi chúng tôi.”
+  - **Trích dẫn:** DN 1 · Dīgha Nikāya 1 · Brahmajālasutta
+  - **Chú giải:** Pali lược câu giữa (nếu giận dữ thì chính mình bị chướng ngại, không phân biệt được lời hay dở).
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn1#2** — Kinh Phạm Võng · DN 1 · Level 2
+  - **Pali:** Appamattakaṃ kho panetaṃ, bhikkhave, oramattakaṃ sīlamattakaṃ, yena puthujjano tathāgatassa vaṇṇaṃ vadamāno vadeyya. … ‘Pāṇātipātaṃ pahāya pāṇātipātā paṭivirato samaṇo gotamo nihitadaṇḍo, nihitasattho, lajjī, dayāpanno, sabbapāṇabhūtahitānukampī viharatī’ti … Atthi, bhikkhave, aññeva dhammā gambhīrā duddasā duranubodhā santā paṇītā atakkāvacarā nipuṇā paṇḍitavedanīyā, ye tathāgato sayaṃ abhiññā sacchikatvā pavedeti, yehi tathāgatassa yathābhuccaṃ vaṇṇaṃ sammā vadamānā vadeyyuṃ.
+  - **Việt:** Người phàm khi khen ngợi Như Lai thường chỉ khen phần giới hạnh nhỏ nhặt — như “Sa-môn Gotama từ bỏ sát sinh, buông gậy bỏ dao, biết hổ thẹn, thương xót mọi loài”. Nhưng còn có những pháp khác sâu xa, khó thấy, khó hiểu, tịch tịnh, vi diệu, vượt ngoài suy luận, chỉ người trí mới hiểu; chính nhờ những pháp ấy mới khen đúng về Như Lai.
+  - **Trích dẫn:** DN 1 · Dīgha Nikāya 1 · Brahmajālasutta
+  - **Chú giải:** Ba đoạn không liền nhau: câu mở đầu phần giới (cūḷasīla), ví dụ giới đầu tiên, và câu mở đầu phần “các pháp sâu xa” (sau toàn bộ phần giới).
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn1#3** — Kinh Phạm Võng · DN 1 · Level 3
+  - **Pali:** Seyyathāpi, bhikkhave, dakkho kevaṭṭo vā kevaṭṭantevāsī vā sukhumacchikena jālena parittaṃ udakadahaṃ otthareyya. Tassa evamassa – ‘ye kho keci imasmiṃ udakadahe oḷārikā pāṇā, sabbe te antojālīkatā. Ettha sitāva ummujjamānā ummujjanti; ettha pariyāpannā antojālīkatāva ummujjamānā ummujjantī’ti; … evameva kho, bhikkhave, ye hi keci samaṇā vā brāhmaṇā vā pubbantakappikā vā aparantakappikā vā pubbantāparantakappikā vā pubbantāparantānudiṭṭhino pubbantāparantaṃ ārabbha anekavihitāni adhimuttipadāni abhivadanti, sabbe te imeheva dvāsaṭṭhiyā vatthūhi antojālīkatā.
+  - **Việt:** Như người đánh cá lành nghề quăng tấm lưới mắt nhỏ xuống một hồ nước nhỏ, mọi sinh vật lớn trong hồ đều nằm trong lưới, trồi lên cũng trồi trong lưới. Cũng vậy, mọi sa-môn, bà-la-môn bàn về quá khứ, tương lai đều bị gom trong lưới sáu mươi hai luận chấp này.
+  - **Trích dẫn:** DN 1 · Dīgha Nikāya 1 · Brahmajālasutta
+  - **Chú giải:** Ví dụ tấm lưới nằm ở cuối kinh, giải thích tên kinh “Brahmajāla” (lưới Phạm thiên). Con số 62 luận chấp lấy từ “dvāsaṭṭhiyā vatthūhi”.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn2#1** — Kinh Sa-môn Quả · DN 2 · Level 1
+  - **Pali:** Seyyathāpi, mahārāja, pakkhī sakuṇo yena yeneva ḍeti, sapattabhārova ḍeti. Evameva kho, mahārāja, bhikkhu santuṭṭho hoti kāyaparihārikena cīvarena kucchiparihārikena piṇḍapātena. So yena yeneva pakkamati, samādāyeva pakkamati. Evaṃ kho, mahārāja, bhikkhu santuṭṭho hoti.
+  - **Việt:** Như con chim bay đến đâu cũng chỉ mang theo đôi cánh, vị tỳ-khưu biết đủ với tấm y che thân, với đồ ăn nuôi bụng; đi đến đâu cũng mang theo đủ những thứ ấy. Như vậy là biết đủ.
+  - **Trích dẫn:** DN 2 · Dīgha Nikāya 2 · Sāmaññaphalasutta
+  - **Chú giải:** Đoạn nằm trong phần “quả sa-môn cao hơn” (sau giới, phòng hộ căn, chánh niệm tỉnh giác).
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn2#2** — Kinh Sa-môn Quả · DN 2 · Level 2
+  - **Pali:** Evameva kho, mahārāja, bhikkhu yathā iṇaṃ yathā rogaṃ yathā bandhanāgāraṃ yathā dāsabyaṃ yathā kantāraddhānamaggaṃ, evaṃ ime pañca nīvaraṇe appahīne attani samanupassati. … Seyyathāpi, mahārāja, yathā āṇaṇyaṃ yathā ārogyaṃ yathā bandhanāmokkhaṃ yathā bhujissaṃ yathā khemantabhūmiṃ; evameva kho, mahārāja, bhikkhu ime pañca nīvaraṇe pahīne attani samanupassati.
+  - **Việt:** Khi năm triền cái chưa được đoạn trừ, vị tỳ-khưu thấy chúng như món nợ, như bệnh tật, như ngục tù, như thân nô lệ, như con đường băng qua sa mạc. Khi đã đoạn trừ, vị ấy thấy như hết nợ, như khỏi bệnh, như ra khỏi ngục, như được tự do, như đến vùng đất an ổn.
+  - **Trích dẫn:** DN 2 · Dīgha Nikāya 2 · Sāmaññaphalasutta
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn2#3** — Kinh Sa-môn Quả · DN 2 · Level 3
+  - **Pali:** ‘Yato ca kho tvaṃ, mahārāja, accayaṃ accayato disvā yathādhammaṃ paṭikarosi, taṃ te mayaṃ paṭiggaṇhāma. … Vuddhihesā, mahārāja, ariyassa vinaye, yo accayaṃ accayato disvā yathādhammaṃ paṭikaroti, āyatiṃ saṃvaraṃ āpajjatī’ti.
+  - **Việt:** Vì ngài thấy lỗi là lỗi và sám hối đúng pháp, Ta chấp nhận. Trong giới luật của bậc Thánh, đây là sự tăng trưởng: ai thấy lỗi là lỗi, sửa chữa đúng pháp và giữ gìn về sau.
+  - **Trích dẫn:** DN 2 · Dīgha Nikāya 2 · Sāmaññaphalasutta
+  - **Chú giải:** Chi tiết “giết vua cha vì quyền lực” lấy từ lời sám hối của vua ngay trước đoạn Pali trích (issariyakāraṇā jīvitā voropesiṃ).
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn11#1** — Kinh Kiên Cố · DN 11 · Level 1
+  - **Pali:** Tīṇi kho imāni, kevaṭṭa, pāṭihāriyāni mayā sayaṃ abhiññā sacchikatvā paveditāni. Katamāni tīṇi? Iddhipāṭihāriyaṃ, ādesanāpāṭihāriyaṃ, anusāsanīpāṭihāriyaṃ.
+  - **Việt:** Có ba loại thần biến mà Ta đã tự mình chứng biết và tuyên thuyết: thần thông biến hóa, tha tâm (biết tâm người khác) và giáo hóa.
+  - **Trích dẫn:** DN 11 · Dīgha Nikāya 11 · Kevaṭṭasutta
+  - **Chú giải:** CST: Kevaṭṭasutta; danh mục MVP ghi Kevaddha. “Ādesanā” diễn ý là tha tâm (đọc tâm người khác) theo nội dung kinh.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn11#2** — Kinh Kiên Cố · DN 11 · Level 2
+  - **Pali:** Imaṃ kho ahaṃ, kevaṭṭa, iddhipāṭihāriye ādīnavaṃ sampassamāno iddhipāṭihāriyena aṭṭīyāmi harāyāmi jigucchāmi … Katamañca, kevaṭṭa, anusāsanīpāṭihāriyaṃ? Idha, kevaṭṭa, bhikkhu evamanusāsati – ‘evaṃ vitakketha, mā evaṃ vitakkayittha, evaṃ manasikarotha, mā evaṃ manasākattha, idaṃ pajahatha, idaṃ upasampajja viharathā’ti. Idaṃ vuccati, kevaṭṭa, anusāsanīpāṭihāriyaṃ.
+  - **Việt:** Thấy nguy hiểm trong thần thông biến hóa, Ta kinh sợ, hổ thẹn, ghê tởm nó. Thế nào là thần biến giáo hóa? Ở đây, vị tỳ-khưu giáo hóa rằng: ‘Hãy suy nghĩ như thế này, đừng như thế kia; hãy tác ý như thế này, đừng như thế kia; hãy từ bỏ điều này, hãy thành tựu và an trú điều kia.’
+  - **Trích dẫn:** DN 11 · Dīgha Nikāya 11 · Kevaṭṭasutta
+  - **Chú giải:** Kinh giải thích lý do: người không tin sẽ cho rằng thần thông là do bùa chú (gandhārī / maṇikā vijjā). Pali lược phần này. Đoạn “anusāsanī” trong kinh còn tiếp nối toàn bộ lộ trình tu tập (…pe…).
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn11#3** — Kinh Kiên Cố · DN 11 · Level 3
+  - **Pali:** ‘Viññāṇaṃ anidassanaṃ, anantaṃ sabbatopabhaṃ; Ettha āpo ca pathavī, tejo vāyo na gādhati. Ettha dīghañca rassañca, aṇuṃ thūlaṃ subhāsubhaṃ; Ettha nāmañca rūpañca, asesaṃ uparujjhati; Viññāṇassa nirodhena, etthetaṃ uparujjhatī’ti.
+  - **Việt:** Thức không hiện tướng, vô biên, sáng chói khắp nơi — ở đó đất, nước, lửa, gió không có chỗ đứng; ở đó dài và ngắn, nhỏ và lớn, đẹp và xấu, danh và sắc đều diệt tận không dư sót. Do thức diệt, tất cả ấy đều diệt.
+  - **Trích dẫn:** DN 11 · Dīgha Nikāya 11 · Kevaṭṭasutta
+  - **Chú giải:** Kệ cuối kinh; nghĩa của “viññāṇaṃ anidassanaṃ” được giải thích khác nhau (Chú giải: Niết-bàn). Diễn ý giữ sát chữ, không giải thích thêm — xin Hội đồng lưu ý.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn13#1** — Kinh Tam Minh · DN 13 · Level 1
+  - **Pali:** Seyyathāpi, vāseṭṭha, andhaveṇi paramparasaṃsattā purimopi na passati, majjhimopi na passati, pacchimopi na passati. Evameva kho, vāseṭṭha, andhaveṇūpamaṃ maññe tevijjānaṃ brāhmaṇānaṃ bhāsitaṃ, purimopi na passati, majjhimopi na passati, pacchimopi na passati. Tesamidaṃ tevijjānaṃ brāhmaṇānaṃ bhāsitaṃ hassakaññeva sampajjati, nāmakaññeva sampajjati, rittakaññeva sampajjati, tucchakaññeva sampajjati.
+  - **Việt:** Như một hàng người mù nắm nối nhau: người đầu không thấy, người giữa không thấy, người cuối cũng không thấy. Lời của các bà-la-môn tinh thông ba Veda (về con đường đến Phạm thiên mà chưa ai từng thấy Phạm thiên) cũng vậy — chỉ là lời đáng cười, chỉ là danh từ, trống rỗng, vô nghĩa.
+  - **Trích dẫn:** DN 13 · Dīgha Nikāya 13 · Tevijjasutta
+  - **Chú giải:** Phần trong ngoặc là ngữ cảnh của kinh (bà-la-môn dạy đường đến Phạm thiên mà chưa từng thấy Phạm thiên), không nằm trong câu Pali trích.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn13#2** — Kinh Tam Minh · DN 13 · Level 2
+  - **Pali:** Seyyathāpi, vāseṭṭha, ayaṃ aciravatī nadī pūrā udakassa samatittikā kākapeyyā. Atha puriso āgaccheyya pāratthiko pāragavesī pāragāmī pāraṃ taritukāmo. So orime tīre ṭhito pārimaṃ tīraṃ avheyya – “ehi pārāpāraṃ, ehi pārāpāra”nti. … “Taṃ kiṃ maññasi, vāseṭṭha, api nu tassa purisassa avhāyanahetu vā āyācanahetu vā patthanahetu vā abhinandanahetu vā aciravatiyā nadiyā pārimaṃ tīraṃ orimaṃ tīraṃ āgaccheyyā”ti? “No hidaṃ, bho gotama”. … Evameva kho, vāseṭṭha, tevijjā brāhmaṇā ye dhammā brāhmaṇakārakā te dhamme pahāya vattamānā … ‘indamavhayāma … brahmamavhayāma’ … netaṃ ṭhānaṃ vijjati.
+  - **Việt:** Như sông Aciravatī nước đầy tràn bờ, có người muốn sang bờ bên kia lại đứng bờ bên này gọi: “Bờ kia ơi, hãy sang đây!” Dù kêu gọi, cầu xin, mong mỏi đến đâu, bờ kia cũng không sang bờ này được. Cũng vậy, bỏ các pháp làm nên bà-la-môn mà chỉ cầu khấn chư thần thì không thể đến được Phạm thiên.
+  - **Trích dẫn:** DN 13 · Dīgha Nikāya 13 · Tevijjasutta
+  - **Chú giải:** Ghép ví dụ với câu hỏi–đáp ngay sau; câu áp dụng (bỏ pháp làm nên bà-la-môn mà chỉ cầu khấn) là tóm ý của đoạn [544], không trích.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn13#3** — Kinh Tam Minh · DN 13 · Level 3
+  - **Pali:** So mettāsahagatena cetasā ekaṃ disaṃ pharitvā viharati. Tathā dutiyaṃ. Tathā tatiyaṃ. Tathā catutthaṃ. Iti uddhamadho tiriyaṃ sabbadhi sabbattatāya sabbāvantaṃ lokaṃ mettāsahagatena cetasā vipulena mahaggatena appamāṇena averena abyāpajjena pharitvā viharati. … Seyyathāpi, vāseṭṭha, balavā saṅkhadhamo appakasireneva catuddisā viññāpeyya; evameva kho, vāseṭṭha, evaṃ bhāvitāya mettāya cetovimuttiyā yaṃ pamāṇakataṃ kammaṃ na taṃ tatrāvasissati, na taṃ tatrāvatiṭṭhati. Ayampi kho, vāseṭṭha, brahmānaṃ sahabyatāya maggo.
+  - **Việt:** Vị tỳ-khưu an trú, trải tâm từ đến một phương, rồi phương thứ hai, thứ ba, thứ tư; trên, dưới, ngang, khắp nơi, khắp thế gian — với tâm từ rộng lớn, vô lượng, không oán, không hại. Như người thổi tù và mạnh vang khắp bốn phương, cũng vậy, khi tâm từ được tu tập như thế, nghiệp hữu hạn đã làm không còn đứng lại. Đây là con đường đưa đến cộng trú với Phạm thiên.
+  - **Trích dẫn:** DN 13 · Dīgha Nikāya 13 · Tevijjasutta
+  - **Chú giải:** Chỉ trích tâm từ; bi, hỷ, xả trong kinh lặp cùng công thức (…pe…).
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn15#1** — Kinh Đại Duyên · DN 15 · Level 1
+  - **Pali:** Mā hevaṃ, ānanda, avaca, mā hevaṃ, ānanda, avaca. Gambhīro cāyaṃ, ānanda, paṭiccasamuppādo gambhīrāvabhāso ca. Etassa, ānanda, dhammassa ananubodhā appaṭivedhā evamayaṃ pajā tantākulakajātā kulagaṇṭhikajātā muñjapabbajabhūtā apāyaṃ duggatiṃ vinipātaṃ saṃsāraṃ nātivattati.
+  - **Việt:** Đức Phật dạy: chớ nói vậy, Ānanda! Duyên khởi này sâu xa và hiện ra sâu xa. Vì không hiểu, không thấu suốt pháp này mà chúng sinh rối như cuộn chỉ, vướng như búi chỉ, lẫn như cỏ muñja và lau sậy, không vượt khỏi khổ cảnh và vòng luân hồi.
+  - **Trích dẫn:** DN 15 · Dīgha Nikāya 15 · Mahānidānasutta
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn15#2** — Kinh Đại Duyên · DN 15 · Level 2
+  - **Pali:** Taṇhaṃ paṭicca pariyesanā, pariyesanaṃ paṭicca lābho, lābhaṃ paṭicca vinicchayo, vinicchayaṃ paṭicca chandarāgo, chandarāgaṃ paṭicca ajjhosānaṃ, ajjhosānaṃ paṭicca pariggaho, pariggahaṃ paṭicca macchariyaṃ, macchariyaṃ paṭicca ārakkho. Ārakkhādhikaraṇaṃ daṇḍādānasatthādānakalahaviggahavivādatuvaṃtuvaṃpesuññamusāvādā aneke pāpakā akusalā dhammā sambhavanti.
+  - **Việt:** Do ái mà có tìm cầu; do tìm cầu mà có được; do được mà có so đo; do so đo mà có tham muốn; do tham muốn mà có đắm trước; do đắm trước mà có chiếm hữu; do chiếm hữu mà có keo kiệt; do keo kiệt mà có canh giữ. Vì canh giữ mà sinh ra cầm gậy, cầm dao, cãi vã, tranh chấp, lời qua tiếng lại, nói hai lưỡi, nói dối và nhiều pháp ác bất thiện.
+  - **Trích dẫn:** DN 15 · Dīgha Nikāya 15 · Mahānidānasutta
+  - **Chú giải:** Đây là chuỗi duyên khởi “bên ngoài” (xã hội) bắt đầu từ ái — đặc trưng riêng của DN 15.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn15#3** — Kinh Đại Duyên · DN 15 · Level 3
+  - **Pali:** Ettāvatā kho, ānanda, jāyetha vā jīyetha vā mīyetha vā cavetha vā upapajjetha vā. Ettāvatā adhivacanapatho, ettāvatā niruttipatho, ettāvatā paññattipatho, ettāvatā paññāvacaraṃ, ettāvatā vaṭṭaṃ vattati itthattaṃ paññāpanāya yadidaṃ nāmarūpaṃ saha viññāṇena aññamaññapaccayatā pavattati.
+  - **Việt:** Chỉ trong phạm vi này mới có sinh, già, chết, mất đi và tái sinh; chỉ trong phạm vi này mới có đường của danh xưng, ngôn từ, khái niệm, và lĩnh vực của trí tuệ; vòng luân chuyển xoay vần để chỉ bày trạng thái hiện hữu này — đó là danh sắc cùng với thức làm duyên cho nhau.
+  - **Trích dẫn:** DN 15 · Dīgha Nikāya 15 · Mahānidānasutta
+  - **Chú giải:** Câu khó dịch: “adhivacanapatha, niruttipatha, paññattipatha” diễn ý là đường của danh xưng, ngôn từ, khái niệm. Xin Hội đồng xem kỹ.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn16#1** — Kinh Đại Bát-niết-bàn · DN 16 · Level 1
+  - **Pali:** Tasmātihānanda, attadīpā viharatha attasaraṇā anaññasaraṇā, dhammadīpā dhammasaraṇā anaññasaraṇā. … Kathañcānanda, bhikkhu attadīpo viharati attasaraṇo anaññasaraṇo, dhammadīpo dhammasaraṇo anaññasaraṇo? Idhānanda, bhikkhu kāye kāyānupassī viharati atāpī sampajāno satimā, vineyya loke abhijjhādomanassaṃ.
+  - **Việt:** Này Ānanda, hãy tự mình là hòn đảo, tự mình là nơi nương tựa, không nương tựa ai khác; lấy Pháp làm hòn đảo, lấy Pháp làm nơi nương tựa, không nương tựa gì khác. Thế nào? Vị tỳ-khưu sống quán thân trên thân, nhiệt tâm, tỉnh giác, chánh niệm, chế ngự tham ưu ở đời.
+  - **Trích dẫn:** DN 16 · Dīgha Nikāya 16 · Mahāparinibbānasutta
+  - **Chú giải:** Lời dạy tại Beluva khi Đức Phật lâm bệnh. Pali lược thọ, tâm, pháp (…pe… trong nguyên bản).
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn16#2** — Kinh Đại Bát-niết-bàn · DN 16 · Level 2
+  - **Pali:** Yo vo, ānanda, mayā dhammo ca vinayo ca desito paññatto, so vo mamaccayena satthā.
+  - **Việt:** Này Ānanda, Pháp và Luật mà Ta đã giảng dạy và chế định cho các thầy, sau khi Ta diệt độ, đó sẽ là Thầy của các thầy.
+  - **Trích dẫn:** DN 16 · Dīgha Nikāya 16 · Mahāparinibbānasutta
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn16#3** — Kinh Đại Bát-niết-bàn · DN 16 · Level 3
+  - **Pali:** “Handa dāni, bhikkhave, āmantayāmi vo, vayadhammā saṅkhārā appamādena sampādethā”ti. Ayaṃ tathāgatassa pacchimā vācā.
+  - **Việt:** Lời cuối cùng của Như Lai: “Này các tỳ-khưu, giờ Ta khuyên các thầy: các pháp hữu vi có tánh hoại diệt; hãy thành tựu bằng sự không phóng dật.”
+  - **Trích dẫn:** DN 16 · Dīgha Nikāya 16 · Mahāparinibbānasutta
+  - **Chú giải:** Trích lần nói cuối cùng [218] (có câu “Ayaṃ tathāgatassa pacchimā vācā”); bản CST ở đây không có dấu phẩy sau “saṅkhārā”. D40 (A1, 2026-12-12): “có tánh hoại diệt; hãy thành tựu bằng sự không phóng dật” sát vayadhammā … appamādena sampādetha (Sv).
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn22#1** — Kinh Đại Niệm Xứ · DN 22 · Level 1
+  - **Pali:** Puna caparaṃ, bhikkhave, bhikkhu abhikkante paṭikkante sampajānakārī hoti, ālokite vilokite sampajānakārī hoti, samiñjite pasārite sampajānakārī hoti, saṅghāṭipattacīvaradhāraṇe sampajānakārī hoti, asite pīte khāyite sāyite sampajānakārī hoti, uccārapassāvakamme sampajānakārī hoti, gate ṭhite nisinne sutte jāgarite bhāsite tuṇhībhāve sampajānakārī hoti.
+  - **Việt:** Vị tỳ-khưu tỉnh giác khi đi tới, đi lui; khi nhìn thẳng, nhìn quanh; khi co tay, duỗi tay; khi mang y bát; khi ăn, uống, nhai, nếm; khi đại tiện, tiểu tiện; khi đi, đứng, ngồi, ngủ, thức, nói và im lặng.
+  - **Trích dẫn:** DN 22 · Dīgha Nikāya 22 · Mahāsatipaṭṭhānasutta
+  - **Chú giải:** Khác đoạn với mn10 L3 (bốn oai nghi): ở đây là phần tỉnh giác (sampajañña).
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn22#2** — Kinh Đại Niệm Xứ · DN 22 · Level 2
+  - **Pali:** Kiñca loke piyarūpaṃ sātarūpaṃ? Cakkhu loke piyarūpaṃ sātarūpaṃ, etthesā taṇhā uppajjamānā uppajjati, ettha nivisamānā nivisati. Sotaṃ loke…pe… ghānaṃ loke… jivhā loke… kāyo loke… mano loke piyarūpaṃ sātarūpaṃ, etthesā taṇhā uppajjamānā uppajjati, ettha nivisamānā nivisati. Rūpā loke …pe… dhammavicāro loke piyarūpaṃ sātarūpaṃ, etthesā taṇhā uppajjamānā uppajjati, ettha nivisamānā nivisati.
+  - **Việt:** Cái gì ở đời là khả ái, khả lạc? Mắt ở đời là khả ái, khả lạc — chính ở đó ái khởi lên, ở đó ái bám trụ. Tai, mũi, lưỡi, thân, ý ở đời cũng vậy; rồi đến sắc, thanh, hương, vị, xúc, pháp ở đời… cho đến tầm và tứ, cũng như vậy.
+  - **Trích dẫn:** DN 22 · Dīgha Nikāya 22 · Mahāsatipaṭṭhānasutta
+  - **Chú giải:** Trích đoạn “ái khởi lên ở đâu” thuộc phần Tập đế mở rộng — chỉ có ở DN 22, không có trong MN 10.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn22#3** — Kinh Đại Niệm Xứ · DN 22 · Level 3
+  - **Pali:** Yo hi koci, bhikkhave, ime cattāro satipaṭṭhāne evaṃ bhāveyya sattavassāni, tassa dvinnaṃ phalānaṃ aññataraṃ phalaṃ pāṭikaṅkhaṃ diṭṭheva dhamme aññā; sati vā upādisese anāgāmitā. … Yo hi koci, bhikkhave, ime cattāro satipaṭṭhāne evaṃ bhāveyya sattāhaṃ, tassa dvinnaṃ phalānaṃ aññataraṃ phalaṃ pāṭikaṅkhaṃ diṭṭheva dhamme aññā; sati vā upādisese anāgāmitāti.
+  - **Việt:** Ai tu tập bốn niệm xứ như vậy trong bảy năm có thể chờ đợi một trong hai quả: chứng trí ngay trong hiện tại, hoặc nếu còn phần dư của chấp thủ thì chứng quả Bất lai. Chẳng cần đến bảy năm — người tu tập như vậy dù chỉ bảy ngày cũng có thể chờ đợi một trong hai quả ấy.
+  - **Trích dẫn:** DN 22 · Dīgha Nikāya 22 · Mahāsatipaṭṭhānasutta
+  - **Chú giải:** Lược các mốc thời gian giữa (6 năm … nửa tháng).
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn26#1** — Kinh Chuyển Luân Thánh Vương Sư Tử Hống · DN 26 · Level 1
+  - **Pali:** Gocare, bhikkhave, caratha sake pettike visaye. Gocare, bhikkhave, carataṃ sake pettike visaye na lacchati māro otāraṃ, na lacchati māro ārammaṇaṃ. Kusalānaṃ, bhikkhave, dhammānaṃ samādānahetu evamidaṃ puññaṃ pavaḍḍhati.
+  - **Việt:** Này các tỳ-khưu, hãy đi trong hành xứ của mình, trong địa phận của cha ông mình (bốn niệm xứ). Ai đi trong hành xứ của mình thì Ma vương không có cơ hội, không tìm được chỗ bám. Nhờ thực hành các thiện pháp mà phước đức tăng trưởng.
+  - **Trích dẫn:** DN 26 · Dīgha Nikāya 26 · Cakkavattisutta
+  - **Chú giải:** “Hành xứ của cha ông” được chính kinh định nghĩa ngay trước đó là bốn niệm xứ (đoạn “attadīpā” [80]); phần trong ngoặc là ngữ cảnh.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn26#2** — Kinh Chuyển Luân Thánh Vương Sư Tử Hống · DN 26 · Level 2
+  - **Pali:** Iti kho, bhikkhave, adhanānaṃ dhane ananuppadiyamāne dāliddiyaṃ vepullamagamāsi, dāliddiye vepullaṃ gate adinnādānaṃ vepullamagamāsi, adinnādāne vepullaṃ gate satthaṃ vepullamagamāsi, satthe vepullaṃ gate pāṇātipāto vepullamagamāsi, pāṇātipāte vepullaṃ gate tesaṃ sattānaṃ āyupi parihāyi, vaṇṇopi parihāyi.
+  - **Việt:** Vì người nghèo không được giúp đỡ tài sản nên nghèo đói lan rộng; nghèo đói lan rộng thì trộm cắp lan rộng; trộm cắp lan rộng thì vũ khí lan rộng; vũ khí lan rộng thì sát hại lan rộng; và tuổi thọ, nhan sắc của loài người suy giảm.
+  - **Trích dẫn:** DN 26 · Dīgha Nikāya 26 · Cakkavattisutta
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn26#3** — Kinh Chuyển Luân Thánh Vương Sư Tử Hống · DN 26 · Level 3
+  - **Pali:** Dhammaṃyeva nissāya dhammaṃ sakkaronto dhammaṃ garuṃ karonto dhammaṃ mānento dhammaṃ pūjento dhammaṃ apacāyamāno dhammaddhajo dhammaketu dhammādhipateyyo dhammikaṃ rakkhāvaraṇaguttiṃ saṃvidahassu antojanasmiṃ balakāyasmiṃ khattiyesu anuyantesu brāhmaṇagahapatikesu negamajānapadesu samaṇabrāhmaṇesu migapakkhīsu. Mā ca te, tāta, vijite adhammakāro pavattittha. Ye ca te, tāta, vijite adhanā assu, tesañca dhanamanuppadeyyāsi.
+  - **Việt:** Bổn phận của vị vua chuyển luân: nương tựa vào Pháp, tôn trọng, kính lễ Pháp, lấy Pháp làm cờ hiệu, làm chủ đạo; bảo vệ đúng pháp cho người trong nội cung, quân đội, hàng vương tôn chư hầu, bà-la-môn và gia chủ, dân thị thành và thôn quê, sa-môn, bà-la-môn, cho đến muông thú, chim chóc. Đừng để điều phi pháp xảy ra trong nước; ai nghèo khó thì hãy giúp họ có tài sản.
+  - **Trích dẫn:** DN 26 · Dīgha Nikāya 26 · Cakkavattisutta
+  - **Chú giải:** Lời vua Daḷhanemi (đã xuất gia) dạy con về bổn phận chuyển luân vương; Pali lược phần cuối (hỏi han sa-môn về thiện–bất thiện).
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn27#1** — Kinh Khởi Thế Nhân Bổn · DN 27 · Level 1
+  - **Pali:** Imesañhi, vāseṭṭha, catunnaṃ vaṇṇānaṃ yo hoti bhikkhu arahaṃ khīṇāsavo vusitavā katakaraṇīyo ohitabhāro anuppattasadattho parikkhīṇabhavasaṃyojano sammadaññāvimutto, so nesaṃ aggamakkhāyati dhammeneva, no adhammena. Dhammo hi, vāseṭṭha, seṭṭho janetasmiṃ, diṭṭhe ceva dhamme abhisamparāyañca.
+  - **Việt:** Trong bốn giai cấp, vị tỳ-khưu A-la-hán — lậu hoặc đã tận, phạm hạnh đã thành, việc cần làm đã làm, gánh nặng đã đặt xuống, mục đích đã đạt, hữu kiết sử đã đoạn tận, giải thoát nhờ chánh trí — được gọi là tối thượng, là do Pháp chứ không phải phi pháp. Vì Pháp là tối thượng ở đời này và đời sau.
+  - **Trích dẫn:** DN 27 · Dīgha Nikāya 27 · Aggaññasutta
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn27#2** — Kinh Khởi Thế Nhân Bổn · DN 27 · Level 2
+  - **Pali:** Dissanti kho pana, vāseṭṭha, brāhmaṇānaṃ brāhmaṇiyo utuniyopi gabbhiniyopi vijāyamānāpi pāyamānāpi. Te ca brāhmaṇā yonijāva samānā evamāhaṃsu – ‘brāhmaṇova seṭṭho vaṇṇo, hīnā aññe vaṇṇā; brāhmaṇova sukko vaṇṇo, kaṇhā aññe vaṇṇā; brāhmaṇāva sujjhanti, no abrāhmaṇā; brāhmaṇāva brahmuno puttā orasā mukhato jātā brahmajā brahmanimmitā brahmadāyādā’ti. Te brahmānañceva abbhācikkhanti, musā ca bhāsanti, bahuñca apuññaṃ pasavanti.
+  - **Việt:** Ai cũng thấy các nữ bà-la-môn có kinh nguyệt, mang thai, sinh nở, cho con bú. Thế mà các bà-la-môn, dù sinh ra từ thai mẹ như mọi người, lại nói: “Chỉ bà-la-môn là giai cấp cao nhất, các giai cấp khác thấp kém; chỉ bà-la-môn là giai cấp trắng, các giai cấp khác là đen; chỉ bà-la-môn mới thanh tịnh, người không phải bà-la-môn thì không; chỉ bà-la-môn là con Phạm thiên, sinh từ miệng Phạm thiên, thừa tự Phạm thiên.” Nói vậy là xuyên tạc Phạm thiên, nói dối và tạo nhiều điều bất thiện.
+  - **Trích dẫn:** DN 27 · Dīgha Nikāya 27 · Aggaññasutta
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn27#3** — Kinh Khởi Thế Nhân Bổn · DN 27 · Level 3
+  - **Pali:** ‘Khattiyo seṭṭho janetasmiṃ, ye gottapaṭisārino; Vijjācaraṇasampanno, so seṭṭho devamānuse’ti. … Sā kho panesā, vāseṭṭha, brahmunā sanaṅkumārena gāthā sugītā, no duggītā. Subhāsitā, no dubbhāsitā. Atthasaṃhitā, no anatthasaṃhitā. Anumatā mayā.
+  - **Việt:** Phạm thiên Sanaṅkumāra nói kệ: “Sát-đế-lỵ là cao quý giữa những người trọng dòng họ; nhưng người đầy đủ trí tuệ và đức hạnh mới là cao quý nhất giữa chư thiên và loài người.” Đức Phật xác nhận: bài kệ ấy khéo nói, có ý nghĩa, Ta cũng tán đồng.
+  - **Trích dẫn:** DN 27 · Dīgha Nikāya 27 · Aggaññasutta
+  - **Chú giải:** Kệ của Phạm thiên Sanaṅkumāra, được Đức Phật tán đồng (“anumatā mayā”). Câu Pali trích lần đọc đầu.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn31#1** — Kinh Giáo Thọ Thi-ca-la-việt · DN 31 · Level 1
+  - **Pali:** “Katamassa cattāro kammakilesā pahīnā honti? Pāṇātipāto kho, gahapatiputta, kammakileso, adinnādānaṃ kammakileso, kāmesumicchācāro kammakileso, musāvādo kammakileso. Imassa cattāro kammakilesā pahīnā hontī”ti.
+  - **Việt:** Bốn nghiệp phiền não mà người đệ tử bậc Thánh đã từ bỏ: sát sinh, lấy của không cho, tà dâm và nói dối.
+  - **Trích dẫn:** DN 31 · Dīgha Nikāya 31 · Siṅgālasutta
+  - **Chú giải:** D40 (A2, 2026-12-12): kammakilesā = “nghiệp phiền não”.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn31#2** — Kinh Giáo Thọ Thi-ca-la-việt · DN 31 · Level 2
+  - **Pali:** Katamāni cha bhogānaṃ apāyamukhāni na sevati? Surāmerayamajjappamādaṭṭhānānuyogo kho, gahapatiputta, bhogānaṃ apāyamukhaṃ, vikālavisikhācariyānuyogo bhogānaṃ apāyamukhaṃ, samajjābhicaraṇaṃ bhogānaṃ apāyamukhaṃ, jūtappamādaṭṭhānānuyogo bhogānaṃ apāyamukhaṃ, pāpamittānuyogo bhogānaṃ apāyamukhaṃ, ālasyānuyogo bhogānaṃ apāyamukhaṃ.
+  - **Việt:** Sáu nguyên nhân làm tiêu hao tài sản: say sưa rượu chè; đi chơi đường phố phi thời; la cà hội hè đình đám; mê cờ bạc; giao du bạn ác; và lười biếng.
+  - **Trích dẫn:** DN 31 · Dīgha Nikāya 31 · Siṅgālasutta
+  - **Chú giải:** CST ghi “ālasyānuyogo”, một số bản ghi “ālasānuyogo”. Kinh có giải thích 6 tai hại cho mỗi nguyên nhân — chưa trích.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **dn31#3** — Kinh Giáo Thọ Thi-ca-la-việt · DN 31 · Level 3
+  - **Pali:** Puratthimā disā mātāpitaro veditabbā, dakkhiṇā disā ācariyā veditabbā, pacchimā disā puttadārā veditabbā, uttarā disā mittāmaccā veditabbā, heṭṭhimā disā dāsakammakarā veditabbā, uparimā disā samaṇabrāhmaṇā veditabbā. … Pañcahi kho, gahapatiputta, ṭhānehi puttena puratthimā disā mātāpitaro paccupaṭṭhātabbā – bhato ne bharissāmi, kiccaṃ nesaṃ karissāmi, kulavaṃsaṃ ṭhapessāmi, dāyajjaṃ paṭipajjāmi, atha vā pana petānaṃ kālaṅkatānaṃ dakkhiṇaṃ anuppadassāmīti.
+  - **Việt:** Sáu phương cần được hiểu: phương đông là cha mẹ, phương nam là thầy, phương tây là vợ con, phương bắc là bạn bè, phương dưới là người giúp việc, phương trên là sa-môn, bà-la-môn. Người con phụng dưỡng cha mẹ với năm điều: nuôi dưỡng lại, làm việc thay, giữ gìn gia phong, đảm nhận phần thừa tự, và hồi hướng phước khi cha mẹ qua đời.
+  - **Trích dẫn:** DN 31 · Dīgha Nikāya 31 · Siṅgālasutta
+  - **Chú giải:** Danh mục MVP ghi Sigālovāda; CST: Siṅgālasutta. Diễn ý 5 bổn phận của con theo Pali: bhato ne bharissāmi (được nuôi nay nuôi lại) … petānaṃ kālaṅkatānaṃ dakkhiṇaṃ anuppadassāmi (hồi hướng phước).
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
