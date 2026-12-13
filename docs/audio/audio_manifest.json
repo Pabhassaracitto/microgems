@@ -987,11 +987,11 @@
   "duration_ms": 24880
  },
  "mn2_l2_vi": {
-  "sha": "a8729e3087",
+  "sha": "fd27c6508e",
   "kind": "fact_vi",
   "source": "tts",
   "voice": "voice-01 (Arena TTS, vi, nam)",
-  "duration_ms": 14620
+  "duration_ms": 11190
  },
  "mn2_l3_vi": {
   "sha": "1f2cd9ea3e",
@@ -1064,11 +1064,11 @@
   "duration_ms": 2210
  },
  "mn7_l1_vi": {
-  "sha": "a786aadc8b",
+  "sha": "5bb9bb1442",
   "kind": "fact_vi",
   "source": "tts",
   "voice": "voice-01 (Arena TTS, vi, nam)",
-  "duration_ms": 23360
+  "duration_ms": 16780
  },
  "mn7_l2_vi": {
   "sha": "d79af117ba",

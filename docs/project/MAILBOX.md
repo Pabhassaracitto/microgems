@@ -102,8 +102,8 @@ Trả lời Thầy bằng tiếng Việt, xưng con.
 | THƯ-20 | `CONTENT-020-HOIDONG-V5B` | Hội đồng AI vòng 5, cột ai_2, dc2#3 + dc11#3 | ✅ ĐÃ LAND (PR #44, HUB cherry-pick) |
 | THƯ-21 | `CONTENT-021-THUAT-NGU-AB` | Rà thuật ngữ theo HT. Thích Minh Châu, nhóm A + B (67 dòng) | ✅ ĐÃ LAND (PR #48, HUB rebase-merge) |
 | THƯ-22 | `CONTENT-022-THUAT-NGU-CD` | Rà thuật ngữ theo HT. Thích Minh Châu, nhóm C + D (85 dòng) | ✅ ĐÃ LAND (PR #49, HUB rebase-merge) |
-| THƯ-23 | `CONTENT-023-HOIDONG-V6A` | Hội đồng AI vòng 6, cột ai_1, 6 dòng đổi theo D40 | 📬 CHỜ NHẬN |
-| THƯ-24 | `CONTENT-024-HOIDONG-V6B` | Hội đồng AI vòng 6, cột ai_2, 6 dòng đổi theo D40 | 📬 CHỜ NHẬN |
+| THƯ-23 | `CONTENT-023-HOIDONG-V6A` | Hội đồng AI vòng 6, cột ai_1, 6 dòng đổi theo D40 | ✅ ĐÃ LAND (PR #50, HUB rebase-merge) |
+| THƯ-24 | `CONTENT-024-HOIDONG-V6B` | Hội đồng AI vòng 6, cột ai_2, 6 dòng đổi theo D40 | ✅ ĐÃ LAND (PR #51, HUB rebase-merge) |
 
 Ký hiệu: 📬 CHỜ NHẬN · 🔨 ĐANG LÀM (có PR nháp) · ✅ ĐÃ ĐÓNG (đã land) · 🚫 HUỶ.
 Các việc trước THƯ-01 được giao bằng prompt dán tay (xem [`lanes/PROMPTS.md`](lanes/PROMPTS.md)).
@@ -125,7 +125,8 @@ ai_2 2 ĐẠT → Thầy duyệt thẳng bản theo nguyên văn bản dịch HT
 (#48, #49): 152/152 dòng, 14 đề xuất ĐỔI; HUB tổng hợp ở `docs/review/thuat_ngu/HUB-TONG-HOP-THUAT-NGU.md`. Xét lại theo D40
 (Pali là chuẩn) còn 6 dòng đổi A1–A6; Thầy duyệt, HUB đã áp (v20, vết sửa `docs/review/sua_doi/HUB-SUA-D40.md`).
 **THƯ-23 và THƯ-24** (Hội đồng vòng 6, 6 dòng A1–A6 theo D40) đưa 6 dòng trở lại `peer_reviewed`: hai phiên KHÁC nhau,
-không phải phiên đã làm THƯ-01, 02, 14, 15, 21 hoặc 22. Nhận song song được.
+không phải phiên đã làm THƯ-01, 02, 14, 15, 21 hoặc 22. Nhận song song được. Đã land (#50, #51): 3 dòng 2 ĐẠT → `peer_reviewed`;
+mn2#2, mn7#1 (D36) và chú giải dc11#3 (Mp) HUB sửa theo SỬA → vòng 7 (`docs/review/sua_doi/HUB-SUA-VONG6.md`), gói v21.
 
 ---
 

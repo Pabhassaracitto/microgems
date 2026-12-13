@@ -1,0 +1,4 @@
+# Hội đồng AI vòng 7 — 3 dòng HUB sửa theo kết luận SỬA vòng 6 (D36, Mp), gói v21. Vết sửa: docs/review/sua_doi/HUB-SUA-VONG6.md. Một dòng một khoá bit#level, kèm nhóm.
+mn2#2	C
+mn7#1	C
+dc11#3	D
