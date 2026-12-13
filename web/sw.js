@@ -487,6 +487,15 @@ async function handleStarterPack(event, send) {
 
 self.addEventListener('message', (event) => {
   const type = event.data && event.data.type;
+  // WEB-005-WEBKIT-SW-FLAKE: bản build mới nhận yêu cầu kích hoạt NGAY thay vì
+  // chờ tới khi trình duyệt tự kích hoạt (chỉ xảy ra khi không còn client nào
+  // do bản cũ điều khiển — trên WebKit đôi khi phải mở lại tab nhiều lần).
+  // App không tự gửi lệnh này; nó tồn tại để bộ kiểm E2E tái hiện đúng ca
+  // "bản build mới kích hoạt" một cách tất định. Vẫn là kích hoạt thật.
+  if (type === 'WEB-005:skip-waiting') {
+    if (self.registration && self.registration.waiting) self.skipWaiting();
+    return;
+  }
   if (type !== 'starter-pack' && type !== 'starter-pack-status') return;
 
   const send = messageSender(event);

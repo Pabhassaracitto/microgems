@@ -46,6 +46,18 @@ const server = http.createServer(async (request, response) => {
   if (url.pathname.startsWith('/__e2e__/')) {
     if (request.method !== 'GET') return sendJson(response, 405, { error: 'GET required' });
     if (url.pathname === '/__e2e__/health') return sendJson(response, 200, { ok: true });
+    // WEB-005-WEBKIT-SW-FLAKE: trang quan sát rỗng nằm NGOÀI scope /microgems/.
+    // Nó không phải client của Service Worker /microgems/ (nên không chặn bản
+    // mới kích hoạt) nhưng cùng origin nên đọc được registration của scope đó.
+    if (url.pathname === '/__e2e__/blank') {
+      const page = Buffer.from('<!DOCTYPE html><meta charset="utf-8"><title>blank</title>');
+      response.writeHead(200, {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Content-Length': page.length,
+        'Cache-Control': 'no-store',
+      });
+      return response.end(page);
+    }
     if (url.pathname === '/__e2e__/stats/reset') {
       mediaRequests.clear();
       return sendJson(response, 200, { reset: true });
