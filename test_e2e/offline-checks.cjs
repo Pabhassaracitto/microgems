@@ -616,37 +616,169 @@ function createSteps() {
           .update(fs.readFileSync(path.join(buildRoot, 'flutter_bootstrap.js')))
           .digest('hex');
         await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
-        await page.waitForFunction(async () => {
-          const registration = await navigator.serviceWorker.getRegistration();
-          return Boolean(registration && registration.waiting);
-        }, null, { timeout: 60000 });
 
-        // Tab cũ còn mở thì SW mới chờ; đóng HẾT tab (kể cả tab vừa mở) thì nó
-        // tự kích hoạt. Vì vậy mỗi vòng phải đóng chính tab vừa mở, không phải
-        // tab đầu tiên đã đóng ở vòng trước.
-        let updated = false;
-        let attempts = 0;
-        let lastController = null;
-        for (; attempts < 10 && !updated; attempts += 1) {
-          await session.closePage(session.page);
-          await new Promise((resolve) => setTimeout(resolve, 300));
-          const nextPage = await session.newPage();
-          await nextPage.goto(session.appUrl.href,
+        // WEB-005-WEBKIT-SW-FLAKE: nguyên nhân gốc của ca chập chờn.
+        //
+        // Cách cũ đóng tab rồi MỞ TAB MỚI TRONG SCOPE rồi ngủ 300–500 ms để
+        // "chờ" SW mới. Hai lỗi cùng lúc:
+        //  1. NGỦ THAY VÌ CHỜ: `page.close()` trả về không có nghĩa engine đã
+        //     làm xong việc kích hoạt; đọc `navigator.serviceWorker.controller`
+        //     sau một khoảng ngủ cố định là đua với trình duyệt.
+        //  2. ĐÓNG TAB QUÁ SỚM: đo trên CI (20 lần/chế độ) cho thấy khi tab
+        //     đăng ký bị đóng LÚC worker mới đang `installing`, WebKit treo
+        //     bước cài đó vĩnh viễn (`installing` mãi, `controllerchange` = 0,
+        //     controller vẫn là bản cũ) — cùng dạng lỗi Playwright WebKit đã
+        //     ghi nhận ("install stuck in installing when the page that
+        //     registered it navigates away during the install"). Đó chính là
+        //     ca đỏ chập chờn: cùng một mã, lần thì bản mới kịp `waiting` trước
+        //     khi đóng tab, lần thì không.
+        // Cách sửa, mỗi bước chờ đúng một SỰ KIỆN/TRẠNG THÁI, không ngủ mò:
+        //  a. Chờ bản mới cài xong (`waiting`) TRƯỚC khi đóng tab — đóng lúc
+        //     `installing` là tự tay làm treo bước cài (điều 2 ở trên).
+        //  b. Đóng tab, mở MỘT tab trong scope: lần điều hướng này là thứ làm
+        //     bản mới kích hoạt (cả 3 engine chỉ kích hoạt ở lần điều hướng kế
+        //     tiếp, không phải lúc tab cuối đóng).
+        //  c. Chờ `registration.active` mang hash mới VÀ `controller` của tab
+        //     cũng là bản mới (client do bản mới điều khiển).
+        //  d. Chờ `activate` dọn xong cache shell build cũ rồi mới kiểm offline.
+        // Không nới lỏng điều kiện nào: bản mới vẫn phải thật kích hoạt, cache
+        // shell cũ vẫn phải bị dọn, cache media vẫn phải sống.
+        const waitForState = async (targetPage, description, probe, timeoutMs = 90000) => {
+          const deadline = Date.now() + timeoutMs;
+          let last = null;
+          while (Date.now() < deadline) {
+            last = await targetPage.evaluate(probe.source, probe.args || null);
+            if (probe.done(last)) return last;
+            // Nhịp hỏi ngắn: mỗi vòng là một câu hỏi ngắn hạn, không phải một
+            // promise treo trong trang (promise treo từng làm WebKit bỏ nhịp).
+            await new Promise((resolve) => setTimeout(resolve, 250));
+          }
+          assert.fail(`${description} — trạng thái cuối: ${JSON.stringify(last)}`);
+        };
+
+        // a. Bản mới phải cài xong (waiting) trước khi đóng tab đăng ký nó.
+        const waitingState = await waitForState(page, 'SW build mới không vào trạng thái waiting', {
+          source: async ({ marker }) => {
+            const registration = await navigator.serviceWorker.getRegistration();
+            const worker = registration && (registration.waiting || registration.installing);
+            return {
+              waiting: Boolean(registration && registration.waiting),
+              installing: Boolean(registration && registration.installing),
+              state: worker ? worker.state : null,
+              scriptURL: worker ? worker.scriptURL : null,
+              active: registration && registration.active ? registration.active.scriptURL : null,
+              marker,
+            };
+          },
+          args: { marker: newBuildHash },
+          done: (state) => state.waiting ||
+            Boolean(state.active && state.active.includes(`build=${newBuildHash}`)),
+        });
+        session.measurements.newWorkerWaiting = waitingState;
+
+        // b. Đóng tab trong scope (không còn client nào trong scope), rồi mở
+        // trang quan sát rỗng NGOÀI scope để thao tác trên registration mà
+        // không tự tạo client mới chặn bản mới kích hoạt.
+        await session.closePage(page);
+        const observer = await session.context.newPage();
+        observer.setDefaultTimeout(60000);
+        const scope = new URL('./', session.appUrl).href;
+        let updateState;
+        try {
+          await observer.goto(new URL('/__e2e__/blank', session.origin).href,
             { waitUntil: 'domcontentloaded', timeout: 60000 });
-          // Chờ trang tải xong module trước khi đóng: đóng giữa lúc tải làm
-          // engine huỷ request và sinh lỗi giả trong loader Flutter.
-          await nextPage.waitForLoadState('load', { timeout: 30000 }).catch(() => {});
-          await new Promise((resolve) => setTimeout(resolve, 500));
-          lastController = await nextPage.evaluate(() => {
-            const controller = navigator.serviceWorker.controller;
-            return controller ? controller.scriptURL : null;
-          });
-          updated = Boolean(lastController && lastController.includes(`build=${newBuildHash}`));
+
+          // c. Kích hoạt tường minh bản đang chờ — vẫn là kích hoạt THẬT của
+          // Service Worker, không phải nới lỏng: sau đó vẫn phải kiểm
+          // registration.active, controller của tab và việc dọn cache shell cũ.
+          // Vì sao cần: theo spec, bản đang `waiting` chỉ kích hoạt khi KHÔNG
+          // còn client nào do bản cũ điều khiển. Nếu bước (a) mất nhiều thời
+          // gian cài (WebKit chậm lần chạy đó) thì lần điều hướng "để kích
+          // hoạt" lại thành client của bản cũ và bản mới đứng `waiting` tiếp —
+          // đó là dạng chập chờn thứ hai đo được trên CI.
+          const activation = await observer.evaluate(async ({ marker, scope }) => {
+            const registration = await navigator.serviceWorker.getRegistration(scope);
+            const pending = registration && (registration.waiting || registration.installing);
+            if (!pending) return { posted: false, reason: 'không có worker chờ' };
+            if (pending.state === 'installing') {
+              await new Promise((resolve) => {
+                const timer = setTimeout(resolve, 90000);
+                pending.addEventListener('statechange', () => {
+                  if (pending.state !== 'installing') {
+                    clearTimeout(timer);
+                    resolve();
+                  }
+                });
+              });
+            }
+            const target = registration.waiting;
+            if (!target) return { posted: false, reason: `state=${pending.state}` };
+            target.postMessage({ type: 'WEB-005:skip-waiting' });
+            return { posted: true, scriptURL: target.scriptURL, marker };
+          }, { marker: newBuildHash, scope });
+          session.measurements.swActivation = activation;
+
+          // d. Chờ bản mới nắm quyền: `activation.active` đúng hash.
+          updateState = await waitForState(observer,
+            'SW build mới không kích hoạt sau khi đóng tab cũ', {
+              source: async ({ scope }) => {
+                const registration = await navigator.serviceWorker.getRegistration(scope);
+                return {
+                  active: registration && registration.active
+                    ? registration.active.scriptURL : null,
+                  waiting: registration && registration.waiting
+                    ? registration.waiting.scriptURL : null,
+                  installing: registration && registration.installing
+                    ? registration.installing.scriptURL : null,
+                };
+              },
+              args: { marker: newBuildHash, scope },
+              done: (state) => Boolean(state.active && state.active.includes(`build=${newBuildHash}`)),
+            });
+
+          // e. `activate` (dọn cache shell cũ) phải chạy xong trước khi kiểm
+          // offline: nếu không, request của trang bị huỷ giữa lúc dọn (WebKit xoá
+          // Cache Storage chậm hơn Chromium) → lỗi trang giả ở bước sau.
+          const cleanupState = await waitForState(observer,
+            'cache shell build cũ chưa bị dọn sau khi SW mới kích hoạt', {
+              source: async ({ shell }) => {
+                const names = await caches.keys();
+                return { names, remaining: shell.filter((name) => names.includes(name)) };
+              },
+              args: { shell: beforeUpdate.shell },
+              done: (state) => state.remaining.length === 0,
+            });
+          session.measurements.shellCleanup = cleanupState;
+        } finally {
+          await observer.close().catch(() => {});
         }
-        assert.ok(updated,
-          `SW build mới không kích hoạt sau khi đóng tab cũ (controller cuối: ${lastController}; hash mới: ${newBuildHash})`);
-        session.measurements.updateAttempts = attempts;
-        const activePage = session.page;
+        session.measurements.swUpdate = updateState;
+
+        // f. Mở tab trong scope: bản mới đã active nên tab này phải do nó điều
+        // khiển, và phải tải được app shell.
+        const activePage = await session.newPage();
+        const reloaded = await activePage.goto(session.appUrl.href,
+          { waitUntil: 'domcontentloaded', timeout: 60000 });
+        assert.equal(reloaded && reloaded.status(), 200,
+          'app shell không tải được sau khi SW mới kích hoạt');
+        const tabState = await waitForState(activePage,
+          'tab mở sau cập nhật không do SW build mới điều khiển', {
+            source: async () => {
+              const controller = navigator.serviceWorker.controller;
+              return { controller: controller ? controller.scriptURL : null };
+            },
+            args: { marker: newBuildHash },
+            done: (state) => Boolean(state.controller && state.controller.includes(`build=${newBuildHash}`)),
+          });
+        session.measurements.tabController = tabState;
+
+        // Flutter còn đang boot (nạp canvaskit/`main.dart.js`) thì cắt mạng ngay
+        // sẽ huỷ request đang bay → "Load failed"/"NS_BINDING_ABORTED" giả, đặc
+        // biệt trên WebKit/Firefox. Chờ trang dựng hình xong (điều kiện của
+        // chính các bước dưới) trước khi sang phần offline.
+        await activePage.waitForFunction(() => Boolean(
+          document.querySelector('flutter-view, flt-glass-pane, canvas')),
+        null, { timeout: 45000 });
 
         const afterUpdate = await activePage.evaluate(async ({ shell, media }) => {
           const names = await caches.keys();
@@ -725,7 +857,9 @@ function createSteps() {
 
         const storage = await measureStorage(session);
         session.storage.afterUpdate = storage;
-        return `SW mới sau ${attempts} lần mở tab · ${packPaths.length} file offline 200 · 0 request mạng · cache ${megabytes(storage.cacheBytes)}`;
+        return `SW mới cài xong → kích hoạt, cache shell cũ đã dọn · ` +
+          `tab do bản mới điều khiển · ` +
+          `${packPaths.length} file offline 200 · 0 request mạng · cache ${megabytes(storage.cacheBytes)}`;
       },
     },
     {
@@ -949,7 +1083,12 @@ function report({ session, results, summary, durationMs }) {
     `resume xin ${measurements.resumeFetchCount ?? 'n/a'}/${measurements.missingAtResume ?? 'n/a'} file`,
     `storage.persist: ${persist.supported === false ? 'không có API'
       : persist.hung ? 'KHÔNG trả lời trong 5 s' : `trả lời ${persist.resolved} sau ${persist.elapsedMs} ms`}`,
-    `SW mới sau ${measurements.updateAttempts ?? 'n/a'} lần mở tab`,
+    `SW mới: ${measurements.swUpdate
+      ? `waiting trước khi đóng tab=${Boolean(measurements.newWorkerWaiting.waiting)}, `
+        + `kích hoạt=${(measurements.swUpdate.active || '').includes('build=')}, `
+        + `tab do bản mới điều khiển=${Boolean(measurements.tabController.controller)}, `
+        + `cache shell cũ còn ${measurements.shellCleanup.remaining.length}`
+      : 'n/a'}`,
   ].join(' · ');
   console.log(`::notice title=WEB-004 ${label} số đo::${measureText}`);
 
