@@ -1,4 +1,4 @@
-# Hội đồng AI vòng 6 — 6 dòng đổi theo D40 (Pali CST là chuẩn), Thầy duyệt 2026-12-12, gói v20. Vết sửa: docs/review/sua_doi/HUB-SUA-D40.md. Một dòng một khoá bit#level, kèm nhóm.
+# Hội đồng AI vòng 6 — 6 dòng đổi theo D40 (Pali CST là chuẩn), Thầy duyệt 2026-12-12, gói v20. Vết sửa: docs/review/sua_doi/HUB-SUA-D40.md. Một dòng một khoá bit#level, kèm nhóm. KẾT THÚC (2026-12-13): #50 ai_1, #51 ai_2 → dn16#3, dn31#1, dc9#1 peer_reviewed; mn2#2, mn7#1, dc11#3 sửa → vòng 7.
 dn16#3	B
 dn31#1	B
 mn2#2	C

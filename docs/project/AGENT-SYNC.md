@@ -55,8 +55,8 @@ cập nhật thì HUB thu hồi, người khác nhận lại được)
 | `CONTENT-020-HOIDONG-V5B` | Hội đồng vòng 5, cột ai_2, dc2#3 + dc11#3 ([phiếu](lanes/CONTENT-020-HOIDONG-V5B.md)) | `arena/d8fd26a5-microgems` | [#44](https://github.com/Pabhassaracitto/microgems/pull/44) | ✅ đã land (HUB cherry-pick): 2 ĐẠT · 0 SỬA · 0 SAI. Gộp với #43 → 1 ĐẠT + 1 SỬA mỗi dòng → **vẫn 152/154** | `015f398` | 🟢 web | đối chiếu bản Minh Châu |
 | `CONTENT-021-THUAT-NGU-AB` | Rà thuật ngữ theo HT. Thích Minh Châu, nhóm A + B, 67 dòng ([phiếu](lanes/CONTENT-021-THUAT-NGU-AB.md)) | `arena/c973c7f1-microgems` | [#48](https://github.com/Pabhassaracitto/microgems/pull/48) | ✅ đã land (HUB rebase-merge): 67/67 · GIỮ 52 · ĐỔI 9 · KHÔNG CÓ BẢN MC 6 | `8d0d4e0` | 🟢 web | HUB tổng hợp, chờ Thầy duyệt |
 | `CONTENT-022-THUAT-NGU-CD` | Rà thuật ngữ theo HT. Thích Minh Châu, nhóm C + D, 85 dòng ([phiếu](lanes/CONTENT-022-THUAT-NGU-CD.md)) | `arena/4857d906-microgems` | [#49](https://github.com/Pabhassaracitto/microgems/pull/49) | ✅ đã land (HUB rebase-merge): 85/85 · GIỮ 77 · ĐỔI 5 · KHÔNG CÓ BẢN MC 3 | `bae1e03` | 🟢 web | HUB tổng hợp, chờ Thầy duyệt |
-| `CONTENT-023-HOIDONG-V6A` | Hội đồng vòng 6, cột ai_1, 6 dòng đổi theo D40 ([phiếu](lanes/CONTENT-023-HOIDONG-V6A.md)) | — | — | ⬜ chưa giao | — | — | — |
-| `CONTENT-024-HOIDONG-V6B` | Hội đồng vòng 6, cột ai_2, 6 dòng đổi theo D40 ([phiếu](lanes/CONTENT-024-HOIDONG-V6B.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `CONTENT-023-HOIDONG-V6A` | Hội đồng vòng 6, cột ai_1, 6 dòng đổi theo D40 ([phiếu](lanes/CONTENT-023-HOIDONG-V6A.md)) | `arena/13e57b0c-microgems` | [#50](https://github.com/Pabhassaracitto/microgems/pull/50) | ✅ đã land (HUB rebase-merge): 3 ĐẠT · 3 SỬA · 0 SAI | `86bfa20` | 🟢 web | — |
+| `CONTENT-024-HOIDONG-V6B` | Hội đồng vòng 6, cột ai_2, 6 dòng đổi theo D40 ([phiếu](lanes/CONTENT-024-HOIDONG-V6B.md)) | `arena/d8fd26a5-microgems` | [#51](https://github.com/Pabhassaracitto/microgems/pull/51) | ✅ đã land (HUB rebase-merge): 4 ĐẠT · 2 SỬA · 0 SAI | `900244b` | 🟢 web | mn2#2, mn7#1, dc11#3 → vòng 7 |
 
 ## Thứ tự land dự kiến
 
@@ -301,3 +301,9 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
 - 2026-12-12 · HUB · Thầy gửi danh sách “nên duyệt” của bảng cũ D39 (snp2.1#1–3, dn16#3, mn2#2, mn10#1, dc13#3 theo Minh Châu). HUB hỏi
   lại vì ngược bản D40 đã áp; Thầy chọn **giữ bản D40**: “ưu tiên gốc pali. như đã thống nhất cãy tôi nhầm”. Không đổi dữ liệu; ghi vào
   `docs/review/sua_doi/HUB-SUA-D40.md`.
+- 2026-12-13 · HUB · Thầy: “Nghiệm thu => Phát hành => Thêm nhiều nhiều thư giao việc.” Land **#50** (THƯ-23 · `CONTENT-023-HOIDONG-V6A`,
+  `86bfa20`) và **#51** (THƯ-24 · `CONTENT-024-HOIDONG-V6B`, `900244b`) bằng rebase-merge. `gop` + import: dn16#3, dn31#1, dc9#1 2 ĐẠT →
+  `peer_reviewed`. mn2#2, mn7#1: cả hai cùng SỬA theo D36 với cùng một câu → HUB áp (bỏ “(các căn)”, “(đúng mức)”; bỏ câu tấm vải sạch nằm
+  trong phần Pali đã lược). dc11#3: ai_1 SỬA câu chú giải (Mp: *yañca karotopi na karīyati*), HUB đối chiếu đúng → sửa chú giải. Ba dòng về
+  `self_checked`, gói **v21**: 150 `peer_reviewed` + 1 `approved` + 3 `self_checked`; 154/154 KHỚP; thu lại 2 clip. Vết sửa:
+  `docs/review/sua_doi/HUB-SUA-VONG6.md`. Hai phiên vòng 6 cũng là hai phiên vòng 5 (phiếu không loại trừ) — vòng 7 sẽ loại trừ.
