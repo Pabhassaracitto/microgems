@@ -18,7 +18,6 @@ import '../../../services/notification_service.dart';
 import '../../../services/chu_giai_settings.dart';
 import '../../../domain/schedule/reminder_schedule.dart';
 import '../../../domain/content/intelligence_renderer.dart';
-import '../../../domain/entities/bit_entity.dart';
 
 final _dashboardLevelProgressProvider = FutureProvider.family<
     _CategoryIntelligenceProgress, (String, String)>((ref, params) async {
