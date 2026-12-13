@@ -17,6 +17,8 @@ làm lại — chỉ những clip bị sửa, không phải làm lại cả bộ
 Lệnh:
   python3 tool/audio_kit.py script                 # xuất kịch bản docs/audio/kich_ban_audio.csv
   python3 tool/audio_kit.py status                 # đếm đủ / thiếu / cũ theo loại
+  python3 tool/audio_kit.py status --kiem          # cổng CI: mã thoát 1 nếu có clip cũ
+                                                   # hoặc file đã thu bị mất (TEST-003)
   python3 tool/audio_kit.py batches <kind> [max]   # chia lô văn bản để đọc (JSON)
   python3 tool/audio_kit.py master <in> <clip_id> [--source S] [--voice V]
   python3 tool/audio_kit.py split <in> <clip_id,...> [--source S] [--voice V]
@@ -234,12 +236,40 @@ def cmd_script() -> None:
     cmd_status()
 
 
-def cmd_status() -> None:
-    man = load_manifest()
-    rows = {}
+def trang_thai(man: dict | None = None) -> dict:
+    """Đếm đủ / cũ / thiếu theo loại + danh sách clip cần làm lại (TEST-003).
+
+    Phân biệt hai thứ khác nhau (đừng gộp làm cổng đỏ oan):
+
+    - **cũ** (``stale``): clip **đã thu rồi** mà câu chữ đã đổi (sha lệch) →
+      audio sai với chữ, phải làm lại.
+    - **mất** (``mat``): đã thu rồi (có dòng manifest) mà file mp3 không còn →
+      app sẽ câm ở clip đó.
+    - **thiếu sót** (``thieu_sot``): loại clip **đã thu một phần** (có ít nhất
+      một clip của loại đó trong manifest) mà còn clip chưa thu → bộ audio
+      không đều. Loại **chưa thu clip nào** (bộ Pali chờ người đọc, D25 · D34)
+      không tính: đó là việc còn lại của launch, không phải lỗi của PR.
+    """
+    man = load_manifest() if man is None else man
+    rows: dict = {}
+    cu: list[str] = []
+    mat: list[str] = []
+    chua: dict[str, list[str]] = {}
+    da_co: set[str] = set()
     for c in clips():
         rows.setdefault(c['kind'], {'ok': 0, 'stale': 0, 'missing': 0})
-        rows[c['kind']][state(c, man)] += 1
+        st = state(c, man)
+        rows[c['kind']][st] += 1
+        if c['clip_id'] in man:
+            da_co.add(c['kind'])
+        if st == 'stale':
+            cu.append(c['clip_id'])
+        elif st == 'missing':
+            if c['clip_id'] in man:
+                mat.append(c['clip_id'])
+            else:
+                chua.setdefault(c['kind'], []).append(c['clip_id'])
+    thieu_sot = [cid for k, ids in chua.items() if k in da_co for cid in ids]
     total = {'ok': 0, 'stale': 0, 'missing': 0}
     print(f"{'Loại':<20}{'đủ':>5}{'cũ':>5}{'thiếu':>7}  launch")
     for k in KINDS:
@@ -259,6 +289,39 @@ def cmd_status() -> None:
                      if p.stem not in known)
     if orphans:
         print('File không thuộc kịch bản:', ', '.join(orphans))
+    return {'loai': rows, 'tong': total, 'cu': cu, 'mat': mat,
+            'thieu_sot': thieu_sot, 'chua_thu': chua, 'mo_coi': orphans}
+
+
+def cmd_status(kiem: bool = False) -> int:
+    """In bảng trạng thái; trả mã thoát. ``kiem=True`` là cổng CI (TEST-003).
+
+    Mã thoát 1 khi có clip **cũ** (câu chữ đã đổi mà audio chưa làm lại), file
+    đã thu bị **mất**, loại đã thu một phần mà còn **thiếu sót**, hoặc có file
+    mp3 lạ không thuộc kịch bản. Clip của loại **chưa thu lần nào** (bộ Pali
+    chờ người đọc, D25) không làm đỏ: CI chạy trên mọi PR sẽ đỏ oan.
+
+    Không có cờ ``--kiem`` thì hành vi như cũ: chỉ in bảng, mã thoát 0.
+    """
+    t = trang_thai()
+    if not kiem:
+        return 0
+    cu, mat, sot = t['cu'], t['mat'], t['thieu_sot']
+    print(f'\nCổng audio (--kiem): {len(cu)} clip cũ · {len(mat)} file đã thu bị mất '
+          f'· {len(sot)} clip thiếu trong loại đã thu · {len(t["mo_coi"])} file lạ')
+    for nhan, ids in (('CŨ so với câu chữ (cần làm lại)', cu),
+                      ('có trong manifest nhưng MẤT file mp3', mat),
+                      ('THIẾU trong loại đã thu một phần', sot)):
+        if ids:
+            print(f'⚠️  {nhan}: ' + ', '.join(ids[:40]) + (' …' if len(ids) > 40 else ''))
+    if t['mo_coi']:
+        print('⚠️  File mp3 không thuộc kịch bản: ' + ', '.join(t['mo_coi'][:20]))
+    if cu or mat or sot or t['mo_coi']:
+        print('→ Làm lại bằng `python3 tool/audio_kit.py master|split`, rồi chạy lại.')
+        return 1
+    print('✅ Audio khớp câu chữ hiện tại (không clip cũ, không mất file, '
+          'không thiếu sót, không file lạ).')
+    return 0
 
 
 def cmd_batches(kind: str, max_chars: int = 1400, only_todo: bool = True) -> None:
@@ -532,7 +595,7 @@ def main(argv: list[str]) -> None:
     if cmd == 'script':
         cmd_script()
     elif cmd == 'status':
-        cmd_status()
+        sys.exit(cmd_status(kiem='--kiem' in rest))
     elif cmd == 'batches':
         cmd_batches(rest[0], int(rest[1]) if len(rest) > 1 else 1400)
     elif cmd == 'master':
