@@ -1,0 +1,195 @@
+# TEST-003-CI-CONG-NOI-DUNG — Cổng nội dung: trích dẫn Pali CST, thuật ngữ, audio cũ.
+#
+# MỤC ĐÍCH: các cổng nội dung trước đây chỉ chạy tay ở HUB. Sửa một chữ `fact_vi`
+# mà quên làm lại audio, hay chép sai một chữ Pali, trước đây lọt qua CI. Workflow
+# này chạy trên push/PR khi đổi dữ liệu, audio, hồ sơ rà soát hoặc `tool/**`.
+#
+# Hai job chạy SONG SONG, mỗi job một vùng lỗi riêng (một chữ Pali sai không che
+# mất chuyện audio cũ, và ngược lại):
+#
+#   Job `trich-dan` — Pali ↔ CST
+#     1. `tool/test_kiem_trich_dan.py` (test offline, fixture trong repo).
+#     2. `tool/kiem_trich_dan.py --khong-ghi` → đỏ nếu có dòng KHÔNG KHỚP / MỘT
+#        PHẦN / KHÔNG MỞ ĐƯỢC NGUỒN, hoặc lệch định dạng trích dẫn D36 §2.
+#        XML CST tải từng file qua `gh api` và **cache theo danh sách mã CST**
+#        (20 file, ~12 MB) nên lần sau chỉ tải khi `source_note` đổi.
+#
+#   Job `thuat-ngu-va-audio` — thuật ngữ + audio tiếng Việt
+#     3. `tool/test_kiem_thuat_ngu.py` + `tool/test_audio_kiem.py` (test offline).
+#     4. `tool/kiem_thuat_ngu.py` cho cả hai bảng rà (AB, CD) → đỏ nếu thiếu
+#        dòng, dòng lặp, khoá lạ, hoặc dòng ĐỔI thiếu "cũ → mới | nguồn:".
+#     5. `tool/audio_kit.py status --kiem` → đỏ nếu clip đã thu **cũ** so với
+#        `fact_vi`, file đã thu bị mất, loại đã thu một phần còn thiếu, hoặc file
+#        mp3 lạ. Bộ Pali chưa thu lần nào (chờ người đọc, D25) KHÔNG làm đỏ.
+#
+# D35: cổng chỉ xanh trên bản sạch là cổng chưa được kiểm. Đã thử phá (đổi 1 chữ
+# Pali + 1 chữ `fact_vi`) chứng minh đỏ; số run ghi trong PR của mã việc.
+#
+# Cổng này KHÔNG thay `Web preview build` (analyze/test Flutter) và không sửa dữ liệu.
+name: Cổng nội dung (trích dẫn · thuật ngữ · audio)
+
+on:
+  push:
+    branches:
+      - 'arena/**'
+      - main
+    paths:
+      - 'assets/data/**'
+      - 'assets/audio/**'
+      - 'docs/audio/**'
+      - 'docs/review/**'
+      - 'tool/**'
+      - '.github/workflows/cong-noi-dung.yml'
+  pull_request:
+    paths:
+      - 'assets/data/**'
+      - 'assets/audio/**'
+      - 'docs/audio/**'
+      - 'docs/review/**'
+      - 'tool/**'
+      - '.github/workflows/cong-noi-dung.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: cong-noi-dung-${{ github.ref }}
+  cancel-in-progress: true
+
+# `gh api` đọc file XML CST từ repo công khai `VipassanaTech/tipitaka-xml`.
+# Repo công khai thì `github.token` đủ quyền đọc; khai báo tường minh cho rõ.
+permissions:
+  contents: read
+
+jobs:
+  trich-dan:
+    name: Trích dẫn Pali ↔ CST
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Test máy kiểm trích dẫn (offline)
+        run: python3 tool/test_kiem_trich_dan.py
+
+      # Khoá cache = danh sách mã `sXXXXm…` rút từ source_note của các Bit. Đổi
+      # `source_note` (thêm/bớt bài) thì khoá đổi và tải lại; chỉ sửa chữ Pali
+      # trong `fact_pali` thì dùng cache.
+      - name: Khoá cache XML CST (từ source_note)
+        id: cst
+        shell: bash
+        run: |
+          python3 - <<'PY' | tee cst-cache-key.txt >> "$GITHUB_OUTPUT"
+          import hashlib, json, pathlib, sys
+          sys.path.insert(0, 'tool')
+          import kiem_trich_dan as ktd
+          codes = set()
+          for p in sorted(pathlib.Path('assets/data').glob('*.json')):
+              if p.name == 'index.json':
+                  continue
+              b = json.loads(p.read_text(encoding='utf-8'))
+              for cs in ktd.doc_source_note(b.get('source_note') or '').values():
+                  codes.update(cs)
+              for cs in ktd.MA_SUY_RA.get(b.get('id') or p.stem, {}).values():
+                  codes.update(cs)
+          if not codes:
+              print('::error::Không rút được mã CST nào — kiểm source_note.', file=sys.stderr)
+              raise SystemExit(1)
+          ds = ','.join(sorted(codes))
+          print(f"hash={hashlib.sha256(ds.encode()).hexdigest()[:16]}")
+          print(f"so_file={len(codes)}")
+          print(f"danh_sach={ds}")
+          PY
+
+      - name: Cache XML CST (~12 MB, 20 file)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/microgems_tipitaka
+          key: cst-${{ steps.cst.outputs.hash }}
+          restore-keys: |
+            cst-
+
+      - name: Đối chiếu fact_pali với CST (đỏ nếu lệch)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          mkdir -p ~/.cache/microgems_tipitaka
+          python3 tool/kiem_trich_dan.py --khong-ghi | tee trich-dan.log
+
+          # `kiem_trich_dan.py --khong-ghi` chỉ IN tóm tắt (không tự đỏ), nên
+          # bước này tự chấm. Không hard-code "154": thêm Bit là việc hợp lệ,
+          # chỉ đỏ khi KHỚP < tổng hoặc có dòng lệch định dạng D36 §2.
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import pathlib, re, sys
+
+          log = pathlib.Path('trich-dan.log').read_text(encoding='utf-8')
+          m = re.search(r'Đã kiểm (\d+) level: KHỚP (\d+) · MỘT PHẦN (\d+)'
+                        r' · KHÔNG KHỚP (\d+) · KHÔNG MỞ ĐƯỢC NGUỒN (\d+)', log)
+          if not m:
+              print('::error title=Trích dẫn CST::Không đọc được dòng tóm tắt — '
+                    'máy kiểm đổi định dạng?')
+              raise SystemExit(1)
+          tong, khop, mot_phan, khong_khop, khong_mo = map(int, m.groups())
+          d = re.search(r'Lệch định dạng D36 §2: (\d+) dòng', log)
+          lech_dd = int(d.group(1)) if d else -1
+          print(f'- Trích dẫn CST: **{khop}/{tong}** KHỚP · MỘT PHẦN {mot_phan} · '
+                f'KHÔNG KHỚP {khong_khop} · KHÔNG MỞ ĐƯỢC NGUỒN {khong_mo} · '
+                f'lệch định dạng {lech_dd}')
+
+          if khop == tong and not (mot_phan or khong_khop or khong_mo) and lech_dd == 0:
+              print('::notice title=Trích dẫn CST::Tất cả level KHỚP CST, 0 lệch định dạng.')
+              raise SystemExit(0)
+
+          # Đỏ — nêu ĐÚNG dòng nào để người sửa biết việc. Chạy lại phần đọc dữ
+          # liệu (dùng cache XML, vài giây) chỉ để lấy dòng chi tiết.
+          sys.path.insert(0, 'tool')
+          import kiem_trich_dan as ktd
+          rows = ktd.chay(pathlib.Path('.'),
+                          pathlib.Path.home() / '.cache' / 'microgems_tipitaka')
+          hong = [r for r in rows if r['ket_qua'] != 'KHỚP']
+          for r in hong[:40]:
+              print(f"::error title=Trích dẫn CST ({r['dong']})::"
+                    f"{r['ket_qua']} · {r['cit']} · {r['file']} · {r['ghi_chu'][:300]}")
+          if len(hong) > 40:
+              print(f'::error title=Trích dẫn CST::… và {len(hong) - 40} dòng nữa.')
+          lech = [r for r in rows if r['_lech_dd']]
+          for r in lech[:40]:
+              print(f"::error title=Định dạng D36 §2 ({r['dong']})::"
+                    + '; '.join(r['_lech_dd'])[:300])
+          print(f'::error title=Trích dẫn CST::{len(hong)}/{tong} dòng không KHỚP CST · '
+                f'{lech_dd} dòng lệch định dạng D36 §2.')
+          raise SystemExit(1)
+          PY
+
+  thuat-ngu-va-audio:
+    name: Thuật ngữ · audio tiếng Việt
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Test máy kiểm thuật ngữ + cổng audio (offline)
+        run: |
+          python3 tool/test_kiem_thuat_ngu.py
+          python3 tool/test_audio_kiem.py
+
+      - name: Kiểm bảng rà thuật ngữ (AB, CD)
+        run: |
+          python3 tool/kiem_thuat_ngu.py \
+            docs/review/thuat_ngu/CONTENT-021-THUAT-NGU-AB.md \
+            docs/review/thuat_ngu/danh_sach_AB.txt
+          python3 tool/kiem_thuat_ngu.py \
+            docs/review/thuat_ngu/CONTENT-022-THUAT-NGU-CD.md \
+            docs/review/thuat_ngu/danh_sach_CD.txt
+
+      - name: Kiểm audio cũ (fact_vi đổi mà chưa làm lại)
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 tool/audio_kit.py status --kiem 2>&1 | tee audio.log
+          {
+            echo '### Audio tiếng Việt'
+            echo '```'
+            grep -v '^Loại\\|^Tên Bit\\|^Sự thật\\|^Câu Pali\\|^Tổng\\|^Giọng' audio.log || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
