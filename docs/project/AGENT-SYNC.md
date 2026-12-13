@@ -53,10 +53,20 @@ cập nhật thì HUB thu hồi, người khác nhận lại được)
 | `CONTENT-018-HOIDONG-V4B` | Hội đồng vòng 4, cột ai_2, 3 dòng ([phiếu](lanes/CONTENT-018-HOIDONG-V4B.md)) | `arena/50221169-microgems` | [#40](https://github.com/Pabhassaracitto/microgems/pull/40) | ✅ đã land (HUB cherry-pick): 3 ĐẠT · 0 SỬA · 0 SAI. Gộp với #39 → **154/154 `peer_reviewed`** (index v16) | `ece60ba` | 🟢 web | dc11#3 bản mới theo PO → vòng 5 |
 | `CONTENT-019-HOIDONG-V5A` | Hội đồng vòng 5, cột ai_1, dc2#3 + dc11#3 ([phiếu](lanes/CONTENT-019-HOIDONG-V5A.md)) | `arena/13e57b0c-microgems` | [#43](https://github.com/Pabhassaracitto/microgems/pull/43) | ✅ đã land (HUB cherry-pick): 0 ĐẠT · 2 SỬA · 0 SAI — cả hai SỬA vì chưa mở được bản Minh Châu (D39), Pali khớp CST | `8f71190` | 🟢 web | đối chiếu bản Minh Châu |
 | `CONTENT-020-HOIDONG-V5B` | Hội đồng vòng 5, cột ai_2, dc2#3 + dc11#3 ([phiếu](lanes/CONTENT-020-HOIDONG-V5B.md)) | `arena/d8fd26a5-microgems` | [#44](https://github.com/Pabhassaracitto/microgems/pull/44) | ✅ đã land (HUB cherry-pick): 2 ĐẠT · 0 SỬA · 0 SAI. Gộp với #43 → 1 ĐẠT + 1 SỬA mỗi dòng → **vẫn 152/154** | `015f398` | 🟢 web | đối chiếu bản Minh Châu |
-| `CONTENT-021-THUAT-NGU-AB` | Rà thuật ngữ theo HT. Thích Minh Châu, nhóm A + B, 67 dòng ([phiếu](lanes/CONTENT-021-THUAT-NGU-AB.md)) | `arena/c973c7f1-microgems` | [#48](https://github.com/Pabhassaracitto/microgems/pull/48) | ✅ đã land (HUB rebase-merge): 67/67 · GIỮ 52 · ĐỔI 9 · KHÔNG CÓ BẢN MC 6 | `8d0d4e0` | 🟢 web | HUB tổng hợp, chờ Thầy duyệt |
-| `CONTENT-022-THUAT-NGU-CD` | Rà thuật ngữ theo HT. Thích Minh Châu, nhóm C + D, 85 dòng ([phiếu](lanes/CONTENT-022-THUAT-NGU-CD.md)) | `arena/4857d906-microgems` | [#49](https://github.com/Pabhassaracitto/microgems/pull/49) | ✅ đã land (HUB rebase-merge): 85/85 · GIỮ 77 · ĐỔI 5 · KHÔNG CÓ BẢN MC 3 | `bae1e03` | 🟢 web | HUB tổng hợp, chờ Thầy duyệt |
-| `CONTENT-023-HOIDONG-V6A` | Hội đồng vòng 6, cột ai_1, 6 dòng đổi theo D40 ([phiếu](lanes/CONTENT-023-HOIDONG-V6A.md)) | `arena/13e57b0c-microgems` | [#50](https://github.com/Pabhassaracitto/microgems/pull/50) | ✅ đã land (HUB rebase-merge): 3 ĐẠT · 3 SỬA · 0 SAI | `86bfa20` | 🟢 web | — |
-| `CONTENT-024-HOIDONG-V6B` | Hội đồng vòng 6, cột ai_2, 6 dòng đổi theo D40 ([phiếu](lanes/CONTENT-024-HOIDONG-V6B.md)) | `arena/d8fd26a5-microgems` | [#51](https://github.com/Pabhassaracitto/microgems/pull/51) | ✅ đã land (HUB rebase-merge): 4 ĐẠT · 2 SỬA · 0 SAI | `900244b` | 🟢 web | mn2#2, mn7#1, dc11#3 → vòng 7 |
+| `CONTENT-021-THUAT-NGU-AB` | Rà thuật ngữ theo HT. Thích Minh Châu, nhóm A + B, 67 dòng ([phiếu](lanes/CONTENT-021-THUAT-NGU-AB.md)) | `arena/c973c7f1-microgems` | [#48](https://github.com/Pabhassaracitto/microgems/pull/48) | ✅ đã land (HUB rebase-merge): 67/67 · GIỮ 52 · ĐỔI 9 · KHÔNG CÓ BẢN MC 6 | `10a4477` | 🟢 web | HUB tổng hợp, chờ Thầy duyệt |
+| `CONTENT-022-THUAT-NGU-CD` | Rà thuật ngữ theo HT. Thích Minh Châu, nhóm C + D, 85 dòng ([phiếu](lanes/CONTENT-022-THUAT-NGU-CD.md)) | `arena/4857d906-microgems` | [#49](https://github.com/Pabhassaracitto/microgems/pull/49) | ✅ đã land (HUB rebase-merge): 85/85 · GIỮ 77 · ĐỔI 5 · KHÔNG CÓ BẢN MC 3 | `349b734` | 🟢 web | HUB tổng hợp, chờ Thầy duyệt |
+| `CONTENT-023-HOIDONG-V6A` | Hội đồng vòng 6, cột ai_1, 6 dòng đổi theo D40 ([phiếu](lanes/CONTENT-023-HOIDONG-V6A.md)) | `arena/13e57b0c-microgems` | [#50](https://github.com/Pabhassaracitto/microgems/pull/50) | ✅ đã land (HUB rebase-merge): 3 ĐẠT · 3 SỬA · 0 SAI | `d799225` | 🟢 web | — |
+| `CONTENT-024-HOIDONG-V6B` | Hội đồng vòng 6, cột ai_2, 6 dòng đổi theo D40 ([phiếu](lanes/CONTENT-024-HOIDONG-V6B.md)) | `arena/d8fd26a5-microgems` | [#51](https://github.com/Pabhassaracitto/microgems/pull/51) | ✅ đã land (HUB rebase-merge): 4 ĐẠT · 2 SỬA · 0 SAI | `19d07b3` | 🟢 web | mn2#2, mn7#1, dc11#3 → vòng 7 |
+| `CONTENT-025-HOIDONG-V7A` | Hội đồng vòng 7, cột ai_1, 3 dòng sửa theo vòng 6 ([phiếu](lanes/CONTENT-025-HOIDONG-V7A.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `CONTENT-026-HOIDONG-V7B` | Hội đồng vòng 7, cột ai_2, 3 dòng sửa theo vòng 6 ([phiếu](lanes/CONTENT-026-HOIDONG-V7B.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `CONTENT-027-VERIFIED-V2` | Bản nháp Verified_Citations_v2.pdf chờ ký (tiêu chí launch #5) ([phiếu](lanes/CONTENT-027-VERIFIED-V2.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `CONTENT-028-TEN-VIET-D40` | Xét lại tên Việt 49 Bit theo D40, chỉ đề xuất (Plan 0.5) ([phiếu](lanes/CONTENT-028-TEN-VIET-D40.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `CONTENT-029-NHAT-QUAN-VI` | Rà nhất quán chữ Việt toàn gói, chỉ đề xuất ([phiếu](lanes/CONTENT-029-NHAT-QUAN-VI.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `CONTENT-030-GOI-DUYET-PO` | Gói duyệt PO: 150 dòng peer_reviewed → approved (tiêu chí #2, #4) ([phiếu](lanes/CONTENT-030-GOI-DUYET-PO.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `TEST-003-CI-CONG-NOI-DUNG` | Workflow CI chạy kiem_trich_dan, test thuật ngữ, kiểm audio cũ ([phiếu](lanes/TEST-003-CI-CONG-NOI-DUNG.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `APP-005-DON-ANALYZE` | Dọn cảnh báo flutter analyze, không đổi hành vi ([phiếu](lanes/APP-005-DON-ANALYZE.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `WEB-005-WEBKIT-SW-FLAKE` | Sửa lỗi chập chờn E2E WebKit SW ([phiếu](lanes/WEB-005-WEBKIT-SW-FLAKE.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `TEST-004-CHECKLIST-THIET-BI` | Phiếu đo máy thật cho Thầy (Plan 3.3, 3.4) ([phiếu](lanes/TEST-004-CHECKLIST-THIET-BI.md)) | — | — | ⬜ chưa giao | — | — | — |
 
 ## Thứ tự land dự kiến
 
@@ -280,8 +290,8 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
 - 2026-12-11 · HUB · **Phát hành** PR #47 (HUB → `main`, rebase-merge) theo lệnh Thầy: `main` = `5bf53cc`. Gồm sổ phát
   hành #46 (`90bb5f6`) và 3 thư xin phép đã điền đủ (`5bf53cc`). HUB đồng bộ theo `main` (§6b). Việc tiếp: Thầy gửi thư
   VRI (`VRI_en.md` → `help@tipitaka.org`); giao THƯ-21/22 cho 2 phiên.
-- 2026-12-11 · HUB · Thầy: “Nghiệm thu”. Land #48 (THƯ-21, `CONTENT-021-THUAT-NGU-AB`, `8d0d4e0`) và #49 (THƯ-22,
-  `CONTENT-022-THUAT-NGU-CD`, `bae1e03`) bằng rebase-merge vào HUB. `kiem_thuat_ngu.py`: 67/67 và 85/85, 0 lỗi; CI xanh.
+- 2026-12-11 · HUB · Thầy: “Nghiệm thu”. Land #48 (THƯ-21, `CONTENT-021-THUAT-NGU-AB`, `10a4477`) và #49 (THƯ-22,
+  `CONTENT-022-THUAT-NGU-CD`, `349b734`) bằng rebase-merge vào HUB. `kiem_thuat_ngu.py`: 67/67 và 85/85, 0 lỗi; CI xanh.
   HUB kiểm lại 14 đề xuất ĐỔI (bản Minh Châu, `fact_vi` v19, Pali và chú giải CST): 9 nên duyệt; 3 Thầy chọn (snp2.4#10,
   dn16#1, dn31#3: chú giải CST ủng hộ chữ đang dùng); 1 không nên duyệt (an3.65#1: CST ghi “kesamuttaṃ”, D36); 1 loại
   (mn118#3: cụm không có trong thẻ). Tổng hợp: `docs/review/thuat_ngu/HUB-TONG-HOP-THUAT-NGU.md`. Chưa sửa dữ liệu.
@@ -296,14 +306,23 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
   6 dòng về `self_checked` (D38) → gói **v20**: 147 `peer_reviewed` + 1 `approved` + 6 `self_checked`. Thu lại 6 clip tiếng Việt
   (voice-01) → 203/203 khớp chữ. dc11#3 đổi ghi công “dựa theo bản dịch HT. Thích Minh Châu, sửa theo Pali” (thẻ, `NOTICE`, màn
   hình Nguồn, thư xin phép, `KIEM_TRA_GIAY_PHEP_v1.md`). **Vết sửa:** `docs/review/sua_doi/HUB-SUA-D40.md` (chữ cũ nguyên văn,
-  căn cứ, cách hoàn lại); commit trước khi sửa `cbe1c05`, commit áp `aebb7cf`. Mở **THƯ-23** (`CONTENT-023-HOIDONG-V6A`) và **THƯ-24**
+  căn cứ, cách hoàn lại); commit trước khi sửa `087a859`, commit áp `f187684`. Mở **THƯ-23** (`CONTENT-023-HOIDONG-V6A`) và **THƯ-24**
   (`CONTENT-024-HOIDONG-V6B`): Hội đồng vòng 6 chấm 6 dòng (`docs/review/vong6_danh_sach.txt`).
 - 2026-12-12 · HUB · Thầy gửi danh sách “nên duyệt” của bảng cũ D39 (snp2.1#1–3, dn16#3, mn2#2, mn10#1, dc13#3 theo Minh Châu). HUB hỏi
   lại vì ngược bản D40 đã áp; Thầy chọn **giữ bản D40**: “ưu tiên gốc pali. như đã thống nhất cãy tôi nhầm”. Không đổi dữ liệu; ghi vào
   `docs/review/sua_doi/HUB-SUA-D40.md`.
 - 2026-12-13 · HUB · Thầy: “Nghiệm thu => Phát hành => Thêm nhiều nhiều thư giao việc.” Land **#50** (THƯ-23 · `CONTENT-023-HOIDONG-V6A`,
-  `86bfa20`) và **#51** (THƯ-24 · `CONTENT-024-HOIDONG-V6B`, `900244b`) bằng rebase-merge. `gop` + import: dn16#3, dn31#1, dc9#1 2 ĐẠT →
+  `d799225`) và **#51** (THƯ-24 · `CONTENT-024-HOIDONG-V6B`, `19d07b3`) bằng rebase-merge. `gop` + import: dn16#3, dn31#1, dc9#1 2 ĐẠT →
   `peer_reviewed`. mn2#2, mn7#1: cả hai cùng SỬA theo D36 với cùng một câu → HUB áp (bỏ “(các căn)”, “(đúng mức)”; bỏ câu tấm vải sạch nằm
   trong phần Pali đã lược). dc11#3: ai_1 SỬA câu chú giải (Mp: *yañca karotopi na karīyati*), HUB đối chiếu đúng → sửa chú giải. Ba dòng về
   `self_checked`, gói **v21**: 150 `peer_reviewed` + 1 `approved` + 3 `self_checked`; 154/154 KHỚP; thu lại 2 clip. Vết sửa:
   `docs/review/sua_doi/HUB-SUA-VONG6.md`. Hai phiên vòng 6 cũng là hai phiên vòng 5 (phiếu không loại trừ) — vòng 7 sẽ loại trừ.
+- 2026-12-13 · HUB · **Phát hành PR #52** (HUB → `main`, rebase-merge theo §6b): D40, #48 (THƯ-21), #49 (THƯ-22), #50 (THƯ-23), #51 (THƯ-24),
+  nghiệm thu vòng 6; gói v21. `main` = **`391d3dd`**; HUB rebase lên `main`, `--force-with-lease`. Đổi mã (HUB cũ → `main`): `16df95c`→`c40593f`,
+  `8d0d4e0`→`10a4477`, `bae1e03`→`349b734`, `d422120`→`430fff9`, `cbe1c05`→`087a859`, `aebb7cf`→`f187684`, `c4cf78c`→`09d637e`,
+  `790b422`→`5919bfe`, `86bfa20`→`d799225`, `900244b`→`19d07b3`, `8b114d1`→`391d3dd`; đã thay trong sổ, HUB-SUA-D40, HUB-SUA-VONG6, bảng tổng hợp thuật ngữ.
+- 2026-12-13 · HUB · Mở 10 thư theo lệnh Thầy (“Thêm nhiều nhiều thư giao việc”): **THƯ-25/26** Hội đồng vòng 7 (`CONTENT-025-HOIDONG-V7A`,
+  `CONTENT-026-HOIDONG-V7B`, 3 dòng mn2#2, mn7#1, dc11#3; loại trừ `arena/13e57b0c`, `arena/d8fd26a5`); **THƯ-27** `CONTENT-027-VERIFIED-V2`
+  (tiêu chí #5); **THƯ-28** `CONTENT-028-TEN-VIET-D40` (Plan 0.5); **THƯ-29** `CONTENT-029-NHAT-QUAN-VI`; **THƯ-30** `CONTENT-030-GOI-DUYET-PO`
+  (tiêu chí #2, #4); **THƯ-31** `TEST-003-CI-CONG-NOI-DUNG`; **THƯ-32** `APP-005-DON-ANALYZE`; **THƯ-33** `WEB-005-WEBKIT-SW-FLAKE`;
+  **THƯ-34** `TEST-004-CHECKLIST-THIET-BI` (Plan 3.3, 3.4). Mỗi thư một vùng file riêng, nhận song song được.

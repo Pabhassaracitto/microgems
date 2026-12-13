@@ -48,5 +48,7 @@ tịnh”. HUB đối chiếu lại: ai_1 đúng.
 ## Cách hoàn lại
 
 - Commit gộp + sửa: tiêu đề `…(HUB-001-ORCHESTRATE): nghiệm thu #50 (THƯ-23) + #51 (THƯ-24) …` (`git log --oneline -- docs/review/sua_doi/HUB-SUA-VONG6.md`).
+- **Commit áp vòng 6:** `391d3dd` trên `main` (phát hành PR #52, 2026-12-13; trên HUB trước phát hành là `8b114d1`). Xem: `git show 391d3dd --stat`;
+  hoàn lại cả 3 dòng: `git revert 391d3dd` rồi tăng `index.json` và chạy `python3 tool/audio_kit.py status`.
 - Hoàn lại một dòng: chép “Cũ” vào CSV nhóm (C cho mn2, mn7; chú giải dc11 sửa thẳng trong `assets/data/dc11.json`), `content_sheet.py import`,
   tăng `index.json`, `audio_kit.py status` để thu lại clip.
