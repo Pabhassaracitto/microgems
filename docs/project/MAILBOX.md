@@ -104,16 +104,16 @@ Trả lời Thầy bằng tiếng Việt, xưng con.
 | THƯ-22 | `CONTENT-022-THUAT-NGU-CD` | Rà thuật ngữ theo HT. Thích Minh Châu, nhóm C + D (85 dòng) | ✅ ĐÃ LAND (PR #49, HUB rebase-merge) |
 | THƯ-23 | `CONTENT-023-HOIDONG-V6A` | Hội đồng AI vòng 6, cột ai_1, 6 dòng đổi theo D40 | ✅ ĐÃ LAND (PR #50, HUB rebase-merge) |
 | THƯ-24 | `CONTENT-024-HOIDONG-V6B` | Hội đồng AI vòng 6, cột ai_2, 6 dòng đổi theo D40 | ✅ ĐÃ LAND (PR #51, HUB rebase-merge) |
-| THƯ-25 | `CONTENT-025-HOIDONG-V7A` | Hội đồng AI vòng 7, cột ai_1, 3 dòng sửa theo vòng 6 | 📬 CHỜ NHẬN |
+| THƯ-25 | `CONTENT-025-HOIDONG-V7A` | Hội đồng AI vòng 7, cột ai_1, 3 dòng sửa theo vòng 6 | ✅ ĐÃ LAND (PR #53, HUB rebase-merge) |
 | THƯ-26 | `CONTENT-026-HOIDONG-V7B` | Hội đồng AI vòng 7, cột ai_2, 3 dòng sửa theo vòng 6 | 📬 CHỜ NHẬN |
-| THƯ-27 | `CONTENT-027-VERIFIED-V2` | Bản nháp Verified_Citations_v2.pdf chờ ký (tiêu chí launch #5) | 📬 CHỜ NHẬN |
-| THƯ-28 | `CONTENT-028-TEN-VIET-D40` | Xét lại tên Việt 49 Bit theo D40 (Pali là chuẩn), chỉ đề xuất | 📬 CHỜ NHẬN |
-| THƯ-29 | `CONTENT-029-NHAT-QUAN-VI` | Rà nhất quán chữ Việt toàn gói (sinh/sanh, dấu “…”), chỉ đề xuất | 📬 CHỜ NHẬN |
-| THƯ-30 | `CONTENT-030-GOI-DUYET-PO` | Gói duyệt cho Thầy: 150 dòng peer_reviewed → approved | 📬 CHỜ NHẬN |
-| THƯ-31 | `TEST-003-CI-CONG-NOI-DUNG` | Đưa máy kiểm trích dẫn, thuật ngữ, audio cũ vào CI | 📬 CHỜ NHẬN |
-| THƯ-32 | `APP-005-DON-ANALYZE` | Dọn cảnh báo flutter analyze về 0 warning | 📬 CHỜ NHẬN |
-| THƯ-33 | `WEB-005-WEBKIT-SW-FLAKE` | Sửa lỗi chập chờn E2E WebKit “SW build mới không kích hoạt” | 📬 CHỜ NHẬN |
-| THƯ-34 | `TEST-004-CHECKLIST-THIET-BI` | Phiếu đo máy thật cho Thầy (D27, offline Plan 3.3/3.4) | 📬 CHỜ NHẬN |
+| THƯ-27 | `CONTENT-027-VERIFIED-V2` | Bản nháp Verified_Citations_v2.pdf chờ ký (tiêu chí launch #5) | ✅ ĐÃ LAND (PR #54, HUB rebase-merge) |
+| THƯ-28 | `CONTENT-028-TEN-VIET-D40` | Xét lại tên Việt 49 Bit theo D40 (Pali là chuẩn), chỉ đề xuất | ✅ ĐÃ LAND (PR #55, HUB rebase-merge) |
+| THƯ-29 | `CONTENT-029-NHAT-QUAN-VI` | Rà nhất quán chữ Việt toàn gói (sinh/sanh, dấu “…”), chỉ đề xuất | ✅ ĐÃ LAND (PR #56, HUB rebase-merge) |
+| THƯ-30 | `CONTENT-030-GOI-DUYET-PO` | Gói duyệt cho Thầy: 150 dòng peer_reviewed → approved | ✅ ĐÃ LAND (PR #61, HUB rebase-merge) |
+| THƯ-31 | `TEST-003-CI-CONG-NOI-DUNG` | Đưa máy kiểm trích dẫn, thuật ngữ, audio cũ vào CI | ✅ ĐÃ LAND (PR #57, HUB rebase-merge) |
+| THƯ-32 | `APP-005-DON-ANALYZE` | Dọn cảnh báo flutter analyze về 0 warning | 🔨 ĐANG LÀM (PR nháp #58) |
+| THƯ-33 | `WEB-005-WEBKIT-SW-FLAKE` | Sửa lỗi chập chờn E2E WebKit “SW build mới không kích hoạt” | 🔨 ĐANG LÀM (PR nháp #59) |
+| THƯ-34 | `TEST-004-CHECKLIST-THIET-BI` | Phiếu đo máy thật cho Thầy (D27, offline Plan 3.3/3.4) | ✅ ĐÃ LAND (PR #60, HUB rebase-merge) |
 
 Ký hiệu: 📬 CHỜ NHẬN · 🔨 ĐANG LÀM (có PR nháp) · ✅ ĐÃ ĐÓNG (đã land) · 🚫 HUỶ.
 Các việc trước THƯ-01 được giao bằng prompt dán tay (xem [`lanes/PROMPTS.md`](lanes/PROMPTS.md)).
@@ -142,6 +142,8 @@ không phải phiên `arena/13e57b0c`, `arena/d8fd26a5` (đã chấm vòng 5, 6)
 **THƯ-27 đến THƯ-34** độc lập với nhau và với THƯ-25/26 (mỗi thư một vùng file riêng), nhận song song được hết. Nên ưu tiên
 THƯ-30 (gói duyệt PO, tiêu chí #2, #4) và THƯ-27 (Verified_Citations_v2, tiêu chí #5) vì nằm trên đường găng tới launch.
 THƯ-28, THƯ-29 chỉ đề xuất, không sửa dữ liệu; THƯ-34 là phiếu để Thầy tự đo trên máy thật.
+Đã land (2026-12-13): #53 (THƯ-25, 3 ĐẠT cột ai_1), #54 (THƯ-27), #55 (THƯ-28), #56 (THƯ-29), #57 (THƯ-31), #60 (THƯ-34),
+#61 (THƯ-30). THƯ-32 (#58) và THƯ-33 (#59) đang làm. **THƯ-26 vẫn trống** — cần một phiên KHÁC `arena/d27642ec` (đã làm THƯ-25).
 
 ---
 
