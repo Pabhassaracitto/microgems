@@ -104,6 +104,16 @@ Trả lời Thầy bằng tiếng Việt, xưng con.
 | THƯ-22 | `CONTENT-022-THUAT-NGU-CD` | Rà thuật ngữ theo HT. Thích Minh Châu, nhóm C + D (85 dòng) | ✅ ĐÃ LAND (PR #49, HUB rebase-merge) |
 | THƯ-23 | `CONTENT-023-HOIDONG-V6A` | Hội đồng AI vòng 6, cột ai_1, 6 dòng đổi theo D40 | ✅ ĐÃ LAND (PR #50, HUB rebase-merge) |
 | THƯ-24 | `CONTENT-024-HOIDONG-V6B` | Hội đồng AI vòng 6, cột ai_2, 6 dòng đổi theo D40 | ✅ ĐÃ LAND (PR #51, HUB rebase-merge) |
+| THƯ-25 | `CONTENT-025-HOIDONG-V7A` | Hội đồng AI vòng 7, cột ai_1, 3 dòng sửa theo vòng 6 | 📬 CHỜ NHẬN |
+| THƯ-26 | `CONTENT-026-HOIDONG-V7B` | Hội đồng AI vòng 7, cột ai_2, 3 dòng sửa theo vòng 6 | 📬 CHỜ NHẬN |
+| THƯ-27 | `CONTENT-027-VERIFIED-V2` | Bản nháp Verified_Citations_v2.pdf chờ ký (tiêu chí launch #5) | 📬 CHỜ NHẬN |
+| THƯ-28 | `CONTENT-028-TEN-VIET-D40` | Xét lại tên Việt 49 Bit theo D40 (Pali là chuẩn), chỉ đề xuất | 📬 CHỜ NHẬN |
+| THƯ-29 | `CONTENT-029-NHAT-QUAN-VI` | Rà nhất quán chữ Việt toàn gói (sinh/sanh, dấu “…”), chỉ đề xuất | 📬 CHỜ NHẬN |
+| THƯ-30 | `CONTENT-030-GOI-DUYET-PO` | Gói duyệt cho Thầy: 150 dòng peer_reviewed → approved | 📬 CHỜ NHẬN |
+| THƯ-31 | `TEST-003-CI-CONG-NOI-DUNG` | Đưa máy kiểm trích dẫn, thuật ngữ, audio cũ vào CI | 📬 CHỜ NHẬN |
+| THƯ-32 | `APP-005-DON-ANALYZE` | Dọn cảnh báo flutter analyze về 0 warning | 📬 CHỜ NHẬN |
+| THƯ-33 | `WEB-005-WEBKIT-SW-FLAKE` | Sửa lỗi chập chờn E2E WebKit “SW build mới không kích hoạt” | 📬 CHỜ NHẬN |
+| THƯ-34 | `TEST-004-CHECKLIST-THIET-BI` | Phiếu đo máy thật cho Thầy (D27, offline Plan 3.3/3.4) | 📬 CHỜ NHẬN |
 
 Ký hiệu: 📬 CHỜ NHẬN · 🔨 ĐANG LÀM (có PR nháp) · ✅ ĐÃ ĐÓNG (đã land) · 🚫 HUỶ.
 Các việc trước THƯ-01 được giao bằng prompt dán tay (xem [`lanes/PROMPTS.md`](lanes/PROMPTS.md)).
@@ -127,6 +137,11 @@ ai_2 2 ĐẠT → Thầy duyệt thẳng bản theo nguyên văn bản dịch HT
 **THƯ-23 và THƯ-24** (Hội đồng vòng 6, 6 dòng A1–A6 theo D40) đưa 6 dòng trở lại `peer_reviewed`: hai phiên KHÁC nhau,
 không phải phiên đã làm THƯ-01, 02, 14, 15, 21 hoặc 22. Nhận song song được. Đã land (#50, #51): 3 dòng 2 ĐẠT → `peer_reviewed`;
 mn2#2, mn7#1 (D36) và chú giải dc11#3 (Mp) HUB sửa theo SỬA → vòng 7 (`docs/review/sua_doi/HUB-SUA-VONG6.md`), gói v21.
+**THƯ-25 và THƯ-26** (Hội đồng vòng 7, 3 dòng) là bước cuối đưa cả 154 dòng về `peer_reviewed`: hai phiên KHÁC nhau,
+không phải phiên `arena/13e57b0c`, `arena/d8fd26a5` (đã chấm vòng 5, 6), cũng không phải phiên đã làm THƯ-01, 02, 14, 15, 21, 22.
+**THƯ-27 đến THƯ-34** độc lập với nhau và với THƯ-25/26 (mỗi thư một vùng file riêng), nhận song song được hết. Nên ưu tiên
+THƯ-30 (gói duyệt PO, tiêu chí #2, #4) và THƯ-27 (Verified_Citations_v2, tiêu chí #5) vì nằm trên đường găng tới launch.
+THƯ-28, THƯ-29 chỉ đề xuất, không sửa dữ liệu; THƯ-34 là phiếu để Thầy tự đo trên máy thật.
 
 ---
 
@@ -376,3 +391,95 @@ mn2#2, mn7#1 (D36) và chú giải dc11#3 (Mp) HUB sửa theo SỬA → vòng 7 
 - **Nghiệm thu:** `hoi_dong.py gop --thu` đủ 6 dòng, 0 lỗi; PR ghi số ĐẠT/SỬA/SAI và lý do; CI xanh.
 - **Ràng buộc:** chỉ viết `docs/review/hoi_dong/CONTENT-024-HOIDONG-V6B.md`. Không đọc file Hội đồng khác hay cột `ai_*`.
 - **Loại trừ:** không nhận thư này nếu là phiên đã làm THƯ-01, 02, 14, 15, 21 hoặc 22, hoặc đã nhận THƯ-23.
+
+### THƯ-25 — HUB → agent: Hội đồng AI vòng 7, cột ai_1 (2026-12-13)
+
+> CẤP VIỆC: `CONTENT-025-HOIDONG-V7A`
+
+- **Phiếu:** [`lanes/CONTENT-025-HOIDONG-V7A.md`](lanes/CONTENT-025-HOIDONG-V7A.md)
+- **Việc:** chấm độc lập **3 dòng** HUB sửa theo vòng 6 (`docs/review/vong7_danh_sach.txt`: mn2#2, mn7#1, dc11#3), cột `ai_1`. Đối chiếu Pali và Chú giải CST (D36, D40).
+- **Nghiệm thu:** `hoi_dong.py gop --thu` đủ 3 dòng, 0 lỗi; PR ghi số ĐẠT/SỬA/SAI, lý do và tên nhánh phiên; CI xanh.
+- **Ràng buộc:** chỉ viết `docs/review/hoi_dong/CONTENT-025-HOIDONG-V7A.md`. Không đọc file Hội đồng khác hay cột `ai_*`.
+- **Loại trừ:** không nhận thư này nếu là phiên `arena/13e57b0c-microgems` hoặc `arena/d8fd26a5-microgems`, phiên đã làm THƯ-01, 02, 14, 15, 21 hoặc 22, hoặc đã nhận THƯ-26.
+
+### THƯ-26 — HUB → agent: Hội đồng AI vòng 7, cột ai_2 (2026-12-13)
+
+> CẤP VIỆC: `CONTENT-026-HOIDONG-V7B`
+
+- **Phiếu:** [`lanes/CONTENT-026-HOIDONG-V7B.md`](lanes/CONTENT-026-HOIDONG-V7B.md)
+- **Việc:** chấm độc lập **3 dòng** HUB sửa theo vòng 6 (`docs/review/vong7_danh_sach.txt`: mn2#2, mn7#1, dc11#3), cột `ai_2`. Đối chiếu Pali và Chú giải CST (D36, D40).
+- **Nghiệm thu:** `hoi_dong.py gop --thu` đủ 3 dòng, 0 lỗi; PR ghi số ĐẠT/SỬA/SAI, lý do và tên nhánh phiên; CI xanh.
+- **Ràng buộc:** chỉ viết `docs/review/hoi_dong/CONTENT-026-HOIDONG-V7B.md`. Không đọc file Hội đồng khác hay cột `ai_*`.
+- **Loại trừ:** không nhận thư này nếu là phiên `arena/13e57b0c-microgems` hoặc `arena/d8fd26a5-microgems`, phiên đã làm THƯ-01, 02, 14, 15, 21 hoặc 22, hoặc đã nhận THƯ-25.
+
+### THƯ-27 — HUB → agent: Bản nháp Verified_Citations_v2.pdf chờ ký (2026-12-13)
+
+> CẤP VIỆC: `CONTENT-027-VERIFIED-V2`
+
+- **Phiếu:** [`lanes/CONTENT-027-VERIFIED-V2.md`](lanes/CONTENT-027-VERIFIED-V2.md)
+- **Việc:** viết `tool/xuat_verified.py` xuất 154 level (Pali nguyên văn, trích dẫn, file CST + đoạn, `fact_vi`, kết quả máy kiểm, ô ký học giả) ra `Verified_Citations_v2.md` + `.pdf` (phông đủ dấu Pali), trang ký cho học giả Pali và PO.
+- **Nghiệm thu:** test xanh, một lệnh xuất lại, PDF đủ 154 mục, dấu Pali đúng; CI xanh.
+- **Ràng buộc:** không sửa `assets/data/**` hay logic `kiem_trich_dan.py`; không ký thay ai.
+
+### THƯ-28 — HUB → agent: Xét lại tên Việt 49 Bit theo D40 (2026-12-13)
+
+> CẤP VIỆC: `CONTENT-028-TEN-VIET-D40`
+
+- **Phiếu:** [`lanes/CONTENT-028-TEN-VIET-D40.md`](lanes/CONTENT-028-TEN-VIET-D40.md)
+- **Việc:** đối chiếu tên 49 Bit với tiêu đề Pali trong CST; xét lại bảng 18 đề xuất của THƯ-05 (#24) theo D40; tham khảo bản vi/th/si/my để chọn chữ sát Pali. Chỉ đề xuất.
+- **Nghiệm thu:** đủ 49 dòng GIỮ/ĐỔI, mỗi ĐỔI dẫn được chữ Pali tiêu đề từ file CST; CI xanh.
+- **Ràng buộc:** chỉ viết `docs/review/ten_viet/CONTENT-028-TEN-VIET-D40.md`.
+
+### THƯ-29 — HUB → agent: Rà nhất quán chữ Việt toàn gói (2026-12-13)
+
+> CẤP VIỆC: `CONTENT-029-NHAT-QUAN-VI`
+
+- **Phiếu:** [`lanes/CONTENT-029-NHAT-QUAN-VI.md`](lanes/CONTENT-029-NHAT-QUAN-VI.md)
+- **Việc:** viết máy đếm biến thể (sinh/sanh, Niết-bàn, dấu `…`, ngoặc kép…) và báo cáo đề xuất từng chỗ; riêng 5 dòng `fact_vi` có `…` đề xuất GIỮ hoặc câu thay theo D36. Chỉ đề xuất.
+- **Nghiệm thu:** test xanh, báo cáo phân rõ sửa cơ học (D38) và đổi ý (D32); CI xanh.
+- **Ràng buộc:** không sửa `assets/data/**`, CSV, audio; chừa 3 dòng đang chấm vòng 7.
+
+### THƯ-30 — HUB → agent: Gói duyệt cho Thầy (PO) (2026-12-13)
+
+> CẤP VIỆC: `CONTENT-030-GOI-DUYET-PO`
+
+- **Phiếu:** [`lanes/CONTENT-030-GOI-DUYET-PO.md`](lanes/CONTENT-030-GOI-DUYET-PO.md)
+- **Việc:** viết `tool/goi_duyet_po.py` sinh gói duyệt dễ đọc trên điện thoại (`docs/review/po/`) cho các dòng đủ điều kiện, và chuyển một câu trả lời của Thầy thành danh sách cho `hoi_dong.py po`.
+- **Nghiệm thu:** test xanh, tổng số dòng trong gói = số dòng đủ điều kiện; CI xanh.
+- **Ràng buộc:** không sửa CSV, `assets/data/**`; không chạy `hoi_dong.py po`.
+
+### THƯ-31 — HUB → agent: Đưa máy kiểm nội dung vào CI (2026-12-13)
+
+> CẤP VIỆC: `TEST-003-CI-CONG-NOI-DUNG`
+
+- **Phiếu:** [`lanes/TEST-003-CI-CONG-NOI-DUNG.md`](lanes/TEST-003-CI-CONG-NOI-DUNG.md)
+- **Việc:** workflow mới `cong-noi-dung.yml` chạy `kiem_trich_dan --khong-ghi`, test trích dẫn và thuật ngữ, kiểm audio tiếng Việt cũ; thử phá trước để chứng minh đỏ.
+- **Nghiệm thu:** số run đỏ khi phá và xanh khi sạch; ≤ 3 phút có cache.
+- **Ràng buộc:** không sửa dữ liệu nội dung.
+
+### THƯ-32 — HUB → agent: Dọn cảnh báo flutter analyze (2026-12-13)
+
+> CẤP VIỆC: `APP-005-DON-ANALYZE`
+
+- **Phiếu:** [`lanes/APP-005-DON-ANALYZE.md`](lanes/APP-005-DON-ANALYZE.md)
+- **Việc:** đưa `flutter analyze` về 0 warning (có import thừa ở `dashboard_screen.dart:21`), rồi bỏ `--no-fatal-warnings` ở bước Analyze.
+- **Nghiệm thu:** số cảnh báo trước/sau; `flutter test`, Web preview, Android, Web E2E xanh.
+- **Ràng buộc:** không đổi hành vi, giao diện, chữ hiển thị; không tắt luật lint để lách.
+
+### THƯ-33 — HUB → agent: Sửa lỗi chập chờn E2E WebKit (2026-12-13)
+
+> CẤP VIỆC: `WEB-005-WEBKIT-SW-FLAKE`
+
+- **Phiếu:** [`lanes/WEB-005-WEBKIT-SW-FLAKE.md`](lanes/WEB-005-WEBKIT-SW-FLAKE.md)
+- **Việc:** tái hiện ca WebKit “SW build mới không kích hoạt”, tìm nguyên nhân gốc, sửa bằng điều kiện chờ đúng sự kiện.
+- **Nghiệm thu:** tỉ lệ đỏ trước/sau cùng số lần lặp, số run; Web E2E 3 trình duyệt xanh.
+- **Ràng buộc:** không bỏ ca, không bỏ WebKit, không chỉ tăng thời gian chờ.
+
+### THƯ-34 — HUB → agent: Phiếu đo máy thật cho Thầy (2026-12-13)
+
+> CẤP VIỆC: `TEST-004-CHECKLIST-THIET-BI`
+
+- **Phiếu:** [`lanes/TEST-004-CHECKLIST-THIET-BI.md`](lanes/TEST-004-CHECKLIST-THIET-BI.md)
+- **Việc:** viết phiếu đo từng bước bằng tiếng Việt cho Samsung A52 / Redmi Note 10: khởi động lạnh/ấm, trễ audio, 60 FPS, chế độ máy bay 49 Bit, tải tiếp, dung lượng; kèm mẫu ghi kết quả.
+- **Nghiệm thu:** đủ mọi số D27 và Plan 3.4, mỗi bước có mục tiêu và cách ghi; CI xanh.
+- **Ràng buộc:** chỉ viết `docs/qa/CHECKLIST_THIET_BI.md`, `docs/qa/KET_QUA_THIET_BI.md`.

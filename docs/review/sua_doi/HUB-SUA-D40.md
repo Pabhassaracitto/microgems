@@ -1,7 +1,7 @@
 # HUB — áp D40 A1–A6 (vết sửa để truy cứu / hoàn lại) · 2026-12-12
 
 > **Lệnh PO (Thầy), 2026-12-12:** *“Hãy chỉnh lại theo khuyến nghị. nhưng nhớ có lưu vết để khi cần truy cứu hay thay đổi lại.”*
-> Khuyến nghị = bảng §2a của [`../thuat_ngu/HUB-TONG-HOP-THUAT-NGU.md`](../thuat_ngu/HUB-TONG-HOP-THUAT-NGU.md) (commit `cbe1c05`):
+> Khuyến nghị = bảng §2a của [`../thuat_ngu/HUB-TONG-HOP-THUAT-NGU.md`](../thuat_ngu/HUB-TONG-HOP-THUAT-NGU.md) (commit `087a859`):
 > **đổi A1–A6, giữ mọi dòng ở §2b/§2c.** Nguyên tắc: **D40** (Pali CST là chuẩn → Chú giải CST → bản dịch my/th/si/vi chỉ để tham khảo nghĩa).
 
 ## Tóm tắt
@@ -25,10 +25,10 @@
 
 ## Cách truy cứu và hoàn lại
 
-- **Commit trước khi sửa:** `cbe1c05` (gói v19). **Commit áp D40: `aebb7cf`** (tiêu đề `…(HUB-001-ORCHESTRATE): áp D40 A1–A6 …`). Nếu HUB
-  được rebase lên `main` khi phát hành, mã có thể đổi — tìm lại bằng `git log --oneline -- docs/review/sua_doi/HUB-SUA-D40.md`.
-- **Xem toàn bộ thay đổi:** `git show aebb7cf --stat`, hoặc `git diff cbe1c05 aebb7cf -- assets/data/`.
-- **Hoàn lại cả 6 dòng:** `git revert aebb7cf` (trả lại chữ, trạng thái, audio, ghi công, v19 — nhớ tăng `index.json` lên v21 thay vì về v19 để app tải lại).
+- **Commit trước khi sửa:** `087a859` (gói v19). **Commit áp D40: `f187684`** (tiêu đề `…(HUB-001-ORCHESTRATE): áp D40 A1–A6 …`). Mã trên là mã
+  **trên `main`** sau phát hành PR #52 (2026-12-13; mã cũ trên HUB trước phát hành: `cbe1c05`, `aebb7cf`). Nếu mã đổi nữa, tìm lại bằng `git log --oneline -- docs/review/sua_doi/HUB-SUA-D40.md`.
+- **Xem toàn bộ thay đổi:** `git show f187684 --stat`, hoặc `git diff 087a859 f187684 -- assets/data/`.
+- **Hoàn lại cả 6 dòng:** `git revert f187684` (trả lại chữ, trạng thái, audio, ghi công, v19 — nhớ tăng `index.json` lên số kế tiếp (hiện v21 → v22) thay vì về v19 để app tải lại; vòng 6 đã sửa thêm mn2#2, mn7#1 nên revert sẽ xung đột ở hai dòng đó — xem `HUB-SUA-VONG6.md`).
 - **Hoàn lại MỘT dòng:** chép “Cũ” bên dưới vào `fact_vi` của dòng đó trong CSV nhóm tương ứng, chạy
   `python3 tool/content_sheet.py import docs/review/review_nhom_<X>.csv`, tăng `index.json`, rồi `python3 tool/audio_kit.py status` để biết clip nào phải thu lại.
   Trạng thái cũ ghi ở cột “Trạng thái trước” — chỉ được trả về trạng thái đó nếu chữ trả về **đúng y** bản cũ (Hội đồng đã chấm đúng bản ấy).
@@ -155,7 +155,7 @@
 
 ## Không đổi (đã xét, giữ theo D40)
 
-> **Thầy xác nhận lại (2026-12-12, sau khi áp):** Thầy gửi nhầm danh sách “nên duyệt” của bảng cũ theo D39 (`d422120`):
+> **Thầy xác nhận lại (2026-12-12, sau khi áp):** Thầy gửi nhầm danh sách “nên duyệt” của bảng cũ theo D39 (`430fff9`):
 > snp2.1#1–3 “được sống chơn hạnh phúc”, dn16#3 “chớ có phóng dật”, mn2#2 “nhờ tri kiến”, mn10#1 “chánh trí”, dc13#3 “minh giải thoát”
 > (cùng dn31#1, mn7#1, hai dòng này đã đúng như vậy). HUB hỏi lại. Thầy chọn **“Giữ bản D40 đã áp”** và ghi: *“ưu tiên gốc pali. như đã
 > thống nhất cãy tôi nhầm”*. Vì vậy không đổi thêm dòng nào; các dòng dưới đây giữ nguyên.

@@ -113,5 +113,15 @@ số run) · PR theo mẫu · ghi rõ phần chưa kiểm máy thật.
 | `CONTENT-022-THUAT-NGU-CD` | [CONTENT-022-THUAT-NGU-CD.md](CONTENT-022-THUAT-NGU-CD.md) | Rà thuật ngữ theo HT. Thích Minh Châu, nhóm C + D |
 | `CONTENT-023-HOIDONG-V6A` | [CONTENT-023-HOIDONG-V6A.md](CONTENT-023-HOIDONG-V6A.md) | Hội đồng vòng 6, cột ai_1, 6 dòng đổi theo D40 |
 | `CONTENT-024-HOIDONG-V6B` | [CONTENT-024-HOIDONG-V6B.md](CONTENT-024-HOIDONG-V6B.md) | Hội đồng vòng 6, cột ai_2, 6 dòng đổi theo D40 |
+| `CONTENT-025-HOIDONG-V7A` | [CONTENT-025-HOIDONG-V7A.md](CONTENT-025-HOIDONG-V7A.md) | Hội đồng vòng 7, cột ai_1, 3 dòng sửa theo vòng 6 |
+| `CONTENT-026-HOIDONG-V7B` | [CONTENT-026-HOIDONG-V7B.md](CONTENT-026-HOIDONG-V7B.md) | Hội đồng vòng 7, cột ai_2, 3 dòng sửa theo vòng 6 |
+| `CONTENT-027-VERIFIED-V2` | [CONTENT-027-VERIFIED-V2.md](CONTENT-027-VERIFIED-V2.md) | Bản nháp Verified_Citations_v2.pdf chờ ký (tiêu chí launch #5) |
+| `CONTENT-028-TEN-VIET-D40` | [CONTENT-028-TEN-VIET-D40.md](CONTENT-028-TEN-VIET-D40.md) | Xét lại tên Việt 49 Bit theo D40, chỉ đề xuất (Plan 0.5) |
+| `CONTENT-029-NHAT-QUAN-VI` | [CONTENT-029-NHAT-QUAN-VI.md](CONTENT-029-NHAT-QUAN-VI.md) | Rà nhất quán chữ Việt toàn gói, chỉ đề xuất |
+| `CONTENT-030-GOI-DUYET-PO` | [CONTENT-030-GOI-DUYET-PO.md](CONTENT-030-GOI-DUYET-PO.md) | Gói duyệt PO: 150 dòng peer_reviewed → approved (tiêu chí #2, #4) |
+| `TEST-003-CI-CONG-NOI-DUNG` | [TEST-003-CI-CONG-NOI-DUNG.md](TEST-003-CI-CONG-NOI-DUNG.md) | Workflow CI chạy kiem_trich_dan, test thuật ngữ, kiểm audio cũ |
+| `APP-005-DON-ANALYZE` | [APP-005-DON-ANALYZE.md](APP-005-DON-ANALYZE.md) | Dọn cảnh báo flutter analyze, không đổi hành vi |
+| `WEB-005-WEBKIT-SW-FLAKE` | [WEB-005-WEBKIT-SW-FLAKE.md](WEB-005-WEBKIT-SW-FLAKE.md) | Sửa lỗi chập chờn E2E WebKit SW |
+| `TEST-004-CHECKLIST-THIET-BI` | [TEST-004-CHECKLIST-THIET-BI.md](TEST-004-CHECKLIST-THIET-BI.md) | Phiếu đo máy thật cho Thầy (Plan 3.3, 3.4) |
 
 Prompt giao việc (có mã việc và Bước 0 xưng danh): [PROMPTS.md](PROMPTS.md).

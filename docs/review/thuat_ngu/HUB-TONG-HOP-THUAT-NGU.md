@@ -24,7 +24,7 @@ Chưa sửa dữ liệu. Thầy duyệt từng dòng; dòng nào đổi sẽ đi
 
 > **Xét lại theo D40 (Thầy, 2026-12-11):** Pali gốc là chuẩn; bản dịch Myanmar, Thái, Sri Lanka, Minh Châu chỉ để
 > tham khảo nghĩa, bản nào sát Pali thì lấy. Bảng ở mục 2 đã làm lại theo nguyên tắc này và **thay bảng cũ**
-> (bảng cũ theo D39, còn trong lịch sử Git ở commit `d422120`).
+> (bảng cũ theo D39, còn trong lịch sử Git ở commit `430fff9`).
 
 ## 2. Kết quả xét lại theo D40
 
