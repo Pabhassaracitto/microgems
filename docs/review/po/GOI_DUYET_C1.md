@@ -1,0 +1,138 @@
+# Gói duyệt PO — Nhóm C (1/2)
+
+Dữ liệu: `docs/review/review_nhom_C.csv` + `assets/data/*.json` (gói v21).
+Chỉ gồm các dòng **đủ điều kiện**: ≥ 2 kết luận ĐẠT, không SỬA/SAI, chưa PO xác nhận (`po_xac_nhan` chưa có `x`).
+
+**Cách duyệt bằng một câu:** trả lời Thầy, ví dụ:
+
+- `duyệt hết C`
+- `duyệt hết C trừ mn2#1, mn2#3`
+- `duyệt hết A, B` (nhiều nhóm)
+
+Thầy không cần tick tay từng ô; câu trả lời được chuyển thành danh sách cho `python3 tool/hoi_dong.py po` (HUB chạy, agent không chạy).
+
+## Phần 1/2 — 22 dòng
+
+- [ ] **mn2#1** — Kinh Tất Cả Lậu Hoặc · MN 2 · Level 1
+  - **Pali:** Jānato ahaṃ, bhikkhave, passato āsavānaṃ khayaṃ vadāmi, no ajānato no apassato. Kiñca, bhikkhave, jānato kiñca passato āsavānaṃ khayaṃ vadāmi? Yoniso ca manasikāraṃ ayoniso ca manasikāraṃ. Ayoniso, bhikkhave, manasikaroto anuppannā ceva āsavā uppajjanti, uppannā ca āsavā pavaḍḍhanti; yoniso ca kho, bhikkhave, manasikaroto anuppannā ceva āsavā na uppajjanti, uppannā ca āsavā pahīyanti.
+  - **Việt:** Đức Phật dạy: Ta nói sự đoạn tận các lậu hoặc là cho người biết và thấy, không phải cho người không biết, không thấy. Biết và thấy điều gì? Tác ý như lý và tác ý không như lý: tác ý không như lý thì lậu hoặc chưa sinh sẽ sinh, đã sinh thì tăng trưởng; tác ý như lý thì lậu hoặc chưa sinh không sinh, đã sinh thì được đoạn trừ.
+  - **Trích dẫn:** MN 2 · Majjhima Nikāya 2 · Sabbāsavasutta
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn2#3** — Kinh Tất Cả Lậu Hoặc · MN 2 · Level 3
+  - **Pali:** Paṭisaṅkhā yoniso cīvaraṃ paṭisevati – ‘yāvadeva sītassa paṭighātāya, uṇhassa paṭighātāya, ḍaṃsamakasavātātapasarīṃsapasamphassānaṃ paṭighātāya, yāvadeva hirikopīnappaṭicchādanatthaṃ’. … Paṭisaṅkhā yoniso piṇḍapātaṃ paṭisevati – ‘neva davāya, na madāya, na maṇḍanāya, na vibhūsanāya, yāvadeva imassa kāyassa ṭhitiyā yāpanāya, vihiṃsūparatiyā, brahmacariyānuggahāya…’
+  - **Việt:** Đoạn trừ nhờ thọ dụng: vị tỳ-khưu suy xét kỹ rồi mới dùng y phục — chỉ để ngăn lạnh, ngăn nóng, ngăn ruồi muỗi, gió nắng, rắn rết, và che thân cho khỏi hổ thẹn; suy xét kỹ rồi mới dùng đồ ăn — không để vui đùa, không để say mê, không để làm đẹp, chỉ để thân này được duy trì, chấm dứt khổ sở và hỗ trợ đời sống phạm hạnh.
+  - **Trích dẫn:** MN 2 · Majjhima Nikāya 2 · Sabbāsavasutta
+  - **Chú giải:** Trích 2 trong 4 vật dụng (y phục, đồ ăn); câu Pali đồ ăn lược phần cuối (iti purāṇañca vedanaṃ…). “Chấm dứt khó chịu” = vihiṃsūparatiyā (Chú giải: cơn đói).
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn7#2** — Kinh Ví Dụ Tấm Vải · MN 7 · Level 2
+  - **Pali:** Abhijjhāvisamalobho cittassa upakkileso, byāpādo cittassa upakkileso, kodho cittassa upakkileso, upanāho cittassa upakkileso, makkho cittassa upakkileso, paḷāso cittassa upakkileso, issā cittassa upakkileso, macchariyaṃ cittassa upakkileso, māyā cittassa upakkileso, sāṭheyyaṃ cittassa upakkileso, thambho cittassa upakkileso, sārambho cittassa upakkileso, māno cittassa upakkileso, atimāno cittassa upakkileso, mado cittassa upakkileso, pamādo cittassa upakkileso.
+  - **Việt:** Mười sáu cấu uế của tâm: tham lam bất chính, sân hận, phẫn nộ, oán hận, giả dối che giấu, ganh đua, tật đố, xan tham, man trá, lừa gạt, ngoan cố, cạnh tranh, mạn, quá mạn, kiêu, phóng dật.
+  - **Trích dẫn:** MN 7 · Majjhima Nikāya 7 · Vatthasutta
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn7#3** — Kinh Ví Dụ Tấm Vải · MN 7 · Level 3
+  - **Pali:** “Idheva sināhi brāhmaṇa, sabbabhūtesu karohi khemataṃ. Sace musā na bhaṇasi, sace pāṇaṃ na hiṃsasi; Sace adinnaṃ nādiyasi, saddahāno amaccharī; Kiṃ kāhasi gayaṃ gantvā, udapānopi te gayā”ti.
+  - **Việt:** Đức Phật dạy: hãy tắm ngay tại đây — hãy đem an ổn đến cho mọi loài. Nếu không nói dối, không hại sinh mạng, không lấy của không cho, có niềm tin và không keo kiệt, thì đi đến Gayā làm gì? Giếng nước nhà ngươi cũng là Gayā.
+  - **Trích dẫn:** MN 7 · Majjhima Nikāya 7 · Vatthasutta
+  - **Chú giải:** Tên sông Bāhukā lấy từ phần văn xuôi/kệ trước đó của kinh, không nằm trong đoạn Pali trích. Tên kinh CST: Vatthasutta = Vatthūpama.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn9#1** — Kinh Chánh Tri Kiến · MN 9 · Level 1
+  - **Pali:** Yato kho, āvuso, ariyasāvako akusalañca pajānāti, akusalamūlañca pajānāti, kusalañca pajānāti, kusalamūlañca pajānāti – ettāvatāpi kho, āvuso, ariyasāvako sammādiṭṭhi hoti, ujugatāssa diṭṭhi, dhamme aveccappasādena samannāgato, āgato imaṃ saddhammaṃ.
+  - **Việt:** Tôn giả Sāriputta giảng: khi vị Thánh đệ tử biết rõ bất thiện và gốc rễ của bất thiện, biết rõ thiện và gốc rễ của thiện — đến mức ấy là có chánh kiến, tri kiến ngay thẳng, có niềm tin bất động nơi Pháp, đã đến với diệu pháp này.
+  - **Trích dẫn:** MN 9 · Majjhima Nikāya 9 · Sammādiṭṭhisutta
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn9#2** — Kinh Chánh Tri Kiến · MN 9 · Level 2
+  - **Pali:** Katamañcāvuso, akusalamūlaṃ? Lobho akusalamūlaṃ, doso akusalamūlaṃ, moho akusalamūlaṃ – idaṃ vuccatāvuso, akusalamūlaṃ. … Katamañcāvuso, kusalamūlaṃ? Alobho kusalamūlaṃ, adoso kusalamūlaṃ, amoho kusalamūlaṃ – idaṃ vuccatāvuso, kusalamūlaṃ.
+  - **Việt:** Gốc rễ của bất thiện là tham, sân, si. Gốc rễ của thiện là không tham, không sân, không si.
+  - **Trích dẫn:** MN 9 · Majjhima Nikāya 9 · Sammādiṭṭhisutta
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn9#3** — Kinh Chánh Tri Kiến · MN 9 · Level 3
+  - **Pali:** Cattārome, āvuso, āhārā bhūtānaṃ vā sattānaṃ ṭhitiyā, sambhavesīnaṃ vā anuggahāya. Katame cattāro? Kabaḷīkāro āhāro oḷāriko vā sukhumo vā, phasso dutiyo, manosañcetanā tatiyā, viññāṇaṃ catutthaṃ. Taṇhāsamudayā āhārasamudayo, taṇhānirodhā āhāranirodho, ayameva ariyo aṭṭhaṅgiko maggo āhāranirodhagāminī paṭipadā.
+  - **Việt:** Có bốn loại thức ăn giúp duy trì các chúng sinh đã sinh và nâng đỡ các chúng sinh đang tìm chỗ sinh: đoàn thực (thức ăn vật chất) thô hay tế, xúc thực, tư niệm thực (ý chí) và thức thực. Thức ăn sinh khởi do ái sinh khởi, diệt do ái diệt; con đường đưa đến sự diệt của thức ăn là Bát Thánh Đạo.
+  - **Trích dẫn:** MN 9 · Majjhima Nikāya 9 · Sammādiṭṭhisutta
+  - **Chú giải:** Kinh còn nhiều phương diện khác (khổ, các chi duyên khởi, lậu hoặc…); chọn “thức ăn” vì là phương diện đầu tiên sau thiện–bất thiện và có cấu trúc tứ đế điển hình.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn10#1** — Kinh Niệm Xứ · MN 10 · Level 1
+  - **Pali:** Ekāyano ayaṃ, bhikkhave, maggo sattānaṃ visuddhiyā, sokaparidevānaṃ samatikkamāya, dukkhadomanassānaṃ atthaṅgamāya, ñāyassa adhigamāya, nibbānassa sacchikiriyāya, yadidaṃ cattāro satipaṭṭhānā.
+  - **Việt:** Này các tỳ-khưu, đây là con đường độc nhất đưa đến sự thanh tịnh cho chúng sinh, vượt qua sầu bi, diệt trừ khổ ưu, thành tựu chánh đạo, chứng ngộ Niết-bàn — đó là bốn niệm xứ.
+  - **Trích dẫn:** MN 10 · Majjhima Nikāya 10 · Satipaṭṭhānasutta
+  - **Chú giải:** “Ekāyano maggo”: dịch “con đường độc nhất” theo HT. Minh Châu; có học giả dịch “con đường trực tiếp / đi một hướng”. Xin Hội đồng cân nhắc.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn10#2** — Kinh Niệm Xứ · MN 10 · Level 2
+  - **Pali:** Katame cattāro? Idha, bhikkhave, bhikkhu kāye kāyānupassī viharati ātāpī sampajāno satimā, vineyya loke abhijjhādomanassaṃ; vedanāsu vedanānupassī viharati ātāpī sampajāno satimā, vineyya loke abhijjhādomanassaṃ; citte cittānupassī viharati ātāpī sampajāno satimā, vineyya loke abhijjhādomanassaṃ; dhammesu dhammānupassī viharati ātāpī sampajāno satimā, vineyya loke abhijjhādomanassaṃ.
+  - **Việt:** Bốn niệm xứ: vị tỳ-khưu sống quán thân trên thân, quán thọ trên các thọ, quán tâm trên tâm, quán pháp trên các pháp — nhiệt tâm, tỉnh giác, chánh niệm, chế ngự tham ưu ở đời.
+  - **Trích dẫn:** MN 10 · Majjhima Nikāya 10 · Satipaṭṭhānasutta
+  - **Chú giải:** CST đánh số Satipaṭṭhāna MN 10 dưới tên heading “Mahāsatipaṭṭhānasuttaṃ” (khác DN 22). Đã kiểm tra nằm trong MN 10 (file s0201m).
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn10#3** — Kinh Niệm Xứ · MN 10 · Level 3
+  - **Pali:** Gacchanto vā ‘gacchāmī’ti pajānāti, ṭhito vā ‘ṭhitomhī’ti pajānāti, nisinno vā ‘nisinnomhī’ti pajānāti, sayāno vā ‘sayānomhī’ti pajānāti. Yathā yathā vā panassa kāyo paṇihito hoti tathā tathā naṃ pajānāti.
+  - **Việt:** Khi đi, biết rõ “tôi đang đi”; khi đứng, biết rõ “tôi đang đứng”; khi ngồi, biết rõ “tôi đang ngồi”; khi nằm, biết rõ “tôi đang nằm”. Thân ở tư thế nào thì biết rõ thân ở tư thế ấy.
+  - **Trích dẫn:** MN 10 · Majjhima Nikāya 10 · Satipaṭṭhānasutta
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn18#1** — Kinh Mật Hoàn · MN 18 · Level 1
+  - **Pali:** Yathāvādī kho, āvuso, sadevake loke samārake sabrahmake sassamaṇabrāhmaṇiyā pajāya sadevamanussāya na kenaci loke viggayha tiṭṭhati, yathā ca pana kāmehi visaṃyuttaṃ viharantaṃ taṃ brāhmaṇaṃ akathaṃkathiṃ chinnakukkuccaṃ bhavābhave vītataṇhaṃ saññā nānusenti – evaṃvādī kho ahaṃ, āvuso, evamakkhāyī.
+  - **Việt:** Daṇḍapāṇi hỏi Đức Phật chủ trương gì. Ngài đáp: chủ trương của Ta là không tranh cãi với bất cứ ai ở đời — dù là chư thiên, Ma vương, Phạm thiên, sa-môn, bà-la-môn hay người đời — và các tưởng không còn ám ảnh vị bà-la-môn đã lìa dục, hết nghi, dứt hối hận, không còn khát ái đối với hữu và phi hữu.
+  - **Trích dẫn:** MN 18 · Majjhima Nikāya 18 · Madhupiṇḍikasutta
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn18#2** — Kinh Mật Hoàn · MN 18 · Level 2
+  - **Pali:** Cakkhuñcāvuso, paṭicca rūpe ca uppajjati cakkhuviññāṇaṃ, tiṇṇaṃ saṅgati phasso, phassapaccayā vedanā, yaṃ vedeti taṃ sañjānāti, yaṃ sañjānāti taṃ vitakketi, yaṃ vitakketi taṃ papañceti, yaṃ papañceti tatonidānaṃ purisaṃ papañcasaññāsaṅkhā samudācaranti atītānāgatapaccuppannesu cakkhuviññeyyesu rūpesu.
+  - **Việt:** Tôn giả Mahākaccāna giảng: do mắt và sắc mà nhãn thức sinh; ba cái gặp nhau là xúc; do xúc có thọ; điều gì cảm thọ thì tưởng tri; điều gì tưởng tri thì suy tầm; điều gì suy tầm thì hý luận; từ hý luận, các tưởng và danh mục hý luận chi phối con người đối với các sắc quá khứ, vị lai, hiện tại.
+  - **Trích dẫn:** MN 18 · Majjhima Nikāya 18 · Madhupiṇḍikasutta
+  - **Chú giải:** Câu Pali chỉ trích căn mắt (các căn khác “…pe…” trong nguyên bản). “Papañcasaññāsaṅkhā” diễn ý là “các tưởng và danh mục hý luận” — thuật ngữ khó, cần duyệt kỹ.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn18#3** — Kinh Mật Hoàn · MN 18 · Level 3
+  - **Pali:** Seyyathāpi, bhante, puriso jighacchādubbalyapareto madhupiṇḍikaṃ adhigaccheyya, so yato yato sāyeyya, labhetheva sādurasaṃ asecanakaṃ. Evameva kho, bhante, cetaso bhikkhu dabbajātiko, yato yato imassa dhammapariyāyassa paññāya atthaṃ upaparikkheyya, labhetheva attamanataṃ, labhetheva cetaso pasādaṃ. … “Tasmātiha tvaṃ, ānanda, imaṃ dhammapariyāyaṃ madhupiṇḍikapariyāyo tveva naṃ dhārehī”ti.
+  - **Việt:** Tôn giả Ānanda ví: như người đói lả gặp được viên bánh mật, ăn chỗ nào cũng thấy ngọt ngon; cũng vậy, vị tỳ-khưu, ở chỗ nào khảo sát nghĩa của bài pháp này bằng trí tuệ, chỗ ấy cũng được hoan hỷ, tâm tịnh tín. Đức Phật dạy: hãy gọi bài pháp này là “Pháp môn Viên bánh mật”.
+  - **Trích dẫn:** MN 18 · Majjhima Nikāya 18 · Madhupiṇḍikasutta
+  - **Chú giải:** Lời ví viên bánh mật là của Tôn giả Ānanda; tên pháp môn do Đức Phật đặt.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn21#1** — Kinh Ví Dụ Cái Cưa · MN 21 · Level 1
+  - **Pali:** Ubhatodaṇḍakena cepi, bhikkhave, kakacena corā ocarakā aṅgamaṅgāni okanteyyuṃ, tatrāpi yo mano padūseyya, na me so tena sāsanakaro.
+  - **Việt:** Dù bọn cướp hèn hạ dùng cưa hai đầu cưa từng chi phần thân thể, ai khởi tâm sân hận với chúng thì người ấy không làm theo lời dạy của Ta.
+  - **Trích dẫn:** MN 21 · Majjhima Nikāya 21 · Kakacūpamasutta
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn21#2** — Kinh Ví Dụ Cái Cưa · MN 21 · Level 2
+  - **Pali:** Pañcime, bhikkhave, vacanapathā yehi vo pare vadamānā vadeyyuṃ – kālena vā akālena vā; bhūtena vā abhūtena vā; saṇhena vā pharusena vā; atthasaṃhitena vā anatthasaṃhitena vā; mettacittā vā dosantarā vā.
+  - **Việt:** Người khác có thể nói với ta theo năm cách: đúng lúc hay không đúng lúc; đúng sự thật hay không đúng sự thật; dịu dàng hay thô ác; có lợi ích hay không lợi ích; với tâm từ hay với tâm sân.
+  - **Trích dẫn:** MN 21 · Majjhima Nikāya 21 · Kakacūpamasutta
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn21#3** — Kinh Ví Dụ Cái Cưa · MN 21 · Level 3
+  - **Pali:** Tatrāpi vo, bhikkhave, evaṃ sikkhitabbaṃ – ‘na ceva no cittaṃ vipariṇataṃ bhavissati, na ca pāpikaṃ vācaṃ nicchāressāma, hitānukampī ca viharissāma mettacittā, na dosantarā. Tañca puggalaṃ mettāsahagatena cetasā pharitvā viharissāma, tadārammaṇañca sabbāvantaṃ lokaṃ mettāsahagatena cittena vipulena mahaggatena appamāṇena averena abyābajjhena pharitvā viharissāmā’ti.
+  - **Việt:** Ngay trong trường hợp ấy, này các tỳ-khưu, hãy học tập như sau: “Tâm ta sẽ không bị sân hận làm biến đổi; ta sẽ không thốt lời ác, sẽ sống thương xót vì lợi ích, với tâm từ, không sân hận. Ta sẽ trải tâm từ đến người ấy, rồi từ đó đến khắp thế gian, với tâm rộng lớn, cao thượng, vô lượng, không oán, không hại.”
+  - **Trích dẫn:** MN 21 · Majjhima Nikāya 21 · Kakacūpamasutta
+  - **Chú giải:** Pali CST ghi “mettāsahagatena cittena” ở lần thứ hai (lần đầu “cetasā”) — giữ nguyên văn.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn22#1** — Kinh Ví Dụ Con Rắn · MN 22 · Level 1
+  - **Pali:** Seyyathāpi, bhikkhave, puriso alagaddatthiko alagaddagavesī alagaddapariyesanaṃ caramāno. So passeyya mahantaṃ alagaddaṃ. Tamenaṃ bhoge vā naṅguṭṭhe vā gaṇheyya. Tassa so alagaddo paṭiparivattitvā hatthe vā bāhāya vā aññatarasmiṃ vā aṅgapaccaṅge ḍaṃseyya. So tatonidānaṃ maraṇaṃ vā nigaccheyya maraṇamattaṃ vā dukkhaṃ. Taṃ kissa hetu? Duggahitattā, bhikkhave, alagaddassa. … Evameva kho, bhikkhave, idhekacce moghapurisā dhammaṃ pariyāpuṇanti – suttaṃ … vedallaṃ. Te taṃ dhammaṃ pariyāpuṇitvā tesaṃ dhammānaṃ paññāya atthaṃ na upaparikkhanti. Tesaṃ te dhammā paññāya atthaṃ anupaparikkhataṃ na nijjhānaṃ khamanti. Te upārambhānisaṃsā ceva dhammaṃ pariyāpuṇanti itivādappamokkhānisaṃsā ca. … Tesaṃ te dhammā duggahitā dīgharattaṃ ahitāya dukkhāya saṃvattanti.
+  - **Việt:** Người đi bắt rắn nước mà nắm vào thân hay đuôi rắn, rắn quay lại cắn, có thể chết hay đau gần chết — vì nắm sai cách. Cũng vậy, có người học Pháp nhưng không dùng trí tuệ quán xét ý nghĩa, học để chỉ trích người khác, để tranh luận; Pháp nắm sai như vậy đem lại tổn hại lâu dài.
+  - **Trích dẫn:** MN 22 · Majjhima Nikāya 22 · Alagaddūpamasutta
+  - **Chú giải:** Ghép hai đoạn liên tiếp: ví dụ rắn + áp dụng vào người học Pháp; phần “upārambhānisaṃsā” (học để chỉ trích) nằm ngay sau đoạn trích, đã đưa vào diễn ý.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn22#2** — Kinh Ví Dụ Con Rắn · MN 22 · Level 2
+  - **Pali:** Evameva kho, bhikkhave, kullūpamo mayā dhammo desito nittharaṇatthāya, no gahaṇatthāya. Kullūpamaṃ vo, bhikkhave, dhammaṃ desitaṃ, ājānantehi dhammāpi vo pahātabbā pageva adhammā.
+  - **Việt:** Ví dụ chiếc bè: Ta dạy Pháp như chiếc bè, để vượt qua, không phải để nắm giữ. Hiểu được ví dụ chiếc bè, các thầy phải buông bỏ cả các pháp, huống nữa là phi pháp.
+  - **Trích dẫn:** MN 22 · Majjhima Nikāya 22 · Alagaddūpamasutta
+  - **Chú giải:** “Dhammāpi vo pahātabbā pageva adhammā”: chú giải hiểu “pháp” = cả samatha-vipassanā (không chấp thủ), không có nghĩa bỏ giới luật.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn22#3** — Kinh Ví Dụ Con Rắn · MN 22 · Level 3
+  - **Pali:** Tasmātiha, bhikkhave, yaṃ na tumhākaṃ taṃ pajahatha; taṃ vo pahīnaṃ dīgharattaṃ hitāya sukhāya bhavissati. Kiñca, bhikkhave, na tumhākaṃ? Rūpaṃ, bhikkhave, na tumhākaṃ, taṃ pajahatha; … Viññāṇaṃ, bhikkhave, na tumhākaṃ, taṃ pajahatha; taṃ vo pahīnaṃ dīgharattaṃ hitāya sukhāya bhavissati.
+  - **Việt:** Cái gì không phải của các thầy, hãy từ bỏ; từ bỏ thì được lợi ích, an lạc lâu dài. Cái gì không phải của các thầy? Sắc không phải của các thầy, hãy từ bỏ. Thọ, tưởng, hành, thức không phải của các thầy, hãy từ bỏ.
+  - **Trích dẫn:** MN 22 · Majjhima Nikāya 22 · Alagaddūpamasutta
+  - **Chú giải:** Pali lược giữa sắc và thức (thọ, tưởng, hành).
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn26#1** — Kinh Thánh Cầu · MN 26 · Level 1
+  - **Pali:** Dvemā, bhikkhave, pariyesanā – ariyā ca pariyesanā, anariyā ca pariyesanā. … Katamā ca, bhikkhave, anariyā pariyesanā? Idha, bhikkhave, ekacco attanā jātidhammo samāno jātidhammaṃyeva pariyesati, attanā jarādhammo samāno jarādhammaṃyeva pariyesati, attanā byādhidhammo samāno byādhidhammaṃyeva pariyesati, attanā maraṇadhammo samāno maraṇadhammaṃyeva pariyesati … Katamā ca, bhikkhave, ariyā pariyesanā? Idha, bhikkhave, ekacco attanā jātidhammo samāno jātidhamme ādīnavaṃ viditvā ajātaṃ anuttaraṃ yogakkhemaṃ nibbānaṃ pariyesati, attanā jarādhammo samāno jarādhamme ādīnavaṃ viditvā ajaraṃ anuttaraṃ yogakkhemaṃ nibbānaṃ pariyesati, attanā byādhidhammo samāno byādhidhamme ādīnavaṃ viditvā abyādhiṃ anuttaraṃ yogakkhemaṃ nibbānaṃ pariyesati, attanā maraṇadhammo samāno maraṇadhamme ādīnavaṃ viditvā amataṃ anuttaraṃ yogakkhemaṃ nibbānaṃ pariyesati …
+  - **Việt:** Có hai sự tìm cầu: tìm cầu cao thượng và tìm cầu không cao thượng. Không cao thượng: tự mình bị sinh, già, bệnh, chết chi phối lại đi tìm cầu những gì cũng bị sinh, già, bệnh, chết chi phối. Cao thượng: thấy rõ nguy hiểm ấy rồi tìm cầu Niết-bàn — vô sinh, vô lão, vô bệnh, bất tử, an ổn tối thượng.
+  - **Trích dẫn:** MN 26 · Majjhima Nikāya 26 · Pāsarāsisutta (Ariyapariyesanā)
+  - **Chú giải:** Tên CST của MN 26 là Pāsarāsisutta; SuttaCentral: Ariyapariyesanā. Pali lược câu về sầu (soka) và ô nhiễm (saṃkilesa); diễn ý chỉ nêu sinh/già/bệnh/chết.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn26#2** — Kinh Thánh Cầu · MN 26 · Level 2
+  - **Pali:** Adhigato kho myāyaṃ dhammo gambhīro duddaso duranubodho santo paṇīto atakkāvacaro nipuṇo paṇḍitavedanīyo. Ālayarāmā kho panāyaṃ pajā ālayaratā ālayasammuditā.
+  - **Việt:** Sau khi giác ngộ, Đức Phật suy nghĩ: Pháp Ta chứng được thật sâu xa, khó thấy, khó hiểu, tịch tịnh, cao thượng, vượt ngoài lý luận, vi diệu, chỉ người trí mới hiểu được; còn chúng sinh thì ưa thích chỗ bám víu, đắm say chỗ bám víu, hoan hỷ trong chỗ bám víu.
+  - **Trích dẫn:** MN 26 · Majjhima Nikāya 26 · Pāsarāsisutta (Ariyapariyesanā)
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn26#3** — Kinh Thánh Cầu · MN 26 · Level 3
+  - **Pali:** ‘Desetu, bhante, bhagavā dhammaṃ, desetu sugato dhammaṃ. Santi sattā apparajakkhajātikā, assavanatā dhammassa parihāyanti. Bhavissanti dhammassa aññātāro’ti. … ‘Apārutā tesaṃ amatassa dvārā, Ye sotavanto pamuñcantu saddhaṃ; Vihiṃsasaññī paguṇaṃ na bhāsiṃ, Dhammaṃ paṇītaṃ manujesu brahme’ti.
+  - **Việt:** Phạm thiên Sahampati thỉnh cầu: “Xin Thế Tôn thuyết Pháp, xin Thiện Thệ thuyết Pháp. Có những chúng sinh ít bụi trong mắt; nếu không được nghe Pháp, họ sẽ thối thất; sẽ có người hiểu được Pháp.” Đức Phật đáp: “Cửa bất tử đã mở cho những ai có tai; hãy khởi lòng tin. Nghĩ rằng việc thuyết Pháp sẽ gây phiền toái, Ta đã không nói Pháp vi diệu này giữa loài người, này Phạm thiên.”
+  - **Trích dẫn:** MN 26 · Majjhima Nikāya 26 · Pāsarāsisutta (Ariyapariyesanā)
+  - **Chú giải:** “Pamuñcantu saddhaṃ” có nhiều cách hiểu (bày tỏ / phát khởi / buông bỏ niềm tin cũ) — đã chọn diễn ý trung tính “hãy khởi lòng tin”. Xin Hội đồng cho ý kiến.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.

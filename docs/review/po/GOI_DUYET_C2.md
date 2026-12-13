@@ -1,0 +1,130 @@
+# Gói duyệt PO — Nhóm C (2/2)
+
+Dữ liệu: `docs/review/review_nhom_C.csv` + `assets/data/*.json` (gói v21).
+Chỉ gồm các dòng **đủ điều kiện**: ≥ 2 kết luận ĐẠT, không SỬA/SAI, chưa PO xác nhận (`po_xac_nhan` chưa có `x`).
+
+**Cách duyệt bằng một câu:** trả lời Thầy, ví dụ:
+
+- `duyệt hết C`
+- `duyệt hết C trừ mn2#1, mn2#3`
+- `duyệt hết A, B` (nhiều nhóm)
+
+Thầy không cần tick tay từng ô; câu trả lời được chuyển thành danh sách cho `python3 tool/hoi_dong.py po` (HUB chạy, agent không chạy).
+
+## Phần 2/2 — 21 dòng
+
+- [ ] **mn28#1** — Đại Kinh Ví Dụ Dấu Chân Voi · MN 28 · Level 1
+  - **Pali:** Seyyathāpi, āvuso, yāni kānici jaṅgalānaṃ pāṇānaṃ padajātāni sabbāni tāni hatthipade samodhānaṃ gacchanti, hatthipadaṃ tesaṃ aggamakkhāyati yadidaṃ mahantattena; evameva kho, āvuso, ye keci kusalā dhammā sabbete catūsu ariyasaccesu saṅgahaṃ gacchanti.
+  - **Việt:** Tôn giả Sāriputta giảng: dấu chân của mọi loài thú đi trên đất đều nằm gọn trong dấu chân voi, vì dấu chân voi lớn nhất. Cũng vậy, tất cả các thiện pháp đều được gồm trong Bốn Thánh đế.
+  - **Trích dẫn:** MN 28 · Majjhima Nikāya 28 · Mahāhatthipadopamasutta
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn28#2** — Đại Kinh Ví Dụ Dấu Chân Voi · MN 28 · Level 2
+  - **Pali:** Yā ceva kho pana ajjhattikā pathavīdhātu, yā ca bāhirā pathavīdhātu, pathavīdhāturevesā. ‘Taṃ netaṃ mama, nesohamasmi, na meso attā’ti – evametaṃ yathābhūtaṃ sammappaññāya daṭṭhabbaṃ. Evametaṃ yathābhūtaṃ sammappaññāya disvā pathavīdhātuyā nibbindati, pathavīdhātuyā cittaṃ virājeti.
+  - **Việt:** Địa đại bên trong thân và địa đại bên ngoài đều chỉ là địa đại. Cần thấy như thật bằng chánh trí: ‘Cái này không phải của tôi, cái này không phải là tôi, cái này không phải tự ngã của tôi.’ Thấy vậy thì nhàm chán địa đại, tâm lìa tham đối với địa đại.
+  - **Trích dẫn:** MN 28 · Majjhima Nikāya 28 · Mahāhatthipadopamasutta
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn28#3** — Đại Kinh Ví Dụ Dấu Chân Voi · MN 28 · Level 3
+  - **Pali:** Vuttaṃ kho panetaṃ bhagavatā – ‘yo paṭiccasamuppādaṃ passati so dhammaṃ passati; yo dhammaṃ passati so paṭiccasamuppādaṃ passatī’ti. Paṭiccasamuppannā kho panime yadidaṃ pañcupādānakkhandhā.
+  - **Việt:** Tôn giả Sāriputta dẫn lời Thế Tôn: ‘Ai thấy duyên khởi là thấy Pháp; ai thấy Pháp là thấy duyên khởi.’ Năm thủ uẩn này là do duyên mà sinh.
+  - **Trích dẫn:** MN 28 · Majjhima Nikāya 28 · Mahāhatthipadopamasutta
+  - **Chú giải:** Câu trích dẫn lời Phật nhưng không tìm thấy nguồn gốc trực tiếp trong các kinh hiện còn (theo ghi chú phổ biến của các bản dịch).
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn61#1** — Kinh Giáo Giới La-hầu-la ở Rừng Am-bà-la · MN 61 · Level 1
+  - **Pali:** “Passasi no tvaṃ, rāhula, imaṃ parittaṃ udakāvasesaṃ udakādhāne ṭhapita”nti? “Evaṃ, bhante”. “Evaṃ parittakaṃ kho, rāhula, tesaṃ sāmaññaṃ yesaṃ natthi sampajānamusāvāde lajjā”ti. … “Evaṃ chaḍḍitaṃ kho, rāhula, tesaṃ sāmaññaṃ yesaṃ natthi sampajānamusāvāde lajjā”ti.
+  - **Việt:** Đức Phật chỉ chút nước còn lại trong chậu và dạy La-hầu-la: đời sống sa-môn của người cố ý nói dối mà không biết hổ thẹn cũng ít ỏi như vậy. Rồi Ngài đổ nước đi: đời sa-môn của người ấy cũng bị đổ bỏ như vậy.
+  - **Trích dẫn:** MN 61 · Majjhima Nikāya 61 · Ambalaṭṭhikarāhulovādasutta
+  - **Chú giải:** Rút gọn chuỗi 4 ví dụ (chút nước, đổ nước, úp chậu, lật chậu) còn 2 ví dụ đầu.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn61#2** — Kinh Giáo Giới La-hầu-la ở Rừng Am-bà-la · MN 61 · Level 2
+  - **Pali:** Evameva kho, rāhula, yassa kassaci sampajānamusāvāde natthi lajjā, nāhaṃ tassa kiñci pāpaṃ akaraṇīyanti vadāmi. Tasmātiha te, rāhula, ‘hassāpi na musā bhaṇissāmī’ti – evañhi te, rāhula, sikkhitabbaṃ.
+  - **Việt:** Ai cố ý nói dối mà không biết hổ thẹn, Ta nói không có việc ác nào người ấy không làm. Vì vậy, này La-hầu-la, hãy tập như sau: “Dù nói đùa, ta cũng không nói dối.”
+  - **Trích dẫn:** MN 61 · Majjhima Nikāya 61 · Ambalaṭṭhikarāhulovādasutta
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn61#3** — Kinh Giáo Giới La-hầu-la ở Rừng Am-bà-la · MN 61 · Level 3
+  - **Pali:** “Taṃ kiṃ maññasi, rāhula, kimatthiyo ādāso”ti? “Paccavekkhaṇattho, bhante”ti. “Evameva kho, rāhula, paccavekkhitvā paccavekkhitvā kāyena kammaṃ kattabbaṃ, paccavekkhitvā paccavekkhitvā vācāya kammaṃ kattabbaṃ, paccavekkhitvā paccavekkhitvā manasā kammaṃ kattabbaṃ. … ‘yaṃ nu kho ahaṃ idaṃ kāyena kammaṃ kattukāmo idaṃ me kāyakammaṃ attabyābādhāyapi saṃvatteyya, parabyābādhāyapi saṃvatteyya, ubhayabyābādhāyapi saṃvatteyya – akusalaṃ idaṃ kāyakammaṃ dukkhudrayaṃ dukkhavipāka’nti?
+  - **Việt:** Gương soi dùng để làm gì? — Để soi lại. Cũng vậy, hãy soi xét đi soi xét lại rồi mới làm việc bằng thân, bằng lời, bằng ý: việc này có làm hại mình, hại người, hại cả hai không?
+  - **Trích dẫn:** MN 61 · Majjhima Nikāya 61 · Ambalaṭṭhikarāhulovādasutta
+  - **Chú giải:** Pali lược: chỉ giữ ba vế tự hại/hại người/hại cả hai của thân nghiệp.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn63#1** — Tiểu Kinh Mālunkyāputta · MN 63 · Level 1
+  - **Pali:** Seyyathāpi, mālukyaputta, puriso sallena viddho assa savisena gāḷhapalepanena. Tassa mittāmaccā ñātisālohitā bhisakkaṃ sallakattaṃ upaṭṭhapeyyuṃ. So evaṃ vadeyya – ‘na tāvāhaṃ imaṃ sallaṃ āharissāmi yāva na taṃ purisaṃ jānāmi yenamhi viddho, khattiyo vā brāhmaṇo vā vesso vā suddo vā’ti; … abyākatameva taṃ, mālukyaputta, tathāgatena assa, atha so puggalo kālaṅkareyya.
+  - **Việt:** Ví dụ mũi tên tẩm độc: người bị trúng tên, bà con mời thầy thuốc đến, nhưng người ấy nói: “Tôi chưa cho rút tên ra khi chưa biết ai bắn — giai cấp gì, tên họ gì, cao hay thấp, da màu gì, ở làng nào…” Người ấy sẽ chết trước khi biết được những điều đó.
+  - **Trích dẫn:** MN 63 · Majjhima Nikāya 63 · Cūḷamālukyasutta
+  - **Chú giải:** Ví dụ trong kinh dài hơn (dây cung, tên, lông…); trích phần đầu và tóm ý trong diễn ý.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn63#2** — Tiểu Kinh Mālunkyāputta · MN 63 · Level 2
+  - **Pali:** Kasmā cetaṃ, mālukyaputta, mayā abyākataṃ? Na hetaṃ, mālukyaputta, atthasaṃhitaṃ na ādibrahmacariyakaṃ na nibbidāya na virāgāya na nirodhāya na upasamāya na abhiññāya na sambodhāya na nibbānāya saṃvattati. Tasmā taṃ mayā abyākataṃ.
+  - **Việt:** Vì sao Ta không trả lời những câu hỏi như thế giới thường còn hay vô thường? Vì chúng không đem lại lợi ích, không phải căn bản của phạm hạnh, không đưa đến nhàm chán, ly tham, đoạn diệt, an tịnh, thắng trí, giác ngộ, Niết-bàn.
+  - **Trích dẫn:** MN 63 · Majjhima Nikāya 63 · Cūḷamālukyasutta
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn63#3** — Tiểu Kinh Mālunkyāputta · MN 63 · Level 3
+  - **Pali:** Tasmātiha, mālukyaputta, abyākatañca me abyākatato dhāretha; byākatañca me byākatato dhāretha. … Kiñca, mālukyaputta, mayā byākataṃ? ‘Idaṃ dukkha’nti, mālukyaputta, mayā byākataṃ; ‘ayaṃ dukkhasamudayo’ti – mayā byākataṃ; ‘ayaṃ dukkhanirodho’ti – mayā byākataṃ; ‘ayaṃ dukkhanirodhagāminī paṭipadā’ti – mayā byākataṃ.
+  - **Việt:** Vậy hãy ghi nhớ điều Ta không giải đáp là điều không giải đáp, điều Ta đã giải đáp là điều đã giải đáp. Điều Ta đã giải đáp là: đây là khổ, đây là nguyên nhân của khổ, đây là sự diệt khổ, đây là con đường đưa đến diệt khổ.
+  - **Trích dẫn:** MN 63 · Majjhima Nikāya 63 · Cūḷamālukyasutta
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn86#1** — Kinh Aṅgulimāla · MN 86 · Level 1
+  - **Pali:** “Ṭhito ahaṃ aṅgulimāla sabbadā, Sabbesu bhūtesu nidhāya daṇḍaṃ; Tuvañca pāṇesu asaññatosi, Tasmā ṭhitohaṃ tuvamaṭṭhitosī”ti.
+  - **Việt:** Aṅgulimāla đuổi theo mà không kịp, gọi Đức Phật dừng lại. Ngài đáp: “Này Aṅgulimāla, Ta luôn dừng lại, đã buông bỏ gậy gộc với mọi loài; còn ngươi không tự chế với chúng sinh — vì vậy Ta đã dừng, ngươi chưa dừng.”
+  - **Trích dẫn:** MN 86 · Majjhima Nikāya 86 · Aṅgulimālasutta
+  - **Chú giải:** Ngữ cảnh “đuổi không kịp” lấy từ văn xuôi trước bài kệ.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn86#2** — Kinh Aṅgulimāla · MN 86 · Level 2
+  - **Pali:** “Yatohaṃ, bhagini, ariyāya jātiyā jāto, nābhijānāmi sañcicca pāṇaṃ jīvitā voropetā, tena saccena sotthi te hotu, sotthi gabbhassā”ti. … Atha khvāssā itthiyā sotthi ahosi, sotthi gabbhassa.
+  - **Việt:** Tôn giả Aṅgulimāla nói lời chân thật với người phụ nữ khó sinh: “Thưa chị, từ khi tôi sinh vào dòng Thánh, tôi không nhớ đã cố ý giết hại sinh mạng nào. Do lời chân thật này, mong chị được an lành, thai nhi được an lành.” Người mẹ và đứa bé đều được an lành.
+  - **Trích dẫn:** MN 86 · Majjhima Nikāya 86 · Aṅgulimālasutta
+  - **Chú giải:** Lời chân thật của Aṅgulimāla được dùng làm Paritta (Aṅgulimāla paritta). Trích lần nói thứ hai (lời Tôn giả nói với người phụ nữ).
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn86#3** — Kinh Aṅgulimāla · MN 86 · Level 3
+  - **Pali:** ‘Yo pubbeva pamajjitvā, pacchā so nappamajjati; Somaṃ lokaṃ pabhāseti, abbhā muttova candimā. Yassa pāpaṃ kataṃ kammaṃ, kusalena pidhīyati; Somaṃ lokaṃ pabhāseti, abbhā muttova candimā’.
+  - **Việt:** Lời cảm hứng của Tôn giả Aṅgulimāla: Ai trước kia buông lung, sau không buông lung nữa, người ấy soi sáng thế gian như trăng thoát khỏi mây. Ai có nghiệp ác đã làm, nay được thiện nghiệp che lấp, người ấy soi sáng thế gian như trăng thoát khỏi mây.
+  - **Trích dẫn:** MN 86 · Majjhima Nikāya 86 · Aṅgulimālasutta
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn118#1** — Kinh Nhập Tức Xuất Tức Niệm · MN 118 · Level 1
+  - **Pali:** Idha, bhikkhave, bhikkhu araññagato vā rukkhamūlagato vā suññāgāragato vā nisīdati pallaṅkaṃ ābhujitvā ujuṃ kāyaṃ paṇidhāya parimukhaṃ satiṃ upaṭṭhapetvā. So satova assasati satova passasati.
+  - **Việt:** Vị tỳ-khưu đi vào rừng, đến gốc cây hay chỗ vắng, ngồi kiết-già, giữ thân thẳng, an trú chánh niệm trước mặt. Chánh niệm, vị ấy thở vào; chánh niệm, vị ấy thở ra.
+  - **Trích dẫn:** MN 118 · Majjhima Nikāya 118 · Ānāpānassatisutta
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn118#2** — Kinh Nhập Tức Xuất Tức Niệm · MN 118 · Level 2
+  - **Pali:** Dīghaṃ vā assasanto ‘dīghaṃ assasāmī’ti pajānāti, dīghaṃ vā passasanto ‘dīghaṃ passasāmī’ti pajānāti; rassaṃ vā assasanto ‘rassaṃ assasāmī’ti pajānāti, rassaṃ vā passasanto ‘rassaṃ passasāmī’ti pajānāti; ‘sabbakāyapaṭisaṃvedī assasissāmī’ti sikkhati, ‘sabbakāyapaṭisaṃvedī passasissāmī’ti sikkhati; ‘passambhayaṃ kāyasaṅkhāraṃ assasissāmī’ti sikkhati, ‘passambhayaṃ kāyasaṅkhāraṃ passasissāmī’ti sikkhati.
+  - **Việt:** Thở vào dài, biết rõ “tôi thở vào dài”; thở ra dài, biết rõ “tôi thở ra dài”; thở vào ngắn, thở ra ngắn cũng biết rõ như vậy. Vị ấy tập: “Cảm giác toàn thân, tôi thở vào, thở ra”; “An tịnh thân hành, tôi thở vào, thở ra.”
+  - **Trích dẫn:** MN 118 · Majjhima Nikāya 118 · Ānāpānassatisutta
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn118#3** — Kinh Nhập Tức Xuất Tức Niệm · MN 118 · Level 3
+  - **Pali:** ‘Aniccānupassī assasissāmī’ti sikkhati, ‘aniccānupassī passasissāmī’ti sikkhati; ‘virāgānupassī assasissāmī’ti sikkhati, ‘virāgānupassī passasissāmī’ti sikkhati; ‘nirodhānupassī assasissāmī’ti sikkhati, ‘nirodhānupassī passasissāmī’ti sikkhati; ‘paṭinissaggānupassī assasissāmī’ti sikkhati, ‘paṭinissaggānupassī passasissāmī’ti sikkhati. Evaṃ bhāvitā kho, bhikkhave, ānāpānassati evaṃ bahulīkatā mahapphalā hoti mahānisaṃsā.
+  - **Việt:** Bốn bước sau cùng: vị ấy tập thở vào, thở ra quán vô thường; quán ly tham; quán đoạn diệt; quán từ bỏ. Tu tập như vậy, niệm hơi thở vào ra có quả lớn, lợi ích lớn.
+  - **Trích dẫn:** MN 118 · Majjhima Nikāya 118 · Ānāpānassatisutta
+  - **Chú giải:** Trùng kinh với dc13 L3 (MN 118) nhưng khác đoạn: dc13 nói chuỗi niệm hơi thở → niệm xứ → giác chi; ở đây là 4 bước quán cuối.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn131#1** — Kinh Nhất Dạ Hiền Giả · MN 131 · Level 1
+  - **Pali:** Atītaṃ nānvāgameyya, nappaṭikaṅkhe anāgataṃ; Yadatītaṃ pahīnaṃ taṃ, appattañca anāgataṃ.
+  - **Việt:** Không truy tìm quá khứ, không ước vọng tương lai. Quá khứ đã qua rồi, tương lai thì chưa đến.
+  - **Trích dẫn:** MN 131 · Majjhima Nikāya 131 · Bhaddekarattasutta
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn131#2** — Kinh Nhất Dạ Hiền Giả · MN 131 · Level 2
+  - **Pali:** Paccuppannañca yo dhammaṃ, tattha tattha vipassati; Asaṃhīraṃ asaṃkuppaṃ, taṃ vidvā manubrūhaye.
+  - **Việt:** Chỉ có pháp hiện tại, ngay tại chỗ này, quán chiếu cho tỏ tường — không lay động, không dao động; biết vậy, người trí hãy tu tập.
+  - **Trích dẫn:** MN 131 · Majjhima Nikāya 131 · Bhaddekarattasutta
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn131#3** — Kinh Nhất Dạ Hiền Giả · MN 131 · Level 3
+  - **Pali:** ‘Ajjeva kiccamātappaṃ, ko jaññā maraṇaṃ suve; Na hi no saṅgaraṃ tena, mahāsenena maccunā. Evaṃ vihāriṃ ātāpiṃ, ahorattamatanditaṃ; Taṃ ve bhaddekarattoti, santo ācikkhate muni’.
+  - **Việt:** Hôm nay phải nhiệt tâm, ai biết được ngày mai có chết hay không? Không ai có thể mặc cả với đại quân của thần chết. Ai sống nhiệt tâm như vậy, ngày đêm không mỏi mệt, bậc an tịnh gọi người ấy là “Nhất dạ hiền giả” — người có một đêm hiền thiện.
+  - **Trích dẫn:** MN 131 · Majjhima Nikāya 131 · Bhaddekarattasutta
+  - **Chú giải:** Tên kinh “Bhaddekaratta”: dịch truyền thống “Nhất dạ hiền giả”; nghĩa gần “một đêm (ngày) hiền thiện / an lành”.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn135#1** — Tiểu Kinh Nghiệp Phân Biệt · MN 135 · Level 1
+  - **Pali:** Idha, māṇava, ekacco itthī vā puriso vā pāṇātipātī hoti luddo lohitapāṇi hatapahate niviṭṭho adayāpanno pāṇabhūtesu. … sace manussattaṃ āgacchati yattha yattha paccājāyati appāyuko hoti. … pāṇātipātaṃ pahāya pāṇātipātā paṭivirato hoti nihitadaṇḍo nihitasattho, lajjī dayāpanno sabbapāṇabhūtahitānukampī viharati. … sace manussattaṃ āgacchati yattha yattha paccājāyati dīghāyuko hoti.
+  - **Việt:** Người sát sinh, tàn bạo, tay vấy máu, không thương xót chúng sinh — nếu tái sinh làm người thì đoản mệnh. Người từ bỏ sát sinh, buông gậy bỏ dao, biết hổ thẹn, thương xót mọi loài — nếu tái sinh làm người thì sống lâu.
+  - **Trích dẫn:** MN 135 · Majjhima Nikāya 135 · Cūḷakammavibhaṅgasutta
+  - **Chú giải:** Trùng kinh với dc9 L3 (MN 135) nhưng khác đoạn: dc9 là câu tổng quát “chúng sinh là chủ của nghiệp”; ở đây là cặp nhân–quả cụ thể. Pali lược phần lặp “so tena kammena…”.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn135#2** — Tiểu Kinh Nghiệp Phân Biệt · MN 135 · Level 2
+  - **Pali:** Idha, māṇava, ekacco itthī vā puriso vā kodhano hoti upāyāsabahulo. Appampi vutto samāno abhisajjati kuppati byāpajjati patiṭṭhīyati kopañca dosañca appaccayañca pātukaroti. … sace manussattaṃ āgacchati yattha yattha paccājāyati dubbaṇṇo hoti. … Idha pana, māṇava, ekacco itthī vā puriso vā akkodhano hoti anupāyāsabahulo; bahumpi vutto samāno nābhisajjati na kuppati na byāpajjati na patiṭṭhīyati na kopañca dosañca appaccayañca pātukaroti. … sace manussattaṃ āgacchati yattha yattha paccājāyati pāsādiko hoti.
+  - **Việt:** Người hay giận, nhiều phiền não, bị nói chút ít đã bực tức, nổi nóng, sinh oán — nếu tái sinh làm người thì xấu xí. Người không giận, bị nói nhiều cũng không bực tức — nếu tái sinh làm người thì đẹp đẽ, dễ nhìn.
+  - **Trích dẫn:** MN 135 · Majjhima Nikāya 135 · Cūḷakammavibhaṅgasutta
+  - **Chú giải:** Pali lược công thức lặp; câu “bahumpi vutto samāno nābhisajjati” bị cắt sau động từ đầu.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn135#3** — Tiểu Kinh Nghiệp Phân Biệt · MN 135 · Level 3
+  - **Pali:** Ekacco itthī vā puriso vā samaṇaṃ vā brāhmaṇaṃ vā upasaṅkamitvā paripucchitā hoti – ‘kiṃ, bhante, kusalaṃ, kiṃ akusalaṃ; kiṃ sāvajjaṃ, kiṃ anavajjaṃ; kiṃ sevitabbaṃ, kiṃ na sevitabbaṃ; kiṃ me karīyamānaṃ dīgharattaṃ ahitāya dukkhāya hoti, kiṃ vā pana me karīyamānaṃ dīgharattaṃ hitāya sukhāya hotī’ti? … sace manussattaṃ āgacchati yattha yattha paccājāyati mahāpañño hoti.
+  - **Việt:** Người đến gặp sa-môn, bà-la-môn mà hỏi: “Thưa ngài, thế nào là thiện, thế nào là bất thiện? Điều gì có tội, điều gì không có tội? Điều gì nên thực hành, điều gì không nên thực hành? Làm gì sẽ đem lại bất hạnh, đau khổ lâu dài, hay lợi ích, an lạc lâu dài?” — nếu tái sinh làm người thì có đại trí tuệ.
+  - **Trích dẫn:** MN 135 · Majjhima Nikāya 135 · Cūḷakammavibhaṅgasutta
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
