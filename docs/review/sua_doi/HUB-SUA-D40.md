@@ -155,6 +155,11 @@
 
 ## Không đổi (đã xét, giữ theo D40)
 
+> **Thầy xác nhận lại (2026-12-12, sau khi áp):** Thầy gửi nhầm danh sách “nên duyệt” của bảng cũ theo D39 (`d422120`):
+> snp2.1#1–3 “được sống chơn hạnh phúc”, dn16#3 “chớ có phóng dật”, mn2#2 “nhờ tri kiến”, mn10#1 “chánh trí”, dc13#3 “minh giải thoát”
+> (cùng dn31#1, mn7#1, hai dòng này đã đúng như vậy). HUB hỏi lại. Thầy chọn **“Giữ bản D40 đã áp”** và ghi: *“ưu tiên gốc pali. như đã
+> thống nhất cãy tôi nhầm”*. Vì vậy không đổi thêm dòng nào; các dòng dưới đây giữ nguyên.
+
 Các dòng ở §2b/§2c của `HUB-TONG-HOP-THUAT-NGU.md` giữ nguyên chữ: snp2.4#10 (Nhiệt tâm), snp2.1#1–3 (an lành), an3.65 (Kesamutta),
 dn16#1 (hòn đảo), dn31#3 (hồi hướng phước), mn10#1 (chánh đạo), dc13#3 (minh và giải thoát), an10.60#2–3, dn13#3, mn7#2, mn26#3, dc2#1.
 mn118#3 bỏ khỏi danh sách (cụm từ không có trên thẻ).

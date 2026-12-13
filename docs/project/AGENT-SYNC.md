@@ -298,3 +298,6 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
   hình Nguồn, thư xin phép, `KIEM_TRA_GIAY_PHEP_v1.md`). **Vết sửa:** `docs/review/sua_doi/HUB-SUA-D40.md` (chữ cũ nguyên văn,
   căn cứ, cách hoàn lại); commit trước khi sửa `cbe1c05`, commit áp `aebb7cf`. Mở **THƯ-23** (`CONTENT-023-HOIDONG-V6A`) và **THƯ-24**
   (`CONTENT-024-HOIDONG-V6B`): Hội đồng vòng 6 chấm 6 dòng (`docs/review/vong6_danh_sach.txt`).
+- 2026-12-12 · HUB · Thầy gửi danh sách “nên duyệt” của bảng cũ D39 (snp2.1#1–3, dn16#3, mn2#2, mn10#1, dc13#3 theo Minh Châu). HUB hỏi
+  lại vì ngược bản D40 đã áp; Thầy chọn **giữ bản D40**: “ưu tiên gốc pali. như đã thống nhất cãy tôi nhầm”. Không đổi dữ liệu; ghi vào
+  `docs/review/sua_doi/HUB-SUA-D40.md`.
