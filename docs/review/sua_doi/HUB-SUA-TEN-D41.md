@@ -77,7 +77,9 @@ Thi-ca-la-việt* (không đổi thành “Kinh Siṅgāla”). 32 tên GIỮ c�
 
 ## 6. Hoàn lại
 
-- **Cả đợt:** `git revert <commit nghiệm thu này>`. Sau phát hành, SHA trên `main` ghi ở `docs/project/AGENT-SYNC.md`.
+- **Cả đợt:** commit nghiệm thu trên `main` là **`cc5bf91`** (PR #63, phát hành 2026-12-24; trên HUB cũ là `ee7a5c7`).
+  `git revert cc5bf91` hoàn lại cả 13 tên, mn28#2 và 13 clip; commit này cũng chứa sổ nghiệm thu #62/#59 — nếu chỉ muốn lùi tên thì
+  dùng cách “Từng tên” dưới đây, hoặc `git checkout cc5bf91~1 -- assets/data assets/audio docs/audio` rồi chạy các cổng.
   Revert xong thì chạy `python3 tool/audio_kit.py status --kiem`: 13 clip tên sẽ trở lại bản cũ cùng commit.
 - **Từng tên:** chép tên cũ ở bảng §1 vào `name_vi` (JSON + CSV). Thu lại `<bit>_name_vi` bằng `audio_kit.py batches name_vi`, rồi
   `split`. Tăng `index.json` version.
