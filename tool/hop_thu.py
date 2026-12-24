@@ -9,7 +9,7 @@ tới một việc đã có người làm hoặc một thư mẫu chưa điền.
   python3 tool/hop_thu.py --trong           # agent: liệt kê thư 📬 còn trống
   python3 tool/hop_thu.py --xem THƯ-01      # agent: in nguyên một thư (hoặc --xem <MÃ>)
 
---trong / --xem đọc từ origin/arena/fbcf9af0-microgems (git show) nếu có, vì worktree
+--trong / --xem đọc từ origin/arena/6b629a34-microgems (git show) nếu có, vì worktree
 của một phiên mới đứng trên main và có thể cũ hàng giờ. Thêm --nguon local để đọc
 worktree. --kiem mặc định đọc worktree (CI đã checkout đúng commit).
 
@@ -35,7 +35,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-HUB = "arena/fbcf9af0-microgems"
+HUB = "arena/6b629a34-microgems"
 MAILBOX = "docs/project/MAILBOX.md"
 SYNC = "docs/project/AGENT-SYNC.md"
 LANES = "docs/project/lanes"

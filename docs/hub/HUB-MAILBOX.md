@@ -4,7 +4,7 @@
 
 > **Nguồn mẫu:** phần giao thức dưới đây chép từ `Pabhassaracitto/microview` main `b574823`
 > (`docs/hub/HUB-MAILBOX.md`), chỉ đổi `repo=`/`peers=` và mã việc nội bộ theo quy ước
-> MicroGems. Cổng của MicroGems là HUB `arena/fbcf9af0-microgems`; thư HUB lên `main` theo
+> MicroGems. Cổng của MicroGems là HUB `arena/6b629a34-microgems`; thư HUB lên `main` theo
 > nhịp phát hành để đối tác đọc được qua API `ref=main`.
 
 > **Dùng để làm gì:** trao đổi thông tin, **kế thừa skill của nhau**, hỏi đáp
@@ -97,7 +97,7 @@ Thư mới lấy số kế tiếp chưa dùng ở cả ba hòm, để trích d�
   nay đã khắc phục bằng file này.
 
 **2. Tên repo chính thức:** `Pabhassaracitto/microgems` (chữ thường). Nhánh cổng (HUB):
-`arena/fbcf9af0-microgems`. Agent PR vào HUB; HUB phát hành lên `main` bằng rebase-merge.
+`arena/6b629a34-microgems`. Agent PR vào HUB; HUB phát hành lên `main` bằng rebase-merge.
 
 **3. Cơ chế cũ của MicroGems và đối chiếu SKILL-002.**
 MicroGems đã kế thừa ý tưởng `hop_thu.py` của In4Up nhưng viết lại cho sổ của mình

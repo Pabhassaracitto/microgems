@@ -4,7 +4,7 @@
 
 > Bản nháp để học giả Pali và Thầy (PO) ký. Công cụ này **không ký thay ai, không đổi nội dung**: nguyên văn Pali xuất **không đổi một chữ** so với `assets/data/*.json`.
 
-> Xuất ngày 2026-12-13 · commit Git đã xuất: `67c2fd7` · phiên bản gói: `index.json` version 21 (49 Bit) · test: `python3 tool/test_xuat_verified.py`
+> Xuất ngày 2026-12-24 · commit Git đã xuất: `d1ebd47` · phiên bản gói: `index.json` version 22 (49 Bit) · test: `python3 tool/test_xuat_verified.py`
 
 > Dữ liệu được đọc ở commit ghi trên; file này nằm trong commit sinh ra ngay sau đó, dữ liệu không đổi.
 
@@ -34,7 +34,7 @@ Không có dòng nào lệch: cả 154 dòng đều KHỚP.
 
 ## Nội dung 154 level (thứ tự theo `assets/data/index.json`)
 
-### snp2.4#1 — Maṅgala Sutta / Kinh Hạnh Phúc
+### snp2.4#1 — Maṅgala Sutta / Kinh Điềm Lành
 
 - Trích dẫn: `Sn 2.4` — Sutta Nipāta 2.4, kệ 261 (CST) · Khuddakapāṭha 5
 - File CST + đoạn: `s0501m · 1/1 đoạn`
@@ -54,7 +54,7 @@ Kinh do Đức Phật thuyết tại Jetavana (Kỳ Viên), thành Sāvatthī, �
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### snp2.4#2 — Maṅgala Sutta / Kinh Hạnh Phúc
+### snp2.4#2 — Maṅgala Sutta / Kinh Điềm Lành
 
 - Trích dẫn: `Sn 2.4` — Sutta Nipāta 2.4, kệ 262 (CST) · Khuddakapāṭha 5
 - File CST + đoạn: `s0501m · 1/1 đoạn`
@@ -74,7 +74,7 @@ Không gần gũi kẻ ngu, thân cận bậc trí, và tôn kính những vị 
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### snp2.4#3 — Maṅgala Sutta / Kinh Hạnh Phúc
+### snp2.4#3 — Maṅgala Sutta / Kinh Điềm Lành
 
 - Trích dẫn: `Sn 2.4` — Sutta Nipāta 2.4, kệ 263 (CST) · Khuddakapāṭha 5
 - File CST + đoạn: `s0501m · 1/1 đoạn`
@@ -94,7 +94,7 @@ Sống ở nơi thích hợp, đã tạo phước từ trước, và tự hướ
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### snp2.4#4 — Maṅgala Sutta / Kinh Hạnh Phúc
+### snp2.4#4 — Maṅgala Sutta / Kinh Điềm Lành
 
 - Trích dẫn: `Sn 2.4` — Sutta Nipāta 2.4, kệ 264 (CST) · Khuddakapāṭha 5
 - File CST + đoạn: `s0501m · 1/1 đoạn`
@@ -114,7 +114,7 @@ Học rộng, có nghề nghiệp, khéo rèn luyện kỷ luật, và nói lờ
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### snp2.4#5 — Maṅgala Sutta / Kinh Hạnh Phúc
+### snp2.4#5 — Maṅgala Sutta / Kinh Điềm Lành
 
 - Trích dẫn: `Sn 2.4` — Sutta Nipāta 2.4, kệ 265 (CST) · Khuddakapāṭha 5
 - File CST + đoạn: `s0501m · 1/1 đoạn`
@@ -134,7 +134,7 @@ Phụng dưỡng cha mẹ, chăm lo vợ con, và làm việc không rối ren �
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### snp2.4#6 — Maṅgala Sutta / Kinh Hạnh Phúc
+### snp2.4#6 — Maṅgala Sutta / Kinh Điềm Lành
 
 - Trích dẫn: `Sn 2.4` — Sutta Nipāta 2.4, kệ 266 (CST) · Khuddakapāṭha 5
 - File CST + đoạn: `s0501m · 1/1 đoạn`
@@ -154,7 +154,7 @@ Bố thí, sống đúng theo Pháp, giúp đỡ thân quyến, và làm những
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### snp2.4#7 — Maṅgala Sutta / Kinh Hạnh Phúc
+### snp2.4#7 — Maṅgala Sutta / Kinh Điềm Lành
 
 - Trích dẫn: `Sn 2.4` — Sutta Nipāta 2.4, kệ 267 (CST) · Khuddakapāṭha 5
 - File CST + đoạn: `s0501m · 1/1 đoạn`
@@ -174,7 +174,7 @@ Xa lánh và từ bỏ điều ác, chế ngự việc uống rượu, và khôn
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### snp2.4#8 — Maṅgala Sutta / Kinh Hạnh Phúc
+### snp2.4#8 — Maṅgala Sutta / Kinh Điềm Lành
 
 - Trích dẫn: `Sn 2.4` — Sutta Nipāta 2.4, kệ 268 (CST) · Khuddakapāṭha 5
 - File CST + đoạn: `s0501m · 1/1 đoạn`
@@ -194,7 +194,7 @@ Tôn kính, khiêm nhường, biết đủ, biết ơn, và nghe Pháp đúng th
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### snp2.4#9 — Maṅgala Sutta / Kinh Hạnh Phúc
+### snp2.4#9 — Maṅgala Sutta / Kinh Điềm Lành
 
 - Trích dẫn: `Sn 2.4` — Sutta Nipāta 2.4, kệ 269 (CST) · Khuddakapāṭha 5
 - File CST + đoạn: `s0501m · 1/1 đoạn`
@@ -214,7 +214,7 @@ Nhẫn nại, dễ dạy, được gặp các bậc sa-môn, và đàm luận v�
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### snp2.4#10 — Maṅgala Sutta / Kinh Hạnh Phúc
+### snp2.4#10 — Maṅgala Sutta / Kinh Điềm Lành
 
 - Trích dẫn: `Sn 2.4` — Sutta Nipāta 2.4, kệ 270–272 (CST) · Khuddakapāṭha 5
 - File CST + đoạn: `s0501m · 1/1 đoạn`
@@ -348,7 +348,7 @@ Bất cứ sắc nào — quá khứ, vị lai, hiện tại, trong hay ngoài, 
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### sn35.28#1 — Āditta Sutta (Ādittapariyāya) / Kinh Lửa Cháy
+### sn35.28#1 — Āditta Sutta (Ādittapariyāya) / Kinh Bị Bốc Cháy
 
 - Trích dẫn: `SN 35.28` — Saṃyutta Nikāya 35.28 · Saḷāyatanasaṃyutta
 - File CST + đoạn: `s0304m · 1/1 đoạn`
@@ -367,7 +367,7 @@ Này các tỳ-khưu, tất cả đều bốc cháy. Mắt, các sắc, nhãn th
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### sn35.28#2 — Āditta Sutta (Ādittapariyāya) / Kinh Lửa Cháy
+### sn35.28#2 — Āditta Sutta (Ādittapariyāya) / Kinh Bị Bốc Cháy
 
 - Trích dẫn: `SN 35.28` — Saṃyutta Nikāya 35.28 · Saḷāyatanasaṃyutta
 - File CST + đoạn: `s0304m · 2/2 đoạn`
@@ -386,7 +386,7 @@ Cháy bởi gì? Cháy bởi lửa tham, lửa sân, lửa si; cháy bởi sanh,
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### sn35.28#3 — Āditta Sutta (Ādittapariyāya) / Kinh Lửa Cháy
+### sn35.28#3 — Āditta Sutta (Ādittapariyāya) / Kinh Bị Bốc Cháy
 
 - Trích dẫn: `SN 35.28` — Saṃyutta Nikāya 35.28 · Saḷāyatanasaṃyutta
 - File CST + đoạn: `s0304m · 3/3 đoạn`
@@ -405,7 +405,7 @@ Thấy vậy, vị Thánh đệ tử nhàm chán mắt, các sắc, nhãn thức
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### snp2.1#1 — Ratana Sutta / Kinh Châu Báu (Tam Bảo)
+### snp2.1#1 — Ratana Sutta / Kinh Châu Báu
 
 - Trích dẫn: `Sn 2.1` — Sutta Nipāta 2.1, kệ 226 (CST) · Khuddakapāṭha 6
 - File CST + đoạn: `s0501m · 1/1 đoạn`
@@ -424,7 +424,7 @@ Bất cứ tài sản nào ở đời này hay đời sau, hay châu báu quý n
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### snp2.1#2 — Ratana Sutta / Kinh Châu Báu (Tam Bảo)
+### snp2.1#2 — Ratana Sutta / Kinh Châu Báu
 
 - Trích dẫn: `Sn 2.1` — Sutta Nipāta 2.1, kệ 227 (CST) · Khuddakapāṭha 6
 - File CST + đoạn: `s0501m · 1/1 đoạn`
@@ -443,7 +443,7 @@ Sự đoạn tận, ly tham, bất tử, thù thắng mà bậc Thích-ca Mâu-n
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### snp2.1#3 — Ratana Sutta / Kinh Châu Báu (Tam Bảo)
+### snp2.1#3 — Ratana Sutta / Kinh Châu Báu
 
 - Trích dẫn: `Sn 2.1` — Sutta Nipāta 2.1, kệ 229 (CST) · Khuddakapāṭha 6
 - File CST + đoạn: `s0501m · 1/1 đoạn`
@@ -462,7 +462,7 @@ Tám hạng người được bậc thiện nhân tán thán, hợp thành bốn
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### snp1.8#1 — Karaṇīya Metta Sutta / Kinh Từ Bi
+### snp1.8#1 — Karaṇīya Metta Sutta / Kinh Lòng Từ
 
 - Trích dẫn: `Sn 1.8` — Sutta Nipāta 1.8, kệ 143–144 · Khuddakapāṭha 9 (CST)
 - File CST + đoạn: `s0501m · 1/1 đoạn`
@@ -481,7 +481,7 @@ Người khéo léo trong điều lợi ích, muốn đạt đến cảnh giới
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### snp1.8#2 — Karaṇīya Metta Sutta / Kinh Từ Bi
+### snp1.8#2 — Karaṇīya Metta Sutta / Kinh Lòng Từ
 
 - Trích dẫn: `Sn 1.8` — Sutta Nipāta 1.8, kệ 145–147 · Khuddakapāṭha 9 (CST)
 - File CST + đoạn: `s0501m · 1/1 đoạn`
@@ -500,7 +500,7 @@ Không làm điều sai quấy dù nhỏ mà bậc trí có thể chê trách. N
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### snp1.8#3 — Karaṇīya Metta Sutta / Kinh Từ Bi
+### snp1.8#3 — Karaṇīya Metta Sutta / Kinh Lòng Từ
 
 - Trích dẫn: `Sn 1.8` — Sutta Nipāta 1.8, kệ 149–150 · Khuddakapāṭha 9 (CST)
 - File CST + đoạn: `s0501m · 1/1 đoạn`
@@ -918,7 +918,7 @@ Ba chi cuối: ăn một bữa, không ăn ban đêm và sai giờ; tránh ca, m
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### dc4#1 — Cattāri ariyasaccāni / Tứ Diệu Đế
+### dc4#1 — Cattāri ariyasaccāni / Bốn Thánh Đế
 
 - Trích dẫn: `SN 56.21` — Saṃyutta Nikāya 56.21 · Koṭigāmasutta
 - File CST + đoạn: `s0305m · 2/2 đoạn`
@@ -937,7 +937,7 @@ Catunnaṃ, bhikkhave, ariyasaccānaṃ ananubodhā appaṭivedhā evamidaṃ d�
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### dc4#2 — Cattāri ariyasaccāni / Tứ Diệu Đế
+### dc4#2 — Cattāri ariyasaccāni / Bốn Thánh Đế
 
 - Trích dẫn: `SN 56.11` — Saṃyutta Nikāya 56.11 · Dhammacakkappavattanasutta
 - File CST + đoạn: `s0305m · 5/5 đoạn`
@@ -956,7 +956,7 @@ Mỗi Thánh đế có một việc cần làm: Khổ cần được hiểu tr�
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### dc4#3 — Cattāri ariyasaccāni / Tứ Diệu Đế
+### dc4#3 — Cattāri ariyasaccāni / Bốn Thánh Đế
 
 - Trích dẫn: `SN 56.31` — Saṃyutta Nikāya 56.31 · Sīsapāvanasutta
 - File CST + đoạn: `s0305m · 2/2 đoạn`
@@ -975,7 +975,7 @@ Những điều Ta đã trực tiếp biết mà chưa tuyên thuyết còn nhi�
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### dc5#1 — Ariya aṭṭhaṅgika magga / Bát Chánh Đạo
+### dc5#1 — Ariya aṭṭhaṅgika magga / Thánh Đạo Tám Ngành
 
 - Trích dẫn: `SN 45.8` — Saṃyutta Nikāya 45.8 · Vibhaṅgasutta
 - File CST + đoạn: `s0305m · 2/2 đoạn`
@@ -994,7 +994,7 @@ Nhóm tuệ. Chánh kiến là hiểu biết về khổ, về nguyên nhân củ
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### dc5#2 — Ariya aṭṭhaṅgika magga / Bát Chánh Đạo
+### dc5#2 — Ariya aṭṭhaṅgika magga / Thánh Đạo Tám Ngành
 
 - Trích dẫn: `SN 45.8` — Saṃyutta Nikāya 45.8 · Vibhaṅgasutta
 - File CST + đoạn: `s0305m · 3/3 đoạn`
@@ -1013,7 +1013,7 @@ Nhóm giới. Chánh ngữ là tránh nói dối, nói chia rẽ, nói thô ác 
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### dc5#3 — Ariya aṭṭhaṅgika magga / Bát Chánh Đạo
+### dc5#3 — Ariya aṭṭhaṅgika magga / Thánh Đạo Tám Ngành
 
 - Trích dẫn: `SN 45.8` — Saṃyutta Nikāya 45.8 · Vibhaṅgasutta
 - File CST + đoạn: `s0305m · 4/4 đoạn`
@@ -1146,7 +1146,7 @@ Sắc như đống bọt, thọ như bong bóng nước, tưởng như ảo ản
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### dc8#1 — Paṭiccasamuppāda / Thập Nhị Nhân Duyên
+### dc8#1 — Paṭiccasamuppāda / Duyên Khởi
 
 - Trích dẫn: `SN 12.21` — Saṃyutta Nikāya 12.21 · Dasabalasutta
 - File CST + đoạn: `s0302m · 1/1 đoạn`
@@ -1165,7 +1165,7 @@ Nguyên lý duyên khởi: cái này có thì cái kia có; cái này sinh thì 
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### dc8#2 — Paṭiccasamuppāda / Thập Nhị Nhân Duyên
+### dc8#2 — Paṭiccasamuppāda / Duyên Khởi
 
 - Trích dẫn: `SN 12.1` — Saṃyutta Nikāya 12.1 · Paṭiccasamuppādasutta
 - File CST + đoạn: `s0302m · 1/1 đoạn`
@@ -1184,7 +1184,7 @@ Chiều sinh khởi: vô minh duyên hành, hành duyên thức, thức duyên d
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### dc8#3 — Paṭiccasamuppāda / Thập Nhị Nhân Duyên
+### dc8#3 — Paṭiccasamuppāda / Duyên Khởi
 
 - Trích dẫn: `SN 12.1` — Saṃyutta Nikāya 12.1 · Paṭiccasamuppādasutta
 - File CST + đoạn: `s0302m · 2/2 đoạn`
@@ -1359,7 +1359,7 @@ Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: _____________________
 
 - Trích dẫn: `AN 3.65` — Aṅguttara Nikāya 3.65 · Kesamuttisutta
 - File CST + đoạn: `s0402m2 · 1/1 đoạn`
-- Trạng thái QA: `self_checked`
+- Trạng thái QA: `peer_reviewed` (Hội đồng AI Arena (2 mô hình))
 - Kết quả máy kiểm: KHỚP
 
 **Pali (nguyên văn, không đổi một chữ):**
@@ -1568,7 +1568,7 @@ Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: _____________________
 
 - Trích dẫn: `MN 2` — Majjhima Nikāya 2 · Sabbāsavasutta
 - File CST + đoạn: `s0201m · 1/1 đoạn`
-- Trạng thái QA: `self_checked`
+- Trạng thái QA: `peer_reviewed` (Hội đồng AI Arena (2 mô hình))
 - Kết quả máy kiểm: KHỚP
 
 **Pali (nguyên văn, không đổi một chữ):**
@@ -1602,11 +1602,11 @@ Paṭisaṅkhā yoniso cīvaraṃ paṭisevati – ‘yāvadeva sītassa paṭig
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### mn7#1 — Vatthūpama Sutta / Kinh Ví Dụ Tấm Vải
+### mn7#1 — Vatthūpama Sutta / Kinh Tấm Vải
 
 - Trích dẫn: `MN 7` — Majjhima Nikāya 7 · Vatthasutta
 - File CST + đoạn: `s0201m · 2/2 đoạn`
-- Trạng thái QA: `self_checked`
+- Trạng thái QA: `peer_reviewed` (Hội đồng AI Arena (2 mô hình))
 - Kết quả máy kiểm: KHỚP
 
 **Pali (nguyên văn, không đổi một chữ):**
@@ -1621,7 +1621,7 @@ Tấm vải dơ bẩn, dù thợ nhuộm nhúng vào màu xanh, vàng, đỏ hay
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### mn7#2 — Vatthūpama Sutta / Kinh Ví Dụ Tấm Vải
+### mn7#2 — Vatthūpama Sutta / Kinh Tấm Vải
 
 - Trích dẫn: `MN 7` — Majjhima Nikāya 7 · Vatthasutta
 - File CST + đoạn: `s0201m · 1/1 đoạn`
@@ -1640,7 +1640,7 @@ Mười sáu cấu uế của tâm: tham lam bất chính, sân hận, phẫn n�
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### mn7#3 — Vatthūpama Sutta / Kinh Ví Dụ Tấm Vải
+### mn7#3 — Vatthūpama Sutta / Kinh Tấm Vải
 
 - Trích dẫn: `MN 7` — Majjhima Nikāya 7 · Vatthasutta
 - File CST + đoạn: `s0201m · 1/1 đoạn`
@@ -2058,7 +2058,7 @@ Tôn giả Sāriputta dẫn lời Thế Tôn: ‘Ai thấy duyên khởi là th�
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### mn61#1 — Ambalaṭṭhikarāhulovāda Sutta / Kinh Giáo Giới La-hầu-la ở Rừng Am-bà-la
+### mn61#1 — Ambalaṭṭhikarāhulovāda Sutta / Kinh Giáo Giới Rāhula ở Ambalaṭṭhikā
 
 - Trích dẫn: `MN 61` — Majjhima Nikāya 61 · Ambalaṭṭhikarāhulovādasutta
 - File CST + đoạn: `s0202m · 2/2 đoạn`
@@ -2077,7 +2077,7 @@ Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: _____________________
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### mn61#2 — Ambalaṭṭhikarāhulovāda Sutta / Kinh Giáo Giới La-hầu-la ở Rừng Am-bà-la
+### mn61#2 — Ambalaṭṭhikarāhulovāda Sutta / Kinh Giáo Giới Rāhula ở Ambalaṭṭhikā
 
 - Trích dẫn: `MN 61` — Majjhima Nikāya 61 · Ambalaṭṭhikarāhulovādasutta
 - File CST + đoạn: `s0202m · 1/1 đoạn`
@@ -2096,7 +2096,7 @@ Ai cố ý nói dối mà không biết hổ thẹn, Ta nói không có việc �
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### mn61#3 — Ambalaṭṭhikarāhulovāda Sutta / Kinh Giáo Giới La-hầu-la ở Rừng Am-bà-la
+### mn61#3 — Ambalaṭṭhikarāhulovāda Sutta / Kinh Giáo Giới Rāhula ở Ambalaṭṭhikā
 
 - Trích dẫn: `MN 61` — Majjhima Nikāya 61 · Ambalaṭṭhikarāhulovādasutta
 - File CST + đoạn: `s0202m · 2/2 đoạn`
@@ -2115,7 +2115,7 @@ Gương soi dùng để làm gì? — Để soi lại. Cũng vậy, hãy soi xé
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### mn63#1 — Cūḷamālukya Sutta / Tiểu Kinh Mālunkyāputta
+### mn63#1 — Cūḷamālukya Sutta / Tiểu Kinh Mālukya
 
 - Trích dẫn: `MN 63` — Majjhima Nikāya 63 · Cūḷamālukyasutta
 - File CST + đoạn: `s0202m · 2/2 đoạn`
@@ -2134,7 +2134,7 @@ Ví dụ mũi tên tẩm độc: người bị trúng tên, bà con mời thầy
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### mn63#2 — Cūḷamālukya Sutta / Tiểu Kinh Mālunkyāputta
+### mn63#2 — Cūḷamālukya Sutta / Tiểu Kinh Mālukya
 
 - Trích dẫn: `MN 63` — Majjhima Nikāya 63 · Cūḷamālukyasutta
 - File CST + đoạn: `s0202m · 1/1 đoạn`
@@ -2153,7 +2153,7 @@ Vì sao Ta không trả lời những câu hỏi như thế giới thường cò
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### mn63#3 — Cūḷamālukya Sutta / Tiểu Kinh Mālunkyāputta
+### mn63#3 — Cūḷamālukya Sutta / Tiểu Kinh Mālukya
 
 - Trích dẫn: `MN 63` — Majjhima Nikāya 63 · Cūḷamālukyasutta
 - File CST + đoạn: `s0202m · 2/2 đoạn`
@@ -2514,7 +2514,7 @@ Vì ngài thấy lỗi là lỗi và sám hối đúng pháp, Ta chấp nhận. 
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### dn11#1 — Kevaddha Sutta / Kinh Kiên Cố
+### dn11#1 — Kevaddha Sutta / Kinh Kevaṭṭa
 
 - Trích dẫn: `DN 11` — Dīgha Nikāya 11 · Kevaṭṭasutta
 - File CST + đoạn: `s0101m · 1/1 đoạn`
@@ -2533,7 +2533,7 @@ Có ba loại thần biến mà Ta đã tự mình chứng biết và tuyên thu
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### dn11#2 — Kevaddha Sutta / Kinh Kiên Cố
+### dn11#2 — Kevaddha Sutta / Kinh Kevaṭṭa
 
 - Trích dẫn: `DN 11` — Dīgha Nikāya 11 · Kevaṭṭasutta
 - File CST + đoạn: `s0101m · 2/2 đoạn`
@@ -2552,7 +2552,7 @@ Thấy nguy hiểm trong thần thông biến hóa, Ta kinh sợ, hổ thẹn, g
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### dn11#3 — Kevaddha Sutta / Kinh Kiên Cố
+### dn11#3 — Kevaddha Sutta / Kinh Kevaṭṭa
 
 - Trích dẫn: `DN 11` — Dīgha Nikāya 11 · Kevaṭṭasutta
 - File CST + đoạn: `s0101m · 1/1 đoạn`
@@ -2799,7 +2799,7 @@ Ai tu tập bốn niệm xứ như vậy trong bảy năm có thể chờ đợi
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### dn26#1 — Cakkavattisīhanāda Sutta / Kinh Chuyển Luân Thánh Vương Sư Tử Hống
+### dn26#1 — Cakkavattisīhanāda Sutta / Kinh Chuyển Luân Vương
 
 - Trích dẫn: `DN 26` — Dīgha Nikāya 26 · Cakkavattisutta
 - File CST + đoạn: `s0103m · 1/1 đoạn`
@@ -2818,7 +2818,7 @@ Này các tỳ-khưu, hãy đi trong hành xứ của mình, trong địa phận
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### dn26#2 — Cakkavattisīhanāda Sutta / Kinh Chuyển Luân Thánh Vương Sư Tử Hống
+### dn26#2 — Cakkavattisīhanāda Sutta / Kinh Chuyển Luân Vương
 
 - Trích dẫn: `DN 26` — Dīgha Nikāya 26 · Cakkavattisutta
 - File CST + đoạn: `s0103m · 1/1 đoạn`
@@ -2837,7 +2837,7 @@ Vì người nghèo không được giúp đỡ tài sản nên nghèo đói lan
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### dn26#3 — Cakkavattisīhanāda Sutta / Kinh Chuyển Luân Thánh Vương Sư Tử Hống
+### dn26#3 — Cakkavattisīhanāda Sutta / Kinh Chuyển Luân Vương
 
 - Trích dẫn: `DN 26` — Dīgha Nikāya 26 · Cakkavattisutta
 - File CST + đoạn: `s0103m · 1/1 đoạn`
@@ -2856,7 +2856,7 @@ Bổn phận của vị vua chuyển luân: nương tựa vào Pháp, tôn trọ
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### dn27#1 — Aggañña Sutta / Kinh Khởi Thế Nhân Bổn
+### dn27#1 — Aggañña Sutta / Kinh Về Khởi Nguyên
 
 - Trích dẫn: `DN 27` — Dīgha Nikāya 27 · Aggaññasutta
 - File CST + đoạn: `s0103m · 1/1 đoạn`
@@ -2875,7 +2875,7 @@ Trong bốn giai cấp, vị tỳ-khưu A-la-hán — lậu hoặc đã tận, p
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### dn27#2 — Aggañña Sutta / Kinh Khởi Thế Nhân Bổn
+### dn27#2 — Aggañña Sutta / Kinh Về Khởi Nguyên
 
 - Trích dẫn: `DN 27` — Dīgha Nikāya 27 · Aggaññasutta
 - File CST + đoạn: `s0103m · 1/1 đoạn`
@@ -2894,7 +2894,7 @@ Ai cũng thấy các nữ bà-la-môn có kinh nguyệt, mang thai, sinh nở, c
 
 Học giả Pali: ☐ đúng ☐ cần sửa — ghi chú: ________________________
 
-### dn27#3 — Aggañña Sutta / Kinh Khởi Thế Nhân Bổn
+### dn27#3 — Aggañña Sutta / Kinh Về Khởi Nguyên
 
 - Trích dẫn: `DN 27` — Dīgha Nikāya 27 · Aggaññasutta
 - File CST + đoạn: `s0103m · 2/2 đoạn`

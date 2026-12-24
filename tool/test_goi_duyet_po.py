@@ -28,6 +28,22 @@ class TestGoiDuyetPo(unittest.TestCase):
             for group in g.GROUPS
         }
         cls.total = sum(len(keys) for keys in cls.eligible.values())
+        # Đếm độc lập từ CSV (không qua is_eligible): ≥ 2 ĐẠT, không SỬA/SAI,
+        # chưa PO x. Số này giảm dần khi Thầy duyệt, nên test không ghim cứng.
+        import csv
+        cls.expected = {}
+        for group in g.GROUPS:
+            path = g.REVIEW / f"review_nhom_{group}.csv"
+            n = 0
+            with open(path, encoding="utf-8-sig", newline="") as f:
+                for row in csv.DictReader(f):
+                    v = [g.nfc(row.get(c) or "").strip().upper() for c in ("ai_1", "ai_2", "ai_3")]
+                    po = g.nfc(row.get("po_xac_nhan") or "").strip().lower()
+                    if (sum(x.startswith("ĐẠT") for x in v) >= 2
+                            and not any(x.startswith(("SỬA", "SAI")) for x in v)
+                            and po not in g.PO_OK):
+                        n += 1
+            cls.expected[group] = n
         cls.before = {
             path: digest(path)
             for group in g.GROUPS
@@ -35,13 +51,15 @@ class TestGoiDuyetPo(unittest.TestCase):
         }
 
     # ------------------------------------------------------------------ data
-    def test_total_is_150(self):
-        self.assertEqual(self.total, 150)
+    def test_total_matches_csv(self):
+        # v21: 150 dòng; v22 (sau vòng 7): 153 dòng; giảm dần khi PO duyệt.
+        self.assertEqual(self.total, sum(self.expected.values()))
+        self.assertLessEqual(self.total, 154)
 
     def test_group_counts(self):
         self.assertEqual(
             {group: len(keys) for group, keys in self.eligible.items()},
-            {"A": 37, "B": 30, "C": 43, "D": 40},
+            self.expected,
         )
 
     def test_every_item_is_eligible(self):
@@ -95,7 +113,9 @@ class TestGoiDuyetPo(unittest.TestCase):
             stats = g.write_package(out, self.index, self.data)
             files = sorted(out.glob("GOI_DUYET_*.md"))
             self.assertTrue(files)
-            self.assertEqual(len(files), 5)  # A, B, C1, C2, D
+            n_files = sum(len(g.split_chunks(self.data[gr]["items"])) for gr in g.GROUPS
+                          if self.data[gr]["items"])
+            self.assertEqual(len(files), n_files)
 
             count = 0
             for path in files:
@@ -108,19 +128,20 @@ class TestGoiDuyetPo(unittest.TestCase):
             self.assertEqual(count, self.total)
 
             readme = (out / "README.md").read_text(encoding="utf-8")
-            self.assertIn("150", readme)
+            self.assertIn(str(self.total), readme)
             for group in g.GROUPS:
                 self.assertIn(group, readme)
-            self.assertEqual(stats["A"]["sizes"], [37])
-            self.assertEqual(stats["B"]["sizes"], [30])
-            self.assertEqual(stats["C"]["sizes"], [22, 21])
-            self.assertEqual(stats["D"]["sizes"], [40])
+                sizes = stats[group]["sizes"]
+                self.assertEqual(sum(sizes), self.expected[group])
+                if sizes:
+                    self.assertLessEqual(max(sizes) - min(sizes), 1)  # chia cân bằng
 
     def test_split_only_when_over_limit(self):
-        self.assertEqual(len(g.split_chunks(self.data["A"]["items"])), 1)
-        self.assertEqual(len(g.split_chunks(self.data["B"]["items"])), 1)
-        self.assertEqual(len(g.split_chunks(self.data["C"]["items"])), 2)
-        self.assertEqual(len(g.split_chunks(self.data["D"]["items"])), 1)
+        import math
+        for group in g.GROUPS:
+            n = len(self.data[group]["items"])
+            want = 1 if n <= g.MAX_ITEMS else math.ceil(n / g.MAX_ITEMS)
+            self.assertEqual(len(g.split_chunks(self.data[group]["items"])), want, group)
         for group in g.GROUPS:
             for chunk in g.split_chunks(self.data[group]["items"]):
                 self.assertLessEqual(len(chunk), g.MAX_ITEMS)

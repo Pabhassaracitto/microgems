@@ -4,7 +4,7 @@
 
 | Thứ | Giá trị |
 |---|---|
-| HUB (nhánh cha, đích PR) | `arena/fbcf9af0-microgems` |
+| HUB (nhánh cha, đích PR) | `arena/6b629a34-microgems` |
 | Đích cuối | `main`. **Chỉ HUB** đưa lên, bạn không mở PR vào `main` |
 | Nhánh của bạn | nhánh phiên Arena cấp (`arena/<id>-microgems`) |
 | CI | `Web preview build`, chạy mỗi lần push `arena/**` |
@@ -12,8 +12,8 @@
 Bước đầu phiên:
 
 ```bash
-git fetch origin arena/fbcf9af0-microgems
-git rebase origin/arena/fbcf9af0-microgems   # nhánh của bạn phải chứa tip HUB
+git fetch origin arena/6b629a34-microgems
+git rebase origin/arena/6b629a34-microgems   # nhánh của bạn phải chứa tip HUB
 ```
 
 Đọc [`AGENTS.md`](../../../AGENTS.md) (quy tắc vàng và file chỉ HUB được sửa) và
@@ -25,7 +25,7 @@ tra sổ, đăng ký bằng PR nháp. Sau đó đọc **đúng phiếu `<MÃ>.md
 1. Commit đầu tiên là commit rỗng đăng ký: `chore(<MÃ>): CON NHẬN — đăng ký`. Trong lúc làm,
    commit nhỏ thoải mái (tiêu đề mang mã việc). **Trước khi bỏ draft thì gom lại** (§2b).
 2. Không merge commit, không `git pull`. Trước khi mở hoặc cập nhật PR:
-   `git fetch origin arena/fbcf9af0-microgems && git rebase origin/arena/fbcf9af0-microgems`,
+   `git fetch origin arena/6b629a34-microgems && git rebase origin/arena/6b629a34-microgems`,
    rồi `git push --force-with-lease` lên **nhánh của bạn**.
 3. PR mở **ngay từ đầu** (dạng draft, tiêu đề bắt đầu bằng mã việc). Khi xong thì
    `gh pr ready` và điền mẫu `.github/pull_request_template.md`.
@@ -40,9 +40,9 @@ Trong lúc làm, cứ commit nhỏ và push thường xuyên, vì push là bản
 một phần logic trọn vẹn, ví dụ "test", "code", "tài liệu/ảnh". Subject mang mã việc:
 
 ```bash
-git fetch origin arena/fbcf9af0-microgems
-git rebase origin/arena/fbcf9af0-microgems          # đứng trên tip HUB
-git reset --soft origin/arena/fbcf9af0-microgems    # giữ thay đổi, bỏ các commit lẻ
+git fetch origin arena/6b629a34-microgems
+git rebase origin/arena/6b629a34-microgems          # đứng trên tip HUB
+git reset --soft origin/arena/6b629a34-microgems    # giữ thay đổi, bỏ các commit lẻ
 git reset                                           # bỏ stage để add theo nhóm
 git add test/ && git commit -m "test(<MÃ>): …"       # nhóm 1
 git add lib/ tool/ && git commit -m "feat(<MÃ>): …"  # nhóm 2

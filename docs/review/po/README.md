@@ -1,6 +1,6 @@
 # Gói duyệt PO — MicroGems
 
-Mục tiêu: đưa **150 dòng `peer_reviewed` → `approved`** để đạt tiêu chí launch #2 và #4 (D24, D26). Gói hiện tại dựa trên `assets/data/index.json` v21.
+Mục tiêu: đưa **153 dòng `peer_reviewed` → `approved`** để đạt tiêu chí launch #2 và #4 (D24, D26). Gói hiện tại dựa trên `assets/data/index.json` v22.
 
 ## Tiến độ
 
@@ -8,18 +8,18 @@ Mục tiêu: đưa **150 dòng `peer_reviewed` → `approved`** để đạt ti�
 |---|---|---:|---:|---:|
 | A | `GOI_DUYET_A.md` | 37 | 0 | 37 |
 | B | `GOI_DUYET_B.md` | 30 | 0 | 30 |
-| C | `GOI_DUYET_C1.md`, `GOI_DUYET_C2.md` | 43 | 0 | 43 |
-| D | `GOI_DUYET_D.md` | 40 | 0 | 40 |
-| **Tổng** | | **150** | **0** | **150** |
+| C | `GOI_DUYET_C1.md`, `GOI_DUYET_C2.md` | 45 | 0 | 45 |
+| D | `GOI_DUYET_D1.md`, `GOI_DUYET_D2.md` | 41 | 0 | 41 |
+| **Tổng** | | **153** | **0** | **153** |
 
-Ngoài ra, `dc2#3` (nhóm D) đã `approved` từ trước và không nằm trong 150 dòng này. Các dòng chỉ có `self_checked`, chưa có kết luận Hội đồng (`mn2#2`, `mn7#1`, `dc11#3`) đang chờ vòng 7, không vào gói.
+Ngoài ra, `dc2#3` (nhóm D) đã `approved` từ trước và không nằm trong 153 dòng này.
 
 ## Thứ tự nên duyệt
 
 1. **Nhóm A** — `GOI_DUYET_A.md`; bắt đầu với `snp2.4#1` … `snp2.4#10` (Bit mẫu Mangala, đủ 10 level — D24), rồi các Bit còn lại trong A.
 2. **Nhóm B** — `GOI_DUYET_B.md`.
-3. **Nhóm C** — `GOI_DUYET_C1.md` (22 dòng) rồi `GOI_DUYET_C2.md` (21 dòng); chia 2 file để mỗi file ≤ 40 dòng.
-4. **Nhóm D** — `GOI_DUYET_D.md`.
+3. **Nhóm C** — `GOI_DUYET_C1.md` (23 dòng) rồi `GOI_DUYET_C2.md` (22 dòng); chia 2 file để mỗi file ≤ 40 dòng.
+4. **Nhóm D** — `GOI_DUYET_D1.md`, `GOI_DUYET_D2.md`.
 
 ## Cách trả lời
 

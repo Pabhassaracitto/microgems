@@ -1,7 +1,7 @@
 # AGENT-SYNC: bảng tiến độ liên agent (sổ khớp lệnh)
 
 > Thầy chỉ cần đọc **file này** để biết ai đang làm gì và tới đâu, không phải mở
-> từng nhánh. **Chỉ HUB sửa file này** (`arena/fbcf9af0-microgems`). Agent đăng
+> từng nhánh. **Chỉ HUB sửa file này** (`arena/6b629a34-microgems`). Agent đăng
 > ký và báo tiến độ bằng **PR** mang mã việc; HUB chép vào đây.
 > Giao thức mã việc và xưng danh: [`MA-VIEC-KHOP-LENH.md`](MA-VIEC-KHOP-LENH.md).
 >
@@ -18,7 +18,7 @@ cập nhật thì HUB thu hồi, người khác nhận lại được)
 
 | Mã việc | Việc (1 mục tiêu) | Nhánh agent | PR | Trạng thái | Commit | CI | Chặn bởi |
 |---|---|---|---|---|---|---|---|
-| `HUB-001-ORCHESTRATE` | Điều phối: phiếu việc, land PR, đưa lên `main` | `arena/fbcf9af0-microgems` | — | ⏳ | xem `git log` | 🟢 | — |
+| `HUB-001-ORCHESTRATE` | Điều phối: phiếu việc, land PR, đưa lên `main` | `arena/6b629a34-microgems` (trước 2026-12-24: `arena/fbcf9af0-microgems`) | — | ⏳ | xem `git log` | 🟢 | — |
 | `AUDIO-001-VOICE01` | Đọc lại 203 clip tiếng Việt bằng giọng `voice-01` (**HUB giữ**) | `arena/fbcf9af0-microgems` | [#8](https://github.com/Pabhassaracitto/microgems/pull/8) | 🚀 203/203, đã lên `main` | xem log | 🟢 | Hạn mức TTS mỗi lượt; bộ lọc chặn lô 07/09/11 |
 | `IMG-001-BIT-49` | Ảnh 49 Bit ([phiếu](lanes/IMG-001-BIT-49.md)) | `arena/2a974197-microgems` (nhận lại từ `adf02ffe`) | [#15](https://github.com/Pabhassaracitto/microgems/pull/15) | ✅ 15/49 đã land (PR 1 + lô 2 HUB cherry-pick); phiên đã bàn giao → phần còn lại là `IMG-002-BIT-34` | `f479b3d` `f5168f0` | 🟢 | — |
 | `TEST-001-ANDROID-CI` | Test usecase/repo + CI build Android ([phiếu](lanes/TEST-001-ANDROID-CI.md)) | `arena/edb7e51b-microgems` | [#5](https://github.com/Pabhassaracitto/microgems/pull/5) (đóng sau khi gom) | 🚀 đã lên `main` (PR #8), gom thành 2 commit | `72fbeca` `0000edd` | 🟢 81 test · APK debug | Chưa kiểm máy thật: thông báo AC-51, quyền Android 13+ |
@@ -58,14 +58,14 @@ cập nhật thì HUB thu hồi, người khác nhận lại được)
 | `CONTENT-023-HOIDONG-V6A` | Hội đồng vòng 6, cột ai_1, 6 dòng đổi theo D40 ([phiếu](lanes/CONTENT-023-HOIDONG-V6A.md)) | `arena/13e57b0c-microgems` | [#50](https://github.com/Pabhassaracitto/microgems/pull/50) | ✅ đã land (HUB rebase-merge): 3 ĐẠT · 3 SỬA · 0 SAI | `d799225` | 🟢 web | — |
 | `CONTENT-024-HOIDONG-V6B` | Hội đồng vòng 6, cột ai_2, 6 dòng đổi theo D40 ([phiếu](lanes/CONTENT-024-HOIDONG-V6B.md)) | `arena/d8fd26a5-microgems` | [#51](https://github.com/Pabhassaracitto/microgems/pull/51) | ✅ đã land (HUB rebase-merge): 4 ĐẠT · 2 SỬA · 0 SAI | `19d07b3` | 🟢 web | mn2#2, mn7#1, dc11#3 → vòng 7 |
 | `CONTENT-025-HOIDONG-V7A` | Hội đồng vòng 7, cột ai_1, 3 dòng sửa theo vòng 6 ([phiếu](lanes/CONTENT-025-HOIDONG-V7A.md)) | `arena/d27642ec-microgems` | [#53](https://github.com/Pabhassaracitto/microgems/pull/53) | ✅ đã land (HUB rebase-merge): 3 ĐẠT · 0 SỬA · 0 SAI (cột ai_1, vòng 7); chờ ai_2 (THƯ-26) | `9277ea1` | 🟢 web | — |
-| `CONTENT-026-HOIDONG-V7B` | Hội đồng vòng 7, cột ai_2, 3 dòng sửa theo vòng 6 ([phiếu](lanes/CONTENT-026-HOIDONG-V7B.md)) | — | — | ⬜ chưa giao | — | — | — |
+| `CONTENT-026-HOIDONG-V7B` | Hội đồng vòng 7, cột ai_2, 3 dòng sửa theo vòng 6 ([phiếu](lanes/CONTENT-026-HOIDONG-V7B.md)) | `arena/4dc0b817-microgems` | [#62](https://github.com/Pabhassaracitto/microgems/pull/62) | ✅ đã land (HUB rebase-merge): 3 ĐẠT · 0 SỬA · 0 SAI (cột ai_2, vòng 7) → mn2#2, mn7#1, dc11#3 `peer_reviewed` | `c081ea7` | 🟢 web | — |
 | `CONTENT-027-VERIFIED-V2` | Bản nháp Verified_Citations_v2.pdf chờ ký (tiêu chí launch #5) ([phiếu](lanes/CONTENT-027-VERIFIED-V2.md)) | `arena/1aef15fb-microgems` | [#54](https://github.com/Pabhassaracitto/microgems/pull/54) | ✅ đã land (HUB rebase-merge): `tool/xuat_verified.py` + test 15 ca; `Verified_Citations_v2.md` + `.pdf` (78 trang, 238 KB, 154 ô ký, phông Noto/DejaVu đủ dấu Pali) — BẢN NHÁP chờ học giả Pali + PO ký | `dddf8e3` | 🟢 web | — |
 | `CONTENT-028-TEN-VIET-D40` | Xét lại tên Việt 49 Bit theo D40, chỉ đề xuất (Plan 0.5) ([phiếu](lanes/CONTENT-028-TEN-VIET-D40.md)) | `arena/e4ab7790-microgems` | [#55](https://github.com/Pabhassaracitto/microgems/pull/55) | ✅ đã land (HUB rebase-merge): 49 tên đối chiếu tựa CST: 32 GIỮ · 17 ĐỔI (chỉ đề xuất, chờ Thầy duyệt) | `388b504` | 🟢 web | — |
 | `CONTENT-029-NHAT-QUAN-VI` | Rà nhất quán chữ Việt toàn gói, chỉ đề xuất ([phiếu](lanes/CONTENT-029-NHAT-QUAN-VI.md)) | `arena/2de6f51f-microgems` | [#56](https://github.com/Pabhassaracitto/microgems/pull/56) | ✅ đã land (HUB rebase-merge): `tool/kiem_nhat_quan.py` + test; 8 chỗ: 5 dấu `…` GIỮ, 2 `sanh`→`sinh`, 1 chú giải mn28#2 cần xem (chỉ đề xuất) | `78a2c35` | 🟢 web | — |
 | `CONTENT-030-GOI-DUYET-PO` | Gói duyệt PO: 150 dòng peer_reviewed → approved (tiêu chí #2, #4) ([phiếu](lanes/CONTENT-030-GOI-DUYET-PO.md)) | `arena/c03b2be4-microgems` | [#61](https://github.com/Pabhassaracitto/microgems/pull/61) | ✅ đã land (HUB rebase-merge): `tool/goi_duyet_po.py` + test 15 ca; gói `docs/review/po/` 150 dòng đủ điều kiện (A 37 · B 30 · C 43 · D 40) | `e3ec770` | 🟢 web | — |
 | `TEST-003-CI-CONG-NOI-DUNG` | Workflow CI chạy kiem_trich_dan, test thuật ngữ, kiểm audio cũ ([phiếu](lanes/TEST-003-CI-CONG-NOI-DUNG.md)) | `arena/5d998f33-microgems` | [#57](https://github.com/Pabhassaracitto/microgems/pull/57) | ✅ đã land (HUB rebase-merge): workflow `cong-noi-dung.yml` (trích dẫn CST, thuật ngữ, `audio_kit.py status --kiem`); thử phá đỏ, bản sạch xanh | `7d527f8` | 🟢 web | — |
 | `APP-005-DON-ANALYZE` | Dọn cảnh báo flutter analyze, không đổi hành vi ([phiếu](lanes/APP-005-DON-ANALYZE.md)) | `arena/519b232e-microgems` | [#58](https://github.com/Pabhassaracitto/microgems/pull/58) | ✅ đã land (HUB rebase-merge): bỏ import thừa `dashboard_screen.dart`; `flutter analyze` 1 → 0 warning; bỏ `--no-fatal-warnings` (warning mới làm đỏ Web preview); `flutter test` 155/155; E2E 3 trình duyệt xanh | `43e76e9` | 🟢 web | — |
-| `WEB-005-WEBKIT-SW-FLAKE` | Sửa lỗi chập chờn E2E WebKit SW ([phiếu](lanes/WEB-005-WEBKIT-SW-FLAKE.md)) | `arena/8fe9d250-microgems` | [#59](https://github.com/Pabhassaracitto/microgems/pull/59) (nháp) | ⏳ đang làm (PR nháp) | — | — | — |
+| `WEB-005-WEBKIT-SW-FLAKE` | Sửa lỗi chập chờn E2E WebKit SW ([phiếu](lanes/WEB-005-WEBKIT-SW-FLAKE.md)) | `arena/8fe9d250-microgems` | [#59](https://github.com/Pabhassaracitto/microgems/pull/59) | ✅ đã land (HUB rebase-merge): nguyên nhân: đóng tab lúc SW mới còn `installing` (WebKit treo) + ngủ thay vì chờ; sửa bằng chờ đúng trạng thái + lệnh `WEB-005:skip-waiting` (app không gửi); probe 0/30 đỏ ×2; E2E 3 trình duyệt xanh | `d1ebd47` | 🟢 web | — |
 | `TEST-004-CHECKLIST-THIET-BI` | Phiếu đo máy thật cho Thầy (Plan 3.3, 3.4) ([phiếu](lanes/TEST-004-CHECKLIST-THIET-BI.md)) | `arena/83511ae7-microgems` | [#60](https://github.com/Pabhassaracitto/microgems/pull/60) | ✅ đã land (HUB rebase-merge): `docs/qa/CHECKLIST_THIET_BI.md` + `KET_QUA_THIET_BI.md`: đủ số D27 + Plan 3.4, ~1,5–2 giờ cho hai máy | `54601e0` | 🟢 web | — |
 
 ## Thứ tự land dự kiến
@@ -342,4 +342,15 @@ HUB mở PR `HUB → main` khi **cả bộ audio tiếng Việt cùng một gi�
     Nghi `install` trong `web/sw.js` fetch tuần tự không có thời hạn. HUB đã comment hướng sửa và điều kiện land lên PR. Vẫn nháp.
   • THƯ-29 (#56): Thầy chọn **giữ “sanh”** ở sn35.28#2, sn56.11#3, không đổi dữ liệu. Lưu tại `docs/review/nhat_quan/QUYET-DINH-PO.md`.
     Chờ Thầy: thống nhất toàn gói về “sanh” không (~72 chỗ), và mn28#2.
+- 2026-12-24 · HUB · **Đổi nhánh HUB → `arena/6b629a34-microgems`** (phiên mới của Thầy; nhánh từ main `391d3dd`). Đã fast-forward lên tip
+  HUB cũ `5da4082` (giữ nguyên lịch sử), đổi tên nhánh trong AGENTS.md, PR template, `tool/hop_thu.py`, `tool/don_nhanh.py`, MAILBOX,
+  lanes/README, MA-VIEC-KHOP-LENH, HUB-MAILBOX, D35. Bản ghi lịch sử giữ tên cũ. Đổi base PR #62, #59 sang nhánh mới (`gh api PATCH`).
+- 2026-12-24 · HUB · Thầy: “A trước mắt chỉ đổi 2 dòng này. B để là v.v. C giữ Kālāma, Niệm Xứ, Thánh Cầu, Thi-ca-la-việt; còn lại theo CST.
+  D/E/F để sau. G check nếu có thì nghiệm thu. H hoàn thiện rồi phát hành.”
+  • **#62** (THƯ-26 · `CONTENT-026-HOIDONG-V7B`, `c081ea7`): 3 ĐẠT → vòng 7 khép: **153 `peer_reviewed` + 1 `approved`**.
+  • **#59** (THƯ-33 · `WEB-005-WEBKIT-SW-FLAKE`, `d1ebd47`): bản sửa mới (sau lần HUB từ chối) — probe 0/30 ×2, E2E 3 trình duyệt xanh, đã gỡ probe.
+    Ghi nhận: ca kiểm nay kích hoạt bản mới bằng `skipWaiting` qua tin nhắn test; đường “đóng hết tab → tự kích hoạt” không còn được kiểm
+    tự động. Nguồn đỏ khác `no-page-errors` (~1/30, font ngoài + offline) chưa xử lý — đề xuất `WEB-006` khi Thầy muốn.
+  • D41 tên Việt: đổi 13 tên theo CST, giữ 4; mn28#2 “gan, v.v.”; “sanh” giữ 2 dòng, không thống nhất gói. Gói **v22**; thu lại 13 clip tên
+    (voice-01); +4 cách đọc `phat_am.json`. Sinh lại gói PO (153 dòng, D1/D2) và Verified_Citations_v2 (v22). Vết: `HUB-SUA-TEN-D41.md`.
 

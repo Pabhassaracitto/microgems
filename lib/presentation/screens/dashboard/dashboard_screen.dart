@@ -1759,7 +1759,7 @@ class _CategoryPickerSheet extends ConsumerWidget {
         id: 'dhamma_concepts',
         emoji: '☸️',
         name: 'Khái niệm Pháp học',
-        desc: 'Tứ Diệu Đế, Bát Chánh Đạo...',
+        desc: 'Bốn Thánh Đế, Thánh Đạo Tám Ngành...',
         phase: 1,
       ),
       _CategoryOption(

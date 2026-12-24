@@ -38,9 +38,10 @@
       "fact_pali": "Sa kho so, kālāmā, ariyasāvako evaṃ averacitto evaṃ abyāpajjhacitto evaṃ asaṃkiliṭṭhacitto evaṃ visuddhacitto. Tassa diṭṭheva dhamme cattāro assāsā adhigatā honti. ‘Sace kho pana atthi paro loko, atthi sukatadukkaṭānaṃ kammānaṃ phalaṃ vipāko, athāhaṃ kāyassa bhedā paraṃ maraṇā sugatiṃ saggaṃ lokaṃ upapajjissāmī’ti, ayamassa paṭhamo assāso adhigato hoti. ‘Sace kho pana natthi paro loko, natthi sukatadukkaṭānaṃ kammānaṃ phalaṃ vipāko, athāhaṃ diṭṭheva dhamme averaṃ abyāpajjhaṃ anīghaṃ sukhiṃ attānaṃ pariharāmī’ti, ayamassa dutiyo assāso adhigato hoti. ‘Sace kho pana karoto karīyati pāpaṃ, na kho panāhaṃ kassaci pāpaṃ cetemi. Akarontaṃ kho pana maṃ pāpakammaṃ kuto dukkhaṃ phusissatī’ti, ayamassa tatiyo assāso adhigato hoti. ‘Sace kho pana karoto na karīyati pāpaṃ, athāhaṃ ubhayeneva visuddhaṃ attānaṃ samanupassāmī’ti, ayamassa catuttho assāso adhigato hoti.",
       "citation": "AN 3.65",
       "citation_full": "Aṅguttara Nikāya 3.65 · Kesamuttisutta",
-      "qa_status": "self_checked",
+      "qa_status": "peer_reviewed",
       "chu_giai_vi": "Câu trên dựa theo bản dịch của HT. Thích Minh Châu (Tăng Chi Bộ, Chương Ba Pháp, kinh 65 “Các Vị Ở Kesaputta”), sửa theo Pali (D40) ở an ổn thứ nhất, thứ ba và thứ tư. An ổn thứ tư theo Chú giải: điều ác ta không làm, và theo giả định ấy ngay cả người làm ác cũng không gặp điều ác — vì cả hai lẽ đó, ta thanh tịnh.",
-      "chu_giai_nguon": "Tiếng Việt: dựa theo bản dịch HT. Thích Minh Châu, Tăng Chi Bộ 3.65 (suttacentral.net/an3.65/vi/minh_chau), sửa theo Pali và Chú giải Manorathapūraṇī (CST s0402a) — D40, vết sửa docs/review/sua_doi/HUB-SUA-D40.md. Pali: Aṅguttara Nikāya 3.65 · Kesamuttisutta (CST, s0402m2, đoạn [66])."
+      "chu_giai_nguon": "Tiếng Việt: dựa theo bản dịch HT. Thích Minh Châu, Tăng Chi Bộ 3.65 (suttacentral.net/an3.65/vi/minh_chau), sửa theo Pali và Chú giải Manorathapūraṇī (CST s0402a) — D40, vết sửa docs/review/sua_doi/HUB-SUA-D40.md. Pali: Aṅguttara Nikāya 3.65 · Kesamuttisutta (CST, s0402m2, đoạn [66]).",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
     }
   ]
 }

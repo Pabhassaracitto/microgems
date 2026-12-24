@@ -1,6 +1,6 @@
 # Gói duyệt PO — Nhóm A
 
-Dữ liệu: `docs/review/review_nhom_A.csv` + `assets/data/*.json` (gói v21).
+Dữ liệu: `docs/review/review_nhom_A.csv` + `assets/data/*.json` (gói v22).
 Chỉ gồm các dòng **đủ điều kiện**: ≥ 2 kết luận ĐẠT, không SỬA/SAI, chưa PO xác nhận (`po_xac_nhan` chưa có `x`).
 
 **Cách duyệt bằng một câu:** trả lời Thầy, ví dụ:
@@ -13,54 +13,54 @@ Thầy không cần tick tay từng ô; câu trả lời được chuyển thàn
 
 ## 37 dòng
 
-- [ ] **snp2.4#1** — Kinh Hạnh Phúc · Sn 2.4 · Level 1
+- [ ] **snp2.4#1** — Kinh Điềm Lành · Sn 2.4 · Level 1
   - **Pali:** Bahū devā manussā ca, maṅgalāni acintayuṃ; Ākaṅkhamānā sotthānaṃ, brūhi maṅgalamuttamaṃ.
   - **Việt:** Kinh do Đức Phật thuyết tại Jetavana (Kỳ Viên), thành Sāvatthī, để trả lời một vị thiên: chư thiên và loài người mong cầu sự an lành, đã suy nghĩ nhiều về điềm lành — vậy đâu là điềm lành tối thượng?
   - **Trích dẫn:** Sn 2.4 · Sutta Nipāta 2.4, kệ 261 (CST) · Khuddakapāṭha 5
   - **Chú giải:** Đã bổ sung ý 'mong cầu sự an lành' (ākaṅkhamānā sotthānaṃ).
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **snp2.4#2** — Kinh Hạnh Phúc · Sn 2.4 · Level 2
+- [ ] **snp2.4#2** — Kinh Điềm Lành · Sn 2.4 · Level 2
   - **Pali:** Asevanā ca bālānaṃ, paṇḍitānañca sevanā; Pūjā ca pūjaneyyānaṃ, etaṃ maṅgalamuttamaṃ.
   - **Việt:** Không gần gũi kẻ ngu, thân cận bậc trí, và tôn kính những vị đáng tôn kính — đó là điềm lành tối thượng.
   - **Trích dẫn:** Sn 2.4 · Sutta Nipāta 2.4, kệ 262 (CST) · Khuddakapāṭha 5
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **snp2.4#3** — Kinh Hạnh Phúc · Sn 2.4 · Level 3
+- [ ] **snp2.4#3** — Kinh Điềm Lành · Sn 2.4 · Level 3
   - **Pali:** Patirūpadesavāso ca, pubbe ca katapuññatā; Attasammāpaṇidhi ca, etaṃ maṅgalamuttamaṃ.
   - **Việt:** Sống ở nơi thích hợp, đã tạo phước từ trước, và tự hướng tâm mình một cách chân chánh — đó là điềm lành tối thượng.
   - **Trích dẫn:** Sn 2.4 · Sutta Nipāta 2.4, kệ 263 (CST) · Khuddakapāṭha 5
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **snp2.4#4** — Kinh Hạnh Phúc · Sn 2.4 · Level 4
+- [ ] **snp2.4#4** — Kinh Điềm Lành · Sn 2.4 · Level 4
   - **Pali:** Bāhusaccañca sippañca, vinayo ca susikkhito; Subhāsitā ca yā vācā, etaṃ maṅgalamuttamaṃ.
   - **Việt:** Học rộng, có nghề nghiệp, khéo rèn luyện kỷ luật, và nói lời tốt đẹp — đó là điềm lành tối thượng.
   - **Trích dẫn:** Sn 2.4 · Sutta Nipāta 2.4, kệ 264 (CST) · Khuddakapāṭha 5
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **snp2.4#5** — Kinh Hạnh Phúc · Sn 2.4 · Level 5
+- [ ] **snp2.4#5** — Kinh Điềm Lành · Sn 2.4 · Level 5
   - **Pali:** Mātāpitu upaṭṭhānaṃ, puttadārassa saṅgaho; Anākulā ca kammantā, etaṃ maṅgalamuttamaṃ.
   - **Việt:** Phụng dưỡng cha mẹ, chăm lo vợ con, và làm việc không rối ren — đó là điềm lành tối thượng.
   - **Trích dẫn:** Sn 2.4 · Sutta Nipāta 2.4, kệ 265 (CST) · Khuddakapāṭha 5
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **snp2.4#6** — Kinh Hạnh Phúc · Sn 2.4 · Level 6
+- [ ] **snp2.4#6** — Kinh Điềm Lành · Sn 2.4 · Level 6
   - **Pali:** Dānañca dhammacariyā ca, ñātakānañca saṅgaho; Anavajjāni kammāni, etaṃ maṅgalamuttamaṃ.
   - **Việt:** Bố thí, sống đúng theo Pháp, giúp đỡ thân quyến, và làm những việc không đáng chê trách — đó là điềm lành tối thượng.
   - **Trích dẫn:** Sn 2.4 · Sutta Nipāta 2.4, kệ 266 (CST) · Khuddakapāṭha 5
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **snp2.4#7** — Kinh Hạnh Phúc · Sn 2.4 · Level 7
+- [ ] **snp2.4#7** — Kinh Điềm Lành · Sn 2.4 · Level 7
   - **Pali:** Āratī viratī pāpā, majjapānā ca saṃyamo; Appamādo ca dhammesu, etaṃ maṅgalamuttamaṃ.
   - **Việt:** Xa lánh và từ bỏ điều ác, chế ngự việc uống rượu, và không phóng dật trong các pháp — đó là điềm lành tối thượng.
   - **Trích dẫn:** Sn 2.4 · Sutta Nipāta 2.4, kệ 267 (CST) · Khuddakapāṭha 5
   - **Chú giải:** Āratī dịch là 'xa lánh' (CPD: abstinence), không phải 'ghê sợ'.
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **snp2.4#8** — Kinh Hạnh Phúc · Sn 2.4 · Level 8
+- [ ] **snp2.4#8** — Kinh Điềm Lành · Sn 2.4 · Level 8
   - **Pali:** Gāravo ca nivāto ca, santuṭṭhi ca kataññutā; Kālena dhammassavanaṃ, etaṃ maṅgalamuttamaṃ.
   - **Việt:** Tôn kính, khiêm nhường, biết đủ, biết ơn, và nghe Pháp đúng thời — đó là điềm lành tối thượng.
   - **Trích dẫn:** Sn 2.4 · Sutta Nipāta 2.4, kệ 268 (CST) · Khuddakapāṭha 5
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **snp2.4#9** — Kinh Hạnh Phúc · Sn 2.4 · Level 9
+- [ ] **snp2.4#9** — Kinh Điềm Lành · Sn 2.4 · Level 9
   - **Pali:** Khantī ca sovacassatā, samaṇānañca dassanaṃ; Kālena dhammasākacchā, etaṃ maṅgalamuttamaṃ.
   - **Việt:** Nhẫn nại, dễ dạy, được gặp các bậc sa-môn, và đàm luận về Pháp đúng thời — đó là điềm lành tối thượng.
   - **Trích dẫn:** Sn 2.4 · Sutta Nipāta 2.4, kệ 269 (CST) · Khuddakapāṭha 5
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **snp2.4#10** — Kinh Hạnh Phúc · Sn 2.4 · Level 10
+- [ ] **snp2.4#10** — Kinh Điềm Lành · Sn 2.4 · Level 10
   - **Pali:** Tapo ca brahmacariyañca, ariyasaccāna dassanaṃ; Nibbānasacchikiriyā ca, etaṃ maṅgalamuttamaṃ. Phuṭṭhassa lokadhammehi, cittaṃ yassa na kampati; Asokaṃ virajaṃ khemaṃ, etaṃ maṅgalamuttamaṃ. Etādisāni katvāna, sabbatthamaparājitā; Sabbattha sotthiṃ gacchanti, taṃ tesaṃ maṅgalamuttamaṃ.
   - **Việt:** Nhiệt tâm, sống phạm hạnh, thấy các Thánh đế, chứng ngộ Niết-bàn. Gặp các pháp thế gian mà tâm không dao động, không sầu, không nhiễm, an ổn. Làm được vậy thì đi đâu cũng không bị khuất phục, luôn an lành — đó là điềm lành tối thượng.
   - **Trích dẫn:** Sn 2.4 · Sutta Nipāta 2.4, kệ 270–272 (CST) · Khuddakapāṭha 5
@@ -99,49 +99,49 @@ Thầy không cần tick tay từng ô; câu trả lời được chuyển thàn
   - **Trích dẫn:** SN 22.59 · Saṃyutta Nikāya 22.59 · Khandhasaṃyutta
   - **Chú giải:** Thẻ dài (> 300 ký tự) — cân nhắc rút gọn cho trẻ em.
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **sn35.28#1** — Kinh Lửa Cháy · SN 35.28 · Level 1
+- [ ] **sn35.28#1** — Kinh Bị Bốc Cháy · SN 35.28 · Level 1
   - **Pali:** Sabbaṃ, bhikkhave, ādittaṃ. Kiñca, bhikkhave, sabbaṃ ādittaṃ? Cakkhu, bhikkhave, ādittaṃ, rūpā ādittā, cakkhuviññāṇaṃ ādittaṃ, cakkhusamphasso āditto. Yampidaṃ cakkhusamphassapaccayā uppajjati vedayitaṃ sukhaṃ vā dukkhaṃ vā adukkhamasukhaṃ vā tampi ādittaṃ.
   - **Việt:** Này các tỳ-khưu, tất cả đều bốc cháy. Mắt, các sắc, nhãn thức, nhãn xúc đều bốc cháy; mọi cảm thọ — lạc, khổ hay không khổ không lạc — sinh do nhãn xúc cũng vậy.
   - **Trích dẫn:** SN 35.28 · Saṃyutta Nikāya 35.28 · Saḷāyatanasaṃyutta
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **sn35.28#2** — Kinh Lửa Cháy · SN 35.28 · Level 2
+- [ ] **sn35.28#2** — Kinh Bị Bốc Cháy · SN 35.28 · Level 2
   - **Pali:** Kena ādittaṃ? ‘Rāgagginā, dosagginā, mohagginā ādittaṃ, jātiyā jarāya maraṇena sokehi paridevehi dukkhehi domanassehi upāyāsehi āditta’nti vadāmi. …pe… mano āditto, dhammā ādittā, manoviññāṇaṃ ādittaṃ, manosamphasso āditto …pe…
   - **Việt:** Cháy bởi gì? Cháy bởi lửa tham, lửa sân, lửa si; cháy bởi sanh, già, chết, sầu, bi, khổ, ưu, não. Tai, mũi, lưỡi, thân, ý cùng đối tượng của chúng cũng đang cháy như vậy.
   - **Trích dẫn:** SN 35.28 · Saṃyutta Nikāya 35.28 · Saḷāyatanasaṃyutta
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **sn35.28#3** — Kinh Lửa Cháy · SN 35.28 · Level 3
+- [ ] **sn35.28#3** — Kinh Bị Bốc Cháy · SN 35.28 · Level 3
   - **Pali:** Evaṃ passaṃ, bhikkhave, sutavā ariyasāvako cakkhusmimpi nibbindati … Nibbindaṃ virajjati; virāgā vimuccati … tassa bhikkhusahassassa anupādāya āsavehi cittāni vimucciṃsūti.
   - **Việt:** Thấy vậy, vị Thánh đệ tử nhàm chán mắt, các sắc, nhãn thức, nhãn xúc… cho đến ý; nhàm chán nên ly tham, ly tham nên giải thoát. Khi bài kinh được thuyết, tâm một ngàn vị tỳ-khưu được giải thoát khỏi các lậu hoặc, không còn chấp thủ.
   - **Trích dẫn:** SN 35.28 · Saṃyutta Nikāya 35.28 · Saḷāyatanasaṃyutta
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **snp2.1#1** — Kinh Châu Báu (Tam Bảo) · Sn 2.1 · Level 1
+- [ ] **snp2.1#1** — Kinh Châu Báu · Sn 2.1 · Level 1
   - **Pali:** Yaṃ kiñci vittaṃ idha vā huraṃ vā, saggesu vā yaṃ ratanaṃ paṇītaṃ; Na no samaṃ atthi tathāgatena, idampi buddhe ratanaṃ paṇītaṃ; Etena saccena suvatthi hotu.
   - **Việt:** Bất cứ tài sản nào ở đời này hay đời sau, hay châu báu quý nhất ở các cõi trời, không gì sánh bằng Như Lai. Đây là châu báu thù thắng nơi Đức Phật. Do lời chân thật này, mong được an lành.
   - **Trích dẫn:** Sn 2.1 · Sutta Nipāta 2.1, kệ 226 (CST) · Khuddakapāṭha 6
   - **Chú giải:** Số kệ theo Sutta Nipāta (PTS 224–238); Pali lấy từ Khuddakapāṭha 6 (CST) — nội dung trùng.
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **snp2.1#2** — Kinh Châu Báu (Tam Bảo) · Sn 2.1 · Level 2
+- [ ] **snp2.1#2** — Kinh Châu Báu · Sn 2.1 · Level 2
   - **Pali:** Khayaṃ virāgaṃ amataṃ paṇītaṃ, yadajjhagā sakyamunī samāhito; Na tena dhammena samatthi kiñci, idampi dhamme ratanaṃ paṇītaṃ; Etena saccena suvatthi hotu.
   - **Việt:** Sự đoạn tận, ly tham, bất tử, thù thắng mà bậc Thích-ca Mâu-ni với tâm an định đã chứng đạt — không gì sánh bằng Pháp ấy. Đây là châu báu thù thắng nơi Giáo Pháp. Do lời chân thật này, mong được an lành.
   - **Trích dẫn:** Sn 2.1 · Sutta Nipāta 2.1, kệ 227 (CST) · Khuddakapāṭha 6
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **snp2.1#3** — Kinh Châu Báu (Tam Bảo) · Sn 2.1 · Level 3
+- [ ] **snp2.1#3** — Kinh Châu Báu · Sn 2.1 · Level 3
   - **Pali:** Ye puggalā aṭṭha sataṃ pasatthā, cattāri etāni yugāni honti; Te dakkhiṇeyyā sugatassa sāvakā, etesu dinnāni mahapphalāni; Idampi saṅghe ratanaṃ paṇītaṃ, etena saccena suvatthi hotu.
   - **Việt:** Tám hạng người được bậc thiện nhân tán thán, hợp thành bốn đôi — đó là các đệ tử của Đức Thiện Thệ, xứng đáng được cúng dường; vật thí dâng các vị ấy đem lại quả lớn. Đây là châu báu thù thắng nơi Tăng già. Do lời chân thật này, mong được an lành.
   - **Trích dẫn:** Sn 2.1 · Sutta Nipāta 2.1, kệ 229 (CST) · Khuddakapāṭha 6
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **snp1.8#1** — Kinh Từ Bi · Sn 1.8 · Level 1
+- [ ] **snp1.8#1** — Kinh Lòng Từ · Sn 1.8 · Level 1
   - **Pali:** Karaṇīyamatthakusalena, yantasantaṃ padaṃ abhisamecca; Sakko ujū ca suhujū ca, suvaco cassa mudu anatimānī. Santussako ca subharo ca, appakicco ca sallahukavutti; Santindriyo ca nipako ca, appagabbho kulesvananugiddho.
   - **Việt:** Người khéo léo trong điều lợi ích, muốn đạt đến cảnh giới an tịnh, nên: có năng lực, ngay thẳng, thật ngay thẳng, dễ khuyên bảo, nhu hòa, không kiêu mạn; biết đủ, dễ nuôi, ít bận rộn, sống giản dị, các căn an tịnh, thận trọng, khiêm tốn, không tham luyến các gia đình.
   - **Trích dẫn:** Sn 1.8 · Sutta Nipāta 1.8, kệ 143–144 · Khuddakapāṭha 9 (CST)
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **snp1.8#2** — Kinh Từ Bi · Sn 1.8 · Level 2
+- [ ] **snp1.8#2** — Kinh Lòng Từ · Sn 1.8 · Level 2
   - **Pali:** Na ca khuddamācare kiñci, yena viññū pare upavadeyyuṃ; Sukhinova khemino hontu, sabbasattā bhavantu sukhitattā. Ye keci pāṇabhūtatthi, tasā vā thāvarā vanavasesā; Dīghā vā yeva mahantā, majjhimā rassakā aṇukathūlā. Diṭṭhā vā yeva adiṭṭhā, ye va dūre vasanti avidūre; Bhūtā va sambhavesī va, sabbasattā bhavantu sukhitattā.
   - **Việt:** Không làm điều sai quấy dù nhỏ mà bậc trí có thể chê trách. Nguyện cho tất cả chúng sinh được an vui, an ổn, hạnh phúc — dù yếu hay mạnh, dài hay lớn, vừa, ngắn, nhỏ hay thô; thấy hay không thấy, ở xa hay ở gần, đã sinh hay đang tìm sự sinh.
   - **Trích dẫn:** Sn 1.8 · Sutta Nipāta 1.8, kệ 145–147 · Khuddakapāṭha 9 (CST)
   - **Chú giải:** CST: 'Sukhinova khemino hontu'; nhiều bản đọc 'Sukhino vā khemino hontu'.
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **snp1.8#3** — Kinh Từ Bi · Sn 1.8 · Level 3
+- [ ] **snp1.8#3** — Kinh Lòng Từ · Sn 1.8 · Level 3
   - **Pali:** Mātā yathā niyaṃ puttamāyusā ekaputtamanurakkhe; Evampi sabbabhūtesu, mānasaṃ bhāvaye aparimāṇaṃ. Mettañca sabbalokasmi, mānasaṃ bhāvaye aparimāṇaṃ; Uddhaṃ adho ca tiriyañca, asambādhaṃ averamasapattaṃ.
   - **Việt:** Như người mẹ đem cả mạng sống bảo vệ đứa con một của mình, cũng vậy, hãy phát triển tâm vô lượng đối với tất cả chúng sinh. Hãy rải tâm từ vô lượng khắp thế gian — bên trên, bên dưới, bề ngang — không chướng ngại, không oán thù, không địch ý.
   - **Trích dẫn:** Sn 1.8 · Sutta Nipāta 1.8, kệ 149–150 · Khuddakapāṭha 9 (CST)

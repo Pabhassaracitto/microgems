@@ -1,22 +1,28 @@
 # Gói duyệt PO — Nhóm C (1/2)
 
-Dữ liệu: `docs/review/review_nhom_C.csv` + `assets/data/*.json` (gói v21).
+Dữ liệu: `docs/review/review_nhom_C.csv` + `assets/data/*.json` (gói v22).
 Chỉ gồm các dòng **đủ điều kiện**: ≥ 2 kết luận ĐẠT, không SỬA/SAI, chưa PO xác nhận (`po_xac_nhan` chưa có `x`).
 
 **Cách duyệt bằng một câu:** trả lời Thầy, ví dụ:
 
 - `duyệt hết C`
-- `duyệt hết C trừ mn2#1, mn2#3`
+- `duyệt hết C trừ mn2#1, mn2#2`
 - `duyệt hết A, B` (nhiều nhóm)
 
 Thầy không cần tick tay từng ô; câu trả lời được chuyển thành danh sách cho `python3 tool/hoi_dong.py po` (HUB chạy, agent không chạy).
 
-## Phần 1/2 — 22 dòng
+## Phần 1/2 — 23 dòng
 
 - [ ] **mn2#1** — Kinh Tất Cả Lậu Hoặc · MN 2 · Level 1
   - **Pali:** Jānato ahaṃ, bhikkhave, passato āsavānaṃ khayaṃ vadāmi, no ajānato no apassato. Kiñca, bhikkhave, jānato kiñca passato āsavānaṃ khayaṃ vadāmi? Yoniso ca manasikāraṃ ayoniso ca manasikāraṃ. Ayoniso, bhikkhave, manasikaroto anuppannā ceva āsavā uppajjanti, uppannā ca āsavā pavaḍḍhanti; yoniso ca kho, bhikkhave, manasikaroto anuppannā ceva āsavā na uppajjanti, uppannā ca āsavā pahīyanti.
   - **Việt:** Đức Phật dạy: Ta nói sự đoạn tận các lậu hoặc là cho người biết và thấy, không phải cho người không biết, không thấy. Biết và thấy điều gì? Tác ý như lý và tác ý không như lý: tác ý không như lý thì lậu hoặc chưa sinh sẽ sinh, đã sinh thì tăng trưởng; tác ý như lý thì lậu hoặc chưa sinh không sinh, đã sinh thì được đoạn trừ.
   - **Trích dẫn:** MN 2 · Majjhima Nikāya 2 · Sabbāsavasutta
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn2#2** — Kinh Tất Cả Lậu Hoặc · MN 2 · Level 2
+  - **Pali:** Atthi, bhikkhave, āsavā dassanā pahātabbā, atthi āsavā saṃvarā pahātabbā, atthi āsavā paṭisevanā pahātabbā, atthi āsavā adhivāsanā pahātabbā, atthi āsavā parivajjanā pahātabbā, atthi āsavā vinodanā pahātabbā, atthi āsavā bhāvanā pahātabbā.
+  - **Việt:** Có bảy cách đoạn trừ lậu hoặc: có lậu hoặc đoạn trừ nhờ thấy, nhờ phòng hộ, nhờ thọ dụng, nhờ kham nhẫn, nhờ tránh xa, nhờ trừ diệt và nhờ tu tập.
+  - **Trích dẫn:** MN 2 · Majjhima Nikāya 2 · Sabbāsavasutta
+  - **Chú giải:** D40 (A4, 2026-12-12): bỏ “(chánh kiến)” sau “nhờ thấy” vì Pali/Ps chỉ có dassanā (dassanena) pahātabbā. Vòng 6 (2026-12-13, ai_1 + ai_2 cùng SỬA theo D36): bỏ “(các căn)”, “(đúng mức)” — là giải thích từ phần sau của kinh, không có trong danh sách Pali trích.
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
 - [ ] **mn2#3** — Kinh Tất Cả Lậu Hoặc · MN 2 · Level 3
   - **Pali:** Paṭisaṅkhā yoniso cīvaraṃ paṭisevati – ‘yāvadeva sītassa paṭighātāya, uṇhassa paṭighātāya, ḍaṃsamakasavātātapasarīṃsapasamphassānaṃ paṭighātāya, yāvadeva hirikopīnappaṭicchādanatthaṃ’. … Paṭisaṅkhā yoniso piṇḍapātaṃ paṭisevati – ‘neva davāya, na madāya, na maṇḍanāya, na vibhūsanāya, yāvadeva imassa kāyassa ṭhitiyā yāpanāya, vihiṃsūparatiyā, brahmacariyānuggahāya…’
@@ -24,12 +30,18 @@ Thầy không cần tick tay từng ô; câu trả lời được chuyển thàn
   - **Trích dẫn:** MN 2 · Majjhima Nikāya 2 · Sabbāsavasutta
   - **Chú giải:** Trích 2 trong 4 vật dụng (y phục, đồ ăn); câu Pali đồ ăn lược phần cuối (iti purāṇañca vedanaṃ…). “Chấm dứt khó chịu” = vihiṃsūparatiyā (Chú giải: cơn đói).
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **mn7#2** — Kinh Ví Dụ Tấm Vải · MN 7 · Level 2
+- [ ] **mn7#1** — Kinh Tấm Vải · MN 7 · Level 1
+  - **Pali:** Seyyathāpi, bhikkhave, vatthaṃ saṃkiliṭṭhaṃ malaggahitaṃ; tamenaṃ rajako yasmiṃ yasmiṃ raṅgajāte upasaṃhareyya – yadi nīlakāya yadi pītakāya yadi lohitakāya yadi mañjiṭṭhakāya durattavaṇṇamevassa aparisuddhavaṇṇamevassa. Taṃ kissa hetu? Aparisuddhattā, bhikkhave, vatthassa. Evameva kho, bhikkhave, citte saṃkiliṭṭhe, duggati pāṭikaṅkhā. … Evameva kho, bhikkhave, citte asaṃkiliṭṭhe, sugati pāṭikaṅkhā.
+  - **Việt:** Tấm vải dơ bẩn, dù thợ nhuộm nhúng vào màu xanh, vàng, đỏ hay hồng, màu vẫn xấu, không trong — vì vải không sạch. Cũng vậy, khi tâm bị ô nhiễm, cõi ác có thể chờ đợi; khi tâm không ô nhiễm, cõi thiện có thể chờ đợi.
+  - **Trích dẫn:** MN 7 · Majjhima Nikāya 7 · Vatthasutta
+  - **Chú giải:** Lược đoạn tấm vải sạch (chỉ giữ câu kết “citte asaṃkiliṭṭhe, sugati pāṭikaṅkhā”). D40 (A3, 2026-12-12): duggati/sugati = “cõi ác/cõi thiện”. Vòng 6 (2026-12-13, ai_1 + ai_2 cùng SỬA theo D36): bỏ câu “Tấm vải sạch thì nhuộm màu nào cũng đẹp, trong” vì nằm trong phần Pali đã lược.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
+- [ ] **mn7#2** — Kinh Tấm Vải · MN 7 · Level 2
   - **Pali:** Abhijjhāvisamalobho cittassa upakkileso, byāpādo cittassa upakkileso, kodho cittassa upakkileso, upanāho cittassa upakkileso, makkho cittassa upakkileso, paḷāso cittassa upakkileso, issā cittassa upakkileso, macchariyaṃ cittassa upakkileso, māyā cittassa upakkileso, sāṭheyyaṃ cittassa upakkileso, thambho cittassa upakkileso, sārambho cittassa upakkileso, māno cittassa upakkileso, atimāno cittassa upakkileso, mado cittassa upakkileso, pamādo cittassa upakkileso.
   - **Việt:** Mười sáu cấu uế của tâm: tham lam bất chính, sân hận, phẫn nộ, oán hận, giả dối che giấu, ganh đua, tật đố, xan tham, man trá, lừa gạt, ngoan cố, cạnh tranh, mạn, quá mạn, kiêu, phóng dật.
   - **Trích dẫn:** MN 7 · Majjhima Nikāya 7 · Vatthasutta
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **mn7#3** — Kinh Ví Dụ Tấm Vải · MN 7 · Level 3
+- [ ] **mn7#3** — Kinh Tấm Vải · MN 7 · Level 3
   - **Pali:** “Idheva sināhi brāhmaṇa, sabbabhūtesu karohi khemataṃ. Sace musā na bhaṇasi, sace pāṇaṃ na hiṃsasi; Sace adinnaṃ nādiyasi, saddahāno amaccharī; Kiṃ kāhasi gayaṃ gantvā, udapānopi te gayā”ti.
   - **Việt:** Đức Phật dạy: hãy tắm ngay tại đây — hãy đem an ổn đến cho mọi loài. Nếu không nói dối, không hại sinh mạng, không lấy của không cho, có niềm tin và không keo kiệt, thì đi đến Gayā làm gì? Giếng nước nhà ngươi cũng là Gayā.
   - **Trích dẫn:** MN 7 · Majjhima Nikāya 7 · Vatthasutta
@@ -129,10 +141,4 @@ Thầy không cần tick tay từng ô; câu trả lời được chuyển thàn
   - **Pali:** Adhigato kho myāyaṃ dhammo gambhīro duddaso duranubodho santo paṇīto atakkāvacaro nipuṇo paṇḍitavedanīyo. Ālayarāmā kho panāyaṃ pajā ālayaratā ālayasammuditā.
   - **Việt:** Sau khi giác ngộ, Đức Phật suy nghĩ: Pháp Ta chứng được thật sâu xa, khó thấy, khó hiểu, tịch tịnh, cao thượng, vượt ngoài lý luận, vi diệu, chỉ người trí mới hiểu được; còn chúng sinh thì ưa thích chỗ bám víu, đắm say chỗ bám víu, hoan hỷ trong chỗ bám víu.
   - **Trích dẫn:** MN 26 · Majjhima Nikāya 26 · Pāsarāsisutta (Ariyapariyesanā)
-  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **mn26#3** — Kinh Thánh Cầu · MN 26 · Level 3
-  - **Pali:** ‘Desetu, bhante, bhagavā dhammaṃ, desetu sugato dhammaṃ. Santi sattā apparajakkhajātikā, assavanatā dhammassa parihāyanti. Bhavissanti dhammassa aññātāro’ti. … ‘Apārutā tesaṃ amatassa dvārā, Ye sotavanto pamuñcantu saddhaṃ; Vihiṃsasaññī paguṇaṃ na bhāsiṃ, Dhammaṃ paṇītaṃ manujesu brahme’ti.
-  - **Việt:** Phạm thiên Sahampati thỉnh cầu: “Xin Thế Tôn thuyết Pháp, xin Thiện Thệ thuyết Pháp. Có những chúng sinh ít bụi trong mắt; nếu không được nghe Pháp, họ sẽ thối thất; sẽ có người hiểu được Pháp.” Đức Phật đáp: “Cửa bất tử đã mở cho những ai có tai; hãy khởi lòng tin. Nghĩ rằng việc thuyết Pháp sẽ gây phiền toái, Ta đã không nói Pháp vi diệu này giữa loài người, này Phạm thiên.”
-  - **Trích dẫn:** MN 26 · Majjhima Nikāya 26 · Pāsarāsisutta (Ariyapariyesanā)
-  - **Chú giải:** “Pamuñcantu saddhaṃ” có nhiều cách hiểu (bày tỏ / phát khởi / buông bỏ niềm tin cũ) — đã chọn diễn ý trung tính “hãy khởi lòng tin”. Xin Hội đồng cho ý kiến.
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
