@@ -164,7 +164,7 @@ Lý do: mức 200ms cho cold start không khả thi với Flutter. Nếu giữ n
 ### D35: Nhiều agent song song; HUB điều phối; hướng mỹ thuật ảnh 🧱 (2026-12-09)
 
 - **Lý do:** Thầy thấy một agent làm một mình hơi chậm, nên mở nhiều phiên agent Arena chạy song song. Mô hình lấy theo In4Up (`AGENT-SYNC.md`, phiếu lane, mẫu PR), rút gọn cho cỡ dự án này.
-- **HUB = `arena/fbcf9af0-microgems`.** HUB là cổng thu nhận yêu cầu của Thầy, viết phiếu việc, land PR, và là nơi **duy nhất** đưa code lên `main` (D33). Agent con làm trên nhánh phiên của mình và mở PR **vào HUB**. Lịch sử giữ thẳng: chỉ rebase, không merge commit.
+- **HUB = `arena/6b629a34-microgems`** (từ 2026-12-24; trước đó `arena/fbcf9af0-microgems`, đã gộp nguyên lịch sử bằng fast-forward). HUB là cổng thu nhận yêu cầu của Thầy, viết phiếu việc, land PR, và là nơi **duy nhất** đưa code lên `main` (D33). Agent con làm trên nhánh phiên của mình và mở PR **vào HUB**. Lịch sử giữ thẳng: chỉ rebase, không merge commit.
 - **Một nguồn sự thật:** `docs/project/AGENT-SYNC.md` (chỉ HUB sửa) là nơi Thầy đọc tiến độ. Phiếu việc nằm ở `docs/project/lanes/`, kèm câu nhắn mẫu trong `PROMPTS.md`. Danh sách file chỉ HUB được sửa nằm trong `AGENTS.md` §4.
 - **Audio tiếng Việt do HUB giữ:** giọng `voice-01` gắn với phiên HUB, agent khác không tạo lại đúng giọng được (D34).
 - **Hướng mỹ thuật ảnh Bit (lane L1):** không vẽ Đức Phật dạng người, dùng biểu tượng (lá và cây bồ-đề, bánh xe Pháp, bảo tọa trống, dấu chân, bảo tháp). Không chữ trong ảnh. Cả bộ cùng một phong cách minh họa mềm, nền sáng ấm, một chủ thể rõ, khổ vuông. Ảnh đầu tiên để Thầy chọn phong cách. Lý do: tôn trọng truyền thống, phù hợp cả cư sĩ lẫn người tu, và ảnh AI vẽ người/chữ dễ sai. Thầy có thể đổi.
@@ -315,6 +315,20 @@ HUB áp 6 dòng A1–A6 (dn16#3, dn31#1, mn7#1, mn2#2, dc9#1, dc11#3), giữ m�
 “dựa theo bản dịch HT. Thích Minh Châu, sửa theo Pali”; ngoại lệ trích nguyên văn của D39 chỉ còn dc2#3 (AN 8.39).
 **Vết sửa** (chữ cũ nguyên văn, căn cứ Pali/chú giải/bản dịch, cách hoàn lại từng dòng hoặc cả đợt):
 [`docs/review/sua_doi/HUB-SUA-D40.md`](review/sua_doi/HUB-SUA-D40.md).
+
+### D41 — Tên Việt 49 Bit: theo tựa CST, trừ 4 tên người dùng đã quen 🧱 (2026-12-24)
+
+Thầy (PO), duyệt đề xuất THƯ-28 (PR #55): *“giữ kinh Kalama vì để tên kia sợ người dùng không nhận ra. Giữ tên Kinh Niệm Xứ
+để khỏi trùng, giữ kinh Thanh Cầu vì người dùng quen thuộc. Để là kinh giáo thọ Thi-ca-la-viet còn lại ưu tiên theo CST.”*
+
+- **Nguyên tắc:** `name_vi` dịch sát **tựa CST** (D40). Ngoại lệ khi tên CST làm người dùng không nhận ra kinh, hoặc làm hai Bit
+  trùng tên. Khi đó giữ tên quen thuộc, còn tựa CST vẫn hiện ở `name_pali`.
+- **Giữ (ngoại lệ):** an3.65 Kinh Kālāma · mn10 Kinh Niệm Xứ (tránh trùng DN 22 Kinh Đại Niệm Xứ) · mn26 Kinh Thánh Cầu ·
+  dn31 Kinh Giáo Thọ Thi-ca-la-việt.
+- **Đổi theo CST (13):** snp2.4, sn35.28, snp2.1, snp1.8, dc4, dc5, dc8, mn7, mn61, mn63, dn11, dn26, dn27.
+- Đổi tên là đổi chữ hiển thị, không đổi Pali hay nội dung các level, nên **không** đổi `qa_status` (D38). Thu lại 13 clip
+  `<bit>_name_vi` (voice-01), gói v22.
+- **Vết sửa** (tên cũ → mới, căn cứ, cách hoàn lại): [`docs/review/sua_doi/HUB-SUA-TEN-D41.md`](review/sua_doi/HUB-SUA-TEN-D41.md).
 
 ## 2. Launch Criteria v2.1 (thay Phần 5 của Spec v2.0 — vẫn áp dụng D19: thiếu 1 = không launch)
 

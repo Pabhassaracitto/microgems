@@ -45,8 +45,8 @@ Thiếu câu này thì sau khi nghiệm thu không biết đóng nhánh nào.
 
 ```bash
 MA='IMG-001-BIT-49'
-git fetch origin arena/fbcf9af0-microgems
-git show origin/arena/fbcf9af0-microgems:docs/project/AGENT-SYNC.md | grep "$MA"
+git fetch origin arena/6b629a34-microgems
+git show origin/arena/6b629a34-microgems:docs/project/AGENT-SYNC.md | grep "$MA"
 git log --oneline --all --grep="$MA" | head -5
 gh pr list -R Pabhassaracitto/microgems --state all --search "$MA in:title"
 ```
@@ -64,7 +64,7 @@ gh pr list -R Pabhassaracitto/microgems --state all --search "$MA in:title"
 ```bash
 git commit --allow-empty -m "chore($MA): CON NHẬN — đăng ký"
 git push -u origin HEAD
-gh pr create --draft --base arena/fbcf9af0-microgems --title "$MA — <tên việc>" --body "**CON NHẬN \`$MA\` — nhánh \`$(git branch --show-current)\`**"
+gh pr create --draft --base arena/6b629a34-microgems --title "$MA — <tên việc>" --body "**CON NHẬN \`$MA\` — nhánh \`$(git branch --show-current)\`**"
 ```
 
 PR nháp là **sổ đăng ký thấy được ngay**: agent khác tra `gh pr list` sẽ thấy
@@ -105,16 +105,16 @@ nhưng **viết lại SHA**. Vì vậy mỗi lần phát hành gồm 4 bước:
 
 ```bash
 # 1. PR HUB → main (đi qua cổng pr-identity như mọi PR)
-gh pr create -R Pabhassaracitto/microgems --base main --head arena/fbcf9af0-microgems \
+gh pr create -R Pabhassaracitto/microgems --base main --head arena/6b629a34-microgems \
   --title "HUB-001-ORCHESTRATE — Phát hành <nội dung>" \
-  --body "**CON NHẬN \`HUB-001-ORCHESTRATE\` — nhánh \`arena/fbcf9af0-microgems\`** …"
+  --body "**CON NHẬN \`HUB-001-ORCHESTRATE\` — nhánh \`arena/6b629a34-microgems\`** …"
 # 2. land tuyến tính
 gh pr merge <số> --rebase
 # 3. đồng bộ HUB theo main: commit trùng patch tự rơi, HUB = main (+ commit mới hơn nếu có)
 git fetch origin && git rebase origin/main
 git log --oneline origin/main..HEAD   # chỉ còn commit CHƯA phát hành (thường rỗng)
 git diff --stat origin/main HEAD       # nếu dòng trên rỗng thì dòng này PHẢI rỗng
-git push --force-with-lease origin arena/fbcf9af0-microgems
+git push --force-with-lease origin arena/6b629a34-microgems
 # 4. bình luận vào mọi PR agent đang mở: "HUB đã đồng bộ main — rebase lại lên HUB"
 ```
 
@@ -124,7 +124,7 @@ của HUB. Agent đang mở PR chỉ phải rebase lại 1 lần; git tự bỏ 
 
 **Cách giữ nguyên SHA (tuỳ chọn):** sau lần phát hành đầu tiên, HUB đã nằm trên `main`.
 Từ đó Thầy có thể tự đẩy fast-forward bằng một lệnh, không cần PR và không phải
-đồng bộ lại: `git fetch origin && git push origin origin/arena/fbcf9af0-microgems:main`.
+đồng bộ lại: `git fetch origin && git push origin origin/arena/6b629a34-microgems:main`.
 Nếu không phải fast-forward, git sẽ từ chối, nên lệnh này an toàn. HUB không tự làm
 cách này, vì luật phiên chỉ cho HUB đẩy lên nhánh của mình.
 

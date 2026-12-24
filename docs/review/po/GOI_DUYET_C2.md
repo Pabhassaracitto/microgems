@@ -1,18 +1,24 @@
 # Gói duyệt PO — Nhóm C (2/2)
 
-Dữ liệu: `docs/review/review_nhom_C.csv` + `assets/data/*.json` (gói v21).
+Dữ liệu: `docs/review/review_nhom_C.csv` + `assets/data/*.json` (gói v22).
 Chỉ gồm các dòng **đủ điều kiện**: ≥ 2 kết luận ĐẠT, không SỬA/SAI, chưa PO xác nhận (`po_xac_nhan` chưa có `x`).
 
 **Cách duyệt bằng một câu:** trả lời Thầy, ví dụ:
 
 - `duyệt hết C`
-- `duyệt hết C trừ mn2#1, mn2#3`
+- `duyệt hết C trừ mn2#1, mn2#2`
 - `duyệt hết A, B` (nhiều nhóm)
 
 Thầy không cần tick tay từng ô; câu trả lời được chuyển thành danh sách cho `python3 tool/hoi_dong.py po` (HUB chạy, agent không chạy).
 
-## Phần 2/2 — 21 dòng
+## Phần 2/2 — 22 dòng
 
+- [ ] **mn26#3** — Kinh Thánh Cầu · MN 26 · Level 3
+  - **Pali:** ‘Desetu, bhante, bhagavā dhammaṃ, desetu sugato dhammaṃ. Santi sattā apparajakkhajātikā, assavanatā dhammassa parihāyanti. Bhavissanti dhammassa aññātāro’ti. … ‘Apārutā tesaṃ amatassa dvārā, Ye sotavanto pamuñcantu saddhaṃ; Vihiṃsasaññī paguṇaṃ na bhāsiṃ, Dhammaṃ paṇītaṃ manujesu brahme’ti.
+  - **Việt:** Phạm thiên Sahampati thỉnh cầu: “Xin Thế Tôn thuyết Pháp, xin Thiện Thệ thuyết Pháp. Có những chúng sinh ít bụi trong mắt; nếu không được nghe Pháp, họ sẽ thối thất; sẽ có người hiểu được Pháp.” Đức Phật đáp: “Cửa bất tử đã mở cho những ai có tai; hãy khởi lòng tin. Nghĩ rằng việc thuyết Pháp sẽ gây phiền toái, Ta đã không nói Pháp vi diệu này giữa loài người, này Phạm thiên.”
+  - **Trích dẫn:** MN 26 · Majjhima Nikāya 26 · Pāsarāsisutta (Ariyapariyesanā)
+  - **Chú giải:** “Pamuñcantu saddhaṃ” có nhiều cách hiểu (bày tỏ / phát khởi / buông bỏ niềm tin cũ) — đã chọn diễn ý trung tính “hãy khởi lòng tin”. Xin Hội đồng cho ý kiến.
+  - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
 - [ ] **mn28#1** — Đại Kinh Ví Dụ Dấu Chân Voi · MN 28 · Level 1
   - **Pali:** Seyyathāpi, āvuso, yāni kānici jaṅgalānaṃ pāṇānaṃ padajātāni sabbāni tāni hatthipade samodhānaṃ gacchanti, hatthipadaṃ tesaṃ aggamakkhāyati yadidaṃ mahantattena; evameva kho, āvuso, ye keci kusalā dhammā sabbete catūsu ariyasaccesu saṅgahaṃ gacchanti.
   - **Việt:** Tôn giả Sāriputta giảng: dấu chân của mọi loài thú đi trên đất đều nằm gọn trong dấu chân voi, vì dấu chân voi lớn nhất. Cũng vậy, tất cả các thiện pháp đều được gồm trong Bốn Thánh đế.
@@ -29,35 +35,35 @@ Thầy không cần tick tay từng ô; câu trả lời được chuyển thàn
   - **Trích dẫn:** MN 28 · Majjhima Nikāya 28 · Mahāhatthipadopamasutta
   - **Chú giải:** Câu trích dẫn lời Phật nhưng không tìm thấy nguồn gốc trực tiếp trong các kinh hiện còn (theo ghi chú phổ biến của các bản dịch).
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **mn61#1** — Kinh Giáo Giới La-hầu-la ở Rừng Am-bà-la · MN 61 · Level 1
+- [ ] **mn61#1** — Kinh Giáo Giới Rāhula ở Ambalaṭṭhikā · MN 61 · Level 1
   - **Pali:** “Passasi no tvaṃ, rāhula, imaṃ parittaṃ udakāvasesaṃ udakādhāne ṭhapita”nti? “Evaṃ, bhante”. “Evaṃ parittakaṃ kho, rāhula, tesaṃ sāmaññaṃ yesaṃ natthi sampajānamusāvāde lajjā”ti. … “Evaṃ chaḍḍitaṃ kho, rāhula, tesaṃ sāmaññaṃ yesaṃ natthi sampajānamusāvāde lajjā”ti.
   - **Việt:** Đức Phật chỉ chút nước còn lại trong chậu và dạy La-hầu-la: đời sống sa-môn của người cố ý nói dối mà không biết hổ thẹn cũng ít ỏi như vậy. Rồi Ngài đổ nước đi: đời sa-môn của người ấy cũng bị đổ bỏ như vậy.
   - **Trích dẫn:** MN 61 · Majjhima Nikāya 61 · Ambalaṭṭhikarāhulovādasutta
   - **Chú giải:** Rút gọn chuỗi 4 ví dụ (chút nước, đổ nước, úp chậu, lật chậu) còn 2 ví dụ đầu.
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **mn61#2** — Kinh Giáo Giới La-hầu-la ở Rừng Am-bà-la · MN 61 · Level 2
+- [ ] **mn61#2** — Kinh Giáo Giới Rāhula ở Ambalaṭṭhikā · MN 61 · Level 2
   - **Pali:** Evameva kho, rāhula, yassa kassaci sampajānamusāvāde natthi lajjā, nāhaṃ tassa kiñci pāpaṃ akaraṇīyanti vadāmi. Tasmātiha te, rāhula, ‘hassāpi na musā bhaṇissāmī’ti – evañhi te, rāhula, sikkhitabbaṃ.
   - **Việt:** Ai cố ý nói dối mà không biết hổ thẹn, Ta nói không có việc ác nào người ấy không làm. Vì vậy, này La-hầu-la, hãy tập như sau: “Dù nói đùa, ta cũng không nói dối.”
   - **Trích dẫn:** MN 61 · Majjhima Nikāya 61 · Ambalaṭṭhikarāhulovādasutta
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **mn61#3** — Kinh Giáo Giới La-hầu-la ở Rừng Am-bà-la · MN 61 · Level 3
+- [ ] **mn61#3** — Kinh Giáo Giới Rāhula ở Ambalaṭṭhikā · MN 61 · Level 3
   - **Pali:** “Taṃ kiṃ maññasi, rāhula, kimatthiyo ādāso”ti? “Paccavekkhaṇattho, bhante”ti. “Evameva kho, rāhula, paccavekkhitvā paccavekkhitvā kāyena kammaṃ kattabbaṃ, paccavekkhitvā paccavekkhitvā vācāya kammaṃ kattabbaṃ, paccavekkhitvā paccavekkhitvā manasā kammaṃ kattabbaṃ. … ‘yaṃ nu kho ahaṃ idaṃ kāyena kammaṃ kattukāmo idaṃ me kāyakammaṃ attabyābādhāyapi saṃvatteyya, parabyābādhāyapi saṃvatteyya, ubhayabyābādhāyapi saṃvatteyya – akusalaṃ idaṃ kāyakammaṃ dukkhudrayaṃ dukkhavipāka’nti?
   - **Việt:** Gương soi dùng để làm gì? — Để soi lại. Cũng vậy, hãy soi xét đi soi xét lại rồi mới làm việc bằng thân, bằng lời, bằng ý: việc này có làm hại mình, hại người, hại cả hai không?
   - **Trích dẫn:** MN 61 · Majjhima Nikāya 61 · Ambalaṭṭhikarāhulovādasutta
   - **Chú giải:** Pali lược: chỉ giữ ba vế tự hại/hại người/hại cả hai của thân nghiệp.
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **mn63#1** — Tiểu Kinh Mālunkyāputta · MN 63 · Level 1
+- [ ] **mn63#1** — Tiểu Kinh Mālukya · MN 63 · Level 1
   - **Pali:** Seyyathāpi, mālukyaputta, puriso sallena viddho assa savisena gāḷhapalepanena. Tassa mittāmaccā ñātisālohitā bhisakkaṃ sallakattaṃ upaṭṭhapeyyuṃ. So evaṃ vadeyya – ‘na tāvāhaṃ imaṃ sallaṃ āharissāmi yāva na taṃ purisaṃ jānāmi yenamhi viddho, khattiyo vā brāhmaṇo vā vesso vā suddo vā’ti; … abyākatameva taṃ, mālukyaputta, tathāgatena assa, atha so puggalo kālaṅkareyya.
   - **Việt:** Ví dụ mũi tên tẩm độc: người bị trúng tên, bà con mời thầy thuốc đến, nhưng người ấy nói: “Tôi chưa cho rút tên ra khi chưa biết ai bắn — giai cấp gì, tên họ gì, cao hay thấp, da màu gì, ở làng nào…” Người ấy sẽ chết trước khi biết được những điều đó.
   - **Trích dẫn:** MN 63 · Majjhima Nikāya 63 · Cūḷamālukyasutta
   - **Chú giải:** Ví dụ trong kinh dài hơn (dây cung, tên, lông…); trích phần đầu và tóm ý trong diễn ý.
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **mn63#2** — Tiểu Kinh Mālunkyāputta · MN 63 · Level 2
+- [ ] **mn63#2** — Tiểu Kinh Mālukya · MN 63 · Level 2
   - **Pali:** Kasmā cetaṃ, mālukyaputta, mayā abyākataṃ? Na hetaṃ, mālukyaputta, atthasaṃhitaṃ na ādibrahmacariyakaṃ na nibbidāya na virāgāya na nirodhāya na upasamāya na abhiññāya na sambodhāya na nibbānāya saṃvattati. Tasmā taṃ mayā abyākataṃ.
   - **Việt:** Vì sao Ta không trả lời những câu hỏi như thế giới thường còn hay vô thường? Vì chúng không đem lại lợi ích, không phải căn bản của phạm hạnh, không đưa đến nhàm chán, ly tham, đoạn diệt, an tịnh, thắng trí, giác ngộ, Niết-bàn.
   - **Trích dẫn:** MN 63 · Majjhima Nikāya 63 · Cūḷamālukyasutta
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **mn63#3** — Tiểu Kinh Mālunkyāputta · MN 63 · Level 3
+- [ ] **mn63#3** — Tiểu Kinh Mālukya · MN 63 · Level 3
   - **Pali:** Tasmātiha, mālukyaputta, abyākatañca me abyākatato dhāretha; byākatañca me byākatato dhāretha. … Kiñca, mālukyaputta, mayā byākataṃ? ‘Idaṃ dukkha’nti, mālukyaputta, mayā byākataṃ; ‘ayaṃ dukkhasamudayo’ti – mayā byākataṃ; ‘ayaṃ dukkhanirodho’ti – mayā byākataṃ; ‘ayaṃ dukkhanirodhagāminī paṭipadā’ti – mayā byākataṃ.
   - **Việt:** Vậy hãy ghi nhớ điều Ta không giải đáp là điều không giải đáp, điều Ta đã giải đáp là điều đã giải đáp. Điều Ta đã giải đáp là: đây là khổ, đây là nguyên nhân của khổ, đây là sự diệt khổ, đây là con đường đưa đến diệt khổ.
   - **Trích dẫn:** MN 63 · Majjhima Nikāya 63 · Cūḷamālukyasutta

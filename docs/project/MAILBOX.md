@@ -1,4 +1,4 @@
-<!-- MAILBOX: type=NOI-BO | repo=Pabhassaracitto/microgems | hub=arena/fbcf9af0-microgems | thu=THƯ-NN | moi-nhat-o-bang | chi-hub-duoc-sua -->
+<!-- MAILBOX: type=NOI-BO | repo=Pabhassaracitto/microgems | hub=arena/6b629a34-microgems | thu=THƯ-NN | moi-nhat-o-bang | chi-hub-duoc-sua -->
 
 # 📮 MAILBOX — Hòm thư giao việc MicroGems (agent mới đọc file này ĐẦU TIÊN)
 
@@ -6,7 +6,7 @@
 > `Pabhassaracitto/microgems`:
 >
 > ```
-> Dự án MicroGems: vào hòm thư nhận việc. Hòm thư là docs/project/MAILBOX.md trên nhánh arena/fbcf9af0-microgems (git fetch origin arena/fbcf9af0-microgems rồi git show origin/arena/fbcf9af0-microgems:docs/project/MAILBOX.md). Nhận thư 📬 cổ nhất còn trống và làm đúng quy trình trong hòm.
+> Dự án MicroGems: vào hòm thư nhận việc. Hòm thư là docs/project/MAILBOX.md trên nhánh arena/6b629a34-microgems (git fetch origin arena/6b629a34-microgems rồi git show origin/arena/6b629a34-microgems:docs/project/MAILBOX.md). Nhận thư 📬 cổ nhất còn trống và làm đúng quy trình trong hòm.
 > ```
 >
 > Muốn chỉ định thư thì thay "thư 📬 cổ nhất còn trống" bằng "THƯ-02". Khi mở
@@ -29,8 +29,8 @@
 1. **ĐỌC HÒM THƯ từ origin.** Chọn thư 📬 CHỜ NHẬN **cổ nhất** (số nhỏ nhất), hoặc thư
    Thầy chỉ định. Có thể dùng công cụ, cũng đọc từ origin:
    ```bash
-   git fetch origin arena/fbcf9af0-microgems
-   git show origin/arena/fbcf9af0-microgems:tool/hop_thu.py > /tmp/hop_thu.py
+   git fetch origin arena/6b629a34-microgems
+   git show origin/arena/6b629a34-microgems:tool/hop_thu.py > /tmp/hop_thu.py
    python3 /tmp/hop_thu.py --trong        # liệt kê thư còn trống, kèm kiểm PR đang mở
    python3 /tmp/hop_thu.py --xem THƯ-01   # in nguyên một thư
    ```
@@ -44,9 +44,9 @@
    Hội đồng phải là hai phiên khác nhau).
 3. **NHẬN NGAY bằng PR nháp** (đúng mục 4 của
    [`MA-VIEC-KHOP-LENH.md`](MA-VIEC-KHOP-LENH.md)):
-   - Rebase nhánh phiên lên `origin/arena/fbcf9af0-microgems`.
+   - Rebase nhánh phiên lên `origin/arena/6b629a34-microgems`.
    - Commit rỗng `chore(<MÃ>): CON NHẬN — đăng ký`, push.
-   - Mở PR **draft** vào `arena/fbcf9af0-microgems`, tiêu đề bắt đầu bằng `<MÃ>`, dòng
+   - Mở PR **draft** vào `arena/6b629a34-microgems`, tiêu đề bắt đầu bằng `<MÃ>`, dòng
      đầu thân PR: ``CON NHẬN `<MÃ>` — nhánh `<nhánh của con>` ``.
 
    Câu đó cũng là câu đầu tiên trong báo cáo đầu tiên gửi Thầy. Hai PR cùng mã: HUB
@@ -70,7 +70,7 @@
    phải nằm trong PR, không push lẻ sau khi PR đã land. Không mở PR vào `main`, không
    tự merge. HUB nghiệm thu bằng rebase-merge.
 7. **QUAY LẠI BƯỚC 1:** khi PR đã land, `git fetch origin` và
-   `git reset --hard origin/arena/fbcf9af0-microgems`, rồi nhận thư 📬 kế tiếp, cho tới
+   `git reset --hard origin/arena/6b629a34-microgems`, rồi nhận thư 📬 kế tiếp, cho tới
    khi hết thư. Một nhánh chỉ làm **một việc tại một thời điểm**. Hết thư thì báo Thầy
    "hết thư" và dừng.
 
@@ -105,14 +105,14 @@ Trả lời Thầy bằng tiếng Việt, xưng con.
 | THƯ-23 | `CONTENT-023-HOIDONG-V6A` | Hội đồng AI vòng 6, cột ai_1, 6 dòng đổi theo D40 | ✅ ĐÃ LAND (PR #50, HUB rebase-merge) |
 | THƯ-24 | `CONTENT-024-HOIDONG-V6B` | Hội đồng AI vòng 6, cột ai_2, 6 dòng đổi theo D40 | ✅ ĐÃ LAND (PR #51, HUB rebase-merge) |
 | THƯ-25 | `CONTENT-025-HOIDONG-V7A` | Hội đồng AI vòng 7, cột ai_1, 3 dòng sửa theo vòng 6 | ✅ ĐÃ LAND (PR #53, HUB rebase-merge) |
-| THƯ-26 | `CONTENT-026-HOIDONG-V7B` | Hội đồng AI vòng 7, cột ai_2, 3 dòng sửa theo vòng 6 | 📬 CHỜ NHẬN |
+| THƯ-26 | `CONTENT-026-HOIDONG-V7B` | Hội đồng AI vòng 7, cột ai_2, 3 dòng sửa theo vòng 6 | ✅ ĐÃ LAND (PR #62, HUB rebase-merge) |
 | THƯ-27 | `CONTENT-027-VERIFIED-V2` | Bản nháp Verified_Citations_v2.pdf chờ ký (tiêu chí launch #5) | ✅ ĐÃ LAND (PR #54, HUB rebase-merge) |
 | THƯ-28 | `CONTENT-028-TEN-VIET-D40` | Xét lại tên Việt 49 Bit theo D40 (Pali là chuẩn), chỉ đề xuất | ✅ ĐÃ LAND (PR #55, HUB rebase-merge) |
 | THƯ-29 | `CONTENT-029-NHAT-QUAN-VI` | Rà nhất quán chữ Việt toàn gói (sinh/sanh, dấu “…”), chỉ đề xuất | ✅ ĐÃ LAND (PR #56, HUB rebase-merge) |
 | THƯ-30 | `CONTENT-030-GOI-DUYET-PO` | Gói duyệt cho Thầy: 150 dòng peer_reviewed → approved | ✅ ĐÃ LAND (PR #61, HUB rebase-merge) |
 | THƯ-31 | `TEST-003-CI-CONG-NOI-DUNG` | Đưa máy kiểm trích dẫn, thuật ngữ, audio cũ vào CI | ✅ ĐÃ LAND (PR #57, HUB rebase-merge) |
 | THƯ-32 | `APP-005-DON-ANALYZE` | Dọn cảnh báo flutter analyze về 0 warning | ✅ ĐÃ LAND (PR #58, HUB rebase-merge) |
-| THƯ-33 | `WEB-005-WEBKIT-SW-FLAKE` | Sửa lỗi chập chờn E2E WebKit “SW build mới không kích hoạt” | 🔨 ĐANG LÀM (PR nháp #59) |
+| THƯ-33 | `WEB-005-WEBKIT-SW-FLAKE` | Sửa lỗi chập chờn E2E WebKit “SW build mới không kích hoạt” | ✅ ĐÃ LAND (PR #59, HUB rebase-merge) |
 | THƯ-34 | `TEST-004-CHECKLIST-THIET-BI` | Phiếu đo máy thật cho Thầy (D27, offline Plan 3.3/3.4) | ✅ ĐÃ LAND (PR #60, HUB rebase-merge) |
 
 Ký hiệu: 📬 CHỜ NHẬN · 🔨 ĐANG LÀM (có PR nháp) · ✅ ĐÃ ĐÓNG (đã land) · 🚫 HUỶ.
@@ -143,7 +143,9 @@ không phải phiên `arena/13e57b0c`, `arena/d8fd26a5` (đã chấm vòng 5, 6)
 THƯ-30 (gói duyệt PO, tiêu chí #2, #4) và THƯ-27 (Verified_Citations_v2, tiêu chí #5) vì nằm trên đường găng tới launch.
 THƯ-28, THƯ-29 chỉ đề xuất, không sửa dữ liệu; THƯ-34 là phiếu để Thầy tự đo trên máy thật.
 Đã land (2026-12-13): #53 (THƯ-25, 3 ĐẠT cột ai_1), #54 (THƯ-27), #55 (THƯ-28), #56 (THƯ-29), #57 (THƯ-31), #60 (THƯ-34),
-#61 (THƯ-30); sau đó #58 (THƯ-32, analyze 0 warning, warning nay làm đỏ CI). THƯ-33 (#59) đang làm. **THƯ-26 vẫn trống** — cần một phiên KHÁC `arena/d27642ec` (đã làm THƯ-25).
+#61 (THƯ-30); sau đó #58 (THƯ-32, analyze 0 warning, warning nay làm đỏ CI). (2026-12-24) #62 (THƯ-26, 3 ĐẠT cột ai_2 → vòng 7 khép, 154/154 ≥ 2 ĐẠT) và #59 (THƯ-33). **Hết thư 📬**: THƯ-01..34 đã land.
+**HUB đổi nhánh (2026-12-24):** từ nay HUB là `arena/6b629a34-microgems`. Nhánh này fast-forward từ `arena/fbcf9af0-microgems`,
+giữ nguyên lịch sử. Agent rebase và mở PR vào nhánh mới; mọi lệnh trong hòm đã đổi tên nhánh.
 
 ---
 

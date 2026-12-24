@@ -5,7 +5,7 @@
 > và viết báo cáo, commit, tài liệu bằng **tiếng Việt**.
 
 > **Nhận việc:** đọc hòm thư [`docs/project/MAILBOX.md`](docs/project/MAILBOX.md)
-> trên nhánh HUB `arena/fbcf9af0-microgems` (đọc từ origin, không đọc bản cũ trong
+> trên nhánh HUB `arena/6b629a34-microgems` (đọc từ origin, không đọc bản cũ trong
 > worktree), nhận thư 📬 cổ nhất còn trống và làm đúng quy trình trong hòm.
 
 ## 1. Dự án là gì
@@ -30,21 +30,21 @@ Phạm vi MVP gồm 49 Bit và 154 sự thật Level 1–3 (D23/D24).
 ## 2. Mô hình nhánh (D35)
 
 ```
-nhánh agent (arena/<id>-microgems) ──PR──▶ HUB arena/fbcf9af0-microgems ──PR──▶ main ──▶ GitHub Pages
+nhánh agent (arena/<id>-microgems) ──PR──▶ HUB arena/6b629a34-microgems ──PR──▶ main ──▶ GitHub Pages
 ```
 
-- **HUB = `arena/fbcf9af0-microgems`.** Đây là agent điều phối và là cổng duy nhất
+- **HUB = `arena/6b629a34-microgems`.** Đây là agent điều phối và là cổng duy nhất
   đưa code vào `main`.
 - Agent làm trên **nhánh phiên của mình** và mở PR **vào HUB, không bao giờ vào `main`**.
 - Trước khi làm, nhánh của agent phải chứa tip HUB. Nếu chưa có:
-  `git fetch origin arena/fbcf9af0-microgems && git rebase origin/arena/fbcf9af0-microgems`.
+  `git fetch origin arena/6b629a34-microgems && git rebase origin/arena/6b629a34-microgems`.
 - **Lịch sử TUYẾN TÍNH** (Thầy chốt 2026-12-09): không merge commit, không `git pull`
   (pull tạo merge). Chỉ dùng rebase. Chỉ force-push **nhánh của mình**
   (`--force-with-lease`). CI `linear-history.yml` báo đỏ nếu nhánh hoặc PR có merge commit.
 - HUB land PR **chỉ bằng `gh pr merge <số> --rebase`**. Không dùng `--merge` hay `--squash`.
 - Khi HUB phát hành lên `main` (rebase-merge thì SHA đổi), HUB **đồng bộ lại HUB theo
   `main`** rồi báo các PR đang mở. Lúc đó agent chạy lại
-  `git fetch origin arena/fbcf9af0-microgems && git rebase origin/arena/fbcf9af0-microgems`.
+  `git fetch origin arena/6b629a34-microgems && git rebase origin/arena/6b629a34-microgems`.
   Commit đã lên `main` sẽ được git tự bỏ qua vì trùng patch.
 
 ## 3. Quy tắc vàng (vi phạm thì dừng lại, ghi vào PR, không tự quyết)
@@ -92,7 +92,7 @@ thêm đúng dev dependency `integration_test` (sdk) vào `pubspec.yaml`/`pubspe
 
 ## 5. Định nghĩa "xong" (DoD) cho mọi PR
 
-1. Chỉ sửa file thuộc phiếu lane (`git diff --name-only origin/arena/fbcf9af0-microgems`).
+1. Chỉ sửa file thuộc phiếu lane (`git diff --name-only origin/arena/6b629a34-microgems`).
 2. Có test tự động khoá hành vi mới (`test/**`). Nếu không test được thì PR phải nói rõ lý do.
 3. CI `Web preview build` trên nhánh của mình xanh: content gate, `flutter analyze`
    0 error, test pass, build web đạt. Trong PR ghi **số run**.

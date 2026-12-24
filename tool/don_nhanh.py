@@ -32,7 +32,7 @@ import subprocess
 import sys
 import time
 
-HUB = "arena/fbcf9af0-microgems"
+HUB = "arena/6b629a34-microgems"
 PROTECTED = {HUB, "main"}
 REPO = "Pabhassaracitto/microgems"
 

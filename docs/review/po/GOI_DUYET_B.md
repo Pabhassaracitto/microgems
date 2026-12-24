@@ -1,6 +1,6 @@
 # Gói duyệt PO — Nhóm B
 
-Dữ liệu: `docs/review/review_nhom_B.csv` + `assets/data/*.json` (gói v21).
+Dữ liệu: `docs/review/review_nhom_B.csv` + `assets/data/*.json` (gói v22).
 Chỉ gồm các dòng **đủ điều kiện**: ≥ 2 kết luận ĐẠT, không SỬA/SAI, chưa PO xác nhận (`po_xac_nhan` chưa có `x`).
 
 **Cách duyệt bằng một câu:** trả lời Thầy, ví dụ:
@@ -48,19 +48,19 @@ Thầy không cần tick tay từng ô; câu trả lời được chuyển thàn
   - **Trích dẫn:** DN 2 · Dīgha Nikāya 2 · Sāmaññaphalasutta
   - **Chú giải:** Chi tiết “giết vua cha vì quyền lực” lấy từ lời sám hối của vua ngay trước đoạn Pali trích (issariyakāraṇā jīvitā voropesiṃ).
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **dn11#1** — Kinh Kiên Cố · DN 11 · Level 1
+- [ ] **dn11#1** — Kinh Kevaṭṭa · DN 11 · Level 1
   - **Pali:** Tīṇi kho imāni, kevaṭṭa, pāṭihāriyāni mayā sayaṃ abhiññā sacchikatvā paveditāni. Katamāni tīṇi? Iddhipāṭihāriyaṃ, ādesanāpāṭihāriyaṃ, anusāsanīpāṭihāriyaṃ.
   - **Việt:** Có ba loại thần biến mà Ta đã tự mình chứng biết và tuyên thuyết: thần thông biến hóa, tha tâm (biết tâm người khác) và giáo hóa.
   - **Trích dẫn:** DN 11 · Dīgha Nikāya 11 · Kevaṭṭasutta
   - **Chú giải:** CST: Kevaṭṭasutta; danh mục MVP ghi Kevaddha. “Ādesanā” diễn ý là tha tâm (đọc tâm người khác) theo nội dung kinh.
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **dn11#2** — Kinh Kiên Cố · DN 11 · Level 2
+- [ ] **dn11#2** — Kinh Kevaṭṭa · DN 11 · Level 2
   - **Pali:** Imaṃ kho ahaṃ, kevaṭṭa, iddhipāṭihāriye ādīnavaṃ sampassamāno iddhipāṭihāriyena aṭṭīyāmi harāyāmi jigucchāmi … Katamañca, kevaṭṭa, anusāsanīpāṭihāriyaṃ? Idha, kevaṭṭa, bhikkhu evamanusāsati – ‘evaṃ vitakketha, mā evaṃ vitakkayittha, evaṃ manasikarotha, mā evaṃ manasākattha, idaṃ pajahatha, idaṃ upasampajja viharathā’ti. Idaṃ vuccati, kevaṭṭa, anusāsanīpāṭihāriyaṃ.
   - **Việt:** Thấy nguy hiểm trong thần thông biến hóa, Ta kinh sợ, hổ thẹn, ghê tởm nó. Thế nào là thần biến giáo hóa? Ở đây, vị tỳ-khưu giáo hóa rằng: ‘Hãy suy nghĩ như thế này, đừng như thế kia; hãy tác ý như thế này, đừng như thế kia; hãy từ bỏ điều này, hãy thành tựu và an trú điều kia.’
   - **Trích dẫn:** DN 11 · Dīgha Nikāya 11 · Kevaṭṭasutta
   - **Chú giải:** Kinh giải thích lý do: người không tin sẽ cho rằng thần thông là do bùa chú (gandhārī / maṇikā vijjā). Pali lược phần này. Đoạn “anusāsanī” trong kinh còn tiếp nối toàn bộ lộ trình tu tập (…pe…).
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **dn11#3** — Kinh Kiên Cố · DN 11 · Level 3
+- [ ] **dn11#3** — Kinh Kevaṭṭa · DN 11 · Level 3
   - **Pali:** ‘Viññāṇaṃ anidassanaṃ, anantaṃ sabbatopabhaṃ; Ettha āpo ca pathavī, tejo vāyo na gādhati. Ettha dīghañca rassañca, aṇuṃ thūlaṃ subhāsubhaṃ; Ettha nāmañca rūpañca, asesaṃ uparujjhati; Viññāṇassa nirodhena, etthetaṃ uparujjhatī’ti.
   - **Việt:** Thức không hiện tướng, vô biên, sáng chói khắp nơi — ở đó đất, nước, lửa, gió không có chỗ đứng; ở đó dài và ngắn, nhỏ và lớn, đẹp và xấu, danh và sắc đều diệt tận không dư sót. Do thức diệt, tất cả ấy đều diệt.
   - **Trích dẫn:** DN 11 · Dīgha Nikāya 11 · Kevaṭṭasutta
@@ -136,34 +136,34 @@ Thầy không cần tick tay từng ô; câu trả lời được chuyển thàn
   - **Trích dẫn:** DN 22 · Dīgha Nikāya 22 · Mahāsatipaṭṭhānasutta
   - **Chú giải:** Lược các mốc thời gian giữa (6 năm … nửa tháng).
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **dn26#1** — Kinh Chuyển Luân Thánh Vương Sư Tử Hống · DN 26 · Level 1
+- [ ] **dn26#1** — Kinh Chuyển Luân Vương · DN 26 · Level 1
   - **Pali:** Gocare, bhikkhave, caratha sake pettike visaye. Gocare, bhikkhave, carataṃ sake pettike visaye na lacchati māro otāraṃ, na lacchati māro ārammaṇaṃ. Kusalānaṃ, bhikkhave, dhammānaṃ samādānahetu evamidaṃ puññaṃ pavaḍḍhati.
   - **Việt:** Này các tỳ-khưu, hãy đi trong hành xứ của mình, trong địa phận của cha ông mình (bốn niệm xứ). Ai đi trong hành xứ của mình thì Ma vương không có cơ hội, không tìm được chỗ bám. Nhờ thực hành các thiện pháp mà phước đức tăng trưởng.
   - **Trích dẫn:** DN 26 · Dīgha Nikāya 26 · Cakkavattisutta
   - **Chú giải:** “Hành xứ của cha ông” được chính kinh định nghĩa ngay trước đó là bốn niệm xứ (đoạn “attadīpā” [80]); phần trong ngoặc là ngữ cảnh.
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **dn26#2** — Kinh Chuyển Luân Thánh Vương Sư Tử Hống · DN 26 · Level 2
+- [ ] **dn26#2** — Kinh Chuyển Luân Vương · DN 26 · Level 2
   - **Pali:** Iti kho, bhikkhave, adhanānaṃ dhane ananuppadiyamāne dāliddiyaṃ vepullamagamāsi, dāliddiye vepullaṃ gate adinnādānaṃ vepullamagamāsi, adinnādāne vepullaṃ gate satthaṃ vepullamagamāsi, satthe vepullaṃ gate pāṇātipāto vepullamagamāsi, pāṇātipāte vepullaṃ gate tesaṃ sattānaṃ āyupi parihāyi, vaṇṇopi parihāyi.
   - **Việt:** Vì người nghèo không được giúp đỡ tài sản nên nghèo đói lan rộng; nghèo đói lan rộng thì trộm cắp lan rộng; trộm cắp lan rộng thì vũ khí lan rộng; vũ khí lan rộng thì sát hại lan rộng; và tuổi thọ, nhan sắc của loài người suy giảm.
   - **Trích dẫn:** DN 26 · Dīgha Nikāya 26 · Cakkavattisutta
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **dn26#3** — Kinh Chuyển Luân Thánh Vương Sư Tử Hống · DN 26 · Level 3
+- [ ] **dn26#3** — Kinh Chuyển Luân Vương · DN 26 · Level 3
   - **Pali:** Dhammaṃyeva nissāya dhammaṃ sakkaronto dhammaṃ garuṃ karonto dhammaṃ mānento dhammaṃ pūjento dhammaṃ apacāyamāno dhammaddhajo dhammaketu dhammādhipateyyo dhammikaṃ rakkhāvaraṇaguttiṃ saṃvidahassu antojanasmiṃ balakāyasmiṃ khattiyesu anuyantesu brāhmaṇagahapatikesu negamajānapadesu samaṇabrāhmaṇesu migapakkhīsu. Mā ca te, tāta, vijite adhammakāro pavattittha. Ye ca te, tāta, vijite adhanā assu, tesañca dhanamanuppadeyyāsi.
   - **Việt:** Bổn phận của vị vua chuyển luân: nương tựa vào Pháp, tôn trọng, kính lễ Pháp, lấy Pháp làm cờ hiệu, làm chủ đạo; bảo vệ đúng pháp cho người trong nội cung, quân đội, hàng vương tôn chư hầu, bà-la-môn và gia chủ, dân thị thành và thôn quê, sa-môn, bà-la-môn, cho đến muông thú, chim chóc. Đừng để điều phi pháp xảy ra trong nước; ai nghèo khó thì hãy giúp họ có tài sản.
   - **Trích dẫn:** DN 26 · Dīgha Nikāya 26 · Cakkavattisutta
   - **Chú giải:** Lời vua Daḷhanemi (đã xuất gia) dạy con về bổn phận chuyển luân vương; Pali lược phần cuối (hỏi han sa-môn về thiện–bất thiện).
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **dn27#1** — Kinh Khởi Thế Nhân Bổn · DN 27 · Level 1
+- [ ] **dn27#1** — Kinh Về Khởi Nguyên · DN 27 · Level 1
   - **Pali:** Imesañhi, vāseṭṭha, catunnaṃ vaṇṇānaṃ yo hoti bhikkhu arahaṃ khīṇāsavo vusitavā katakaraṇīyo ohitabhāro anuppattasadattho parikkhīṇabhavasaṃyojano sammadaññāvimutto, so nesaṃ aggamakkhāyati dhammeneva, no adhammena. Dhammo hi, vāseṭṭha, seṭṭho janetasmiṃ, diṭṭhe ceva dhamme abhisamparāyañca.
   - **Việt:** Trong bốn giai cấp, vị tỳ-khưu A-la-hán — lậu hoặc đã tận, phạm hạnh đã thành, việc cần làm đã làm, gánh nặng đã đặt xuống, mục đích đã đạt, hữu kiết sử đã đoạn tận, giải thoát nhờ chánh trí — được gọi là tối thượng, là do Pháp chứ không phải phi pháp. Vì Pháp là tối thượng ở đời này và đời sau.
   - **Trích dẫn:** DN 27 · Dīgha Nikāya 27 · Aggaññasutta
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **dn27#2** — Kinh Khởi Thế Nhân Bổn · DN 27 · Level 2
+- [ ] **dn27#2** — Kinh Về Khởi Nguyên · DN 27 · Level 2
   - **Pali:** Dissanti kho pana, vāseṭṭha, brāhmaṇānaṃ brāhmaṇiyo utuniyopi gabbhiniyopi vijāyamānāpi pāyamānāpi. Te ca brāhmaṇā yonijāva samānā evamāhaṃsu – ‘brāhmaṇova seṭṭho vaṇṇo, hīnā aññe vaṇṇā; brāhmaṇova sukko vaṇṇo, kaṇhā aññe vaṇṇā; brāhmaṇāva sujjhanti, no abrāhmaṇā; brāhmaṇāva brahmuno puttā orasā mukhato jātā brahmajā brahmanimmitā brahmadāyādā’ti. Te brahmānañceva abbhācikkhanti, musā ca bhāsanti, bahuñca apuññaṃ pasavanti.
   - **Việt:** Ai cũng thấy các nữ bà-la-môn có kinh nguyệt, mang thai, sinh nở, cho con bú. Thế mà các bà-la-môn, dù sinh ra từ thai mẹ như mọi người, lại nói: “Chỉ bà-la-môn là giai cấp cao nhất, các giai cấp khác thấp kém; chỉ bà-la-môn là giai cấp trắng, các giai cấp khác là đen; chỉ bà-la-môn mới thanh tịnh, người không phải bà-la-môn thì không; chỉ bà-la-môn là con Phạm thiên, sinh từ miệng Phạm thiên, thừa tự Phạm thiên.” Nói vậy là xuyên tạc Phạm thiên, nói dối và tạo nhiều điều bất thiện.
   - **Trích dẫn:** DN 27 · Dīgha Nikāya 27 · Aggaññasutta
   - **Hội đồng:** 2/2 ĐẠT (ai_1, ai_2); không SỬA/SAI.
-- [ ] **dn27#3** — Kinh Khởi Thế Nhân Bổn · DN 27 · Level 3
+- [ ] **dn27#3** — Kinh Về Khởi Nguyên · DN 27 · Level 3
   - **Pali:** ‘Khattiyo seṭṭho janetasmiṃ, ye gottapaṭisārino; Vijjācaraṇasampanno, so seṭṭho devamānuse’ti. … Sā kho panesā, vāseṭṭha, brahmunā sanaṅkumārena gāthā sugītā, no duggītā. Subhāsitā, no dubbhāsitā. Atthasaṃhitā, no anatthasaṃhitā. Anumatā mayā.
   - **Việt:** Phạm thiên Sanaṅkumāra nói kệ: “Sát-đế-lỵ là cao quý giữa những người trọng dòng họ; nhưng người đầy đủ trí tuệ và đức hạnh mới là cao quý nhất giữa chư thiên và loài người.” Đức Phật xác nhận: bài kệ ấy khéo nói, có ý nghĩa, Ta cũng tán đồng.
   - **Trích dẫn:** DN 27 · Dīgha Nikāya 27 · Aggaññasutta
