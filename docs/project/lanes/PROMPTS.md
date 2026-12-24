@@ -6,6 +6,9 @@ Giao thức: [`../MA-VIEC-KHOP-LENH.md`](../MA-VIEC-KHOP-LENH.md).
 
 > **Từ 2026-12-10 có cách nhanh hơn:** hòm thư [`../MAILBOX.md`](../MAILBOX.md).
 > Thầy chỉ nói một câu "vào hòm thư nhận việc", không phải dán khối nào dưới đây.
+>
+> **Từ 2026-12-24 (D41 · HUB đổi nhánh):** HUB là `arena/6b629a34-microgems`. Các khối dưới đây là
+> lịch sử và còn ghi `arena/fbcf9af0-microgems`; nếu dùng lại thì thay bằng `arena/6b629a34-microgems`.
 
 | Mã việc | Vùng | Ưu tiên | Lý do |
 |---|---|---|---|
