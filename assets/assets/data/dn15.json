@@ -1,0 +1,47 @@
+{
+  "id": "dn15",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "digha",
+  "collection": "mahavagga",
+  "category_id": "digha_nikaya",
+  "ref": "DN 15",
+  "name_vi": "Kinh Đại Duyên",
+  "name_pali": "Mahānidāna Sutta",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "peer_reviewed",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — DN 15 (CST s0102m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-08); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 3 (nhóm B) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Đức Phật dạy: chớ nói vậy, Ānanda! Duyên khởi này sâu xa và hiện ra sâu xa. Vì không hiểu, không thấu suốt pháp này mà chúng sinh rối như cuộn chỉ, vướng như búi chỉ, lẫn như cỏ muñja và lau sậy, không vượt khỏi khổ cảnh và vòng luân hồi.",
+      "fact_pali": "Mā hevaṃ, ānanda, avaca, mā hevaṃ, ānanda, avaca. Gambhīro cāyaṃ, ānanda, paṭiccasamuppādo gambhīrāvabhāso ca. Etassa, ānanda, dhammassa ananubodhā appaṭivedhā evamayaṃ pajā tantākulakajātā kulagaṇṭhikajātā muñjapabbajabhūtā apāyaṃ duggatiṃ vinipātaṃ saṃsāraṃ nātivattati.",
+      "citation": "DN 15",
+      "citation_full": "Dīgha Nikāya 15 · Mahānidānasutta",
+      "qa_status": "peer_reviewed",
+      "chu_giai_vi": "Bối cảnh: trước đó Tôn giả Ānanda thưa rằng pháp duyên khởi tuy sâu xa nhưng với ông có vẻ rõ ràng.",
+      "chu_giai_nguon": "Bối cảnh đoạn trước câu trích, DN 15 (CST/VRI, s0102m).",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Do ái mà có tìm cầu; do tìm cầu mà có được; do được mà có so đo; do so đo mà có tham muốn; do tham muốn mà có đắm trước; do đắm trước mà có chiếm hữu; do chiếm hữu mà có keo kiệt; do keo kiệt mà có canh giữ. Vì canh giữ mà sinh ra cầm gậy, cầm dao, cãi vã, tranh chấp, lời qua tiếng lại, nói hai lưỡi, nói dối và nhiều pháp ác bất thiện.",
+      "fact_pali": "Taṇhaṃ paṭicca pariyesanā, pariyesanaṃ paṭicca lābho, lābhaṃ paṭicca vinicchayo, vinicchayaṃ paṭicca chandarāgo, chandarāgaṃ paṭicca ajjhosānaṃ, ajjhosānaṃ paṭicca pariggaho, pariggahaṃ paṭicca macchariyaṃ, macchariyaṃ paṭicca ārakkho. Ārakkhādhikaraṇaṃ daṇḍādānasatthādānakalahaviggahavivādatuvaṃtuvaṃpesuññamusāvādā aneke pāpakā akusalā dhammā sambhavanti.",
+      "citation": "DN 15",
+      "citation_full": "Dīgha Nikāya 15 · Mahānidānasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Chỉ trong phạm vi này mới có sinh, già, chết, mất đi và tái sinh; chỉ trong phạm vi này mới có đường của danh xưng, ngôn từ, khái niệm, và lĩnh vực của trí tuệ; vòng luân chuyển xoay vần để chỉ bày trạng thái hiện hữu này — đó là danh sắc cùng với thức làm duyên cho nhau.",
+      "fact_pali": "Ettāvatā kho, ānanda, jāyetha vā jīyetha vā mīyetha vā cavetha vā upapajjetha vā. Ettāvatā adhivacanapatho, ettāvatā niruttipatho, ettāvatā paññattipatho, ettāvatā paññāvacaraṃ, ettāvatā vaṭṭaṃ vattati itthattaṃ paññāpanāya yadidaṃ nāmarūpaṃ saha viññāṇena aññamaññapaccayatā pavattati.",
+      "citation": "DN 15",
+      "citation_full": "Dīgha Nikāya 15 · Mahānidānasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "dn1",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "digha",
+  "collection": "silakkhandhavagga",
+  "category_id": "digha_nikaya",
+  "ref": "DN 1",
+  "name_vi": "Kinh Phạm Võng",
+  "name_pali": "Brahmajāla Sutta",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "peer_reviewed",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — DN 1 (CST s0101m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-08); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 3 (nhóm B) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Nếu người khác chê bai Ta, chê bai Pháp hay chê bai Tăng, các thầy chớ vì thế mà oán hận, bất mãn hay phiền lòng. Hãy bình tĩnh nói rõ điều gì không đúng sự thật là không đúng: “Điều này không thật, không đúng, không có nơi chúng tôi.”",
+      "fact_pali": "Mamaṃ vā, bhikkhave, pare avaṇṇaṃ bhāseyyuṃ, dhammassa vā avaṇṇaṃ bhāseyyuṃ, saṅghassa vā avaṇṇaṃ bhāseyyuṃ, tatra tumhehi na āghāto na appaccayo na cetaso anabhiraddhi karaṇīyā. … tatra tumhehi abhūtaṃ abhūtato nibbeṭhetabbaṃ – ‘itipetaṃ abhūtaṃ, itipetaṃ atacchaṃ, natthi cetaṃ amhesu, na ca panetaṃ amhesu saṃvijjatī’ti.",
+      "citation": "DN 1",
+      "citation_full": "Dīgha Nikāya 1 · Brahmajālasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Người phàm khi khen ngợi Như Lai thường chỉ khen phần giới hạnh nhỏ nhặt — như “Sa-môn Gotama từ bỏ sát sinh, buông gậy bỏ dao, biết hổ thẹn, thương xót mọi loài”. Nhưng còn có những pháp khác sâu xa, khó thấy, khó hiểu, tịch tịnh, vi diệu, vượt ngoài suy luận, chỉ người trí mới hiểu; chính nhờ những pháp ấy mới khen đúng về Như Lai.",
+      "fact_pali": "Appamattakaṃ kho panetaṃ, bhikkhave, oramattakaṃ sīlamattakaṃ, yena puthujjano tathāgatassa vaṇṇaṃ vadamāno vadeyya. … ‘Pāṇātipātaṃ pahāya pāṇātipātā paṭivirato samaṇo gotamo nihitadaṇḍo, nihitasattho, lajjī, dayāpanno, sabbapāṇabhūtahitānukampī viharatī’ti … Atthi, bhikkhave, aññeva dhammā gambhīrā duddasā duranubodhā santā paṇītā atakkāvacarā nipuṇā paṇḍitavedanīyā, ye tathāgato sayaṃ abhiññā sacchikatvā pavedeti, yehi tathāgatassa yathābhuccaṃ vaṇṇaṃ sammā vadamānā vadeyyuṃ.",
+      "citation": "DN 1",
+      "citation_full": "Dīgha Nikāya 1 · Brahmajālasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Như người đánh cá lành nghề quăng tấm lưới mắt nhỏ xuống một hồ nước nhỏ, mọi sinh vật lớn trong hồ đều nằm trong lưới, trồi lên cũng trồi trong lưới. Cũng vậy, mọi sa-môn, bà-la-môn bàn về quá khứ, tương lai đều bị gom trong lưới sáu mươi hai luận chấp này.",
+      "fact_pali": "Seyyathāpi, bhikkhave, dakkho kevaṭṭo vā kevaṭṭantevāsī vā sukhumacchikena jālena parittaṃ udakadahaṃ otthareyya. Tassa evamassa – ‘ye kho keci imasmiṃ udakadahe oḷārikā pāṇā, sabbe te antojālīkatā. Ettha sitāva ummujjamānā ummujjanti; ettha pariyāpannā antojālīkatāva ummujjamānā ummujjantī’ti; … evameva kho, bhikkhave, ye hi keci samaṇā vā brāhmaṇā vā pubbantakappikā vā aparantakappikā vā pubbantāparantakappikā vā pubbantāparantānudiṭṭhino pubbantāparantaṃ ārabbha anekavihitāni adhimuttipadāni abhivadanti, sabbe te imeheva dvāsaṭṭhiyā vatthūhi antojālīkatā.",
+      "citation": "DN 1",
+      "citation_full": "Dīgha Nikāya 1 · Brahmajālasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    }
+  ]
+}

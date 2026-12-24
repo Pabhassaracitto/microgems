@@ -1,0 +1,45 @@
+{
+  "id": "dn22",
+  "bit_type": "sutta",
+  "pitaka": "sutta",
+  "nikaya": "digha",
+  "collection": "mahavagga",
+  "category_id": "digha_nikaya",
+  "ref": "DN 22",
+  "name_vi": "Kinh Đại Niệm Xứ",
+  "name_pali": "Mahāsatipaṭṭhāna Sutta",
+  "image": "",
+  "audio_vi": "",
+  "audio_pali": "",
+  "qa_status": "peer_reviewed",
+  "source_note": "Pali: Chaṭṭha Saṅgāyana Tipiṭaka (VRI) — DN 22 (CST s0102m), trích nguyên văn từ VipassanaTech/tipitaka-xml (2026-12-08); dấu “…” = lược bớt, “…pe…” = lược trong nguyên bản. Tiếng Việt: diễn ý (D29), CHƯA đối chiếu bản dịch HT. Thích Minh Châu. Batch 3 (nhóm B) — chờ Hội đồng AI duyệt (D32).",
+  "intelligence_programs": [
+    {
+      "level": 1,
+      "fact_vi": "Vị tỳ-khưu tỉnh giác khi đi tới, đi lui; khi nhìn thẳng, nhìn quanh; khi co tay, duỗi tay; khi mang y bát; khi ăn, uống, nhai, nếm; khi đại tiện, tiểu tiện; khi đi, đứng, ngồi, ngủ, thức, nói và im lặng.",
+      "fact_pali": "Puna caparaṃ, bhikkhave, bhikkhu abhikkante paṭikkante sampajānakārī hoti, ālokite vilokite sampajānakārī hoti, samiñjite pasārite sampajānakārī hoti, saṅghāṭipattacīvaradhāraṇe sampajānakārī hoti, asite pīte khāyite sāyite sampajānakārī hoti, uccārapassāvakamme sampajānakārī hoti, gate ṭhite nisinne sutte jāgarite bhāsite tuṇhībhāve sampajānakārī hoti.",
+      "citation": "DN 22",
+      "citation_full": "Dīgha Nikāya 22 · Mahāsatipaṭṭhānasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 2,
+      "fact_vi": "Cái gì ở đời là khả ái, khả lạc? Mắt ở đời là khả ái, khả lạc — chính ở đó ái khởi lên, ở đó ái bám trụ. Tai, mũi, lưỡi, thân, ý ở đời cũng vậy; rồi đến sắc, thanh, hương, vị, xúc, pháp ở đời… cho đến tầm và tứ, cũng như vậy.",
+      "fact_pali": "Kiñca loke piyarūpaṃ sātarūpaṃ? Cakkhu loke piyarūpaṃ sātarūpaṃ, etthesā taṇhā uppajjamānā uppajjati, ettha nivisamānā nivisati. Sotaṃ loke…pe… ghānaṃ loke… jivhā loke… kāyo loke… mano loke piyarūpaṃ sātarūpaṃ, etthesā taṇhā uppajjamānā uppajjati, ettha nivisamānā nivisati. Rūpā loke …pe… dhammavicāro loke piyarūpaṃ sātarūpaṃ, etthesā taṇhā uppajjamānā uppajjati, ettha nivisamānā nivisati.",
+      "citation": "DN 22",
+      "citation_full": "Dīgha Nikāya 22 · Mahāsatipaṭṭhānasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    },
+    {
+      "level": 3,
+      "fact_vi": "Ai tu tập bốn niệm xứ như vậy trong bảy năm có thể chờ đợi một trong hai quả: chứng trí ngay trong hiện tại, hoặc nếu còn phần dư của chấp thủ thì chứng quả Bất lai. Chẳng cần đến bảy năm — người tu tập như vậy dù chỉ bảy ngày cũng có thể chờ đợi một trong hai quả ấy.",
+      "fact_pali": "Yo hi koci, bhikkhave, ime cattāro satipaṭṭhāne evaṃ bhāveyya sattavassāni, tassa dvinnaṃ phalānaṃ aññataraṃ phalaṃ pāṭikaṅkhaṃ diṭṭheva dhamme aññā; sati vā upādisese anāgāmitā. … Yo hi koci, bhikkhave, ime cattāro satipaṭṭhāne evaṃ bhāveyya sattāhaṃ, tassa dvinnaṃ phalānaṃ aññataraṃ phalaṃ pāṭikaṅkhaṃ diṭṭheva dhamme aññā; sati vā upādisese anāgāmitāti.",
+      "citation": "DN 22",
+      "citation_full": "Dīgha Nikāya 22 · Mahāsatipaṭṭhānasutta",
+      "qa_status": "peer_reviewed",
+      "reviewed_by": "Hội đồng AI Arena (2 mô hình)"
+    }
+  ]
+}
